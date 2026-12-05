@@ -1,0 +1,14 @@
+{
+  "title": "Rogue Ascendancy",
+  "description": "Unlocked by the ascendancy trial quest at level 30.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:totem_of_undying"
+    }
+  },
+  "background": "textures/gui/advancements/backgrounds/end.png",
+  "unlocked_by_default": false,
+  "exclusive_root": true,
+  "starting_points": 0
+}

@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "categories": [
+    "character",
+    "asc_warrior",
+    "asc_paladin",
+    "asc_rogue",
+    "asc_ranger",
+    "asc_sorcerer",
+    "asc_necromancer"
+  ]
+}

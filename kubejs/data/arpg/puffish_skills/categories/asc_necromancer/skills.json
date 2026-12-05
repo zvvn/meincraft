@@ -1,0 +1,125 @@
+{
+  "bonelord_root": {
+    "x": -160,
+    "y": 0,
+    "definition": "bonelord_root",
+    "root": true
+  },
+  "bonelord_l1_1": {
+    "x": -160,
+    "y": 40,
+    "definition": "bonelord_l1"
+  },
+  "bonelord_l1_2": {
+    "x": -160,
+    "y": 80,
+    "definition": "bonelord_l1"
+  },
+  "bonelord_l1_3": {
+    "x": -160,
+    "y": 120,
+    "definition": "bonelord_l1"
+  },
+  "bonelord_l1_4": {
+    "x": -160,
+    "y": 160,
+    "definition": "bonelord_l1"
+  },
+  "bonelord_l2_1": {
+    "x": -160,
+    "y": 200,
+    "definition": "bonelord_l2"
+  },
+  "bonelord_l2_2": {
+    "x": -160,
+    "y": 240,
+    "definition": "bonelord_l2"
+  },
+  "bonelord_l2_3": {
+    "x": -160,
+    "y": 280,
+    "definition": "bonelord_l2"
+  },
+  "lich_root": {
+    "x": 0,
+    "y": 0,
+    "definition": "lich_root",
+    "root": true
+  },
+  "lich_l1_1": {
+    "x": 0,
+    "y": 40,
+    "definition": "lich_l1"
+  },
+  "lich_l1_2": {
+    "x": 0,
+    "y": 80,
+    "definition": "lich_l1"
+  },
+  "lich_l1_3": {
+    "x": 0,
+    "y": 120,
+    "definition": "lich_l1"
+  },
+  "lich_l1_4": {
+    "x": 0,
+    "y": 160,
+    "definition": "lich_l1"
+  },
+  "lich_l2_1": {
+    "x": 0,
+    "y": 200,
+    "definition": "lich_l2"
+  },
+  "lich_l2_2": {
+    "x": 0,
+    "y": 240,
+    "definition": "lich_l2"
+  },
+  "lich_l2_3": {
+    "x": 0,
+    "y": 280,
+    "definition": "lich_l2"
+  },
+  "bloodwitch_root": {
+    "x": 160,
+    "y": 0,
+    "definition": "bloodwitch_root",
+    "root": true
+  },
+  "bloodwitch_l1_1": {
+    "x": 160,
+    "y": 40,
+    "definition": "bloodwitch_l1"
+  },
+  "bloodwitch_l1_2": {
+    "x": 160,
+    "y": 80,
+    "definition": "bloodwitch_l1"
+  },
+  "bloodwitch_l1_3": {
+    "x": 160,
+    "y": 120,
+    "definition": "bloodwitch_l1"
+  },
+  "bloodwitch_l1_4": {
+    "x": 160,
+    "y": 160,
+    "definition": "bloodwitch_l1"
+  },
+  "bloodwitch_l2_1": {
+    "x": 160,
+    "y": 200,
+    "definition": "bloodwitch_l2"
+  },
+  "bloodwitch_l2_2": {
+    "x": 160,
+    "y": 240,
+    "definition": "bloodwitch_l2"
+  },
+  "bloodwitch_l2_3": {
+    "x": 160,
+    "y": 280,
+    "definition": "bloodwitch_l2"
+  }
+}

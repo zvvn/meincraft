@@ -1,0 +1,125 @@
+{
+  "pyromancer_root": {
+    "x": -160,
+    "y": 0,
+    "definition": "pyromancer_root",
+    "root": true
+  },
+  "pyromancer_l1_1": {
+    "x": -160,
+    "y": 40,
+    "definition": "pyromancer_l1"
+  },
+  "pyromancer_l1_2": {
+    "x": -160,
+    "y": 80,
+    "definition": "pyromancer_l1"
+  },
+  "pyromancer_l1_3": {
+    "x": -160,
+    "y": 120,
+    "definition": "pyromancer_l1"
+  },
+  "pyromancer_l1_4": {
+    "x": -160,
+    "y": 160,
+    "definition": "pyromancer_l1"
+  },
+  "pyromancer_l2_1": {
+    "x": -160,
+    "y": 200,
+    "definition": "pyromancer_l2"
+  },
+  "pyromancer_l2_2": {
+    "x": -160,
+    "y": 240,
+    "definition": "pyromancer_l2"
+  },
+  "pyromancer_l2_3": {
+    "x": -160,
+    "y": 280,
+    "definition": "pyromancer_l2"
+  },
+  "cryomancer_root": {
+    "x": 0,
+    "y": 0,
+    "definition": "cryomancer_root",
+    "root": true
+  },
+  "cryomancer_l1_1": {
+    "x": 0,
+    "y": 40,
+    "definition": "cryomancer_l1"
+  },
+  "cryomancer_l1_2": {
+    "x": 0,
+    "y": 80,
+    "definition": "cryomancer_l1"
+  },
+  "cryomancer_l1_3": {
+    "x": 0,
+    "y": 120,
+    "definition": "cryomancer_l1"
+  },
+  "cryomancer_l1_4": {
+    "x": 0,
+    "y": 160,
+    "definition": "cryomancer_l1"
+  },
+  "cryomancer_l2_1": {
+    "x": 0,
+    "y": 200,
+    "definition": "cryomancer_l2"
+  },
+  "cryomancer_l2_2": {
+    "x": 0,
+    "y": 240,
+    "definition": "cryomancer_l2"
+  },
+  "cryomancer_l2_3": {
+    "x": 0,
+    "y": 280,
+    "definition": "cryomancer_l2"
+  },
+  "stormcaller_root": {
+    "x": 160,
+    "y": 0,
+    "definition": "stormcaller_root",
+    "root": true
+  },
+  "stormcaller_l1_1": {
+    "x": 160,
+    "y": 40,
+    "definition": "stormcaller_l1"
+  },
+  "stormcaller_l1_2": {
+    "x": 160,
+    "y": 80,
+    "definition": "stormcaller_l1"
+  },
+  "stormcaller_l1_3": {
+    "x": 160,
+    "y": 120,
+    "definition": "stormcaller_l1"
+  },
+  "stormcaller_l1_4": {
+    "x": 160,
+    "y": 160,
+    "definition": "stormcaller_l1"
+  },
+  "stormcaller_l2_1": {
+    "x": 160,
+    "y": 200,
+    "definition": "stormcaller_l2"
+  },
+  "stormcaller_l2_2": {
+    "x": 160,
+    "y": 240,
+    "definition": "stormcaller_l2"
+  },
+  "stormcaller_l2_3": {
+    "x": 160,
+    "y": 280,
+    "definition": "stormcaller_l2"
+  }
+}

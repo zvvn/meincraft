@@ -1,0 +1,125 @@
+{
+  "crusader_root": {
+    "x": -160,
+    "y": 0,
+    "definition": "crusader_root",
+    "root": true
+  },
+  "crusader_l1_1": {
+    "x": -160,
+    "y": 40,
+    "definition": "crusader_l1"
+  },
+  "crusader_l1_2": {
+    "x": -160,
+    "y": 80,
+    "definition": "crusader_l1"
+  },
+  "crusader_l1_3": {
+    "x": -160,
+    "y": 120,
+    "definition": "crusader_l1"
+  },
+  "crusader_l1_4": {
+    "x": -160,
+    "y": 160,
+    "definition": "crusader_l1"
+  },
+  "crusader_l2_1": {
+    "x": -160,
+    "y": 200,
+    "definition": "crusader_l2"
+  },
+  "crusader_l2_2": {
+    "x": -160,
+    "y": 240,
+    "definition": "crusader_l2"
+  },
+  "crusader_l2_3": {
+    "x": -160,
+    "y": 280,
+    "definition": "crusader_l2"
+  },
+  "guardian_root": {
+    "x": 0,
+    "y": 0,
+    "definition": "guardian_root",
+    "root": true
+  },
+  "guardian_l1_1": {
+    "x": 0,
+    "y": 40,
+    "definition": "guardian_l1"
+  },
+  "guardian_l1_2": {
+    "x": 0,
+    "y": 80,
+    "definition": "guardian_l1"
+  },
+  "guardian_l1_3": {
+    "x": 0,
+    "y": 120,
+    "definition": "guardian_l1"
+  },
+  "guardian_l1_4": {
+    "x": 0,
+    "y": 160,
+    "definition": "guardian_l1"
+  },
+  "guardian_l2_1": {
+    "x": 0,
+    "y": 200,
+    "definition": "guardian_l2"
+  },
+  "guardian_l2_2": {
+    "x": 0,
+    "y": 240,
+    "definition": "guardian_l2"
+  },
+  "guardian_l2_3": {
+    "x": 0,
+    "y": 280,
+    "definition": "guardian_l2"
+  },
+  "inquisitor_root": {
+    "x": 160,
+    "y": 0,
+    "definition": "inquisitor_root",
+    "root": true
+  },
+  "inquisitor_l1_1": {
+    "x": 160,
+    "y": 40,
+    "definition": "inquisitor_l1"
+  },
+  "inquisitor_l1_2": {
+    "x": 160,
+    "y": 80,
+    "definition": "inquisitor_l1"
+  },
+  "inquisitor_l1_3": {
+    "x": 160,
+    "y": 120,
+    "definition": "inquisitor_l1"
+  },
+  "inquisitor_l1_4": {
+    "x": 160,
+    "y": 160,
+    "definition": "inquisitor_l1"
+  },
+  "inquisitor_l2_1": {
+    "x": 160,
+    "y": 200,
+    "definition": "inquisitor_l2"
+  },
+  "inquisitor_l2_2": {
+    "x": 160,
+    "y": 240,
+    "definition": "inquisitor_l2"
+  },
+  "inquisitor_l2_3": {
+    "x": 160,
+    "y": 280,
+    "definition": "inquisitor_l2"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "sharpshooter_root": {
+    "x": -160,
+    "y": 0,
+    "definition": "sharpshooter_root",
+    "root": true
+  },
+  "sharpshooter_l1_1": {
+    "x": -160,
+    "y": 40,
+    "definition": "sharpshooter_l1"
+  },
+  "sharpshooter_l1_2": {
+    "x": -160,
+    "y": 80,
+    "definition": "sharpshooter_l1"
+  },
+  "sharpshooter_l1_3": {
+    "x": -160,
+    "y": 120,
+    "definition": "sharpshooter_l1"
+  },
+  "sharpshooter_l1_4": {
+    "x": -160,
+    "y": 160,
+    "definition": "sharpshooter_l1"
+  },
+  "sharpshooter_l2_1": {
+    "x": -160,
+    "y": 200,
+    "definition": "sharpshooter_l2"
+  },
+  "sharpshooter_l2_2": {
+    "x": -160,
+    "y": 240,
+    "definition": "sharpshooter_l2"
+  },
+  "sharpshooter_l2_3": {
+    "x": -160,
+    "y": 280,
+    "definition": "sharpshooter_l2"
+  },
+  "beastmaster_root": {
+    "x": 0,
+    "y": 0,
+    "definition": "beastmaster_root",
+    "root": true
+  },
+  "beastmaster_l1_1": {
+    "x": 0,
+    "y": 40,
+    "definition": "beastmaster_l1"
+  },
+  "beastmaster_l1_2": {
+    "x": 0,
+    "y": 80,
+    "definition": "beastmaster_l1"
+  },
+  "beastmaster_l1_3": {
+    "x": 0,
+    "y": 120,
+    "definition": "beastmaster_l1"
+  },
+  "beastmaster_l1_4": {
+    "x": 0,
+    "y": 160,
+    "definition": "beastmaster_l1"
+  },
+  "beastmaster_l2_1": {
+    "x": 0,
+    "y": 200,
+    "definition": "beastmaster_l2"
+  },
+  "beastmaster_l2_2": {
+    "x": 0,
+    "y": 240,
+    "definition": "beastmaster_l2"
+  },
+  "beastmaster_l2_3": {
+    "x": 0,
+    "y": 280,
+    "definition": "beastmaster_l2"
+  },
+  "warden_root": {
+    "x": 160,
+    "y": 0,
+    "definition": "warden_root",
+    "root": true
+  },
+  "warden_l1_1": {
+    "x": 160,
+    "y": 40,
+    "definition": "warden_l1"
+  },
+  "warden_l1_2": {
+    "x": 160,
+    "y": 80,
+    "definition": "warden_l1"
+  },
+  "warden_l1_3": {
+    "x": 160,
+    "y": 120,
+    "definition": "warden_l1"
+  },
+  "warden_l1_4": {
+    "x": 160,
+    "y": 160,
+    "definition": "warden_l1"
+  },
+  "warden_l2_1": {
+    "x": 160,
+    "y": 200,
+    "definition": "warden_l2"
+  },
+  "warden_l2_2": {
+    "x": 160,
+    "y": 240,
+    "definition": "warden_l2"
+  },
+  "warden_l2_3": {
+    "x": 160,
+    "y": 280,
+    "definition": "warden_l2"
+  }
+}

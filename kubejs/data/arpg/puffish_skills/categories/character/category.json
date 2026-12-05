@@ -1,0 +1,14 @@
+{
+  "title": "Character",
+  "description": "Your level, class and talent tree.",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:experience_bottle"
+    }
+  },
+  "background": "textures/gui/advancements/backgrounds/stone.png",
+  "unlocked_by_default": true,
+  "exclusive_root": true,
+  "starting_points": 1
+}

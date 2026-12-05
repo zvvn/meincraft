@@ -1,0 +1,125 @@
+{
+  "juggernaut_root": {
+    "x": -160,
+    "y": 0,
+    "definition": "juggernaut_root",
+    "root": true
+  },
+  "juggernaut_l1_1": {
+    "x": -160,
+    "y": 40,
+    "definition": "juggernaut_l1"
+  },
+  "juggernaut_l1_2": {
+    "x": -160,
+    "y": 80,
+    "definition": "juggernaut_l1"
+  },
+  "juggernaut_l1_3": {
+    "x": -160,
+    "y": 120,
+    "definition": "juggernaut_l1"
+  },
+  "juggernaut_l1_4": {
+    "x": -160,
+    "y": 160,
+    "definition": "juggernaut_l1"
+  },
+  "juggernaut_l2_1": {
+    "x": -160,
+    "y": 200,
+    "definition": "juggernaut_l2"
+  },
+  "juggernaut_l2_2": {
+    "x": -160,
+    "y": 240,
+    "definition": "juggernaut_l2"
+  },
+  "juggernaut_l2_3": {
+    "x": -160,
+    "y": 280,
+    "definition": "juggernaut_l2"
+  },
+  "berserker_root": {
+    "x": 0,
+    "y": 0,
+    "definition": "berserker_root",
+    "root": true
+  },
+  "berserker_l1_1": {
+    "x": 0,
+    "y": 40,
+    "definition": "berserker_l1"
+  },
+  "berserker_l1_2": {
+    "x": 0,
+    "y": 80,
+    "definition": "berserker_l1"
+  },
+  "berserker_l1_3": {
+    "x": 0,
+    "y": 120,
+    "definition": "berserker_l1"
+  },
+  "berserker_l1_4": {
+    "x": 0,
+    "y": 160,
+    "definition": "berserker_l1"
+  },
+  "berserker_l2_1": {
+    "x": 0,
+    "y": 200,
+    "definition": "berserker_l2"
+  },
+  "berserker_l2_2": {
+    "x": 0,
+    "y": 240,
+    "definition": "berserker_l2"
+  },
+  "berserker_l2_3": {
+    "x": 0,
+    "y": 280,
+    "definition": "berserker_l2"
+  },
+  "warlord_root": {
+    "x": 160,
+    "y": 0,
+    "definition": "warlord_root",
+    "root": true
+  },
+  "warlord_l1_1": {
+    "x": 160,
+    "y": 40,
+    "definition": "warlord_l1"
+  },
+  "warlord_l1_2": {
+    "x": 160,
+    "y": 80,
+    "definition": "warlord_l1"
+  },
+  "warlord_l1_3": {
+    "x": 160,
+    "y": 120,
+    "definition": "warlord_l1"
+  },
+  "warlord_l1_4": {
+    "x": 160,
+    "y": 160,
+    "definition": "warlord_l1"
+  },
+  "warlord_l2_1": {
+    "x": 160,
+    "y": 200,
+    "definition": "warlord_l2"
+  },
+  "warlord_l2_2": {
+    "x": 160,
+    "y": 240,
+    "definition": "warlord_l2"
+  },
+  "warlord_l2_3": {
+    "x": 160,
+    "y": 280,
+    "definition": "warlord_l2"
+  }
+}
