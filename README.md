@@ -13,6 +13,7 @@ The folders mirror the pack instance. Copy `kubejs/` into the root of both the s
 | --- | --- |
 | `kubejs/data/arpg/puffish_skills/` | Pufferfish's Skills data, loaded as a datapack by KubeJS. One `character` tree holds level, class and talents. Six `asc_<class>` trees hold the ascendancies. |
 | `pack.toml`, `index.toml`, `mods/`, `tools/modlist.txt`, `tools/resolve_mods.sh`, `.github/workflows/build-mrpack.yml` | The packwiz pack definition and the Action that builds the `.mrpack`. |
+| `tools/audit_deps.py`, `AUDIT.md` | Every build reads each mod jar's declared dependencies and checks them against the pack (NeoForge version included). If anything required is missing or out of range, the build stops and the previous release stays up. |
 | `tools/gen_skill_trees.py` | Generates all of the above. Edit the tables at the top and run `python3 tools/gen_skill_trees.py` instead of hand-editing JSON. |
 | `kubejs/startup_scripts/arpg_items.js` | Adds two items: Scroll of Unlearning (talent reset) and Tome of Rebirth (class change). |
 | `kubejs/server_scripts/00_arpg_config.js` | Every number and id the scripts use: XP multipliers, boss list, gates, death penalty, drop chances. Tune here. |

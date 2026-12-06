@@ -24,15 +24,33 @@ jobs:
       - name: Resolve and pin mods from Modrinth
         run: tools/resolve_mods.sh
 
+      - name: Audit mod dependencies
+        id: audit
+        continue-on-error: true
+        run: python3 tools/audit_deps.py
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-audit
+          path: AUDIT.md
+
       - name: Commit pinned mod files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pack.toml index.toml mods MODS-NOT-ON-MODRINTH.md
+          git add pack.toml index.toml mods MODS-NOT-ON-MODRINTH.md AUDIT.md
           if ! git diff --cached --quiet; then
             git commit -m "Pin mod versions and hashes [skip ci]"
             git push
           fi
+
+      - name: Stop if the audit failed
+        if: steps.audit.outcome == 'failure'
+        run: |
+          echo "::error::Dependency audit failed, see AUDIT.md. The previous release is left in place."
+          cat AUDIT.md
+          exit 1
 
       - name: Export .mrpack
         run: |
@@ -51,6 +69,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest dist/*.mrpack MODS-NOT-ON-MODRINTH.md \
+          gh release create latest dist/*.mrpack MODS-NOT-ON-MODRINTH.md AUDIT.md \
             --title "Meincraft (latest build)" \
             --notes "Import the .mrpack in Prism Launcher, then add the mods listed in MODS-NOT-ON-MODRINTH.md."

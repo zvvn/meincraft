@@ -9,7 +9,9 @@ apotheosis
 skills                       # Pufferfish's Skills
 kubejs
 architectury-api             # needed by the FTB mods added by hand
-curios                       9.4.0+1.21.1
+irons-lib                    # Iron's Lib, required by Iron's Spellbooks
+playeranimator               # playerAnimator, required by Iron's Spellbooks
+curios                       # newest; Iron's Spellbooks needs >= 9.5.1
 
 # World content
 fnAffV0n                     # Deeper and Darker
