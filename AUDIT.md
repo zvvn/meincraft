@@ -1,10 +1,14 @@
 # Dependency audit
 
-Minecraft 1.21.1, NeoForge 21.1.268, 42 mod ids found in 35 jars (nested jars included).
+Minecraft 1.21.1, NeoForge 21.1.268, 44 mod ids found in 36 jars (nested jars included).
 
 ## Result
 
-PASS: every required dependency is present and in range.
+FAIL: 1 problem(s).
+
+| Problem | Mod (jar) | Needs | Range | Pack has |
+| --- | --- | --- | --- | --- |
+| missing class | `aether-1.21.1-1.5.8-neoforge.jar` (class reference) | `net.fabricmc.fabric.api.networking.v1.PlayerLookup` | `-` | not in pack |
 
 ## Mods in the pack
 
@@ -30,11 +34,13 @@ PASS: every required dependency is present and in range.
 | `easy_npc_config_ui` | 7.22.2 | easy_npc_config_ui-neoforge-1.21.1-7.22.2.jar |
 | `entityculling` | 1.12.2 | entityculling-neoforge-1.12.2-mc1.21.1.jar |
 | `epicfight` | 21.17.2 | epic-fight-21.17.2-mc1.21.1-neoforge.jar |
+| `fabric_api` | 0.116.15+2.3.6+1.21.1 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar |
 | `fabric_api_base` | 0.4.42+d1308ded19 | sodium-neoforge-0.8.12+mc1.21.1.jar > fabric-api-base-0.4.42+d1308ded19.jar |
 | `fabric_block_view_api_v2` | 1.0.10+9afaaf8c19 | sodium-neoforge-0.8.12+mc1.21.1.jar > fabric-block-view-api-v2-1.0.10+9afaaf8c19.jar |
 | `fabric_renderer_api_v1` | 3.4.1+9125b6dc19 | sodium-neoforge-0.8.12+mc1.21.1.jar > fabric-renderer-api-v1-3.4.1+9125b6dc19.jar |
 | `fabric_rendering_data_attachment_v1` | 0.3.48+73761d2e19 | sodium-neoforge-0.8.12+mc1.21.1.jar > fabric-rendering-data-attachment-v1-0.3.48+73761d2e19.jar |
 | `ferritecore` | 7.0.3 | ferritecore-7.0.3-neoforge.jar |
+| `forgified_fabric_api` | 0.116.15+2.3.6+1.21.1 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar |
 | `geckolib` | 4.9.6 | geckolib-neoforge-1.21.1-4.9.6.jar |
 | `irons_lib` | 1.21.1-2.4.0 | irons_lib-1.21.1-2.4.0.jar |
 | `irons_spellbooks` | 1.21.1-3.16.4 | irons_spellbooks-1.21.1-3.16.4.jar |
