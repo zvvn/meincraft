@@ -161,6 +161,10 @@ file = "kubejs/server_scripts/arpg_classes.js"
 hash = "4ab03ca3751bd2b30ae772f4f00d22fb59c5859934e69c2fed074c8593c316c4"
 
 [[files]]
+file = "kubejs/server_scripts/arpg_combat_mode.js"
+hash = "e127588c3663f02adbb3e1e1f295d565a75a2550e197a119519a2e97d9af2259"
+
+[[files]]
 file = "kubejs/server_scripts/arpg_commands.js"
 hash = "b459d62d82b6b22c26b0ab475b2a49d1c8cd221ed8933c2d9e5808be47f6069f"
 
