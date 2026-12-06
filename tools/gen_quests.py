@@ -207,7 +207,8 @@ def boss_adv(entity):
 
 def write_advancements():
     impossible = '{\n  "criteria": {\n    "done": { "trigger": "minecraft:impossible" }\n  }\n}\n'
-    paths = [f"boss/{b.replace(':', '_')}" for b in QUEST_BOSSES] + [f"gate/{g}" for g in GATES] + ["elites_3"]
+    paths = [f"boss/{b.replace(':', '_')}" for b in QUEST_BOSSES] + [f"gate/{g}" for g in GATES] + ["elites_3"] \
+        + [f"trial/{s}_{l}" for s in ("challenge", "ascended") for l in (1, 2)]
     for pth in paths:
         f = os.path.join(ADV_DIR, pth + ".json")
         os.makedirs(os.path.dirname(f), exist_ok=True)
@@ -319,6 +320,122 @@ def chapter_twilight():
     return chapter(k, 2, "3. Twilight", "minecraft:fern", quests)
 
 
+def chapter_otherside():
+    k = "otherside"
+    quests = [
+        quest(f"{k}/city", 0, 0, "The Deep Dark",
+              ["Find an Ancient City, deep below the surface in the Deep Dark. Move quietly: sculk shriekers call the Warden."],
+              [structure_task(f"{k}/city/t", "minecraft:ancient_city")],
+              [item_reward(f"{k}/city/dust", "apotheosis:gem_dust", 16),
+               quest_xp(f"{k}/city", XP)],
+              deps=["twilight/urghast"]),
+        quest(f"{k}/warden", 2, 0, "The Warden",
+              ["Defeat the Warden. It drops the Heart of the Deep, which lights the Otherside portal",
+               "in the Ancient City's reinforced deepslate frame."],
+              [adv_done(f"{k}/warden/t", boss_adv("minecraft:warden"))],
+              [item_reward(f"{k}/warden/diamond", "minecraft:diamond", 4),
+               item_reward(f"{k}/warden/gapple", "minecraft:golden_apple", 4),
+               quest_xp(f"{k}/warden", XP)],
+              deps=[f"{k}/city"]),
+        quest(f"{k}/enter", 4, -1, "Beyond the Veil",
+              ["Step into the Otherside, the dark mirror of the overworld."],
+              [dimension_task(f"{k}/enter/t", "deeperdarker:otherside")],
+              [command_reward(f"{k}/enter/book", "/arpg questreward {p} book",
+                              "Class reward: gold spellbook with your spells, or diamond armor"),
+               quest_xp(f"{k}/enter", XP)],
+              deps=[f"{k}/warden"]),
+        quest(f"{k}/nether", 4, 1, "Into the Fire",
+              ["Enter the Nether. The Netherite Monstrosity waits in the Soul Black Smith, a forge in the soul sand valleys."],
+              [dimension_task(f"{k}/nether/t", "minecraft:the_nether")],
+              [item_reward(f"{k}/nether/fireres", "minecraft:magma_cream", 8),
+               quest_xp(f"{k}/nether", XP)],
+              deps=[f"{k}/warden"]),
+        quest(f"{k}/boss", 6, 0, "Forged in Ruin",
+              ["Defeat the Netherite Monstrosity (Nether, Soul Black Smith) or The Harbinger",
+               "(overworld, deep in the Ancient Factory). Either one opens the Aether and your Second Ascension trial (level 60)."],
+              [adv_done(f"{k}/boss/t", "arpg:gate/late")],
+              [item_reward(f"{k}/boss/tome", "kubejs:tome_of_rebirth"),
+               item_reward(f"{k}/boss/respec", "kubejs:respec_scroll"),
+               quest_xp(f"{k}/boss", FINALE_XP)],
+              deps=[f"{k}/enter", f"{k}/nether"], shape="hexagon", size=1.5),
+    ]
+    return chapter(k, 3, "4. The Otherside", "minecraft:echo_shard", quests)
+
+
+def chapter_skyward():
+    k = "skyward"
+    bosses = [
+        ("slider", "aether:slider", "The Slider", "the Bronze Dungeon", "sky1"),
+        ("valkyrie", "aether:valkyrie_queen", "The Valkyrie Queen", "the Silver Dungeon", "sky2"),
+        ("sunspirit", "aether:sun_spirit", "The Sun Spirit", "the Gold Dungeon", "sky3"),
+    ]
+    quests = [
+        quest(f"{k}/enter", 0, 0, "Skyward",
+              ["Build a glowstone portal frame and light it with a bucket of water to reach the Aether."],
+              [dimension_task(f"{k}/enter/t", "aether:the_aether")],
+              [item_reward(f"{k}/enter/feather", "minecraft:feather", 16),
+               quest_xp(f"{k}/enter", XP)],
+              deps=["otherside/boss"]),
+    ]
+    prev, x = f"{k}/enter", 2
+    for i, (sk, ent, title, where, rew) in enumerate(bosses):
+        last = i == len(bosses) - 1
+        key = f"{k}/{sk}"
+        quests.append(quest(key, x, 0, title,
+                            [f"Defeat {title[0].lower() + title[1:]} in {where}. "
+                             f"Rewards a rare spell scroll or weapon for your class."],
+                            [adv_done(key + "/t", boss_adv(ent))],
+                            [command_reward(key + "/class", f"/arpg questreward {{p}} {rew}", "Class reward: rare scroll or weapon"),
+                             quest_xp(key, FINALE_XP if last else XP)],
+                            deps=[prev], shape="hexagon" if last else None, size=1.5 if last else None))
+        prev, x = key, x + 2
+    return chapter(k, 4, "5. Skyward", "minecraft:feather", quests)
+
+
+CHALLENGE_TEXT = [
+    "Warrior: kill {w} elites while wearing no armor.",
+    "Paladin: kill {p} monsters with holy spells.",
+    "Rogue: kill {r} elites without being hit by a mob in the 20 seconds before each kill.",
+    "Ranger: kill {ra} monsters with arrows from 30 or more blocks away.",
+    "Sorcerer: kill {s} monsters each with fire, ice and lightning spells.",
+    "Necromancer: get {n} kills with your summons.",
+]
+
+
+def chapter_trials():
+    k = "trials"
+    quests = []
+    for layer, (gate, lvl, unlock, title, boss) in enumerate([
+            ("mid", 30, "twilight/urghast", "First Ascension", "the Trial Champion and its two guards"),
+            ("late", 60, "otherside/boss", "Second Ascension", "Ignis, the flaming knight")], start=1):
+        y = (layer - 1) * 3
+        m = layer
+        ch = [t.format(w=3 * m, p=20 * m, r=5 * m, ra=15 * m, s=10 * m, n=25 * m) for t in CHALLENGE_TEXT]
+        quests += [
+            quest(f"{k}/{layer}/ready", 0, y, title,
+                  [f"Reach level {lvl}. Your class challenge starts counting once you are level {lvl} and this tier's boss is down.",
+                   "Progress shows above your hotbar."],
+                  [adv_done(f"{k}/{layer}/ready/t", f"arpg:gate/{gate}")],
+                  [quest_xp(f"{k}/{layer}/ready", XP)],
+                  deps=[unlock]),
+            quest(f"{k}/{layer}/challenge", 2, y, "Class Challenge",
+                  ["Complete your class's challenge to earn a Trial Key:", ""] + ch,
+                  [adv_done(f"{k}/{layer}/challenge/t", f"arpg:trial/challenge_{layer}")],
+                  [quest_xp(f"{k}/{layer}/challenge", XP)],
+                  deps=[f"{k}/{layer}/ready"]),
+            quest(f"{k}/{layer}/arena", 4, y, "The Arena",
+                  ["Right-click the Trial Key in the overworld. You are taken to a sealed arena in the sky.",
+                   f"Defeat {boss} to ascend. If you die or log out first, the key comes back and you can try again.",
+                   "After the fight, loot the two chests, then step onto the crying obsidian pad to return to where you used the key.",
+                   "Press K: your Ascendancy tree has new points."],
+                  [adv_done(f"{k}/{layer}/arena/t", f"arpg:trial/ascended_{layer}")],
+                  [item_reward(f"{k}/{layer}/arena/gapple", "minecraft:enchanted_golden_apple", layer),
+                   quest_xp(f"{k}/{layer}/arena", FINALE_XP)],
+                  deps=[f"{k}/{layer}/challenge"], shape="hexagon", size=1.5),
+        ]
+    return chapter(k, 10, "Ascendancy Trials", "minecraft:totem_of_undying", quests)
+
+
 def write(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
@@ -340,7 +457,7 @@ def main():
         "drop_loot_crates": False,
     })
     write(os.path.join(OUT, "chapter_groups.snbt"), {"chapter_groups": []})
-    chapters = [chapter_awakening(), chapter_wilds(), chapter_twilight()]
+    chapters = [chapter_awakening(), chapter_wilds(), chapter_twilight(), chapter_otherside(), chapter_skyward(), chapter_trials()]
     n_adv = write_advancements()
     for ch in chapters:
         write(os.path.join(OUT, "chapters", ch["filename"] + ".snbt"), ch)

@@ -1,0 +1,233 @@
+{
+	id: "5330402AE6A48DF6"
+	group: ""
+	order_index: 10
+	filename: "trials"
+	title: "Ascendancy Trials"
+	icon: {
+		id: "minecraft:totem_of_undying"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "394A5F470D86FB61"
+			x: 0.0d
+			y: 0.0d
+			title: "First Ascension"
+			description: [
+				"Reach level 30. Your class challenge starts counting once you are level 30 and this tier's boss is down."
+				"Progress shows above your hotbar."
+			]
+			dependencies: [
+				"493C01348F1C1D75"
+			]
+			tasks: [
+				{
+					id: "4D84703E0F614867"
+					type: "advancement"
+					advancement: "arpg:gate/mid"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "2149CF293F6A0591"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "237D72883DB00253"
+			x: 2.0d
+			y: 0.0d
+			title: "Class Challenge"
+			description: [
+				"Complete your class's challenge to earn a Trial Key:"
+				""
+				"Warrior: kill 3 elites while wearing no armor."
+				"Paladin: kill 20 monsters with holy spells."
+				"Rogue: kill 5 elites without being hit by a mob in the 20 seconds before each kill."
+				"Ranger: kill 15 monsters with arrows from 30 or more blocks away."
+				"Sorcerer: kill 10 monsters each with fire, ice and lightning spells."
+				"Necromancer: get 25 kills with your summons."
+			]
+			dependencies: [
+				"394A5F470D86FB61"
+			]
+			tasks: [
+				{
+					id: "40401638A7DE5A2A"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_1"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "34BA27812A20F04F"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "6228C882E5C34738"
+			x: 4.0d
+			y: 0.0d
+			title: "The Arena"
+			description: [
+				"Right-click the Trial Key in the overworld. You are taken to a sealed arena in the sky."
+				"Defeat the Trial Champion and its two guards to ascend. If you die or log out first, the key comes back and you can try again."
+				"After the fight, loot the two chests, then step onto the crying obsidian pad to return to where you used the key."
+				"Press K: your Ascendancy tree has new points."
+			]
+			dependencies: [
+				"237D72883DB00253"
+			]
+			tasks: [
+				{
+					id: "42A9B4151B549C67"
+					type: "advancement"
+					advancement: "arpg:trial/ascended_1"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "200D110B51952699"
+					type: "item"
+					item: "minecraft:enchanted_golden_apple"
+				}
+				{
+					id: "3B9BB31FD0C57FA9"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "1EDDD6A7B2F0E838"
+			x: 0.0d
+			y: 3.0d
+			title: "Second Ascension"
+			description: [
+				"Reach level 60. Your class challenge starts counting once you are level 60 and this tier's boss is down."
+				"Progress shows above your hotbar."
+			]
+			dependencies: [
+				"3B2E43ED047E4CAB"
+			]
+			tasks: [
+				{
+					id: "14DA0493222EAA86"
+					type: "advancement"
+					advancement: "arpg:gate/late"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "19B210CEC71A4C12"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "3B038C2850031646"
+			x: 2.0d
+			y: 3.0d
+			title: "Class Challenge"
+			description: [
+				"Complete your class's challenge to earn a Trial Key:"
+				""
+				"Warrior: kill 6 elites while wearing no armor."
+				"Paladin: kill 40 monsters with holy spells."
+				"Rogue: kill 10 elites without being hit by a mob in the 20 seconds before each kill."
+				"Ranger: kill 30 monsters with arrows from 30 or more blocks away."
+				"Sorcerer: kill 20 monsters each with fire, ice and lightning spells."
+				"Necromancer: get 50 kills with your summons."
+			]
+			dependencies: [
+				"1EDDD6A7B2F0E838"
+			]
+			tasks: [
+				{
+					id: "2F7E5B0CF50DB0DB"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_2"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "1DB435B5BD1A6CC1"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "5274BA92FEA54B6D"
+			x: 4.0d
+			y: 3.0d
+			title: "The Arena"
+			description: [
+				"Right-click the Trial Key in the overworld. You are taken to a sealed arena in the sky."
+				"Defeat Ignis, the flaming knight to ascend. If you die or log out first, the key comes back and you can try again."
+				"After the fight, loot the two chests, then step onto the crying obsidian pad to return to where you used the key."
+				"Press K: your Ascendancy tree has new points."
+			]
+			dependencies: [
+				"3B038C2850031646"
+			]
+			tasks: [
+				{
+					id: "0993E29DD48BFF55"
+					type: "advancement"
+					advancement: "arpg:trial/ascended_2"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "723ED21966E4B64D"
+					type: "item"
+					item: "minecraft:enchanted_golden_apple"
+					count: 2
+				}
+				{
+					id: "3FB61156B5D06C9E"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+	]
+	quest_links: [ ]
+	images: [ ]
+}

@@ -1,0 +1,210 @@
+{
+	id: "1E6C2C3C28573695"
+	group: ""
+	order_index: 3
+	filename: "otherside"
+	title: "4. The Otherside"
+	icon: {
+		id: "minecraft:echo_shard"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "2C8054746832F352"
+			x: 0.0d
+			y: 0.0d
+			title: "The Deep Dark"
+			description: [
+				"Find an Ancient City, deep below the surface in the Deep Dark. Move quietly: sculk shriekers call the Warden."
+			]
+			dependencies: [
+				"493C01348F1C1D75"
+			]
+			tasks: [
+				{
+					id: "22EF58CAC3B62C99"
+					type: "structure"
+					structure: "minecraft:ancient_city"
+				}
+			]
+			rewards: [
+				{
+					id: "0D31254BD81B5F81"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 16
+				}
+				{
+					id: "6E5A75EE89BF1D82"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "27B9A6F080BCE775"
+			x: 2.0d
+			y: 0.0d
+			title: "The Warden"
+			description: [
+				"Defeat the Warden. It drops the Heart of the Deep, which lights the Otherside portal"
+				"in the Ancient City's reinforced deepslate frame."
+			]
+			dependencies: [
+				"2C8054746832F352"
+			]
+			tasks: [
+				{
+					id: "01AAC675AE209A9D"
+					type: "advancement"
+					advancement: "arpg:boss/minecraft_warden"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "58096F3FFCF86744"
+					type: "item"
+					item: "minecraft:diamond"
+					count: 4
+				}
+				{
+					id: "29E9569923DF9BC2"
+					type: "item"
+					item: "minecraft:golden_apple"
+					count: 4
+				}
+				{
+					id: "00366E868E5FD54B"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "4E49CB070903FC6A"
+			x: 4.0d
+			y: -1.0d
+			title: "Beyond the Veil"
+			description: [
+				"Step into the Otherside, the dark mirror of the overworld."
+			]
+			dependencies: [
+				"27B9A6F080BCE775"
+			]
+			tasks: [
+				{
+					id: "6FD5BE0BA2BCFFF8"
+					type: "dimension"
+					dimension: "deeperdarker:otherside"
+				}
+			]
+			rewards: [
+				{
+					id: "302D458556FCACEF"
+					type: "command"
+					command: "/arpg questreward {p} book"
+					permission_level: 2
+					silent: true
+					title: "Class reward: gold spellbook with your spells, or diamond armor"
+				}
+				{
+					id: "730CF53EBA4D0B68"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "63014C2D0690BA25"
+			x: 4.0d
+			y: 1.0d
+			title: "Into the Fire"
+			description: [
+				"Enter the Nether. The Netherite Monstrosity waits in the Soul Black Smith, a forge in the soul sand valleys."
+			]
+			dependencies: [
+				"27B9A6F080BCE775"
+			]
+			tasks: [
+				{
+					id: "298432F93D72E29A"
+					type: "dimension"
+					dimension: "minecraft:the_nether"
+				}
+			]
+			rewards: [
+				{
+					id: "18ACB78F8A4F3698"
+					type: "item"
+					item: "minecraft:magma_cream"
+					count: 8
+				}
+				{
+					id: "7C7209F3D331DCBB"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "3B2E43ED047E4CAB"
+			x: 6.0d
+			y: 0.0d
+			title: "Forged in Ruin"
+			description: [
+				"Defeat the Netherite Monstrosity (Nether, Soul Black Smith) or The Harbinger"
+				"(overworld, deep in the Ancient Factory). Either one opens the Aether and your Second Ascension trial (level 60)."
+			]
+			dependencies: [
+				"4E49CB070903FC6A"
+				"63014C2D0690BA25"
+			]
+			tasks: [
+				{
+					id: "091C882FA79B4859"
+					type: "advancement"
+					advancement: "arpg:gate/late"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "464034AA85DE2208"
+					type: "item"
+					item: "kubejs:tome_of_rebirth"
+				}
+				{
+					id: "7F99BC5168CAA376"
+					type: "item"
+					item: "kubejs:respec_scroll"
+				}
+				{
+					id: "7715B01C23FD8113"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+	]
+	quest_links: [ ]
+	images: [ ]
+}
