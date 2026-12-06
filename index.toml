@@ -1,1 +1,313 @@
 hash-format = "sha256"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_necromancer/category.json"
+hash = "2dac13d2320abe9d917e3ee0bfc72ce0983827ce9bac1eb0a0fec62b7d9d94c1"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_necromancer/connections.json"
+hash = "aa3a4826a9f10f0ce8ee81be3383189313c9eef928ce5f9126ad71c7887ea69c"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_necromancer/definitions.json"
+hash = "428283d76e02c2001a965326fb2ebdbdcc2883b4d9957291cc2619b316f6e16b"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_necromancer/skills.json"
+hash = "d0457e8b98bfd2d1cd9be9be488797c98de9e6a7639e5f8c6c0d40cb92a76abd"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_paladin/category.json"
+hash = "1dec88e2388d148a41ca52046999c9c80daf30bd70e8ec0ff188767490f22115"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_paladin/connections.json"
+hash = "2744651c250a6e3b954ab812f63b560020f02959ef334e5f12ace73f449b6c5d"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_paladin/definitions.json"
+hash = "1740ed2d2bae4d4f3d282686fdc2d54744dc84b56afd4f4b0de9232fd7708713"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_paladin/skills.json"
+hash = "b6d4f20af5bd8a3433ef90b74ef277bdd5d332abf0d86d1fcbb5aca4cae56091"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_ranger/category.json"
+hash = "05da7863db7c97817e23f9aa03705035ec5a33aaa5590dff41ab6d6f957b6752"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_ranger/connections.json"
+hash = "47a3989de821dda43adbc461e3f251801f57af3393547e530eb3d21fec59f877"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_ranger/definitions.json"
+hash = "62e4bbd0cc65793be4f3a39cf21a0cf13b691541da863b717360868ed07b7332"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_ranger/skills.json"
+hash = "87c7f74d1d2d9048b04657071a3ac85f87fa463327932440b5d1099e5bb41869"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_rogue/category.json"
+hash = "2c995852731a11e35ea364460544942e4488b9bcd3e52e74b312cce921c415aa"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_rogue/connections.json"
+hash = "15c65fa5a6f3d61bd425a2e39dc06a3009611e4a3a18838a6a1302cf01c1a60b"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_rogue/definitions.json"
+hash = "4c0787d27c5a4723eda95837e4ab1b7d043a25492bdb9c3c21eb6bad4b867050"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_rogue/skills.json"
+hash = "cc4a11a8118901ae6d09624c09d917b01a3859faeb40c695bd25705f3c8053b6"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_sorcerer/category.json"
+hash = "74d200b6af2292021e7c72cc4afcbb39dc7f14ce36b429ad846d39c93aa48231"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_sorcerer/connections.json"
+hash = "f6e35584e891e7ae80eea9f0f762d62ca21bd7a3f1372a9ed44c8dd925d9db4d"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_sorcerer/definitions.json"
+hash = "e9831f1cdee82568c675c842aea14ac39570d3832e254a9bc7fc8df6464879b2"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_sorcerer/skills.json"
+hash = "585876391f25051e5a61a1eec84f84a45b0525356fffaba68ba2a58c75ba43ee"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_warrior/category.json"
+hash = "31891923e3bd8650fe15a60c21bb457f5478fb5f9e513bb4dd82553ed355e904"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_warrior/connections.json"
+hash = "46f948be04fba358eedf543356f32e9634df4e4b451857ab4da04860ef7200a2"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_warrior/definitions.json"
+hash = "353963b5a118a0a10d5c7f62bd5dc6a2aacefd0557d5e84614223da43b257098"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/asc_warrior/skills.json"
+hash = "8c08cd39e9f015bdc8e2010d6ae3be47faef2446b4590cd9540e7a9ebec67f61"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/character/category.json"
+hash = "f195ac3f22b1f1f5a59f19686649328c35779a587ebf06545ffced644422bddf"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/character/connections.json"
+hash = "f484db87a1b8dcdb73f5c61777d3dc8cdf585c2cb5a98c061849d1ff812d6b88"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/character/definitions.json"
+hash = "e43294e2d0aecd433fd9efdf9a13843d40da4f19e8db1f51cc69a57e80381cc5"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/character/experience.json"
+hash = "073829e57ad7761bfd1eb6fa39d17e89ef0444a6b7a30cd451cb12f7a33e7ba6"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/categories/character/skills.json"
+hash = "816b4c4107960266ff0f478cf98af0bddc23073a288f91923596788386cff714"
+
+[[files]]
+file = "kubejs/data/arpg/puffish_skills/config.json"
+hash = "7b9893fd873b8444f855ddbb865434e39f9f77feadc2005445573955448dca61"
+
+[[files]]
+file = "kubejs/server_scripts/00_arpg_config.js"
+hash = "47df0d3a76f3845230e66bf69c7f8b552e0f5f76b0be00b95e4c735057a59c60"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_bosses.js"
+hash = "03ae4a2efd48767b727f74f194afd1e1f9ce724ec0b15c9555571389d9781954"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_classes.js"
+hash = "abff87059e2647cccfc231196a7ff1805ba8f20187f810d0e3563a6c3ce10d28"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_commands.js"
+hash = "b7eb9885867b9ade5198345a2ed5b2a3dd796471d4317e90c26be45e825e021a"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_death.js"
+hash = "6425052ab1b64ae5c055704b955f1b2a34d82bf29da052db1223d812371e22f3"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_hardcore.js"
+hash = "d9456392064cb1a99860ce45ed8eed9f23bea8c02ba7d019bbb30b6787e8d249"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_xp.js"
+hash = "636043a79dec1876ff34ef0165dc56d74629aca376a7f72e5d34c1fec7a585c9"
+
+[[files]]
+file = "kubejs/startup_scripts/arpg_items.js"
+hash = "789a66acb0ce603e3d03d3c5a146cd85db559081392e4b3f1b5ac76d172b2517"
+
+[[files]]
+file = "mods/aether.pw.toml"
+hash = "5e62bb12eb55e4575d1ca5e3570b5cc18473138973c80ac7093e61e459339db1"
+metafile = true
+
+[[files]]
+file = "mods/apotheosis.pw.toml"
+hash = "e154d7fb16dc7eb6ace7b88b3896955bb66f58c2daafe93c7ae3327ee418a509"
+metafile = true
+
+[[files]]
+file = "mods/apothic-attributes.pw.toml"
+hash = "8f5f05a72596ecc0dd11be483785c8a521e987dc2fe6d2fef212c2a382a0c779"
+metafile = true
+
+[[files]]
+file = "mods/apothic-enchanting.pw.toml"
+hash = "0d3ca07f510b7674932be8e109f394ab23aa4cd1aee04020ea0d509a0d1dd619"
+metafile = true
+
+[[files]]
+file = "mods/apothic-spawners.pw.toml"
+hash = "e3cf8a1207e85580723e384bf59688be26b80373b49c1d64972528cdc0dcac6d"
+metafile = true
+
+[[files]]
+file = "mods/better-advanced-tooltips.pw.toml"
+hash = "03084ff4f74cedc1b8ac6c85a98842f75956fb4fa811d285d8ca7caa8d54da5d"
+metafile = true
+
+[[files]]
+file = "mods/chunky.pw.toml"
+hash = "1d5cc2b6dcfd1fc3adba4566b1c29b57ff1175316678c1f22e63cbc3e28a5ba0"
+metafile = true
+
+[[files]]
+file = "mods/curios.pw.toml"
+hash = "623d74dea2f4a5c1f8173520691ff06533ac4e4f1651ef1790a8741d8181793d"
+metafile = true
+
+[[files]]
+file = "mods/deeperdarker.pw.toml"
+hash = "a9ecc4476d26e707189e9f988c19f22961c33dfd5e5b4db1dfd6f87c6a81c545"
+metafile = true
+
+[[files]]
+file = "mods/easy-npc-config-ui.pw.toml"
+hash = "f2923108cb998774ac0fc59c58773818f21f9dfd4fdc94033a96b910d08f38db"
+metafile = true
+
+[[files]]
+file = "mods/easy-npc-core.pw.toml"
+hash = "1f609e90cccfb84a32745b07fd71ab07d75311d7d5c0a74b0c28720d470810ff"
+metafile = true
+
+[[files]]
+file = "mods/easy-npc.pw.toml"
+hash = "dd376024dfa48cd5870b0a3e3c432c08f7d6b3e0e55dd8eb698b152657631a42"
+metafile = true
+
+[[files]]
+file = "mods/entityculling.pw.toml"
+hash = "2245e143a7f25789d22a1807aeb0b240aba3bf542fe280d5759de9c49c48c564"
+metafile = true
+
+[[files]]
+file = "mods/epic-fight.pw.toml"
+hash = "30ba12e872865ee625bf15be04aed8f1b9c134de7154d97eb102906e52e760af"
+metafile = true
+
+[[files]]
+file = "mods/ferrite-core.pw.toml"
+hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
+metafile = true
+
+[[files]]
+file = "mods/geckolib.pw.toml"
+hash = "496f96a4d4ed8abaf356094ca3622022c1666453c32248262d7ef79973b10329"
+metafile = true
+
+[[files]]
+file = "mods/irons-spells-n-spellbooks.pw.toml"
+hash = "d4eb15bbb7ad77b86a1f7c63cf260dd8419892626b8a8eb3055b5373f0569ec6"
+metafile = true
+
+[[files]]
+file = "mods/kubejs.pw.toml"
+hash = "be9f3f981dd69822b4a3e5ab6fd677ec69a4e01dcf66c62e239b6ef65f31f0fd"
+metafile = true
+
+[[files]]
+file = "mods/l_enders-cataclysm.pw.toml"
+hash = "c947732c6b4dc59c1cf1e18b1664af6568542d94abda640b6aa24d0b397a49b0"
+metafile = true
+
+[[files]]
+file = "mods/lionfish-api.pw.toml"
+hash = "64acab1580ca6edd8b1dd185e914aeee7aa551a88a7cd7f0f9370a82aaadfef6"
+metafile = true
+
+[[files]]
+file = "mods/modernfix.pw.toml"
+hash = "03c861a5aaf95301c62aa14c2a96fdb431d43d92339de0f47c4ae62a0fff18d2"
+metafile = true
+
+[[files]]
+file = "mods/mowzies-mobs.pw.toml"
+hash = "02aa4dcb8fa24cffcd2182c66683c2a476a95abf53002373f953a49737a587e3"
+metafile = true
+
+[[files]]
+file = "mods/owo-lib.pw.toml"
+hash = "6514f98b34602b789fc2dbcafe7a67468d1c94d74965a0142a79b7ab23628a9a"
+metafile = true
+
+[[files]]
+file = "mods/patchouli.pw.toml"
+hash = "d7f360ebb9f009d6dc0b368cd8fa399bdff70c0f6ef931687b2a35137f72715d"
+metafile = true
+
+[[files]]
+file = "mods/placebo.pw.toml"
+hash = "d94791108548d174758d587440c656f1a56884083fa3151bf90b515126482435"
+metafile = true
+
+[[files]]
+file = "mods/rhino.pw.toml"
+hash = "e55ca32b338a0e0540f4fec5170675d860566255ae0f45692a00cb4ebf2eb535"
+metafile = true
+
+[[files]]
+file = "mods/skills.pw.toml"
+hash = "77e3c81c00c0a4c61aedea5e57760dac58f181788d670012e66f60614365def3"
+metafile = true
+
+[[files]]
+file = "mods/sodium.pw.toml"
+hash = "e6821991cf8e447f25b405812ab12ae78a6ff1223d3af2cca90826f1b6a8bdaa"
+metafile = true
+
+[[files]]
+file = "mods/spark.pw.toml"
+hash = "593fa7b30ab016aa45be07bd6bef3a9f160ed0f24689850d60bf84995d69b843"
+metafile = true
+
+[[files]]
+file = "mods/when-dungeons-arise.pw.toml"
+hash = "485906ff55a5d6ad06070abb80663d6adadc3e4b32f8b52240d8596e7aaef9fa"
+metafile = true
+
+[[files]]
+file = "mods/yungs-api.pw.toml"
+hash = "dde31f05114c72cb2f58e522417487730b872e456f77fdd02c032c9235791f6c"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-dungeons.pw.toml"
+hash = "1496ffa30020676979e65921b91e583a2fdc77e50001e2ed55f99edf1a0ae880"
+metafile = true
