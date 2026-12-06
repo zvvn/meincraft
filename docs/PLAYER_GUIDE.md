@@ -323,7 +323,41 @@ Every major node also gives the ascendancy's trial-1 stats, and each capstone it
 
 ## 8. Gear, loot and gems
 
-- **Affixed loot (Apotheosis).** Weapons and armor drop with a rarity and random affixes (extra stats). Elites, bosses and dungeon chests drop the best of it.
+- **Affixed loot (Apotheosis).** Weapons and armor drop with a rarity and random affixes (extra stats). Gear is meant to be your biggest source of power, more than the talent tree. Elites, bosses and dungeon chests drop the best of it, and better rarities show up at higher Apotheosis World Tiers (Haven, Frontier, Ascent, Summit, Pinnacle), which Apotheosis unlocks through its own progression.
+
+| Rarity | Colour | What it rolls | Shows up from |
+| --- | --- | --- | --- |
+| **Common** | #FFFFFF | 1 stat affix, 25% chance of a second | Haven to Ascent |
+| **Uncommon** | #1EFF00 | 2 stat affixes, 50% chance of an effect affix, up to 1 socket | Haven to Summit |
+| **Rare** | #FFD700 | 2 stat affixes, 1 or 2 effect affixes, up to 2 sockets, bonus durability | Mostly Ascent and Summit |
+| **Unique** | #AF6025 | 3 stat affixes, 1 or 2 effect affixes, 1 ability affix, 1 to 3 sockets | Mostly Summit and Pinnacle |
+| **Legendary** | #C77DFF | 4 stat affixes, 2 effect affixes, 1 ability affix, 1 to 3 sockets (rarely 4), 1% chance to be unbreakable | Summit and Pinnacle only |
+
+Stat affixes are flat or % stats. Effect and ability affixes add special effects, such as on-hit or on-kill bonuses. Hover an item to see exactly what it rolled.
+
+**Playstyle affixes.** On top of Apotheosis's own affixes, armor can roll these, so casters, summoners, rangers and melee builds all find upgrades in the same drops:
+
+| Affix | Stat | Rolls on |
+| --- | --- | --- |
+| Smoldering / of Embers | Fire Spell Power +3% to +17% | helmet, chest, legs, boots |
+| Frigid / of Winter | Ice Spell Power +3% to +17% | helmet, chest, legs, boots |
+| Crackling / of the Storm | Lightning Spell Power +3% to +17% | helmet, chest, legs, boots |
+| Hallowed / of Dawn | Holy Spell Power +3% to +17% | helmet, chest, legs, boots |
+| Sanguine / of the Vein | Blood Spell Power +3% to +17% | helmet, chest, legs, boots |
+| Eldritch / of the Void | Eldritch Spell Power +3% to +17% | helmet, chest, legs, boots |
+| Verdant / of the Grove | Nature Spell Power +3% to +17% | helmet, chest, legs, boots |
+| Arcane / of Sorcery | Spell Power +2% to +10% | chest, legs |
+| Brimming / of the Wellspring | Max Mana +10 to +80 | helmet, chest, legs, boots |
+| Flowing / of Clarity | Mana Regen +3% to +17% | helmet, chest, legs, boots |
+| Hastened / of Recurrence | Cooldown Reduction +2% to +10% | helmet, chest |
+| Swift-Tongued / of Incantation | Cast Time Reduction +2% to +10% | helmet, chest |
+| Warded / of Abjuration | Spell Resist +2% to +10% | helmet, chest, legs, boots |
+| Commanding / of the Legion | Summon Damage +3% to +17% | helmet, chest, legs, boots |
+| Fletched / of the Hunt | Arrow Damage +3% to +17% | helmet, chest, legs, boots |
+| Quickdraw / of the Archer | Draw Speed +2% to +10% | helmet, chest |
+| Brutal / of Ruin | Attack Damage +2% to +10% | chest, legs |
+
+The ranges go from Common (low end) to Legendary (high end).
 - **Elites.** Some monsters spawn stronger, with a name above their head. They are worth 3× XP and drop affixed gear.
 - **Gems and sockets.** Gems drop from elites, bosses and dungeon chests. Put a socketed item and a gem in a **smithing table** to socket it. A **Sigil of Socketing** adds a socket to an item. Chapter 2 gives you sigils and gem dust.
 - **Epic Fight weapons** (greatswords, longswords, daggers, tachis and more) give melee classes their movesets. Craft or loot better materials as you progress.
@@ -634,6 +668,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-06:** Gear rarities are now Common (white), Uncommon (green), Rare (gold), Unique (orange) and Legendary (cosmic violet). Armor can roll 17 new playstyle affixes: spell power per school, mana, cooldowns, summon damage, arrow damage, draw speed and melee damage.
+
 - **2026-12-06:** Fix: keystone and ascendancy mechanics only worked on the first hit, then errored. Also fixed the same error in death penalties, boss gates, trial credit and party XP.
 
 - **2026-12-06:** Fix: keystone and ascendancy mechanics, ascendancy trial credit, boss/elite/party range checks and party XP sharing were all failing because of script errors. They work again.
@@ -659,6 +695,7 @@ MAINTAINERS: keep this guide in step with the pack.
 - Each numbered section has a stable anchor; add to the section, don't renumber.
 - When a 🚧 item ships, change it to ✅, move its text into the right section, and remove it from "Coming soon".
 - New quest chapter: add a row to section 9 and the gate/dimension rows in section 10.
+- Gear rarities and playstyle affixes: section 8 tables come from tools/gen_gear.py (RARITIES, AFFIXES).
 - Talent or ascendancy changes: section 6 and 7 tables come from tools/gen_skill_trees.py (CLASSES, EXTRA_KEYSTONES, KS_FX, ASC, ASC_FX); mechanics run in kubejs/server_scripts/arpg_ascendancy_fx.js.
 - Numbers (XP multipliers, ranges, drop chances, death loss): kubejs/server_scripts/00_arpg_config.js.
 - Admin commands (section 15): kubejs/server_scripts/arpg_commands.js, tags in the other server scripts.
