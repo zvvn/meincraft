@@ -8,6 +8,13 @@ on:
 permissions:
   contents: write
 
+# One build at a time: when several pull requests merge close together, the next build waits instead of
+# racing this one to push the pinned index (a failed push left main with stale hashes, which makes
+# Prism's packwiz updater stop with "Hash invalid!").
+concurrency:
+  group: build-mrpack
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -42,7 +49,15 @@ jobs:
           git add pack.toml index.toml mods MODS-NOT-ON-MODRINTH.md AUDIT.md tools/curseforge_manual.txt
           if ! git diff --cached --quiet; then
             git commit -m "Pin mod versions and hashes [skip ci]"
-            git push
+            # main may have moved while this ran; retry on top of it (the refresh is rerun so hashes match)
+            for i in 1 2 3; do
+              git push && break
+              git fetch origin main && git reset --hard origin/main
+              tools/resolve_mods.sh
+              git add pack.toml index.toml mods MODS-NOT-ON-MODRINTH.md AUDIT.md tools/curseforge_manual.txt
+              git diff --cached --quiet && break
+              git commit -m "Pin mod versions and hashes [skip ci]"
+            done
           fi
 
       - name: Stop if the audit failed
