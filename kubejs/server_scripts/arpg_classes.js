@@ -47,7 +47,7 @@ const arpgAscend = (player, layer) => {
 // Keeps the ascendancy tree in step with the player's class and earned trials.
 PlayerEvents.tick(event => {
   const player = event.player
-  if (player.age % 40 !== 0) return
+  if (player.tickCount % 40 !== 0) return
   const layers = player.persistentData.getInt('arpg_asc_layers')
   if (layers <= 0) return
   const cls = arpgClassOf(player)

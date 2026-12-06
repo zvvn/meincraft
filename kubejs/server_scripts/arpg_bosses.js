@@ -45,7 +45,7 @@ EntityEvents.death(event => {
 // Dimension locks: checked every 2 seconds.
 PlayerEvents.tick(event => {
   const player = event.player
-  if (player.age % 40 !== 0) return
+  if (player.tickCount % 40 !== 0) return
   if (player.isCreative() || player.isSpectator()) return
   const need = ARPG.DIMENSION_GATES[arpgDim(player)]
   if (!need || player.tags.contains('arpg_gate_' + need)) return

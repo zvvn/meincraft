@@ -25,7 +25,7 @@ const arpgGiveKit = (player, cls) => {
 
 PlayerEvents.tick(event => {
   const player = event.player
-  if (player.age % 40 !== 7) return
+  if (player.tickCount % 40 !== 7) return
   const cls = arpgClassOf(player)
   if (!cls) return
   const tag = 'arpg_kit_' + cls
