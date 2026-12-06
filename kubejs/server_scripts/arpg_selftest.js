@@ -24,7 +24,7 @@ const ArpgStDamageSource = Java.loadClass('net.minecraft.world.damagesource.Dama
 const ArpgStFakePlayers = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayerFactory')
 
 const ARPG_ST_TAG = 'arpg_selftest'
-const arpgStType = (e) => String(e.getEncodeId ? (e.getEncodeId() || e.type) : e.type)
+const arpgStType = (e) => arpgTypeId(e)
 const arpgStFxTag = (t) => t.startsWith('arpg_ks_') || t.startsWith('arpg_ax_')
 
 // ---------------------------------------------------------------- reporting
