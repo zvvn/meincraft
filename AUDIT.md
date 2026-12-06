@@ -1,14 +1,10 @@
 # Dependency audit
 
-Minecraft 1.21.1, NeoForge 21.1.268, 44 mod ids found in 36 jars (nested jars included).
+Minecraft 1.21.1, NeoForge 21.1.268, 86 mod ids found in 36 jars (nested jars included).
 
 ## Result
 
-FAIL: 1 problem(s).
-
-| Problem | Mod (jar) | Needs | Range | Pack has |
-| --- | --- | --- | --- | --- |
-| missing class | `aether-1.21.1-1.5.8-neoforge.jar` (class reference) | `net.fabricmc.fabric.api.networking.v1.PlayerLookup` | `-` | not in pack |
+PASS: every required dependency is present and in range.
 
 ## Mods in the pack
 
@@ -35,10 +31,50 @@ FAIL: 1 problem(s).
 | `entityculling` | 1.12.2 | entityculling-neoforge-1.12.2-mc1.21.1.jar |
 | `epicfight` | 21.17.2 | epic-fight-21.17.2-mc1.21.1-neoforge.jar |
 | `fabric_api` | 0.116.15+2.3.6+1.21.1 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar |
-| `fabric_api_base` | 0.4.42+d1308ded19 | sodium-neoforge-0.8.12+mc1.21.1.jar > fabric-api-base-0.4.42+d1308ded19.jar |
-| `fabric_block_view_api_v2` | 1.0.10+9afaaf8c19 | sodium-neoforge-0.8.12+mc1.21.1.jar > fabric-block-view-api-v2-1.0.10+9afaaf8c19.jar |
-| `fabric_renderer_api_v1` | 3.4.1+9125b6dc19 | sodium-neoforge-0.8.12+mc1.21.1.jar > fabric-renderer-api-v1-3.4.1+9125b6dc19.jar |
-| `fabric_rendering_data_attachment_v1` | 0.3.48+73761d2e19 | sodium-neoforge-0.8.12+mc1.21.1.jar > fabric-rendering-data-attachment-v1-0.3.48+73761d2e19.jar |
+| `fabric_api_base` | 0.4.42+d1308ded19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-api-base-0.4.42+d1308ded19.jar |
+| `fabric_api_lookup_api_v1` | 1.6.72+6244b11119 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-api-lookup-api-v1-1.6.72+6244b11119.jar |
+| `fabric_biome_api_v1` | 13.0.31+1e62d33c19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-biome-api-v1-13.0.31+1e62d33c19.jar |
+| `fabric_block_api_v1` | 1.1.0+b0c22bb819 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-block-api-v1-1.1.0+b0c22bb819.jar |
+| `fabric_block_view_api_v2` | 1.0.11+e9036fd419 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-block-view-api-v2-1.0.11+e9036fd419.jar |
+| `fabric_blockrenderlayer_v1` | 1.1.52+c290471319 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-blockrenderlayer-v1-1.1.52+c290471319.jar |
+| `fabric_client_tags_api_v1` | 1.2.0+5adff2d719 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-client-tags-api-v1-1.2.0+5adff2d719.jar |
+| `fabric_command_api_v2` | 2.2.28+36d727be19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-command-api-v2-2.2.28+36d727be19.jar |
+| `fabric_content_registries_v0` | 8.0.19+5e0d320019 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-content-registries-v0-8.0.19+5e0d320019.jar |
+| `fabric_convention_tags_v1` | 2.1.7+7f945d5b19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-convention-tags-v1-2.1.7+7f945d5b19.jar |
+| `fabric_convention_tags_v2` | 2.12.0+75d3639619 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-convention-tags-v2-2.12.0+75d3639619.jar |
+| `fabric_data_attachment_api_v1` | 1.4.7+26d408aa19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-data-attachment-api-v1-1.4.7+26d408aa19.jar |
+| `fabric_data_generation_api_v1` | 20.3.0+3e2bcb4b19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-data-generation-api-v1-20.3.0+3e2bcb4b19.jar |
+| `fabric_entity_events_v1` | 1.8.0+e46a02ca19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-entity-events-v1-1.8.0+e46a02ca19.jar |
+| `fabric_events_interaction_v0` | 0.7.14+057f5afd19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-events-interaction-v0-0.7.14+057f5afd19.jar |
+| `fabric_game_rule_api_v1` | 1.0.53+36d727be19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-game-rule-api-v1-1.0.53+36d727be19.jar |
+| `fabric_gametest_api_v1` | 2.0.5+29f188ce19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-gametest-api-v1-2.0.5+29f188ce19.jar |
+| `fabric_item_api_v1` | 11.3.0+b24c12f719 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-item-api-v1-11.3.0+b24c12f719.jar |
+| `fabric_item_group_api_v1` | 4.1.7+e324903319 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-item-group-api-v1-4.1.7+e324903319.jar |
+| `fabric_key_binding_api_v1` | 1.0.47+62cc7ce119 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-key-binding-api-v1-1.0.47+62cc7ce119.jar |
+| `fabric_lifecycle_events_v1` | 2.6.0+e40d8add19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-lifecycle-events-v1-2.6.0+e40d8add19.jar |
+| `fabric_loot_api_v2` | 3.0.15+a3ee712d19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-loot-api-v2-3.0.15+a3ee712d19.jar |
+| `fabric_loot_api_v3` | 1.0.3+333dfad919 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-loot-api-v3-1.0.3+333dfad919.jar |
+| `fabric_message_api_v1` | 6.0.14+6a754fce19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-message-api-v1-6.0.14+6a754fce19.jar |
+| `fabric_model_loading_api_v1` | 2.1.0+6e8f52c719 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-model-loading-api-v1-2.1.0+6e8f52c719.jar |
+| `fabric_networking_api_v1` | 4.3.1+204211bf19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-networking-api-v1-4.3.1+204211bf19.jar |
+| `fabric_object_builder_api_v1` | 15.2.1+cc242efd19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-object-builder-api-v1-15.2.1+cc242efd19.jar |
+| `fabric_particles_v1` | 4.0.2+824f924c19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-particles-v1-4.0.2+824f924c19.jar |
+| `fabric_recipe_api_v1` | 5.0.16+59440bcc19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-recipe-api-v1-5.0.16+59440bcc19.jar |
+| `fabric_registry_sync_v0` | 5.3.2+f9aace1619 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-registry-sync-v0-5.3.2+f9aace1619.jar |
+| `fabric_renderer_api_v1` | 3.4.1+9125b6dc19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-renderer-api-v1-3.4.1+9125b6dc19.jar |
+| `fabric_renderer_indigo` | 1.7.1+9125b6dc19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-renderer-indigo-1.7.1+9125b6dc19.jar |
+| `fabric_renderer_registries_v1` | 3.2.69+df3654b319 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-renderer-registries-v1-3.2.69+df3654b319.jar |
+| `fabric_rendering_data_attachment_v1` | 0.3.49+73761d2e19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-rendering-data-attachment-v1-0.3.49+73761d2e19.jar |
+| `fabric_rendering_fluids_v1` | 3.1.6+ddc51b4719 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-rendering-fluids-v1-3.1.6+ddc51b4719.jar |
+| `fabric_rendering_v1` | 5.1.0+1a09bd5a19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-rendering-v1-5.1.0+1a09bd5a19.jar |
+| `fabric_resource_conditions_api_v1` | 4.3.0+5bdd099819 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-resource-conditions-api-v1-4.3.0+5bdd099819.jar |
+| `fabric_resource_loader_v0` | 1.3.1+4ea8954419 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-resource-loader-v0-1.3.1+4ea8954419.jar |
+| `fabric_screen_api_v1` | 2.0.26+9991ca2f19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-screen-api-v1-2.0.26+9991ca2f19.jar |
+| `fabric_screen_handler_api_v1` | 1.3.91+8dbc56dd19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-screen-handler-api-v1-1.3.91+8dbc56dd19.jar |
+| `fabric_sound_api_v1` | 1.0.23+10b84f8419 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-sound-api-v1-1.0.23+10b84f8419.jar |
+| `fabric_tag_api_v1` | 1.3.0+3e2bcb4b19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-tag-api-v1-1.3.0+3e2bcb4b19.jar |
+| `fabric_transfer_api_v1` | 5.4.4+6244b11119 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-transfer-api-v1-5.4.4+6244b11119.jar |
+| `fabric_transitive_access_wideners_v1` | 6.2.0+6c854b6f19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-transitive-access-wideners-v1-6.2.0+6c854b6f19.jar |
 | `ferritecore` | 7.0.3 | ferritecore-7.0.3-neoforge.jar |
 | `forgified_fabric_api` | 0.116.15+2.3.6+1.21.1 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar |
 | `geckolib` | 4.9.6 | geckolib-neoforge-1.21.1-4.9.6.jar |
@@ -57,4 +93,6 @@ FAIL: 1 problem(s).
 | `rhino` | 2101.2.7-build.85 | rhino-2101.2.7-build.85.jar |
 | `sodium` | 0.8.12+mc1.21.1 | sodium-neoforge-0.8.12+mc1.21.1.jar |
 | `spark` | 1.10.124 | spark-1.10.124-neoforge.jar |
+| `transition` | 1.0.28 | entityculling-neoforge-1.12.2-mc1.21.1.jar > TRansition-1.0.28-1.21.1-neoforge-SNAPSHOT.jar |
+| `trender` | 1.0.17 | entityculling-neoforge-1.12.2-mc1.21.1.jar > TRender-1.0.17-1.21.1-neoforge-SNAPSHOT.jar |
 | `yungsapi` | 1.21.1-NeoForge-5.1.9 | YungsApi-1.21.1-NeoForge-5.1.9.jar |
