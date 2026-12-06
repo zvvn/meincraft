@@ -73,7 +73,7 @@ EntityEvents.death(event => {
   // Necromancer: the killer is one of Iron's summons; credit its summoner
   const killerType = arpgTypeId(killer)
   if (killerType.startsWith('irons_spellbooks:summoned_') && killer.getSummoner) {
-    const owner = killer.getSummoner()
+    var owner = killer.getSummoner()
     if (owner && owner.isPlayer() && arpgClassOf(owner) === 'necromancer') arpgTrialProgress(owner)
     return
   }

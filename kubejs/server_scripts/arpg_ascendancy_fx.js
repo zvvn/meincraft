@@ -117,8 +117,8 @@ EntityEvents.beforeHurt(event => {
 
   // Attacker's ascendancy and keystones
   if (player && player !== victim) {
-    const cond = (c) => arpgDealCond(c, player, victim, typeId, direct, viaSummon)
-    const fired = []
+    var cond = (c) => arpgDealCond(c, player, victim, typeId, direct, viaSummon)
+    var fired = []
     arpgFx(player).forEach(e => {
       switch (e[0]) {
         case 'dmg': if (cond(e[2])) { dmg *= e[1]; fired.push('dmg x' + e[1]) } break
@@ -145,8 +145,8 @@ EntityEvents.beforeHurt(event => {
 
   // Victim's ascendancy and keystones
   if (victim.isPlayer()) {
-    let undying = 0
-    const meleeMob = attacker && !attacker.isPlayer() && attacker.isLiving() && direct === attacker && !arpgIsSpell(typeId)
+    var undying = 0
+    var meleeMob = attacker && !attacker.isPlayer() && attacker.isLiving() && direct === attacker && !arpgIsSpell(typeId)
     arpgFx(victim).forEach(e => {
       switch (e[0]) {
         case 'taken': if (arpgTakeCond(e[2], victim, typeId, direct, attacker)) dmg *= e[1]; break
@@ -164,8 +164,8 @@ EntityEvents.beforeHurt(event => {
       })
     })
     if (undying && dmg >= victim.health) {
-      const pd = victim.persistentData
-      const now = Date.now()
+      var pd = victim.persistentData
+      var now = Date.now()
       if (now - pd.getLong('arpg_undying_at') >= undying * 1000) {
         pd.putLong('arpg_undying_at', now)
         dmg = Math.max(0, victim.health - 1)

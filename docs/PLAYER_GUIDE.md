@@ -634,6 +634,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-06:** Fix: keystone and ascendancy mechanics only worked on the first hit, then errored. Also fixed the same error in death penalties, boss gates, trial credit and party XP.
+
 - **2026-12-06:** Fix: keystone and ascendancy mechanics, ascendancy trial credit, boss/elite/party range checks and party XP sharing were all failing because of script errors. They work again.
 
 - **2026-12-06:** Fix: arrow detection for keystones (Rapid Fire burning arrows) and the Ranger trial now uses the damage type and entity id. New `/arpg fxdebug` shows which mechanics fire on each hit; `/arpg info` lists your active ones.

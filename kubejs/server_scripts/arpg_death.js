@@ -24,16 +24,16 @@ EntityEvents.death(event => {
 
   // Normal mode XP loss
   try {
-    const cfg = ARPG
-    const api = arpgSkills()
-    const cat = arpgCat(cfg.CATEGORY)
-    const level = arpgLevel(player)
+    var cfg = ARPG
+    var api = arpgSkills()
+    var cat = arpgCat(cfg.CATEGORY)
+    var level = arpgLevel(player)
     if (level >= 100) return
-    const reqOpt = api.getRequiredExperience(cat, level)        // XP needed to finish the current level
-    const curOpt = api.getCurrentExperience(player, cat)        // XP earned inside the current level
-    const totOpt = api.getExperience(player, cat)               // total XP
+    var reqOpt = api.getRequiredExperience(cat, level)        // XP needed to finish the current level
+    var curOpt = api.getCurrentExperience(player, cat)        // XP earned inside the current level
+    var totOpt = api.getExperience(player, cat)               // total XP
     if (!reqOpt.isPresent() || !curOpt.isPresent() || !totOpt.isPresent()) return
-    const loss = Math.min(curOpt.get(), Math.floor(reqOpt.get() * cfg.DEATH_XP_LOSS))
+    var loss = Math.min(curOpt.get(), Math.floor(reqOpt.get() * cfg.DEATH_XP_LOSS))
     if (loss > 0) {
       api.setExperience(player, cat, totOpt.get() - loss)
       player.tell(Text.red(`You lost ${loss} XP.`))

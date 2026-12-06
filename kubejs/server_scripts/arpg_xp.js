@@ -28,9 +28,9 @@ EntityEvents.death(event => {
   // Party: killer plus FTB Teams party members within range
   const receivers = [killer]
   try {
-    const teamOpt = arpgFtbTeams().api().getManager().getTeamForPlayer(killer)
+    var teamOpt = arpgFtbTeams().api().getManager().getTeamForPlayer(killer)
     if (teamOpt.isPresent() && teamOpt.get().isPartyTeam()) {
-      const members = teamOpt.get().getMembers()
+      var members = teamOpt.get().getMembers()
       event.server.players.forEach(p => {
         if (p.uuid.equals(killer.uuid)) return
         if (!members.contains(p.uuid)) return

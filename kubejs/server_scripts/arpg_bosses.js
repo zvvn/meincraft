@@ -34,7 +34,7 @@ EntityEvents.death(event => {
     if (gate && !p.tags.contains('arpg_gate_' + gate)) {
       p.tags.add('arpg_gate_' + gate)
       p.tell(Text.gold(`Tier boss defeated: ${{ early: 'the Twilight Forest is', mid: 'the Otherside is', late: 'the Aether is', endgame: 'the End is' }[gate]} open to you.`))
-      const adv = cfg.APOTH_TIER_ADVANCEMENTS[gate]
+      var adv = cfg.APOTH_TIER_ADVANCEMENTS[gate]
       if (adv) arpgRun(event.server, `advancement grant ${p.username} only ${adv}`)
     }
     if (gate && Math.random() < cfg.RESPEC_DROP_CHANCE) p.give('kubejs:respec_scroll')
