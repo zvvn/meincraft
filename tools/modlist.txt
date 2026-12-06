@@ -30,3 +30,9 @@ spark
 chunky
 sodium                       mc1.21.1-0.8.12-neoforge   # stable release, not beta
 entityculling
+
+# Quality of life (picked by Zach)
+jei                          # recipe and item viewer
+jade                         # what-am-I-looking-at tooltips
+appleskin                    # food hunger/saturation display
+waystones                    # fast travel; Balm comes in as a dependency
