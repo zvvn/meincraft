@@ -3,7 +3,8 @@
 //     Finishing it gives a Trial Key (kubejs:trial_key_<layer>) and the arpg:trial/challenge_<layer> advancement.
 //  2. Using the key sends the player to a sealed arena in the sky. Killing everything there runs
 //     arpgAscend (the same check as /arpg ascend) and grants arpg:trial/ascended_<layer>.
-// Dying or logging out in the arena returns the key so the player can try again.
+// After the win, two loot chests and an exit pad appear; stepping on the pad returns the player to
+// where they used the key. Dying or logging out before the win returns the key so they can try again.
 // Damage type ids (irons_spellbooks:<school>_magic) and summon entity ids (irons_spellbooks:summoned_*)
 // checked against Iron's Spellbooks 1.21 source.
 
@@ -137,27 +138,65 @@ const arpgArenaSpawn = (server, slot, layer) => {
   return mobs.length
 }
 
-const arpgArenaEnd = (player, won) => {
+// Send the player back to where they used the key and tear the arena down.
+const arpgArenaExit = (player, teleport) => {
   const pd = player.persistentData
   if (!pd.contains('arpg_arena_slot')) return
-  const slot = pd.getInt('arpg_arena_slot'), layer = pd.getInt('arpg_arena_layer')
+  const slot = pd.getInt('arpg_arena_slot')
   const server = player.server
   const back = [pd.getDouble('arpg_arena_rx'), pd.getDouble('arpg_arena_ry'), pd.getDouble('arpg_arena_rz')]
-  ;['slot', 'layer', 'left', 'rx', 'ry', 'rz'].forEach(k => pd.remove('arpg_arena_' + k))
-  if (won) {
-    arpgAscend(player, layer)
-    arpgRun(server, `advancement grant ${player.username} only arpg:trial/ascended_${layer}`)
-    player.tell(Text.gold('The arena falls silent. You have ascended. Press K to open your Ascendancy tree.'))
-  } else {
-    player.give(`kubejs:trial_key_${layer}`)
-    player.tell(Text.red('The trial is lost. Your key returns to you: try again when ready.'))
-  }
-  server.scheduleInTicks(won ? 100 : 1, () => {
-    if (!player.isRemoved() && arpgDim(player) === 'minecraft:overworld' && player.y > ARPG_ARENA.y - 5)
-      player.teleportTo(server.overworld(), back[0], back[1], back[2], player.yaw, player.pitch)
-    arpgArenaClear(server, slot, true)
-  })
+  ;['slot', 'layer', 'left', 'won', 'rx', 'ry', 'rz'].forEach(k => pd.remove('arpg_arena_' + k))
+  if (teleport && !player.isRemoved() && arpgDim(player) === 'minecraft:overworld' && player.y > ARPG_ARENA.y - 5)
+    player.teleportTo(server.overworld(), back[0], back[1], back[2], player.yaw, player.pitch)
+  server.scheduleInTicks(1, () => arpgArenaClear(server, slot, true))
 }
+
+// Victory: ascend, then leave two loot chests and an exit pad; the player walks onto the pad when done.
+const arpgArenaWin = (player) => {
+  const pd = player.persistentData
+  const slot = pd.getInt('arpg_arena_slot'), layer = pd.getInt('arpg_arena_layer')
+  const server = player.server
+  pd.putBoolean('arpg_arena_won', true)
+  arpgAscend(player, layer)
+  arpgRun(server, `advancement grant ${player.username} only arpg:trial/ascended_${layer}`)
+  const p = arpgArenaPos(slot)
+  const o = 'execute in minecraft:overworld run '
+  const table = layer === 1 ? 'minecraft:chests/ancient_city' : 'minecraft:chests/bastion_treasure'
+  arpgRun(server, `${o}setblock ${p.x - 1} ${p.y} ${p.z} minecraft:chest[facing=south]{LootTable:"${table}"}`)
+  arpgRun(server, `${o}setblock ${p.x + 1} ${p.y} ${p.z} minecraft:chest[facing=south]{Items:[` +
+    `{Slot:0b,id:"minecraft:diamond",count:${4 * layer}},` +
+    `{Slot:1b,id:"apotheosis:gem_dust",count:${16 * layer}},` +
+    `{Slot:2b,id:"apotheosis:sigil_of_socketing",count:${layer}},` +
+    `{Slot:3b,id:"kubejs:respec_scroll",count:1},` +
+    `{Slot:4b,id:"minecraft:enchanted_golden_apple",count:${layer}}]}`)
+  // exit pad: 3x3 crying obsidian with end rods at the corners
+  arpgRun(server, `${o}fill ${p.x - 1} ${p.y - 1} ${p.z - 14} ${p.x + 1} ${p.y - 1} ${p.z - 12} minecraft:crying_obsidian`)
+  ;[[-2, -15], [2, -15], [-2, -11], [2, -11]].forEach(([dx, dz]) =>
+    arpgRun(server, `${o}setblock ${p.x + dx} ${p.y} ${p.z + dz} minecraft:end_rod`))
+  player.tell(Text.gold('The arena falls silent. You have ascended: press K to open your Ascendancy tree.'))
+  player.tell(Text.aqua('Loot the chests, then step onto the crying obsidian pad to return to where you used the key.'))
+}
+
+// Defeat: return the key and send the player back.
+const arpgArenaLose = (player) => {
+  const pd = player.persistentData
+  if (!pd.contains('arpg_arena_slot')) return
+  if (pd.getBoolean('arpg_arena_won')) { arpgArenaExit(player, true); return }
+  player.give(`kubejs:trial_key_${pd.getInt('arpg_arena_layer')}`)
+  player.tell(Text.red('The trial is lost. Your key returns to you: try again when ready.'))
+  arpgArenaExit(player, true)
+}
+
+// Exit pad check
+PlayerEvents.tick(event => {
+  const player = event.player
+  if (player.tickCount % 10 !== 0) return
+  const pd = player.persistentData
+  if (!pd.getBoolean('arpg_arena_won')) return
+  const p = arpgArenaPos(pd.getInt('arpg_arena_slot'))
+  if (Math.abs(player.x - (p.x + 0.5)) <= 1.6 && Math.abs(player.z - (p.z - 12.5)) <= 1.6 && Math.abs(player.y - p.y) < 2)
+    arpgArenaExit(player, true)
+})
 
 const arpgUseKey = (event, layer) => {
   const player = event.player
@@ -195,7 +234,7 @@ ItemEvents.rightClicked('kubejs:trial_key_2', event => arpgUseKey(event, 2))
 EntityEvents.death(event => {
   const entity = event.entity
   if (entity.isPlayer()) {
-    if (entity.persistentData.contains('arpg_arena_slot')) arpgArenaEnd(entity, false)
+    if (entity.persistentData.contains('arpg_arena_slot')) arpgArenaLose(entity)
     return
   }
   let tag = null
@@ -207,11 +246,11 @@ EntityEvents.death(event => {
     if (!pd.contains('arpg_arena_slot') || pd.getInt('arpg_arena_slot') !== slot) return
     const left = pd.getInt('arpg_arena_left') - 1
     pd.putInt('arpg_arena_left', left)
-    if (left <= 0) arpgArenaEnd(p, true)
+    if (left === 0 && !pd.getBoolean('arpg_arena_won')) arpgArenaWin(p)
   })
 })
 
 // Logged out mid-trial: send back and return the key
 PlayerEvents.loggedIn(event => {
-  if (event.player.persistentData.contains('arpg_arena_slot')) arpgArenaEnd(event.player, false)
+  if (event.player.persistentData.contains('arpg_arena_slot')) arpgArenaLose(event.player)
 })

@@ -85,8 +85,9 @@
 			title: "The Arena"
 			description: [
 				"Right-click the Trial Key in the overworld. You are taken to a sealed arena in the sky."
-				"Defeat the Trial Champion and its two guards to ascend. If you die or log out, the key comes back and you can try again."
-				"Then press K: your Ascendancy tree has new points."
+				"Defeat the Trial Champion and its two guards to ascend. If you die or log out first, the key comes back and you can try again."
+				"After the fight, loot the two chests, then step onto the crying obsidian pad to return to where you used the key."
+				"Press K: your Ascendancy tree has new points."
 			]
 			dependencies: [
 				"237D72883DB00253"
@@ -192,8 +193,9 @@
 			title: "The Arena"
 			description: [
 				"Right-click the Trial Key in the overworld. You are taken to a sealed arena in the sky."
-				"Defeat Ignis, the flaming knight to ascend. If you die or log out, the key comes back and you can try again."
-				"Then press K: your Ascendancy tree has new points."
+				"Defeat Ignis, the flaming knight to ascend. If you die or log out first, the key comes back and you can try again."
+				"After the fight, loot the two chests, then step onto the crying obsidian pad to return to where you used the key."
+				"Press K: your Ascendancy tree has new points."
 			]
 			dependencies: [
 				"3B038C2850031646"
