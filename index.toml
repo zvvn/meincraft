@@ -325,10 +325,6 @@ file = "kubejs/data/arpg/tags/worldgen/structure/dungeons.json"
 hash = "82378c8808d276dae41b1ea70addf2a2e32ce49d2350f66fb4c0abbdaf49f51f"
 
 [[files]]
-file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/README.txt"
-hash = "5ad26e88d91586ac828bc6f8a525a2fed8ca41fb1417edbaaa5c23896c15948b"
-
-[[files]]
 file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/abyssal_shroud.json"
 hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
 
