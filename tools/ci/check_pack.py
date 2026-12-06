@@ -7,7 +7,8 @@ Catches the mistakes that otherwise only show up when the server boots or a play
   2. Every .json file parses, every config .toml parses.
   3. FTB Quests SNBT: brackets and quotes balance, quest/task/reward ids are unique, dependencies point
      at quests that exist, and /arpg questreward names exist in ARPG_QUEST_REWARDS.
-  4. KubeJS scripts: each file parses (node --check), and no top-level name is declared in two files
+  4. KubeJS scripts: each file parses (node --check), uses no syntax Rhino rejects (tools/ci/rhino_lint.mjs,
+     e.g. shorthand properties { a, b }), and no top-level name is declared in two files
      (all server scripts share one scope, so a duplicate const breaks every script after it).
   5. Pufferfish's Skills trees: skills point at existing definitions, connections at existing skills,
      each category has one root per class, and config.json lists every category folder.
@@ -148,12 +149,20 @@ TOP_DECL = re.compile(r"^(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)", re.M)
 
 def check_scripts() -> None:
     sdir = ROOT / "kubejs"
+    lint = ROOT / "tools" / "ci" / "rhino_lint.mjs"
+    lint_ok = (ROOT / "tools" / "ci" / "node_modules" / "acorn").is_dir()
+    if not lint_ok:
+        warnings.append("Rhino syntax check skipped: run 'npm install --no-save --prefix tools/ci acorn' once")
     for group in ("server_scripts", "startup_scripts", "client_scripts"):
         seen: dict[str, str] = {}
         for f in sorted((sdir / group).glob("*.js")):
             r = subprocess.run(["node", "--check", str(f)], capture_output=True, text=True)
             if r.returncode != 0:
                 err(f"{rel(f)}: JavaScript syntax error:\n{r.stderr.strip()}")
+            if lint_ok:
+                r = subprocess.run(["node", str(lint), str(f)], capture_output=True, text=True)
+                if r.returncode != 0:
+                    err(f"{rel(f)}: syntax KubeJS (Rhino) can't load:\n{(r.stdout + r.stderr).strip()}")
             for name in TOP_DECL.findall(f.read_text(encoding="utf-8")):
                 if name in seen:
                     err(f"{rel(f)}: top-level '{name}' is already declared in {seen[name]} "

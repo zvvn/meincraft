@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install the JavaScript parser for the Rhino syntax check
+        run: npm install --no-save --prefix tools/ci acorn
       - name: Check paths, JSON, quests, scripts, skill trees and keystone mechanics
         run: python3 tools/ci/check_pack.py
 

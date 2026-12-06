@@ -47,7 +47,7 @@ exec 3> console   # keeps the console open; commands are written here
 wait_for() {  # wait_for <pattern> <seconds>
   local end=$((SECONDS + $2))
   while [ $SECONDS -lt $end ]; do
-    grep -q "$1" server.out 2>/dev/null && return 0
+    grep -qE "$1" server.out 2>/dev/null && return 0
     kill -0 $PID 2>/dev/null || return 1
     sleep 2
   done
@@ -61,7 +61,7 @@ if wait_for 'Done (' "$BOOT_TIMEOUT"; then
   echo "time set day" >&3
   sleep 5
   echo "arpg selftest" >&3
-  wait_for 'ARPG SELFTEST RESULT' 600 || echo "selftest did not finish"
+  wait_for 'ARPG SELFTEST RESULT|Unknown or incomplete command' 600 || echo "selftest did not finish"
   sleep 2
 else
   echo "== Server did not reach Done"

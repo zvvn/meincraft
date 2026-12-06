@@ -28,7 +28,7 @@ const arpgStType = (e) => String(e.getEncodeId ? (e.getEncodeId() || e.type) : e
 const arpgStFxTag = (t) => t.startsWith('arpg_ks_') || t.startsWith('arpg_ax_')
 
 // ---------------------------------------------------------------- reporting
-const arpgStNew = (server, source) => ({ server, source, pass: 0, fail: 0, skip: 0, failed: [] })
+const arpgStNew = (server, source) => ({ server: server, source: source, pass: 0, fail: 0, skip: 0, failed: [] })
 
 const arpgStSay = (st, text, color) => {
   console.info(`[selftest] ${text}`)
@@ -385,7 +385,7 @@ const arpgStContext = (st) => {
     player.setHealth(player.maxHealth)
   }
   const x = Math.floor(player.x) + 4.5, y = player.y, z = Math.floor(player.z) + 0.5
-  return { server: st.server, level, player, fake, x, y, z, box: player.getBoundingBox().move(4, 0, 0).inflate(20) }
+  return { server: st.server, level: level, player: player, fake: fake, x: x, y: y, z: z, box: player.getBoundingBox().move(4, 0, 0).inflate(20) }
 }
 
 const arpgStRun = (st, what) => {

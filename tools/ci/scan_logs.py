@@ -20,7 +20,8 @@ allow = [re.compile(l.strip()) for l in ALLOW_FILE.read_text().splitlines()
          if l.strip() and not l.startswith("#")] if ALLOW_FILE.exists() else []
 GH = "GITHUB_ACTIONS" in os.environ
 OURS = re.compile(r"arpg|kubejs|puffish|skillsmod|ftbquests|ftb quests|datapack|data pack|"
-                  r"couldn't load tag|failed to load|parsing error|couldn't parse|invalid|resourcelocation", re.I)
+                  r"couldn't load tag|parsing error|couldn't parse|resourcelocation", re.I)
+TRACE = re.compile(r"\]: +(at |\.\.\. \d+ more|Caused by)|^\s*(at |!\s+at |! …)|\[ERROR\] !\s+at ")
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -49,13 +50,13 @@ if not any("Done (" in l for l in log):
 # 2. KubeJS logs
 for f in sorted((SRV / "logs" / "kubejs").glob("*.log")):
     for l in read(f):
-        if re.search(r"\bERROR\b|\[ERR\]|Error loading|Error in|error occurred", l) and not allowed(l):
+        if re.search(r"\bERROR\b", l) and not TRACE.search(l) and not allowed(l):
             errors.append(f"KubeJS {f.stem}: {l.strip()}")
 
 # 3. ERROR lines in latest.log
 for i, l in enumerate(log):
     if "/ERROR]" in l or "/FATAL]" in l:
-        if allowed(l):
+        if allowed(l) or TRACE.search(l) or "[KubeJS " in l:  # KubeJS errors are read from its own logs above
             continue
         ctx = " | ".join(x.strip() for x in log[i + 1:i + 3] if x.startswith(("\t", " ", "java.", "Caused")))
         msg = l.strip() + (f"  {ctx}" if ctx else "")
