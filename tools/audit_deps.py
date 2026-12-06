@@ -150,13 +150,15 @@ def read_mods_toml(zf, jar_label, found, deps):
                         "side": d.get("side", "BOTH"),
                     })
             break
-    for n in names:
-        if n.startswith("META-INF/jarjar/") and n.endswith(".jar"):
-            try:
-                with zipfile.ZipFile(io.BytesIO(zf.read(n))) as inner:
-                    read_mods_toml(inner, f"{jar_label} > {n.rsplit('/', 1)[-1]}", found, deps)
-            except zipfile.BadZipFile:
-                pass
+    nested = [n for n in names if n.endswith(".jar")]
+    print(f"   {jar_label}: {sum(n.endswith('.class') for n in names)} classes, {len(nested)} nested jars"
+          + (f" ({', '.join(sorted({n.rsplit('/', 1)[0] for n in nested}))})" if nested else ""))
+    for n in nested:  # any nested jar, not only META-INF/jarjar
+        try:
+            with zipfile.ZipFile(io.BytesIO(zf.read(n))) as inner:
+                read_mods_toml(inner, f"{jar_label} > {n.rsplit('/', 1)[-1]}", found, deps)
+        except zipfile.BadZipFile:
+            pass
 
 
 def fetch(url):
