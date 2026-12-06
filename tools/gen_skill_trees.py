@@ -21,7 +21,10 @@ def attr(a, v, op="addition"):
 
 # ---------- XP curve: Path of Exile-style, fitted to ~6h to L20, ~30h to L45, ~120h to L70, ~300h to L90 ----------
 def xp_curve():
-    return [int(round((1400 + 1.3 * (L ** 2.1) * (1.05 ** L)) / 10)) * 10 for L in range(100)]
+    # Early levels ramp up from a few kills (PoE-style fast start); from level 25 on the curve is
+    # unchanged, so total XP to 100 stays the same (~33M).
+    return [max(60, int(round((1400 * min(1.0, ((L + 1) / 25) ** 1.5)
+                               + 1.3 * (L ** 2.1) * (1.05 ** L)) / 10)) * 10) for L in range(100)]
 
 # ---------- class trees ----------
 # each branch: (branch_id, branch_name, minor_title, [minor rewards], [4 notables (title, desc, rewards)], keystone)
