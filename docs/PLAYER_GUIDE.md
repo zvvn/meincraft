@@ -634,6 +634,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-06:** Fix: keystone and ascendancy mechanics, ascendancy trial credit, boss/elite/party range checks and party XP sharing were all failing because of script errors. They work again.
+
 - **2026-12-06:** Fix: arrow detection for keystones (Rapid Fire burning arrows) and the Ranger trial now uses the damage type and entity id. New `/arpg fxdebug` shows which mechanics fire on each hit; `/arpg info` lists your active ones.
 
 - **2026-12-06:** Keystones now cost 20 points, their drawbacks are halved, and each one has its own mechanic (poisoned blades, burning arrows, cleaves, executes, thorns and more). Ascendancies were rebuilt: pick 2 of 3 major nodes at trial 1 and 1 of 2 capstones at trial 2, each with real mechanics. Talent and ascendancy points were refunded once.

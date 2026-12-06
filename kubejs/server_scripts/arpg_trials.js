@@ -65,8 +65,8 @@ EntityEvents.death(event => {
   const entity = event.entity
   if (entity.isPlayer() || !entity.isMonster()) return
   const src = event.source
-  const killer = src.getEntity()
-  const direct = src.getDirectEntity()
+  const killer = src.getActual()
+  const direct = src.getImmediate()
   if (!killer) return
   const typeId = String(src.typeHolder().getRegisteredName())
 
@@ -91,7 +91,7 @@ EntityEvents.death(event => {
   } else if (cls === 'paladin') {
     if (typeId === 'irons_spellbooks:holy_magic') arpgTrialProgress(player)
   } else if (cls === 'ranger') {
-    if (arpgIsArrow(direct, typeId) && player.distanceTo(entity) >= 30) arpgTrialProgress(player)
+    if (arpgIsArrow(direct, typeId) && player.distanceToEntity(entity) >= 30) arpgTrialProgress(player)
   } else if (cls === 'sorcerer') {
     ;['fire', 'ice', 'lightning'].forEach(s => {
       if (typeId === `irons_spellbooks:${s}_magic`) arpgTrialProgress(player, '_' + s)
