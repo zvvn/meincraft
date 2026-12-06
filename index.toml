@@ -21,6 +21,10 @@ file = "config/ftbquests/quests/chapters/skyward.snbt"
 hash = "0044f12976be90b6e7840b02fd38db3db5033740c07e795faa0d025afc8962b4"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/trials.snbt"
+hash = "e73c796a3ab011fd7b3bec69435920e81d84cb6595e56c49c04e87f159b31b80"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/twilight.snbt"
 hash = "d65c05557a7bd6fe70075c8e8e720ee4393516d94ddd1af98681c3a3eba40bf1"
 
@@ -150,6 +154,22 @@ hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/gate/mid.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/trial/ascended_1.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/trial/ascended_2.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/trial/challenge_1.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/trial/challenge_2.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
@@ -317,12 +337,16 @@ file = "kubejs/server_scripts/arpg_quests.js"
 hash = "a1a2b76e52bd0be94df5a4848c0f70f24f77670108e64591a73202af5fed66bf"
 
 [[files]]
+file = "kubejs/server_scripts/arpg_trials.js"
+hash = "fb03f29071ee6f372270dc15ecbdb2a563ea9943df29f30fd2c490f34f81220d"
+
+[[files]]
 file = "kubejs/server_scripts/arpg_xp.js"
 hash = "9af5e62f68560c8537e3e57bf9b03e86dc08c1e3ee64bc3e6eb45b5d24d72bfc"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_items.js"
-hash = "789a66acb0ce603e3d03d3c5a146cd85db559081392e4b3f1b5ac76d172b2517"
+hash = "783932916117d2ad1a7ee799c89931e9b073312c6cbdd4bc70a6a54d50f0d45c"
 
 [[files]]
 file = "mods/aether.pw.toml"
