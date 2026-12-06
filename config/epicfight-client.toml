@@ -1,0 +1,17 @@
+# Meincraft defaults: Epic Fight never moves or turns the camera on its own.
+# Keys checked against Epic Fight's ClientConfig (1.21.1 branch). Any key not listed here
+# keeps Epic Fight's default; NeoForge fills them in on first launch.
+# Players can still change these in game: Mods > Epic Fight > Config.
+
+[ingame]
+	# First-person camera follows attack/dodge animations. Off = camera stays where you point it.
+	enable_pov_action = false
+	# Auto switch to third person when entering battle mode.
+	camera_auto_switch = false
+
+	[ingame.camera]
+		# Over-the-shoulder camera that decouples the view and turns the player to the crosshair.
+		# DISABLED = plain vanilla camera. Other values: ON_AIMING (Epic Fight default), ALWAYS.
+		camera_mode = "DISABLED"
+		# While locked on, snap the camera to the next target when you move the mouse.
+		lock_on_quick_shift = false
