@@ -3,13 +3,22 @@
 // change with the Tome of Rebirth gives the new class's kit once.
 // Item and spell ids checked against Epic Fight 1.21.1 and Iron's Spellbooks 1.21 sources.
 
+// Caster kits come with the spells already inscribed in the copper spellbook (5 slots), because
+// Iron's refuses to cast recast spells such as Raise Dead from a scroll. They also get an
+// Inscription Table so quest scrolls can be added to the book.
 const ARPG_KITS = {
-  warrior:     { items: ['epicfight:iron_greatsword'], scrolls: [] },
-  paladin:     { items: ['epicfight:iron_longsword', 'minecraft:shield', 'irons_spellbooks:copper_spell_book'], scrolls: ['heal'] },
-  rogue:       { items: ['2x epicfight:iron_dagger'], scrolls: [] },
-  ranger:      { items: ['minecraft:bow', '64x minecraft:arrow', 'epicfight:iron_dagger'], scrolls: [] },
-  sorcerer:    { items: ['irons_spellbooks:copper_spell_book'], scrolls: ['firebolt', 'icicle'] },
-  necromancer: { items: ['irons_spellbooks:copper_spell_book'], scrolls: ['raise_dead', 'blood_needles'] }
+  warrior:     { items: ['epicfight:iron_greatsword'], book: [] },
+  paladin:     { items: ['epicfight:iron_longsword', 'minecraft:shield'], book: ['heal'] },
+  rogue:       { items: ['2x epicfight:iron_dagger'], book: [] },
+  ranger:      { items: ['minecraft:bow', '64x minecraft:arrow', 'epicfight:iron_dagger'], book: [] },
+  sorcerer:    { items: [], book: ['firebolt', 'icicle'] },
+  necromancer: { items: [], book: ['raise_dead', 'blood_needles'] }
+}
+
+// Component format from Iron's SpellContainer.CODEC (1.21 branch): maxSpells, spellWheel, mustEquip, data[{id, index, level}]
+const arpgBookCommand = (name, spells) => {
+  const data = spells.map((s, i) => `{id:"irons_spellbooks:${s}",index:${i},level:1}`).join(',')
+  return `give ${name} irons_spellbooks:copper_spell_book[irons_spellbooks:spell_container={maxSpells:5,spellWheel:1b,mustEquip:1b,data:[${data}]}]`
 }
 
 const arpgGiveKit = (player, cls) => {
@@ -18,9 +27,21 @@ const arpgGiveKit = (player, cls) => {
   const n = player.username
   player.give('8x minecraft:bread')
   kit.items.forEach(i => player.give(i))
-  // Iron's own command builds a correct scroll item; run as the player so it lands in their inventory
-  kit.scrolls.forEach(s => arpgRun(player.server, `execute as ${n} run createScroll irons_spellbooks:${s} 1`))
+  if (kit.book.length) {
+    arpgRun(player.server, arpgBookCommand(n, kit.book))
+    player.give('irons_spellbooks:inscription_table')
+    player.tell(Text.aqua('Your spells are inscribed in your spellbook. Equip it (it goes in the spellbook slot), then cast with the spell wheel.'))
+  }
   player.tell(Text.gold(`Your ${cls} starter kit has been added to your inventory.`))
+}
+
+// One-time fix for casters who got the old scroll kit: give the inscribed book and a table.
+const arpgKitFix = (player, cls) => {
+  const kit = ARPG_KITS[cls]
+  if (!kit || !kit.book.length) return
+  arpgRun(player.server, arpgBookCommand(player.username, kit.book))
+  player.give('irons_spellbooks:inscription_table')
+  player.tell(Text.gold('Kit update: here is a spellbook with your starter spells already inscribed, plus an Inscription Table.'))
 }
 
 PlayerEvents.tick(event => {
@@ -29,7 +50,14 @@ PlayerEvents.tick(event => {
   const cls = arpgClassOf(player)
   if (!cls) return
   const tag = 'arpg_kit_' + cls
-  if (player.tags.contains(tag)) return
+  if (player.tags.contains(tag)) {
+    if (!player.tags.contains('arpg_kit_v2')) {
+      player.tags.add('arpg_kit_v2')
+      arpgKitFix(player, cls)
+    }
+    return
+  }
   player.tags.add(tag)
+  player.tags.add('arpg_kit_v2')
   arpgGiveKit(player, cls)
 })

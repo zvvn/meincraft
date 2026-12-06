@@ -29,6 +29,7 @@ const arpgQuestReward = (player, reward) => {
   if (!set || !cls || !set[cls]) { player.tell(Text.red('Pick a class first, then claim this reward again.')); return 0 }
   set[cls].items.forEach(i => player.give(i))
   set[cls].scrolls.forEach(([s, lvl]) => arpgRun(player.server, `execute as ${player.username} run createScroll irons_spellbooks:${s} ${lvl}`))
+  if (set[cls].scrolls.length) player.tell(Text.aqua('Inscribe these scrolls into your spellbook at the Inscription Table. Summons like Raise Dead only cast from a book.'))
   return 1
 }
 
