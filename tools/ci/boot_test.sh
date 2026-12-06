@@ -61,7 +61,7 @@ if wait_for 'Done \(' "$BOOT_TIMEOUT"; then
   echo "time set day" >&3
   sleep 5
   echo "arpg selftest" >&3
-  wait_for 'ARPG SELFTEST RESULT|Unknown or incomplete command' 600 || echo "selftest did not finish"
+  wait_for 'ARPG SELFTEST RESULT|Unknown or incomplete command|unexpected error occurred trying to execute' 900 || echo "selftest did not finish"
   sleep 2
 else
   echo "== Server did not reach Done"

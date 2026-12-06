@@ -394,10 +394,19 @@ const arpgStRun = (st, what) => {
   }
   if (what === 'data') { arpgStFinish(st, null); return }
 
-  const ctx = arpgStContext(st)
-  if (!ctx.fake) arpgStSaveTags(ctx.player)
-  arpgStSay(st, ctx.fake ? 'live tests: fake player at world spawn' : 'live tests: next to you (your keystone tags are back when it ends)', 'gold')
-  if (ctx.level.isRainingAt(ctx.player.blockPosition())) arpgStSay(st, 'it is raining here: fire tests may fail, stand under a roof', 'yellow')
+  let ctx
+  try {
+    ctx = arpgStContext(st)
+    if (!ctx.fake) arpgStSaveTags(ctx.player)
+    arpgStSay(st, ctx.fake ? 'live tests: fake player at world spawn' : 'live tests: next to you (your keystone tags are back when it ends)', 'gold')
+  } catch (e) {
+    arpgStResult(st, 'FAIL', 'live.setup', `crashed: ${e}`)
+    arpgStFinish(st, null)
+    return
+  }
+  try {
+    if (ctx.level.isRainingAt(ctx.player.blockPosition())) arpgStSay(st, 'it is raining here: fire tests may fail, stand under a roof', 'yellow')
+  } catch (e) { /* weather check is only advice */ }
 
   const queue = []
   if (what === 'all' || what === 'fire') {
@@ -426,7 +435,7 @@ const arpgStRun = (st, what) => {
       arpgStCleanup(ctx)
       st.server.scheduleInTicks(1, () => next(i + 1))
     }
-    st.server.scheduleInTicks(100, () => done(['FAIL', 'timed out']))
+    st.server.scheduleInTicks(80, () => done(['FAIL', 'timed out']))
     try { fn(done) } catch (e) { done(['FAIL', `crashed: ${e}`]) }
   }
   next(0)
@@ -440,7 +449,11 @@ const arpgStFinish = (st, ctx) => {
 
 ServerEvents.commandRegistry(event => {
   const { commands: Commands } = event
-  const run = (what) => (ctx) => { arpgStRun(arpgStNew(ctx.source.server, ctx.source), what); return 1 }
+  const run = (what) => (ctx) => {
+    const st = arpgStNew(ctx.source.server, ctx.source)
+    try { arpgStRun(st, what) } catch (e) { arpgStResult(st, 'FAIL', 'selftest', `crashed: ${e}`); arpgStFinish(st, null) }
+    return 1
+  }
   event.register(
     Commands.literal('arpg')
       .then(Commands.literal('selftest')
