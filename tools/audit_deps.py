@@ -95,8 +95,31 @@ def in_range(version, spec):
 
 
 # ---------------------------------------------------------------- jars
+# Class-level check for the Fabric API namespace. NeoForge cannot see these
+# links in neoforge.mods.toml: a mod can call Fabric API classes (for example
+# Accessories, bundled in The Aether, calls PlayerLookup) without declaring a
+# dependency, and the game only crashes when that code first runs.
+CLASS_REF_PREFIXES = (b"net/fabricmc/fabric/api/",)
+PROVIDED_CLASSES = set()
+CLASS_REFS = {}  # class name -> set of jar labels that reference it
+_REF_RE = re.compile(rb"(?:" + b"|".join(re.escape(p) for p in CLASS_REF_PREFIXES) + rb")[A-Za-z0-9_/$]+")
+
+
+def scan_classes(zf, names, jar_label):
+    for n in names:
+        if not n.endswith(".class") or n.startswith("META-INF/versions/"):
+            continue
+        PROVIDED_CLASSES.add(n[:-6])
+        data = zf.read(n)
+        if b"net/fabricmc/" not in data:
+            continue
+        for ref in _REF_RE.findall(data):
+            CLASS_REFS.setdefault(ref.decode(), set()).add(jar_label.split(" > ")[0])
+
+
 def read_mods_toml(zf, jar_label, found, deps):
     names = set(zf.namelist())
+    scan_classes(zf, names, jar_label)
     manifest_ver = None
     if "META-INF/MANIFEST.MF" in names:
         m = re.search(rb"Implementation-Version:\s*(\S+)", zf.read("META-INF/MANIFEST.MF"))
@@ -210,7 +233,14 @@ def main():
             versions["neoforge"] = newest
             problems, notes = check(found, deps, versions)
 
-    blocking = [p for p in problems if p[0] in ("missing", "version", "incompatible")]
+    # Fabric API classes referenced by some jar but shipped by none.
+    missing_classes = {c: jars for c, jars in CLASS_REFS.items()
+                       if c not in PROVIDED_CLASSES and not c.endswith("/")}
+    for c, jars in sorted(missing_classes.items()):
+        problems.append(("missing class", {"owner": ", ".join(sorted(jars)), "jar": "class reference",
+                                           "id": c.replace("/", "."), "range": "-"}, None))
+
+    blocking = [p for p in problems if p[0] in ("missing", "version", "incompatible", "missing class")]
     lines = ["# Dependency audit", "",
              f"Minecraft {versions['minecraft']}, NeoForge {versions['neoforge']}, "
              f"{len(found)} mod ids found in {len(list(MODS.glob('*.pw.toml')))} jars "

@@ -9,6 +9,7 @@ apotheosis
 skills                       # Pufferfish's Skills
 kubejs
 architectury-api             # needed by the FTB mods added by hand
+forgified-fabric-api         # Fabric API port; Accessories (bundled in The Aether) calls its networking classes
 irons-lib                    # Iron's Lib, required by Iron's Spellbooks
 playeranimator               # playerAnimator, required by Iron's Spellbooks
 curios                       # newest; Iron's Spellbooks needs >= 9.5.1
