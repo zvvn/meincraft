@@ -50,7 +50,7 @@ hash = "89d0f4bae53350fb27563262ef9e857a23d868b5534c551c1eddb089de52f885"
 
 [[files]]
 file = "docs/PLAYER_GUIDE.md"
-hash = "e605fdb9543d622c7bb7b26b3b663b16db2fa6e8b616c484e03837eb1b36a468"
+hash = "412c68d9243cf3a286c35e3e60e09bf34702a1c6dd600990432b468ec9f5da12"
 
 [[files]]
 file = "kubejs/client_scripts/arpg_keybinds.js"
@@ -442,7 +442,7 @@ hash = "b2d123da19dff257fcc2af4b5dac13ece97b5b23f3208fcc885500ea59531d00"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "52dcb2a676ceff6902365bc6da28818cfebe6236e08e1e9434266100732ab90c"
+hash = "4e56b29529570666915347dadd244af1aa62ac6a634252db58b350378fbd7759"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
