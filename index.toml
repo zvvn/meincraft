@@ -17,6 +17,10 @@ file = "config/ftbquests/quests/data.snbt"
 hash = "89d0f4bae53350fb27563262ef9e857a23d868b5534c551c1eddb089de52f885"
 
 [[files]]
+file = "kubejs/client_scripts/arpg_keybinds.js"
+hash = "dda8d8445d9cc529941c585647e3f83886966ce402e60430ac41db189766df1d"
+
+[[files]]
 file = "kubejs/data/arpg/advancement/class_chosen.json"
 hash = "eab5f3064f03bad3da78a8a2a54df496bfcec959428b6668a97b1d9332e60f7d"
 
