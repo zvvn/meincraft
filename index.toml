@@ -46,7 +46,7 @@ hash = "89d0f4bae53350fb27563262ef9e857a23d868b5534c551c1eddb089de52f885"
 
 [[files]]
 file = "docs/PLAYER_GUIDE.md"
-hash = "1cb991796d4b8772cec86b4bd1319e31ae607431d8372a016cae9ccd4045e6c5"
+hash = "a922ce5d5766cae4e61a47d61022c7c8b94e90d6675ea1c229a804a3fe069f50"
 
 [[files]]
 file = "kubejs/client_scripts/arpg_keybinds.js"
@@ -315,6 +315,78 @@ hash = "49427577ec74bcb4c993f3b1ac64f1cee297f16694708260216c68438880f108"
 [[files]]
 file = "kubejs/data/arpg/tags/worldgen/structure/dungeons.json"
 hash = "82378c8808d276dae41b1ea70addf2a2e32ce49d2350f66fb4c0abbdaf49f51f"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/README.txt"
+hash = "5ad26e88d91586ac828bc6f8a525a2fed8ca41fb1417edbaaa5c23896c15948b"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/abyssal_shroud.json"
+hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/charge.json"
+hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/cleanse.json"
+hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/counterspell.json"
+hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/greater_heal.json"
+hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/haste.json"
+hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/planar_sight.json"
+hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/pocket_dimension.json"
+hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/portal.json"
+hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/recall.json"
+hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/scapegoat.json"
+hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/sculk_tentacles.json"
+hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/slow.json"
+hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/sonic_boom.json"
+hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/summon_ender_chest.json"
+hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/touch_dig.json"
+hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/wololo.json"
+hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
 
 [[files]]
 file = "kubejs/server_scripts/00_arpg_config.js"
