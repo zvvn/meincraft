@@ -26,10 +26,10 @@
       }
     ]
   },
-  "pyromancer_l1": {
+  "pyromancer_m1": {
     "title": "Kindle",
-    "description": "+8% Fire Spell Power per point (4 points)",
-    "extra_description": "Pyromancer, layer 1. Opens with the level-30 trial.",
+    "description": "20% more damage with fire spells. Also +8% Fire Spell Power.",
+    "extra_description": "Pyromancer, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
       "data": {
@@ -39,10 +39,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "task"
+        "frame": "goal"
       }
     },
-    "cost": 1,
+    "size": 1.25,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -51,13 +52,92 @@
           "value": 0.08,
           "operation": "multiply_base"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_pyromancer_m1",
+          "lock_command": "tag @s remove arpg_ax_pyromancer_m1"
+        }
       }
     ]
   },
-  "pyromancer_l2": {
+  "pyromancer_m2": {
+    "title": "Fireproof",
+    "description": "Permanent Fire Resistance 1. Also +8% Fire Spell Power.",
+    "extra_description": "Pyromancer, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:fire_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_pyromancer_m2",
+          "lock_command": "tag @s remove arpg_ax_pyromancer_m2"
+        }
+      }
+    ]
+  },
+  "pyromancer_m3": {
+    "title": "Searing Touch",
+    "description": "50% chance on hit to set the target on fire for 4 s. Also +8% Fire Spell Power.",
+    "extra_description": "Pyromancer, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:fire_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_pyromancer_m3",
+          "lock_command": "tag @s remove arpg_ax_pyromancer_m3"
+        }
+      }
+    ]
+  },
+  "pyromancer_c1": {
     "title": "Inferno",
-    "description": "+15% Fire Spell Power per point (3 points)",
-    "extra_description": "Pyromancer, layer 2. Opens with the level-60 trial (5 points spent).",
+    "description": "35% more damage with fire spells. Also +15% Fire Spell Power.",
+    "extra_description": "Pyromancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -67,10 +147,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "goal"
+        "frame": "challenge"
       }
     },
-    "cost": 1,
+    "size": 1.5,
+    "cost": 3,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -79,6 +160,50 @@
           "attribute": "irons_spellbooks:fire_spell_power",
           "value": 0.15,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_pyromancer_c1",
+          "lock_command": "tag @s remove arpg_ax_pyromancer_c1"
+        }
+      }
+    ]
+  },
+  "pyromancer_c2": {
+    "title": "Phoenix Heart",
+    "description": "Heal 5% of max health on kill. 15% less damage taken. Also +15% Fire Spell Power.",
+    "extra_description": "Pyromancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:heart_of_the_sea"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "required_spent_points": 5,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:fire_spell_power",
+          "value": 0.15,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_pyromancer_c2",
+          "lock_command": "tag @s remove arpg_ax_pyromancer_c2"
         }
       }
     ]
@@ -110,10 +235,10 @@
       }
     ]
   },
-  "cryomancer_l1": {
+  "cryomancer_m1": {
     "title": "Chill",
-    "description": "+8% Ice Spell Power per point (4 points)",
-    "extra_description": "Cryomancer, layer 1. Opens with the level-30 trial.",
+    "description": "20% more damage with ice spells. Also +8% Ice Spell Power.",
+    "extra_description": "Cryomancer, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
       "data": {
@@ -123,10 +248,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "task"
+        "frame": "goal"
       }
     },
-    "cost": 1,
+    "size": 1.25,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -135,13 +261,92 @@
           "value": 0.08,
           "operation": "multiply_base"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_cryomancer_m1",
+          "lock_command": "tag @s remove arpg_ax_cryomancer_m1"
+        }
       }
     ]
   },
-  "cryomancer_l2": {
-    "title": "Permafrost",
-    "description": "+10% Ice Spell Power, +6% Spell Resistance per point (3 points)",
-    "extra_description": "Cryomancer, layer 2. Opens with the level-60 trial (5 points spent).",
+  "cryomancer_m2": {
+    "title": "Frostbound",
+    "description": "50% chance on hit: Slowness 2 for 3 s. Also +8% Ice Spell Power.",
+    "extra_description": "Cryomancer, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:ice_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_cryomancer_m2",
+          "lock_command": "tag @s remove arpg_ax_cryomancer_m2"
+        }
+      }
+    ]
+  },
+  "cryomancer_m3": {
+    "title": "Ice Skin",
+    "description": "15% less damage taken. Also +8% Ice Spell Power.",
+    "extra_description": "Cryomancer, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:ice_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_cryomancer_m3",
+          "lock_command": "tag @s remove arpg_ax_cryomancer_m3"
+        }
+      }
+    ]
+  },
+  "cryomancer_c1": {
+    "title": "Glacial Prison",
+    "description": "50% chance on hit: Slowness 4 for 3 s. 20% more damage with ice spells. Also +10% Ice Spell Power, +6% Spell Resistance.",
+    "extra_description": "Cryomancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -151,10 +356,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "goal"
+        "frame": "challenge"
       }
     },
-    "cost": 1,
+    "size": 1.5,
+    "cost": 3,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -171,6 +377,58 @@
           "attribute": "irons_spellbooks:spell_resist",
           "value": 0.06,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_cryomancer_c1",
+          "lock_command": "tag @s remove arpg_ax_cryomancer_c1"
+        }
+      }
+    ]
+  },
+  "cryomancer_c2": {
+    "title": "Winter Shell",
+    "description": "30% less damage taken while below 50% health. Also +10% Ice Spell Power, +6% Spell Resistance.",
+    "extra_description": "Cryomancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:heart_of_the_sea"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "required_spent_points": 5,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:ice_spell_power",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_resist",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_cryomancer_c2",
+          "lock_command": "tag @s remove arpg_ax_cryomancer_c2"
         }
       }
     ]
@@ -202,10 +460,10 @@
       }
     ]
   },
-  "stormcaller_l1": {
+  "stormcaller_m1": {
     "title": "Static",
-    "description": "+8% Lightning Spell Power per point (4 points)",
-    "extra_description": "Stormcaller, layer 1. Opens with the level-30 trial.",
+    "description": "20% more damage with lightning spells. Also +8% Lightning Spell Power.",
+    "extra_description": "Stormcaller, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
       "data": {
@@ -215,10 +473,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "task"
+        "frame": "goal"
       }
     },
-    "cost": 1,
+    "size": 1.25,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -227,13 +486,92 @@
           "value": 0.08,
           "operation": "multiply_base"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_stormcaller_m1",
+          "lock_command": "tag @s remove arpg_ax_stormcaller_m1"
+        }
       }
     ]
   },
-  "stormcaller_l2": {
-    "title": "Thunderhead",
-    "description": "+10% Cooldown Reduction, +15% Mana Regen per point (3 points)",
-    "extra_description": "Stormcaller, layer 2. Opens with the level-60 trial (5 points spent).",
+  "stormcaller_m2": {
+    "title": "Tailwind",
+    "description": "On kill: Speed 2 for 3 s. Also +8% Lightning Spell Power.",
+    "extra_description": "Stormcaller, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:lightning_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_stormcaller_m2",
+          "lock_command": "tag @s remove arpg_ax_stormcaller_m2"
+        }
+      }
+    ]
+  },
+  "stormcaller_m3": {
+    "title": "Shock",
+    "description": "30% chance on hit: Weakness 1 for 3 s. Also +8% Lightning Spell Power.",
+    "extra_description": "Stormcaller, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:lightning_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_stormcaller_m3",
+          "lock_command": "tag @s remove arpg_ax_stormcaller_m3"
+        }
+      }
+    ]
+  },
+  "stormcaller_c1": {
+    "title": "Thunderlord",
+    "description": "35% more damage with lightning spells. Also +10% Cooldown Reduction, +15% Mana Regen.",
+    "extra_description": "Stormcaller, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -243,10 +581,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "goal"
+        "frame": "challenge"
       }
     },
-    "cost": 1,
+    "size": 1.5,
+    "cost": 3,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -263,6 +602,58 @@
           "attribute": "irons_spellbooks:mana_regen",
           "value": 0.15,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_stormcaller_c1",
+          "lock_command": "tag @s remove arpg_ax_stormcaller_c1"
+        }
+      }
+    ]
+  },
+  "stormcaller_c2": {
+    "title": "Storm Step",
+    "description": "Permanent Speed 1. On kill: Haste 2 for 4 s. Also +10% Cooldown Reduction, +15% Mana Regen.",
+    "extra_description": "Stormcaller, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:heart_of_the_sea"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "required_spent_points": 5,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:mana_regen",
+          "value": 0.15,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_stormcaller_c2",
+          "lock_command": "tag @s remove arpg_ax_stormcaller_c2"
         }
       }
     ]

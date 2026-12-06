@@ -205,6 +205,41 @@ EXTRA_KEYSTONES = {
 }
 
 
+# ---------- keystone mechanics: one unique build-changing effect per keystone ----------
+# Keyed by (class, branch); order matches [CLASSES keystone] + EXTRA_KEYSTONES. Effect types are listed
+# above ASC_FX. Keystones cost KEYSTONE_COST and their stat drawbacks are halved by keystone_rewards().
+KS_FX = {
+ ("warrior", "defense"):   [[("thorns", 0.3)], [("taken", 0.8, "melee")], [("kill_effect", "minecraft:absorption", 8, 1)]],
+ ("warrior", "twohanded"): [[("hit_effect", "minecraft:slowness", 3, 2, 0.4, "melee")], [("execute", 0.15)],
+                            [("hit_effect", "minecraft:weakness", 5, 0, 0.5, "melee"), ("kill_burst", 0.25, 4)]],
+ ("warrior", "command"):   [[("aura", "minecraft:strength", 0, 8)], [("dmg", 1.25, "sprinting")], [("aura", "minecraft:resistance", 0, 8)]],
+ ("paladin", "holy"):      [[("leech", 0.1, "spell:holy")], [("aura", "minecraft:regeneration", 0, 8)], [("kill_burst", 0.3, 5)]],
+ ("paladin", "bulwark"):   [[("taken", 0.75, "magic")], [("hurt_effect", "minecraft:absorption", 6, 1, 0.2)], [("hurt_effect", "minecraft:regeneration", 4, 1, 0.3)]],
+ ("paladin", "zeal"):      [[("ignite", 3, 0.5, "melee")], [("hit_buff", "minecraft:haste", 4, 1, 1.0, "melee")], [("dmg", 1.4, "target_low")]],
+ ("rogue", "shadow"):      [[("hit_effect", "minecraft:wither", 3, 1, 0.35, "melee")], [("hurt_effect", "minecraft:invisibility", 3, 0, 0.25)], [("dmg", 1.35, "target_full")]],
+ ("rogue", "blades"):      [[("hit_buff", "minecraft:speed", 3, 1, 1.0, "melee")], [("splash", 0.3, 3, "melee")], [("hurt_effect", "minecraft:strength", 4, 0, 0.3)]],
+ ("rogue", "venom"):       [[("hit_effect", "minecraft:poison", 4, 1, 1.0, "melee")], [("retaliate", "minecraft:poison", 4, 1)], [("kill_spread", "minecraft:poison", 5, 1, 4)]],
+ ("ranger", "marksman"):   [[("dmg", 1.35, "far")], [("dmg", 1.3, "airborne")], [("splash", 0.3, 3, "arrow")]],
+ ("ranger", "hunter"):     [[("ignite", 4, 1.0, "arrow")], [("kill_heal", 0.05), ("kill_effect", "minecraft:speed", 4, 1)], [("hit_effect", "minecraft:slowness", 2, 1, 1.0, "arrow")]],
+ ("ranger", "survival"):   [[("self_effect", "minecraft:regeneration", 0)], [("leech", 0.08, "arrow")], [("self_effect", "minecraft:speed", 0), ("self_effect", "minecraft:jump_boost", 0)]],
+ ("sorcerer", "fire"):     [[("ignite", 5, 1.0, "spell")], [("dmg", 1.3, "burning")], [("undying", 240)]],
+ ("sorcerer", "ice"):      [[("hit_effect", "minecraft:slowness", 3, 2, 1.0, "spell")], [("retaliate", "minecraft:slowness", 3, 2)], [("dmg", 1.3, "slowed")]],
+ ("sorcerer", "storm"):    [[("splash", 0.35, 4, "spell:lightning")], [("dmg", 1.3, "full_hp")], [("hit_effect", "minecraft:levitation", 1, 1, 0.25, "spell")]],
+ ("necromancer", "bone"):  [[("hit_effect", "minecraft:wither", 3, 0, 0.3, "summon")], [("leech", 0.05, "summon")], [("taken", 0.8, "arrow")]],
+ ("necromancer", "blood"): [[("leech", 0.12, "spell:blood")], [("dmg", 1.3, "low_hp")], [("hit_effect", "minecraft:wither", 4, 1, 0.5, "spell")]],
+ ("necromancer", "curse"): [[("hit_effect", "minecraft:weakness", 5, 1, 1.0, "spell")], [("kill_spread", "minecraft:wither", 5, 1, 5)], [("dmg", 1.3, "cursed")]],
+}
+
+
+def keystone_rewards(rewards):
+    """Keystone drawbacks are half strength."""
+    out = []
+    for r in rewards:
+        v = r["data"]["value"]
+        out.append(attr(r["data"]["attribute"], v / 2 if v < 0 else v, r["data"]["operation"]) if v < 0 else r)
+    return out
+
+
 # ---------- web tree: extra small passives (2 per region, the region's own minor is the third) and
 # 2 extra notables per region (the 4 in CLASSES make 6: two per cluster) ----------
 REGION_EXTRA = {
@@ -251,7 +286,7 @@ REGION_EXTRA = {
 # runs outward through 3 circular clusters (rings of small passives with 2 notables each) and ends
 # in 3 keystones. Neighbouring regions are linked ring-to-ring, so builds can cross into other themes.
 KEYSTONE_SPENT = 22             # about the cheapest path, so the first keystone lands near level 30
-MINOR_COST, NOTABLE_COST, KEYSTONE_COST = 1, 2, 6
+MINOR_COST, NOTABLE_COST, KEYSTONE_COST = 1, 2, 20
 ROOT_R = 120
 REGION_SPREAD = 20                 # degrees between neighbouring regions (18 regions = 360)
 WHEELS = [(270, 34, 8), (440, 44, 10), (630, 54, 12)]   # (centre radius, ring radius, nodes)
@@ -359,11 +394,15 @@ def character_category():
             kr = WHEELS[-1][0] + WHEELS[-1][1] + KEYSTONE_GAP
             for k, (ktitle, kdesc, krew) in enumerate([keystone] + EXTRA_KEYSTONES[(cid, bid)]):
                 kdef = f"{cid}_{bid}_keystone" if k == 0 else f"{cid}_{bid}_keystone_{k + 1}"
-                defs[kdef] = {"title": f"Keystone: {ktitle}", "description": kdesc,
-                              "extra_description": f"Needs {KEYSTONE_SPENT} points spent in your tree.",
+                krew = keystone_rewards(krew)
+                kfx = KS_FX[(cid, bid)][k]
+                defs[kdef] = {"title": f"Keystone: {ktitle}", "description": fx_text(kfx) + " " + describe(krew) + ".",
+                              "extra_description": f"Costs {KEYSTONE_COST} points. Needs {KEYSTONE_SPENT} points spent in your tree.",
                               "icon": {"type": "item", "data": {"item": "minecraft:nether_star"}},
                               "frame": frame("challenge"), "size": 1.5, "cost": KEYSTONE_COST,
-                              "required_spent_points": KEYSTONE_SPENT, "rewards": krew}
+                              "required_spent_points": KEYSTONE_SPENT,
+                              "rewards": krew + [{"type": "puffish_skills:command", "data": {
+                                  "unlock_command": f"tag @s add arpg_ks_{kdef}", "lock_command": f"tag @s remove arpg_ks_{kdef}"}}]}
                 kx, ky = pt(kr, ang + (0, KEYSTONE_FAN, -KEYSTONE_FAN)[k])
                 add(kdef, kx, ky, kdef)
                 conns.append([prev, kdef])
@@ -447,10 +486,157 @@ def describe(rewards):
         parts.append(f"{num} {label}")
     return ", ".join(parts)
 
+# ---------- ascendancy mechanics ----------
+# Each ascendancy: root (1 point), 3 major nodes (2 points each, pick 2 with the 5 points from trial 1),
+# then 2 capstones (3 points, pick 1 with the 3 points from trial 2; they are mutually exclusive).
+# Effects run in kubejs/server_scripts/arpg_ascendancy_fx.js, which reads the generated table in
+# arpg_ascendancy_data.js. Effect types:
+#   ("dmg", mult, cond)         more damage dealt. cond: always, low_hp (you < 50%), target_full, target_low (< 35%),
+#                               melee, arrow, spell, spell:<school>, summon (your summons' hits)
+#   ("taken", mult, cond)       damage taken multiplier. cond: always, low_hp, arrow, magic
+#   ("kill_heal", fraction)     heal that fraction of max health on kill
+#   ("kill_effect", effect, seconds, amplifier)
+#   ("hit_effect", effect, seconds, amplifier, chance)   on the target when you hit it
+#   ("ignite", seconds, chance) set the target on fire when you hit it
+#   ("aura", effect, amplifier, radius)                  you and party members nearby, refreshed every 2 s
+#   ("self_effect", effect, amplifier)                   kept on you
+#   ("undying", cooldown_seconds)                        survive a killing blow at 1 health, then regenerate
+# hit_effect and ignite take an optional last cond (same as dmg); without one they apply to your own hits only.
+# More dmg conds: sprinting, full_hp (you), airborne (you), far (target 15+ blocks away), burning, slowed,
+#   cursed (target has poison, wither, slowness or weakness). More taken conds: melee, full_hp.
+# Keystone-only types:
+#   ("thorns", fraction)                   reflect that fraction of melee damage taken (monsters only)
+#   ("splash", fraction, radius, cond)     hits also deal that fraction to other monsters around the target
+#   ("execute", threshold)                 non-boss monsters (max health 150 or less) left below threshold die
+#   ("kill_burst", fraction, radius)       on kill, monsters around it take that fraction of its max health
+#   ("kill_spread", effect, seconds, amplifier, radius)  on kill, monsters around it get the effect
+#   ("leech", fraction, cond)              heal that fraction of the damage you deal
+#   ("hurt_effect", effect, seconds, amplifier, chance)  you gain the effect when hit
+#   ("hit_buff", effect, seconds, amplifier, chance, cond)  you gain the effect when you hit
+#   ("retaliate", effect, seconds, amplifier)            monsters that hit you in melee get the effect
+ASC_FX = {
+ "juggernaut": [("Unstoppable", [("taken", 0.9, "always")]), ("Iron Reflexes", [("taken", 0.8, "arrow")]), ("Stand Firm", [("taken", 0.8, "low_hp")]),
+                ("Living Fortress", [("aura", "minecraft:resistance", 0, 8)]), ("Endless Will", [("undying", 300)])],
+ "berserker":  [("Bloodlust", [("kill_heal", 0.04)]), ("Rage", [("dmg", 1.25, "low_hp")]), ("Frenzy", [("kill_effect", "minecraft:strength", 4, 0)]),
+                ("Rampage", [("dmg", 1.15, "always"), ("kill_effect", "minecraft:speed", 4, 1)]), ("Deathless Fury", [("taken", 0.7, "low_hp"), ("dmg", 1.3, "low_hp")])],
+ "warlord":    [("Battle Standard", [("aura", "minecraft:speed", 0, 10)]), ("Rally", [("kill_effect", "minecraft:regeneration", 3, 1)]), ("Commanding Presence", [("dmg", 1.1, "always")]),
+                ("War Banner", [("aura", "minecraft:strength", 0, 10)]), ("Inspiring Leader", [("aura", "minecraft:resistance", 0, 10), ("aura", "minecraft:regeneration", 0, 10)])],
+ "crusader":   [("Holy Strike", [("dmg", 1.15, "melee")]), ("Rebuke", [("hit_effect", "minecraft:weakness", 4, 0, 0.25)]), ("Divine Fire", [("dmg", 1.15, "spell:holy")]),
+                ("Divine Champion", [("dmg", 1.2, "melee"), ("kill_heal", 0.03)]), ("Holy Avenger", [("dmg", 1.3, "spell:holy")])],
+ "guardian":   [("Sacred Shield", [("taken", 0.9, "always")]), ("Blessed Ground", [("aura", "minecraft:regeneration", 0, 8)]), ("Spellward", [("taken", 0.8, "magic")]),
+                ("Sanctuary Aura", [("aura", "minecraft:resistance", 0, 8)]), ("Martyrdom", [("taken", 0.75, "low_hp"), ("kill_heal", 0.05)])],
+ "inquisitor": [("Zealotry", [("dmg", 1.2, "target_full")]), ("Searing Word", [("dmg", 1.15, "spell")]), ("Brand of Guilt", [("hit_effect", "minecraft:glowing", 6, 0, 0.5), ("hit_effect", "minecraft:weakness", 4, 0, 0.25)]),
+                ("Purge", [("dmg", 1.35, "target_low")]), ("Inquisition", [("dmg", 1.2, "spell"), ("taken", 0.9, "magic")])],
+ "assassin":   [("Ambush", [("dmg", 1.3, "target_full")]), ("Exploit Weakness", [("dmg", 1.2, "target_low")]), ("Fade", [("kill_effect", "minecraft:speed", 3, 1)]),
+                ("Assassinate", [("dmg", 1.5, "target_low")]), ("Shadow Strike", [("dmg", 1.4, "target_full"), ("kill_effect", "minecraft:invisibility", 3, 0)])],
+ "shadowdancer": [("Evasion", [("taken", 0.85, "always")]), ("Quickstep", [("kill_effect", "minecraft:speed", 3, 1)]), ("Deflect", [("taken", 0.75, "arrow")]),
+                ("Vanish", [("kill_effect", "minecraft:invisibility", 3, 0), ("kill_effect", "minecraft:speed", 3, 2)]), ("Blur", [("self_effect", "minecraft:speed", 0), ("taken", 0.85, "always")])],
+ "venomblade": [("Serrated Edge", [("hit_effect", "minecraft:poison", 4, 0, 0.3)]), ("Crippling Toxin", [("hit_effect", "minecraft:slowness", 3, 1, 0.3)]), ("Toxic Strike", [("dmg", 1.15, "melee")]),
+                ("Virulence", [("hit_effect", "minecraft:wither", 4, 1, 0.35)]), ("Toxic Bloom", [("hit_effect", "minecraft:poison", 5, 1, 0.6), ("kill_heal", 0.03)])],
+ "sharpshooter": [("Steady Aim", [("dmg", 1.2, "arrow")]), ("Opening Shot", [("dmg", 1.15, "target_full")]), ("Pinning Shot", [("hit_effect", "minecraft:slowness", 3, 1, 0.4)]),
+                ("Deadeye", [("dmg", 1.35, "arrow")]), ("Headhunter", [("kill_effect", "minecraft:strength", 5, 0), ("dmg", 1.1, "arrow")])],
+ "beastmaster": [("Pack Bond", [("dmg", 1.25, "summon")]), ("Wild Mending", [("aura", "minecraft:regeneration", 0, 8)]), ("Thick Hide", [("taken", 0.9, "always")]),
+                ("Pack Leader", [("dmg", 1.4, "summon")]), ("Alpha Call", [("aura", "minecraft:strength", 0, 8), ("dmg", 1.15, "summon")])],
+ "warden":     [("Grove Ward", [("dmg", 1.2, "spell:nature")]), ("Thorns", [("hit_effect", "minecraft:poison", 4, 0, 0.3)]), ("Wild Growth", [("aura", "minecraft:regeneration", 0, 6)]),
+                ("Wrath of the Wild", [("dmg", 1.35, "spell:nature")]), ("Verdant Ward", [("taken", 0.8, "always")])],
+ "pyromancer": [("Kindle", [("dmg", 1.2, "spell:fire")]), ("Fireproof", [("self_effect", "minecraft:fire_resistance", 0)]), ("Searing Touch", [("ignite", 4, 0.5)]),
+                ("Inferno", [("dmg", 1.35, "spell:fire")]), ("Phoenix Heart", [("kill_heal", 0.05), ("taken", 0.85, "always")])],
+ "cryomancer": [("Chill", [("dmg", 1.2, "spell:ice")]), ("Frostbound", [("hit_effect", "minecraft:slowness", 3, 1, 0.5)]), ("Ice Skin", [("taken", 0.85, "always")]),
+                ("Glacial Prison", [("hit_effect", "minecraft:slowness", 3, 3, 0.5), ("dmg", 1.2, "spell:ice")]), ("Winter Shell", [("taken", 0.7, "low_hp")])],
+ "stormcaller": [("Static", [("dmg", 1.2, "spell:lightning")]), ("Tailwind", [("kill_effect", "minecraft:speed", 3, 1)]), ("Shock", [("hit_effect", "minecraft:weakness", 3, 0, 0.3)]),
+                ("Thunderlord", [("dmg", 1.35, "spell:lightning")]), ("Storm Step", [("self_effect", "minecraft:speed", 0), ("kill_effect", "minecraft:haste", 4, 1)])],
+ "bonelord":   [("Raise the Fallen", [("dmg", 1.25, "summon")]), ("Bone Plating", [("taken", 0.9, "always")]), ("Bone Barrier", [("kill_effect", "minecraft:absorption", 6, 0)]),
+                ("Lord of the Dead", [("dmg", 1.45, "summon")]), ("Bone Fortress", [("taken", 0.8, "always"), ("kill_effect", "minecraft:absorption", 6, 1)])],
+ "lich":       [("Soul Pool", [("dmg", 1.2, "spell:eldritch")]), ("Dark Power", [("dmg", 1.1, "spell")]), ("Withering Touch", [("hit_effect", "minecraft:wither", 4, 0, 0.3)]),
+                ("Phylactery", [("undying", 300)]), ("Soul Siphon", [("kill_heal", 0.06), ("dmg", 1.15, "spell")])],
+ "bloodwitch": [("Blood Rite", [("dmg", 1.2, "spell:blood")]), ("Sanguine Feast", [("kill_heal", 0.04)]), ("Hemorrhage", [("hit_effect", "minecraft:wither", 4, 0, 0.25)]),
+                ("Blood Moon", [("dmg", 1.35, "spell:blood")]), ("Crimson Feast", [("kill_heal", 0.08)])],
+}
+
+FX_TEXT = {
+ "always": "", "low_hp": " while you are below 50% health", "target_full": " against enemies at full health",
+ "target_low": " against enemies below 35% health", "melee": " with melee attacks", "arrow": " with arrows",
+ "spell": " with spells", "summon": " from your summons", "magic": " from magic",
+ "sprinting": " while sprinting", "full_hp": " while you are at full health", "airborne": " while you are in the air",
+ "far": " against enemies 15 or more blocks away", "burning": " against burning enemies", "slowed": " against slowed enemies",
+ "cursed": " against poisoned, withered, slowed or weakened enemies",
+}
+TAKEN_TEXT = {"always": "", "low_hp": " while below 50% health", "arrow": " from arrows", "magic": " from magic",
+              "melee": " from melee hits", "full_hp": " while at full health"}
+HIT_TEXT = {None: "on hit", "always": "on hit", "melee": "on melee hit", "arrow": "on arrow hit", "spell": "on spell hit",
+            "summon": "when your summons hit"}
+
+
+def eff_name(e):
+    return e.split(':')[1].replace('_', ' ').title()
+
+
+def cond_where(cond):
+    return f" with {cond.split(':')[1]} spells" if cond.startswith("spell:") else FX_TEXT[cond]
+
+
+def fx_text(fx):
+    out = []
+    for e in fx:
+        t = e[0]
+        if t == "dmg":
+            cond = e[2]
+            where = f" with {cond.split(':')[1]} spells" if cond.startswith("spell:") else FX_TEXT[cond]
+            out.append(f"{round((e[1] - 1) * 100)}% more damage{where}")
+        elif t == "taken":
+            out.append(f"{round((1 - e[1]) * 100)}% less damage taken{TAKEN_TEXT[e[2]]}")
+        elif t == "kill_heal":
+            out.append(f"Heal {round(e[1] * 100)}% of max health on kill")
+        elif t == "kill_effect":
+            out.append(f"On kill: {e[1].split(':')[1].replace('_', ' ').title()} {e[3] + 1} for {e[2]} s")
+        elif t == "hit_effect":
+            when = HIT_TEXT[e[5] if len(e) > 5 else None]
+            pre = "Every hit" if e[4] >= 1 else f"{round(e[4] * 100)}% chance {when}"
+            if e[4] >= 1:
+                pre = {"on hit": "Every hit", "on melee hit": "Every melee hit", "on arrow hit": "Every arrow",
+                       "on spell hit": "Every spell hit", "when your summons hit": "Every summon hit"}[when]
+                out.append(f"{pre} applies {eff_name(e[1])} {e[3] + 1} for {e[2]} s")
+            else:
+                out.append(f"{pre}: {eff_name(e[1])} {e[3] + 1} for {e[2]} s")
+        elif t == "ignite":
+            when = HIT_TEXT[e[3] if len(e) > 3 else None]
+            if e[2] >= 1:
+                what = {"on arrow hit": "Every arrow", "on spell hit": "Every spell", "on melee hit": "Every melee hit"}.get(when, "Every hit")
+                out.append(f"{what} sets the target on fire for {e[1]} s")
+            else:
+                out.append(f"{round(e[2] * 100)}% chance {when} to set the target on fire for {e[1]} s")
+        elif t == "thorns":
+            out.append(f"Reflect {round(e[1] * 100)}% of melee damage taken back at the attacker")
+        elif t == "splash":
+            out.append(f"Hits{cond_where(e[3])} also deal {round(e[1] * 100)}% of their damage to other enemies within {e[2]} blocks")
+        elif t == "execute":
+            out.append(f"Enemies left below {round(e[1] * 100)}% health are executed (not bosses)")
+        elif t == "kill_burst":
+            out.append(f"Kills explode, dealing {round(e[1] * 100)}% of the victim's max health to enemies within {e[2]} blocks")
+        elif t == "kill_spread":
+            out.append(f"Kills spread {eff_name(e[1])} {e[3] + 1} ({e[2]} s) to enemies within {e[4]} blocks")
+        elif t == "leech":
+            out.append(f"Heal {round(e[1] * 100)}% of damage dealt{cond_where(e[2])}")
+        elif t == "hurt_effect":
+            out.append(f"{round(e[4] * 100)}% chance when hit to gain {eff_name(e[1])} {e[3] + 1} for {e[2]} s")
+        elif t == "hit_buff":
+            pre = "Every " + HIT_TEXT[e[5]].replace("on ", "") if e[4] >= 1 else f"{round(e[4] * 100)}% chance {HIT_TEXT[e[5]]}"
+            out.append(f"{pre} grants you {eff_name(e[1])} {e[3] + 1} for {e[2]} s" if e[4] >= 1 else f"{pre}: gain {eff_name(e[1])} {e[3] + 1} for {e[2]} s")
+        elif t == "retaliate":
+            out.append(f"Enemies that hit you in melee get {eff_name(e[1])} {e[3] + 1} for {e[2]} s")
+        elif t == "aura":
+            out.append(f"Aura: you and allies within {e[3]} blocks have {e[1].split(':')[1].replace('_', ' ').title()} {e[2] + 1}")
+        elif t == "self_effect":
+            out.append(f"Permanent {e[1].split(':')[1].replace('_', ' ').title()} {e[2] + 1}")
+        elif t == "undying":
+            out.append(f"Survive a killing blow at 1 health and regenerate (once every {e[1] // 60} min)")
+    return ". ".join(out) + "."
+
+
 def asc_category(cid):
-    defs, skills, conns = {}, {}, []
+    defs, skills, normal, exclusive = {}, {}, [], []
     for ai, (aid, aname, l1, l2) in enumerate(ASC[cid]):
-        ax = (ai - 1) * 160
+        ax = (ai - 1) * 200
         root = f"{aid}_root"
         defs[root] = {"title": f"Ascendancy: {aname}", "description": "Pick one ascendancy. The others lock.",
                       "icon": {"type": "item", "data": {"item": "minecraft:totem_of_undying"}},
@@ -459,39 +645,69 @@ def asc_category(cid):
                           "unlock_command": f"tag @s add arpg_asc_{aid}",
                           "lock_command": f"tag @s remove arpg_asc_{aid}"}}]}
         skills[root] = {"x": ax, "y": 0, "definition": root, "root": True}
-        prev = root
-        for n in range(4):
-            d = f"{aid}_l1"
-            defs[d] = {"title": ASC_NODE_NAMES[aid][0], "description": describe(l1) + " per point (4 points)",
-                       "extra_description": f"{aname}, layer 1. Opens with the level-30 trial.",
+        fx = ASC_FX[aid]
+        majors = []
+        for k in range(3):
+            title, eff = fx[k]
+            d = f"{aid}_m{k + 1}"
+            defs[d] = {"title": title, "description": fx_text(eff) + " Also " + describe(l1) + ".",
+                       "extra_description": f"{aname}, trial 1. Pick 2 of 3.",
                        "icon": {"type": "item", "data": {"item": "minecraft:echo_shard"}},
-                       "frame": frame("task"), "cost": 1, "rewards": l1}
-            s = f"{aid}_l1_{n+1}"
-            skills[s] = {"x": ax, "y": 40 * (n + 1), "definition": d}
-            conns.append([prev, s]); prev = s
-        for n in range(3):
-            d = f"{aid}_l2"
-            defs[d] = {"title": ASC_NODE_NAMES[aid][1], "description": describe(l2) + " per point (3 points)",
-                       "extra_description": f"{aname}, layer 2. Opens with the level-60 trial (5 points spent).",
+                       "frame": frame("goal"), "size": 1.25, "cost": 2,
+                       "rewards": l1 + [{"type": "puffish_skills:command", "data": {
+                           "unlock_command": f"tag @s add arpg_ax_{d}", "lock_command": f"tag @s remove arpg_ax_{d}"}}]}
+            skills[d] = {"x": ax + (k - 1) * 55, "y": 70, "definition": d}
+            normal.append([root, d]); majors.append(d)
+        caps = []
+        for k in range(2):
+            title, eff = fx[3 + k]
+            d = f"{aid}_c{k + 1}"
+            defs[d] = {"title": title, "description": fx_text(eff) + " Also " + describe(l2) + ".",
+                       "extra_description": f"{aname}, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
                        "icon": {"type": "item", "data": {"item": "minecraft:heart_of_the_sea"}},
-                       "frame": frame("goal"), "cost": 1, "required_spent_points": 5, "rewards": l2}
-            s = f"{aid}_l2_{n+1}"
-            skills[s] = {"x": ax, "y": 40 * (n + 5), "definition": d}
-            conns.append([prev, s]); prev = s
+                       "frame": frame("challenge"), "size": 1.5, "cost": 3, "required_spent_points": 5,
+                       "rewards": l2 + [{"type": "puffish_skills:command", "data": {
+                           "unlock_command": f"tag @s add arpg_ax_{d}", "lock_command": f"tag @s remove arpg_ax_{d}"}}]}
+            skills[d] = {"x": ax + (-35 if k == 0 else 35), "y": 150, "definition": d}
+            caps.append(d)
+        for m in majors[:2]:
+            normal.append([m, caps[0]])
+        for m in majors[1:]:
+            normal.append([m, caps[1]])
+        exclusive.append([caps[0], caps[1]])
     base = os.path.join(OUT, "categories", f"asc_{cid}")
     write(os.path.join(base, "category.json"), {
         "title": f"{CLASSES[cid]['name']} Ascendancy",
-        "description": "Unlocked by the ascendancy trial quest at level 30.",
+        "description": "Unlocked by the ascendancy trials (level 30 and level 60).",
         "icon": {"type": "item", "data": {"item": "minecraft:totem_of_undying"}},
         "background": "textures/gui/advancements/backgrounds/end.png",
         "unlocked_by_default": False, "exclusive_root": True, "starting_points": 0})
     write(os.path.join(base, "definitions.json"), defs)
     write(os.path.join(base, "skills.json"), skills)
-    write(os.path.join(base, "connections.json"), conns)
+    write(os.path.join(base, "connections.json"), {"normal": {"bidirectional": normal}, "exclusive": {"bidirectional": exclusive}})
     return len(skills)
+
+
+def write_fx_table():
+    """Effect table for kubejs/server_scripts/arpg_ascendancy_fx.js, keyed by node tag (ascendancy nodes and keystones)."""
+    table = {}
+    for aid, nodes in ASC_FX.items():
+        for k, (title, eff) in enumerate(nodes):
+            node = f"{aid}_m{k + 1}" if k < 3 else f"{aid}_c{k - 2}"
+            table[f"arpg_ax_{node}"] = [list(e) for e in eff]
+    for (cid, bid), nodes in KS_FX.items():
+        for k, eff in enumerate(nodes):
+            kdef = f"{cid}_{bid}_keystone" if k == 0 else f"{cid}_{bid}_keystone_{k + 1}"
+            table[f"arpg_ks_{kdef}"] = [list(e) for e in eff]
+    path = os.path.join(HERE, "..", "kubejs", "server_scripts", "arpg_ascendancy_data.js")
+    with open(path, "w") as f:
+        f.write("// Generated by tools/gen_skill_trees.py from ASC_FX. Do not edit by hand.\n")
+        f.write("const ARPG_ASC_FX = " + json.dumps(table, indent=1) + "\n")
+
 
 if __name__ == "__main__":
     n = character_category()
     m = sum(asc_category(c) for c in CLASSES)
+    write_fx_table()
     write(os.path.join(OUT, "config.json"), {"version": 3, "categories": ["character"] + [f"asc_{c}" for c in CLASSES]})
     print(f"character skills: {n}, ascendancy skills: {m}")

@@ -26,10 +26,10 @@
       }
     ]
   },
-  "sharpshooter_l1": {
+  "sharpshooter_m1": {
     "title": "Steady Aim",
-    "description": "+6% Arrow Damage per point (4 points)",
-    "extra_description": "Sharpshooter, layer 1. Opens with the level-30 trial.",
+    "description": "20% more damage with arrows. Also +6% Arrow Damage.",
+    "extra_description": "Sharpshooter, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
       "data": {
@@ -39,10 +39,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "task"
+        "frame": "goal"
       }
     },
-    "cost": 1,
+    "size": 1.25,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -51,13 +52,92 @@
           "value": 0.06,
           "operation": "multiply_base"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_sharpshooter_m1",
+          "lock_command": "tag @s remove arpg_ax_sharpshooter_m1"
+        }
       }
     ]
   },
-  "sharpshooter_l2": {
-    "title": "Headshot",
-    "description": "+5% Crit Chance, +20% Arrow Velocity per point (3 points)",
-    "extra_description": "Sharpshooter, layer 2. Opens with the level-60 trial (5 points spent).",
+  "sharpshooter_m2": {
+    "title": "Opening Shot",
+    "description": "15% more damage against enemies at full health. Also +6% Arrow Damage.",
+    "extra_description": "Sharpshooter, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:arrow_damage",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_sharpshooter_m2",
+          "lock_command": "tag @s remove arpg_ax_sharpshooter_m2"
+        }
+      }
+    ]
+  },
+  "sharpshooter_m3": {
+    "title": "Pinning Shot",
+    "description": "40% chance on hit: Slowness 2 for 3 s. Also +6% Arrow Damage.",
+    "extra_description": "Sharpshooter, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:arrow_damage",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_sharpshooter_m3",
+          "lock_command": "tag @s remove arpg_ax_sharpshooter_m3"
+        }
+      }
+    ]
+  },
+  "sharpshooter_c1": {
+    "title": "Deadeye",
+    "description": "35% more damage with arrows. Also +5% Crit Chance, +20% Arrow Velocity.",
+    "extra_description": "Sharpshooter, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -67,10 +147,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "goal"
+        "frame": "challenge"
       }
     },
-    "cost": 1,
+    "size": 1.5,
+    "cost": 3,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -87,6 +168,58 @@
           "attribute": "apothic_attributes:arrow_velocity",
           "value": 0.2,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_sharpshooter_c1",
+          "lock_command": "tag @s remove arpg_ax_sharpshooter_c1"
+        }
+      }
+    ]
+  },
+  "sharpshooter_c2": {
+    "title": "Headhunter",
+    "description": "On kill: Strength 1 for 5 s. 10% more damage with arrows. Also +5% Crit Chance, +20% Arrow Velocity.",
+    "extra_description": "Sharpshooter, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:heart_of_the_sea"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "required_spent_points": 5,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.05,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:arrow_velocity",
+          "value": 0.2,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_sharpshooter_c2",
+          "lock_command": "tag @s remove arpg_ax_sharpshooter_c2"
         }
       }
     ]
@@ -118,10 +251,10 @@
       }
     ]
   },
-  "beastmaster_l1": {
+  "beastmaster_m1": {
     "title": "Pack Bond",
-    "description": "+3 Max Health, +6% Summon Damage per point (4 points)",
-    "extra_description": "Beastmaster, layer 1. Opens with the level-30 trial.",
+    "description": "25% more damage from your summons. Also +3 Max Health, +6% Summon Damage.",
+    "extra_description": "Beastmaster, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
       "data": {
@@ -131,10 +264,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "task"
+        "frame": "goal"
       }
     },
-    "cost": 1,
+    "size": 1.25,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -151,13 +285,108 @@
           "value": 0.06,
           "operation": "multiply_base"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_beastmaster_m1",
+          "lock_command": "tag @s remove arpg_ax_beastmaster_m1"
+        }
       }
     ]
   },
-  "beastmaster_l2": {
-    "title": "Alpha Call",
-    "description": "+15% Summon Damage per point (3 points)",
-    "extra_description": "Beastmaster, layer 2. Opens with the level-60 trial (5 points spent).",
+  "beastmaster_m2": {
+    "title": "Wild Mending",
+    "description": "Aura: you and allies within 8 blocks have Regeneration 1. Also +3 Max Health, +6% Summon Damage.",
+    "extra_description": "Beastmaster, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 3,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_beastmaster_m2",
+          "lock_command": "tag @s remove arpg_ax_beastmaster_m2"
+        }
+      }
+    ]
+  },
+  "beastmaster_m3": {
+    "title": "Thick Hide",
+    "description": "10% less damage taken. Also +3 Max Health, +6% Summon Damage.",
+    "extra_description": "Beastmaster, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 3,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_beastmaster_m3",
+          "lock_command": "tag @s remove arpg_ax_beastmaster_m3"
+        }
+      }
+    ]
+  },
+  "beastmaster_c1": {
+    "title": "Pack Leader",
+    "description": "40% more damage from your summons. Also +15% Summon Damage.",
+    "extra_description": "Beastmaster, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -167,10 +396,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "goal"
+        "frame": "challenge"
       }
     },
-    "cost": 1,
+    "size": 1.5,
+    "cost": 3,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -179,6 +409,50 @@
           "attribute": "irons_spellbooks:summon_damage",
           "value": 0.15,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_beastmaster_c1",
+          "lock_command": "tag @s remove arpg_ax_beastmaster_c1"
+        }
+      }
+    ]
+  },
+  "beastmaster_c2": {
+    "title": "Alpha Call",
+    "description": "Aura: you and allies within 8 blocks have Strength 1. 15% more damage from your summons. Also +15% Summon Damage.",
+    "extra_description": "Beastmaster, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:heart_of_the_sea"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "required_spent_points": 5,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.15,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_beastmaster_c2",
+          "lock_command": "tag @s remove arpg_ax_beastmaster_c2"
         }
       }
     ]
@@ -210,10 +484,10 @@
       }
     ]
   },
-  "warden_l1": {
+  "warden_m1": {
     "title": "Grove Ward",
-    "description": "+6% Nature Spell Power per point (4 points)",
-    "extra_description": "Warden, layer 1. Opens with the level-30 trial.",
+    "description": "20% more damage with nature spells. Also +6% Nature Spell Power.",
+    "extra_description": "Warden, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
       "data": {
@@ -223,10 +497,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "task"
+        "frame": "goal"
       }
     },
-    "cost": 1,
+    "size": 1.25,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -235,13 +510,92 @@
           "value": 0.06,
           "operation": "multiply_base"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_warden_m1",
+          "lock_command": "tag @s remove arpg_ax_warden_m1"
+        }
       }
     ]
   },
-  "warden_l2": {
+  "warden_m2": {
+    "title": "Thorns",
+    "description": "30% chance on hit: Poison 1 for 4 s. Also +6% Nature Spell Power.",
+    "extra_description": "Warden, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:nature_spell_power",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_warden_m2",
+          "lock_command": "tag @s remove arpg_ax_warden_m2"
+        }
+      }
+    ]
+  },
+  "warden_m3": {
     "title": "Wild Growth",
-    "description": "+12% Nature Spell Power, +3% Dodge Chance per point (3 points)",
-    "extra_description": "Warden, layer 2. Opens with the level-60 trial (5 points spent).",
+    "description": "Aura: you and allies within 6 blocks have Regeneration 1. Also +6% Nature Spell Power.",
+    "extra_description": "Warden, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:nature_spell_power",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_warden_m3",
+          "lock_command": "tag @s remove arpg_ax_warden_m3"
+        }
+      }
+    ]
+  },
+  "warden_c1": {
+    "title": "Wrath of the Wild",
+    "description": "35% more damage with nature spells. Also +12% Nature Spell Power, +3% Dodge Chance.",
+    "extra_description": "Warden, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -251,10 +605,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "goal"
+        "frame": "challenge"
       }
     },
-    "cost": 1,
+    "size": 1.5,
+    "cost": 3,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -271,6 +626,58 @@
           "attribute": "apothic_attributes:dodge_chance",
           "value": 0.03,
           "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_warden_c1",
+          "lock_command": "tag @s remove arpg_ax_warden_c1"
+        }
+      }
+    ]
+  },
+  "warden_c2": {
+    "title": "Verdant Ward",
+    "description": "20% less damage taken. Also +12% Nature Spell Power, +3% Dodge Chance.",
+    "extra_description": "Warden, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:heart_of_the_sea"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "required_spent_points": 5,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:nature_spell_power",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_warden_c2",
+          "lock_command": "tag @s remove arpg_ax_warden_c2"
         }
       }
     ]

@@ -336,8 +336,8 @@
   },
   "warrior_defense_keystone": {
     "title": "Keystone: Unbreakable",
-    "description": "+30% Max Health, -10% Movement Speed",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Reflect 30% of melee damage taken back at the attacker. +30% Max Health, -5% Movement Speed.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -351,7 +351,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -366,16 +366,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.movement_speed",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_warrior_defense_keystone",
+          "lock_command": "tag @s remove arpg_ks_warrior_defense_keystone"
         }
       }
     ]
   },
   "warrior_defense_keystone_2": {
     "title": "Keystone: Colossus",
-    "description": "+6 Armor Toughness, +30% Knockback Resistance, -5% Attack Speed",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "20% less damage taken from melee hits. +6 Armor Toughness, +30% Knockback Resistance, -2.5% Attack Speed.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -389,7 +396,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -412,16 +419,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.attack_speed",
-          "value": -0.05,
+          "value": -0.025,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_warrior_defense_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_warrior_defense_keystone_2"
         }
       }
     ]
   },
   "warrior_defense_keystone_3": {
     "title": "Keystone: Bloodwall",
-    "description": "+5% Life Steal, +10% Max Health, -10% Melee Damage",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "On kill: Absorption 2 for 8 s. +5% Life Steal, +10% Max Health, -5% Melee Damage.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -435,7 +449,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -458,8 +472,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.attack_damage",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_warrior_defense_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_warrior_defense_keystone_3"
         }
       }
     ]
@@ -731,8 +752,8 @@
   },
   "warrior_twohanded_keystone": {
     "title": "Keystone: Titan's Grip",
-    "description": "+25% Melee Damage, -10% Attack Speed",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "40% chance on melee hit: Slowness 3 for 3 s. +25% Melee Damage, -5% Attack Speed.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -746,7 +767,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -761,16 +782,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.attack_speed",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_warrior_twohanded_keystone",
+          "lock_command": "tag @s remove arpg_ks_warrior_twohanded_keystone"
         }
       }
     ]
   },
   "warrior_twohanded_keystone_2": {
     "title": "Keystone: Reaver",
-    "description": "+30% Crit Damage, +5% Crit Chance, -10% Armor",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Enemies left below 15% health are executed (not bosses). +30% Crit Damage, +5% Crit Chance, -5% Armor.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -784,7 +812,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -807,16 +835,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_warrior_twohanded_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_warrior_twohanded_keystone_2"
         }
       }
     ]
   },
   "warrior_twohanded_keystone_3": {
     "title": "Keystone: Sunder",
-    "description": "+6 Armor Pierce, +10% Melee Damage, -5% Movement Speed",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "50% chance on melee hit: Weakness 1 for 5 s. Kills explode, dealing 25% of the victim's max health to enemies within 4 blocks. +6 Armor Pierce, +10% Melee Damage, -2.5% Movement Speed.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -830,7 +865,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -853,8 +888,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.movement_speed",
-          "value": -0.05,
+          "value": -0.025,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_warrior_twohanded_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_warrior_twohanded_keystone_3"
         }
       }
     ]
@@ -1150,8 +1192,8 @@
   },
   "warrior_command_keystone": {
     "title": "Keystone: Warbringer",
-    "description": "+15% Melee Damage, +15% Max Health",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Aura: you and allies within 8 blocks have Strength 1. +15% Melee Damage, +15% Max Health.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -1165,7 +1207,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -1183,13 +1225,20 @@
           "value": 0.15,
           "operation": "multiply_base"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_warrior_command_keystone",
+          "lock_command": "tag @s remove arpg_ks_warrior_command_keystone"
+        }
       }
     ]
   },
   "warrior_command_keystone_2": {
     "title": "Keystone: Vanguard",
-    "description": "+10% Attack Speed, +10% Movement Speed, -10% Max Health",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "25% more damage while sprinting. +10% Attack Speed, +10% Movement Speed, -5% Max Health.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -1203,7 +1252,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -1226,16 +1275,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_warrior_command_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_warrior_command_keystone_2"
         }
       }
     ]
   },
   "warrior_command_keystone_3": {
     "title": "Keystone: Iron Banner",
-    "description": "+20% Armor, +4 Health, -10% Attack Speed",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Aura: you and allies within 8 blocks have Resistance 1. +20% Armor, +4 Max Health, -5% Attack Speed.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -1249,7 +1305,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -1272,8 +1328,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.attack_speed",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_warrior_command_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_warrior_command_keystone_3"
         }
       }
     ]
@@ -1572,8 +1635,8 @@
   },
   "paladin_holy_keystone": {
     "title": "Keystone: Avatar of Light",
-    "description": "+30% Holy Spell Power, -10% Melee Damage",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Heal 10% of damage dealt with holy spells. +30% Holy Spell Power, -5% Melee Damage.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -1587,7 +1650,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -1602,16 +1665,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.attack_damage",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_paladin_holy_keystone",
+          "lock_command": "tag @s remove arpg_ks_paladin_holy_keystone"
         }
       }
     ]
   },
   "paladin_holy_keystone_2": {
     "title": "Keystone: Sanctified",
-    "description": "+25% Mana Regen, +100 Max Mana, -10% Armor",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Aura: you and allies within 8 blocks have Regeneration 1. +25% Mana Regen, +100 Max Mana, -5% Armor.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -1625,7 +1695,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -1648,16 +1718,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_paladin_holy_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_paladin_holy_keystone_2"
         }
       }
     ]
   },
   "paladin_holy_keystone_3": {
     "title": "Keystone: Lightbringer",
-    "description": "+15% Cooldown Reduction, +10% Holy Spell Power, -10% Max Health",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Kills explode, dealing 30% of the victim's max health to enemies within 5 blocks. +15% Cooldown Reduction, +10% Holy Spell Power, -5% Max Health.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -1671,7 +1748,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -1694,8 +1771,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_paladin_holy_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_paladin_holy_keystone_3"
         }
       }
     ]
@@ -1975,8 +2059,8 @@
   },
   "paladin_bulwark_keystone": {
     "title": "Keystone: Aegis",
-    "description": "+25% Armor, +10% Spell Resistance",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "25% less damage taken from magic. +25% Armor, +10% Spell Resistance.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -1990,7 +2074,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -2008,13 +2092,20 @@
           "value": 0.1,
           "operation": "multiply_base"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_paladin_bulwark_keystone",
+          "lock_command": "tag @s remove arpg_ks_paladin_bulwark_keystone"
+        }
       }
     ]
   },
   "paladin_bulwark_keystone_2": {
     "title": "Keystone: Rampart",
-    "description": "+20% Spell Resistance, +4 Armor Toughness, -10% Movement Speed",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "20% chance when hit to gain Absorption 2 for 6 s. +20% Spell Resistance, +4 Armor Toughness, -5% Movement Speed.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -2028,7 +2119,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -2051,16 +2142,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.movement_speed",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_paladin_bulwark_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_paladin_bulwark_keystone_2"
         }
       }
     ]
   },
   "paladin_bulwark_keystone_3": {
     "title": "Keystone: Martyr",
-    "description": "+25% Max Health, -15% Melee Damage",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "30% chance when hit to gain Regeneration 2 for 4 s. +25% Max Health, -7.5% Melee Damage.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -2074,7 +2172,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -2089,8 +2187,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.attack_damage",
-          "value": -0.15,
+          "value": -0.075,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_paladin_bulwark_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_paladin_bulwark_keystone_3"
         }
       }
     ]
@@ -2370,8 +2475,8 @@
   },
   "paladin_zeal_keystone": {
     "title": "Keystone: Holy Wrath",
-    "description": "+20% Melee Damage, +15% Holy Spell Power",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "50% chance on melee hit to set the target on fire for 3 s. +20% Melee Damage, +15% Holy Spell Power.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -2385,7 +2490,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -2403,13 +2508,20 @@
           "value": 0.15,
           "operation": "multiply_base"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_paladin_zeal_keystone",
+          "lock_command": "tag @s remove arpg_ks_paladin_zeal_keystone"
+        }
       }
     ]
   },
   "paladin_zeal_keystone_2": {
     "title": "Keystone: Zealot",
-    "description": "+15% Attack Speed, +10% Melee Damage, -10% Armor",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Every melee hit grants you Haste 2 for 4 s. +15% Attack Speed, +10% Melee Damage, -5% Armor.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -2423,7 +2535,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -2446,16 +2558,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_paladin_zeal_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_paladin_zeal_keystone_2"
         }
       }
     ]
   },
   "paladin_zeal_keystone_3": {
     "title": "Keystone: Final Verdict",
-    "description": "+10% Crit Chance, +15% Holy Spell Power, -50 Max Mana",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "40% more damage against enemies below 35% health. +10% Crit Chance, +15% Holy Spell Power, -25 Max Mana.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -2469,7 +2588,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -2492,8 +2611,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:max_mana",
-          "value": -50,
+          "value": -25.0,
           "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_paladin_zeal_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_paladin_zeal_keystone_3"
         }
       }
     ]
@@ -2792,8 +2918,8 @@
   },
   "rogue_shadow_keystone": {
     "title": "Keystone: Death Mark",
-    "description": "+10% Crit Chance, +30% Crit Damage, -15% Max Health",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "35% chance on melee hit: Wither 2 for 3 s. +10% Crit Chance, +30% Crit Damage, -7.5% Max Health.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -2807,7 +2933,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -2830,16 +2956,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": -0.15,
+          "value": -0.075,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_rogue_shadow_keystone",
+          "lock_command": "tag @s remove arpg_ks_rogue_shadow_keystone"
         }
       }
     ]
   },
   "rogue_shadow_keystone_2": {
     "title": "Keystone: Phantom",
-    "description": "+15% Dodge Chance, +10% Movement Speed, -10% Max Health",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "25% chance when hit to gain Invisibility 1 for 3 s. +15% Dodge Chance, +10% Movement Speed, -5% Max Health.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -2853,7 +2986,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -2876,16 +3009,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_rogue_shadow_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_rogue_shadow_keystone_2"
         }
       }
     ]
   },
   "rogue_shadow_keystone_3": {
     "title": "Keystone: Cutthroat",
-    "description": "+40% Crit Damage, -10% Attack Speed",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "35% more damage against enemies at full health. +40% Crit Damage, -5% Attack Speed.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -2899,7 +3039,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -2914,8 +3054,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.attack_speed",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_rogue_shadow_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_rogue_shadow_keystone_3"
         }
       }
     ]
@@ -3187,8 +3334,8 @@
   },
   "rogue_blades_keystone": {
     "title": "Keystone: Thousand Cuts",
-    "description": "+20% Attack Speed, -10% Melee Damage",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Every melee hit grants you Speed 2 for 3 s. +20% Attack Speed, -5% Melee Damage.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -3202,7 +3349,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -3217,16 +3364,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.attack_damage",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_rogue_blades_keystone",
+          "lock_command": "tag @s remove arpg_ks_rogue_blades_keystone"
         }
       }
     ]
   },
   "rogue_blades_keystone_2": {
     "title": "Keystone: Whirlwind",
-    "description": "+10% Attack Speed, +10% Movement Speed, -10% Armor",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Hits with melee attacks also deal 30% of their damage to other enemies within 3 blocks. +10% Attack Speed, +10% Movement Speed, -5% Armor.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -3240,7 +3394,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -3263,16 +3417,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_rogue_blades_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_rogue_blades_keystone_2"
         }
       }
     ]
   },
   "rogue_blades_keystone_3": {
     "title": "Keystone: Duelist",
-    "description": "+10% Dodge Chance, +10% Melee Damage, -10% Max Health",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "30% chance when hit to gain Strength 1 for 4 s. +10% Dodge Chance, +10% Melee Damage, -5% Max Health.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -3286,7 +3447,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -3309,8 +3470,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_rogue_blades_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_rogue_blades_keystone_3"
         }
       }
     ]
@@ -3582,8 +3750,8 @@
   },
   "rogue_venom_keystone": {
     "title": "Keystone: Blight",
-    "description": "+4 Armor Pierce, +10% Melee Damage",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Every melee hit applies Poison 2 for 4 s. +4 Armor Pierce, +10% Melee Damage.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -3597,7 +3765,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -3615,13 +3783,20 @@
           "value": 0.1,
           "operation": "multiply_base"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_rogue_venom_keystone",
+          "lock_command": "tag @s remove arpg_ks_rogue_venom_keystone"
+        }
       }
     ]
   },
   "rogue_venom_keystone_2": {
     "title": "Keystone: Toxic Blood",
-    "description": "+5% Life Steal, +15% Crit Damage, -10% Armor",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Enemies that hit you in melee get Poison 2 for 4 s. +5% Life Steal, +15% Crit Damage, -5% Armor.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -3635,7 +3810,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -3658,16 +3833,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_rogue_venom_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_rogue_venom_keystone_2"
         }
       }
     ]
   },
   "rogue_venom_keystone_3": {
     "title": "Keystone: Plaguebearer",
-    "description": "+20% Nature Spell Power, +6 Armor Pierce, -10% Attack Speed",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Kills spread Poison 2 (5 s) to enemies within 4 blocks. +20% Nature Spell Power, +6 Armor Pierce, -5% Attack Speed.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -3681,7 +3863,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -3704,8 +3886,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.attack_speed",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_rogue_venom_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_rogue_venom_keystone_3"
         }
       }
     ]
@@ -4004,8 +4193,8 @@
   },
   "ranger_marksman_keystone": {
     "title": "Keystone: Sniper",
-    "description": "+25% Arrow Damage, -10% Draw Speed",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "35% more damage against enemies 15 or more blocks away. +25% Arrow Damage, -5% Draw Speed.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -4019,7 +4208,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -4034,16 +4223,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "apothic_attributes:draw_speed",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_ranger_marksman_keystone",
+          "lock_command": "tag @s remove arpg_ks_ranger_marksman_keystone"
         }
       }
     ]
   },
   "ranger_marksman_keystone_2": {
     "title": "Keystone: Bullseye",
-    "description": "+10% Crit Chance, +25% Crit Damage, -10% Movement Speed",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "30% more damage while you are in the air. +10% Crit Chance, +25% Crit Damage, -5% Movement Speed.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -4057,7 +4253,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -4080,16 +4276,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.movement_speed",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_ranger_marksman_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_ranger_marksman_keystone_2"
         }
       }
     ]
   },
   "ranger_marksman_keystone_3": {
     "title": "Keystone: Longshot",
-    "description": "+30% Arrow Velocity, +10% Arrow Damage, -10% Max Health",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Hits with arrows also deal 30% of their damage to other enemies within 3 blocks. +30% Arrow Velocity, +10% Arrow Damage, -5% Max Health.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -4103,7 +4306,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -4126,8 +4329,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_ranger_marksman_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_ranger_marksman_keystone_3"
         }
       }
     ]
@@ -4399,8 +4609,8 @@
   },
   "ranger_hunter_keystone": {
     "title": "Keystone: Rapid Fire",
-    "description": "+25% Draw Speed, -10% Arrow Damage",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Every arrow sets the target on fire for 4 s. +25% Draw Speed, -5% Arrow Damage.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -4414,7 +4624,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -4429,16 +4639,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "apothic_attributes:arrow_damage",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_ranger_hunter_keystone",
+          "lock_command": "tag @s remove arpg_ks_ranger_hunter_keystone"
         }
       }
     ]
   },
   "ranger_hunter_keystone_2": {
     "title": "Keystone: Apex Predator",
-    "description": "+15% Arrow Damage, +10% Movement Speed, -10% Armor",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Heal 5% of max health on kill. On kill: Speed 2 for 4 s. +15% Arrow Damage, +10% Movement Speed, -5% Armor.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -4452,7 +4669,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -4475,16 +4692,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_ranger_hunter_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_ranger_hunter_keystone_2"
         }
       }
     ]
   },
   "ranger_hunter_keystone_3": {
     "title": "Keystone: Arrow Storm",
-    "description": "+15% Draw Speed, +20% Arrow Velocity, -10% Crit Damage",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Every arrow applies Slowness 2 for 2 s. +15% Draw Speed, +20% Arrow Velocity, -5% Crit Damage.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -4498,7 +4722,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -4521,8 +4745,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "apothic_attributes:crit_damage",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_ranger_hunter_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_ranger_hunter_keystone_3"
         }
       }
     ]
@@ -4794,8 +5025,8 @@
   },
   "ranger_survival_keystone": {
     "title": "Keystone: One With Nature",
-    "description": "+10% Dodge Chance, +10% Max Health",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Permanent Regeneration 1. +10% Dodge Chance, +10% Max Health.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -4809,7 +5040,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -4827,13 +5058,20 @@
           "value": 0.1,
           "operation": "multiply_base"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_ranger_survival_keystone",
+          "lock_command": "tag @s remove arpg_ks_ranger_survival_keystone"
+        }
       }
     ]
   },
   "ranger_survival_keystone_2": {
     "title": "Keystone: Wild Heart",
-    "description": "+20% Nature Spell Power, +5% Life Steal, -10% Arrow Damage",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Heal 8% of damage dealt with arrows. +20% Nature Spell Power, +5% Life Steal, -5% Arrow Damage.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -4847,7 +5085,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -4870,16 +5108,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "apothic_attributes:arrow_damage",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_ranger_survival_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_ranger_survival_keystone_2"
         }
       }
     ]
   },
   "ranger_survival_keystone_3": {
     "title": "Keystone: Trailblazer",
-    "description": "+15% Movement Speed, +4 Armor, -10% Draw Speed",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Permanent Speed 1. Permanent Jump Boost 1. +15% Movement Speed, +4 Armor, -5% Draw Speed.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -4893,7 +5138,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -4916,8 +5161,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "apothic_attributes:draw_speed",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_ranger_survival_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_ranger_survival_keystone_3"
         }
       }
     ]
@@ -5216,8 +5468,8 @@
   },
   "sorcerer_fire_keystone": {
     "title": "Keystone: Pyre Heart",
-    "description": "+30% Fire Spell Power, -10% Max Health",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Every spell sets the target on fire for 5 s. +30% Fire Spell Power, -5% Max Health.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -5231,7 +5483,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -5246,16 +5498,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_sorcerer_fire_keystone",
+          "lock_command": "tag @s remove arpg_ks_sorcerer_fire_keystone"
         }
       }
     ]
   },
   "sorcerer_fire_keystone_2": {
     "title": "Keystone: Wildfire",
-    "description": "+15% Cooldown Reduction, +10% Fire Spell Power, -50 Max Mana",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "30% more damage against burning enemies. +15% Cooldown Reduction, +10% Fire Spell Power, -25 Max Mana.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -5269,7 +5528,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -5292,16 +5551,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:max_mana",
-          "value": -50,
+          "value": -25.0,
           "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_sorcerer_fire_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_sorcerer_fire_keystone_2"
         }
       }
     ]
   },
   "sorcerer_fire_keystone_3": {
     "title": "Keystone: Phoenix",
-    "description": "+15% Max Health, +10% Spell Resistance, -10% Fire Spell Power",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Survive a killing blow at 1 health and regenerate (once every 4 min). +15% Max Health, +10% Spell Resistance, -5% Fire Spell Power.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -5315,7 +5581,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -5338,8 +5604,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:fire_spell_power",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_sorcerer_fire_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_sorcerer_fire_keystone_3"
         }
       }
     ]
@@ -5611,8 +5884,8 @@
   },
   "sorcerer_ice_keystone": {
     "title": "Keystone: Absolute Zero",
-    "description": "+30% Ice Spell Power, -10% Cast Time Reduction",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Every spell hit applies Slowness 3 for 3 s. +30% Ice Spell Power, -5% Cast Time Reduction.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -5626,7 +5899,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -5641,16 +5914,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:cast_time_reduction",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_sorcerer_ice_keystone",
+          "lock_command": "tag @s remove arpg_ks_sorcerer_ice_keystone"
         }
       }
     ]
   },
   "sorcerer_ice_keystone_2": {
     "title": "Keystone: Glacial Shell",
-    "description": "+6 Armor, +15% Spell Resistance, -10% Movement Speed",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Enemies that hit you in melee get Slowness 3 for 3 s. +6 Armor, +15% Spell Resistance, -5% Movement Speed.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -5664,7 +5944,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -5687,16 +5967,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.movement_speed",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_sorcerer_ice_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_sorcerer_ice_keystone_2"
         }
       }
     ]
   },
   "sorcerer_ice_keystone_3": {
     "title": "Keystone: Hypothermia",
-    "description": "+20% Ice Spell Power, +10% Cast Time Reduction, -10% Max Health",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "30% more damage against slowed enemies. +20% Ice Spell Power, +10% Cast Time Reduction, -5% Max Health.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -5710,7 +5997,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -5733,8 +6020,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_sorcerer_ice_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_sorcerer_ice_keystone_3"
         }
       }
     ]
@@ -6006,8 +6300,8 @@
   },
   "sorcerer_storm_keystone": {
     "title": "Keystone: Eye of the Storm",
-    "description": "+15% Cooldown Reduction, +15% Lightning Spell Power",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Hits with lightning spells also deal 35% of their damage to other enemies within 4 blocks. +15% Cooldown Reduction, +15% Lightning Spell Power.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -6021,7 +6315,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -6039,13 +6333,20 @@
           "value": 0.15,
           "operation": "multiply_base"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_sorcerer_storm_keystone",
+          "lock_command": "tag @s remove arpg_ks_sorcerer_storm_keystone"
+        }
       }
     ]
   },
   "sorcerer_storm_keystone_2": {
     "title": "Keystone: Supercell",
-    "description": "+30% Lightning Spell Power, -20% Mana Regen",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "30% more damage while you are at full health. +30% Lightning Spell Power, -10% Mana Regen.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -6059,7 +6360,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -6074,16 +6375,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:mana_regen",
-          "value": -0.2,
+          "value": -0.1,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_sorcerer_storm_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_sorcerer_storm_keystone_2"
         }
       }
     ]
   },
   "sorcerer_storm_keystone_3": {
     "title": "Keystone: Tempest",
-    "description": "+15% Cast Time Reduction, +10% Movement Speed, -10% Spell Power",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "25% chance on spell hit: Levitation 2 for 1 s. +15% Cast Time Reduction, +10% Movement Speed, -5% Spell Power.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -6097,7 +6405,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -6120,8 +6428,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:spell_power",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_sorcerer_storm_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_sorcerer_storm_keystone_3"
         }
       }
     ]
@@ -6420,8 +6735,8 @@
   },
   "necromancer_bone_keystone": {
     "title": "Keystone: Army of the Dead",
-    "description": "+35% Summon Damage, -10% Spell Power",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "30% chance when your summons hit: Wither 1 for 3 s. +35% Summon Damage, -5% Spell Power.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -6435,7 +6750,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -6450,16 +6765,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:spell_power",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_necromancer_bone_keystone",
+          "lock_command": "tag @s remove arpg_ks_necromancer_bone_keystone"
         }
       }
     ]
   },
   "necromancer_bone_keystone_2": {
     "title": "Keystone: Bone King",
-    "description": "+20% Summon Damage, +100 Max Mana, -10% Movement Speed",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Heal 5% of damage dealt from your summons. +20% Summon Damage, +100 Max Mana, -5% Movement Speed.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -6473,7 +6795,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -6496,16 +6818,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.movement_speed",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_necromancer_bone_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_necromancer_bone_keystone_2"
         }
       }
     ]
   },
   "necromancer_bone_keystone_3": {
     "title": "Keystone: Ossuary",
-    "description": "+20% Armor, +10% Max Health, -10% Summon Damage",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "20% less damage taken from arrows. +20% Armor, +10% Max Health, -5% Summon Damage.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -6519,7 +6848,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -6542,8 +6871,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:summon_damage",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_necromancer_bone_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_necromancer_bone_keystone_3"
         }
       }
     ]
@@ -6815,8 +7151,8 @@
   },
   "necromancer_blood_keystone": {
     "title": "Keystone: Crimson Pact",
-    "description": "+30% Blood Spell Power, -15% Max Mana",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Heal 12% of damage dealt with blood spells. +30% Blood Spell Power, -7.5% Max Mana.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -6830,7 +7166,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -6845,16 +7181,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:max_mana",
-          "value": -0.15,
+          "value": -0.075,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_necromancer_blood_keystone",
+          "lock_command": "tag @s remove arpg_ks_necromancer_blood_keystone"
         }
       }
     ]
   },
   "necromancer_blood_keystone_2": {
     "title": "Keystone: Bloodbound",
-    "description": "+8% Life Steal, +15% Blood Spell Power, -10% Armor",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "30% more damage while you are below 50% health. +8% Life Steal, +15% Blood Spell Power, -5% Armor.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -6868,7 +7211,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -6891,16 +7234,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_necromancer_blood_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_necromancer_blood_keystone_2"
         }
       }
     ]
   },
   "necromancer_blood_keystone_3": {
     "title": "Keystone: Hemorrhage",
-    "description": "+15% Cooldown Reduction, +10% Blood Spell Power, -10% Max Health",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "50% chance on spell hit: Wither 2 for 4 s. +15% Cooldown Reduction, +10% Blood Spell Power, -5% Max Health.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -6914,7 +7264,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -6937,8 +7287,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_necromancer_blood_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_necromancer_blood_keystone_3"
         }
       }
     ]
@@ -7210,8 +7567,8 @@
   },
   "necromancer_curse_keystone": {
     "title": "Keystone: Void Touched",
-    "description": "+25% Eldritch Spell Power, +10% Spell Power, -10% Max Health",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Every spell hit applies Weakness 2 for 5 s. +25% Eldritch Spell Power, +10% Spell Power, -5% Max Health.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -7225,7 +7582,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -7248,16 +7605,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_necromancer_curse_keystone",
+          "lock_command": "tag @s remove arpg_ks_necromancer_curse_keystone"
         }
       }
     ]
   },
   "necromancer_curse_keystone_2": {
     "title": "Keystone: Harbinger of Doom",
-    "description": "+30% Eldritch Spell Power, -10% Cast Time Reduction",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "Kills spread Wither 2 (5 s) to enemies within 5 blocks. +30% Eldritch Spell Power, -5% Cast Time Reduction.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -7271,7 +7635,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -7286,16 +7650,23 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:cast_time_reduction",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_necromancer_curse_keystone_2",
+          "lock_command": "tag @s remove arpg_ks_necromancer_curse_keystone_2"
         }
       }
     ]
   },
   "necromancer_curse_keystone_3": {
     "title": "Keystone: Hex Master",
-    "description": "+15% Cooldown Reduction, +15% Spell Resistance, -10% Spell Power",
-    "extra_description": "Needs 22 points spent in your tree.",
+    "description": "30% more damage against poisoned, withered, slowed or weakened enemies. +15% Cooldown Reduction, +15% Spell Resistance, -5% Spell Power.",
+    "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -7309,7 +7680,7 @@
       }
     },
     "size": 1.5,
-    "cost": 6,
+    "cost": 20,
     "required_spent_points": 22,
     "rewards": [
       {
@@ -7332,8 +7703,15 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:spell_power",
-          "value": -0.1,
+          "value": -0.05,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ks_necromancer_curse_keystone_3",
+          "lock_command": "tag @s remove arpg_ks_necromancer_curse_keystone_3"
         }
       }
     ]

@@ -1,6 +1,6 @@
 {
   "title": "Warrior Ascendancy",
-  "description": "Unlocked by the ascendancy trial quest at level 30.",
+  "description": "Unlocked by the ascendancy trials (level 30 and level 60).",
   "icon": {
     "type": "item",
     "data": {

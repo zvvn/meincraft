@@ -26,10 +26,10 @@
       }
     ]
   },
-  "bonelord_l1": {
+  "bonelord_m1": {
     "title": "Raise the Fallen",
-    "description": "+8% Summon Damage per point (4 points)",
-    "extra_description": "Bonelord, layer 1. Opens with the level-30 trial.",
+    "description": "25% more damage from your summons. Also +8% Summon Damage.",
+    "extra_description": "Bonelord, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
       "data": {
@@ -39,10 +39,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "task"
+        "frame": "goal"
       }
     },
-    "cost": 1,
+    "size": 1.25,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -51,13 +52,92 @@
           "value": 0.08,
           "operation": "multiply_base"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_bonelord_m1",
+          "lock_command": "tag @s remove arpg_ax_bonelord_m1"
+        }
       }
     ]
   },
-  "bonelord_l2": {
-    "title": "Bone Legion",
-    "description": "+18% Summon Damage per point (3 points)",
-    "extra_description": "Bonelord, layer 2. Opens with the level-60 trial (5 points spent).",
+  "bonelord_m2": {
+    "title": "Bone Plating",
+    "description": "10% less damage taken. Also +8% Summon Damage.",
+    "extra_description": "Bonelord, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_bonelord_m2",
+          "lock_command": "tag @s remove arpg_ax_bonelord_m2"
+        }
+      }
+    ]
+  },
+  "bonelord_m3": {
+    "title": "Bone Barrier",
+    "description": "On kill: Absorption 1 for 6 s. Also +8% Summon Damage.",
+    "extra_description": "Bonelord, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_bonelord_m3",
+          "lock_command": "tag @s remove arpg_ax_bonelord_m3"
+        }
+      }
+    ]
+  },
+  "bonelord_c1": {
+    "title": "Lord of the Dead",
+    "description": "45% more damage from your summons. Also +18% Summon Damage.",
+    "extra_description": "Bonelord, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -67,10 +147,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "goal"
+        "frame": "challenge"
       }
     },
-    "cost": 1,
+    "size": 1.5,
+    "cost": 3,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -79,6 +160,50 @@
           "attribute": "irons_spellbooks:summon_damage",
           "value": 0.18,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_bonelord_c1",
+          "lock_command": "tag @s remove arpg_ax_bonelord_c1"
+        }
+      }
+    ]
+  },
+  "bonelord_c2": {
+    "title": "Bone Fortress",
+    "description": "20% less damage taken. On kill: Absorption 2 for 6 s. Also +18% Summon Damage.",
+    "extra_description": "Bonelord, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:heart_of_the_sea"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "required_spent_points": 5,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.18,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_bonelord_c2",
+          "lock_command": "tag @s remove arpg_ax_bonelord_c2"
         }
       }
     ]
@@ -110,10 +235,10 @@
       }
     ]
   },
-  "lich_l1": {
+  "lich_m1": {
     "title": "Soul Pool",
-    "description": "+8% Eldritch Spell Power, +40 Max Mana per point (4 points)",
-    "extra_description": "Lich, layer 1. Opens with the level-30 trial.",
+    "description": "20% more damage with eldritch spells. Also +8% Eldritch Spell Power, +40 Max Mana.",
+    "extra_description": "Lich, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
       "data": {
@@ -123,10 +248,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "task"
+        "frame": "goal"
       }
     },
-    "cost": 1,
+    "size": 1.25,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -143,13 +269,108 @@
           "value": 40,
           "operation": "addition"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_lich_m1",
+          "lock_command": "tag @s remove arpg_ax_lich_m1"
+        }
       }
     ]
   },
-  "lich_l2": {
+  "lich_m2": {
+    "title": "Dark Power",
+    "description": "10% more damage with spells. Also +8% Eldritch Spell Power, +40 Max Mana.",
+    "extra_description": "Lich, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:eldritch_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 40,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_lich_m2",
+          "lock_command": "tag @s remove arpg_ax_lich_m2"
+        }
+      }
+    ]
+  },
+  "lich_m3": {
+    "title": "Withering Touch",
+    "description": "30% chance on hit: Wither 1 for 4 s. Also +8% Eldritch Spell Power, +40 Max Mana.",
+    "extra_description": "Lich, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:eldritch_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 40,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_lich_m3",
+          "lock_command": "tag @s remove arpg_ax_lich_m3"
+        }
+      }
+    ]
+  },
+  "lich_c1": {
     "title": "Phylactery",
-    "description": "+10% Spell Power, +4 Max Health per point (3 points)",
-    "extra_description": "Lich, layer 2. Opens with the level-60 trial (5 points spent).",
+    "description": "Survive a killing blow at 1 health and regenerate (once every 5 min). Also +10% Spell Power, +4 Max Health.",
+    "extra_description": "Lich, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -159,10 +380,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "goal"
+        "frame": "challenge"
       }
     },
-    "cost": 1,
+    "size": 1.5,
+    "cost": 3,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -179,6 +401,58 @@
           "attribute": "minecraft:generic.max_health",
           "value": 4,
           "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_lich_c1",
+          "lock_command": "tag @s remove arpg_ax_lich_c1"
+        }
+      }
+    ]
+  },
+  "lich_c2": {
+    "title": "Soul Siphon",
+    "description": "Heal 6% of max health on kill. 15% more damage with spells. Also +10% Spell Power, +4 Max Health.",
+    "extra_description": "Lich, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:heart_of_the_sea"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "required_spent_points": 5,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_lich_c2",
+          "lock_command": "tag @s remove arpg_ax_lich_c2"
         }
       }
     ]
@@ -210,10 +484,10 @@
       }
     ]
   },
-  "bloodwitch_l1": {
+  "bloodwitch_m1": {
     "title": "Blood Rite",
-    "description": "+8% Blood Spell Power, +2% Life Steal per point (4 points)",
-    "extra_description": "Blood Witch, layer 1. Opens with the level-30 trial.",
+    "description": "20% more damage with blood spells. Also +8% Blood Spell Power, +2% Life Steal.",
+    "extra_description": "Blood Witch, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
       "data": {
@@ -223,10 +497,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "task"
+        "frame": "goal"
       }
     },
-    "cost": 1,
+    "size": 1.25,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -243,13 +518,108 @@
           "value": 0.02,
           "operation": "addition"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_bloodwitch_m1",
+          "lock_command": "tag @s remove arpg_ax_bloodwitch_m1"
+        }
       }
     ]
   },
-  "bloodwitch_l2": {
-    "title": "Crimson Feast",
-    "description": "+12% Blood Spell Power, +3% Life Steal per point (3 points)",
-    "extra_description": "Blood Witch, layer 2. Opens with the level-60 trial (5 points spent).",
+  "bloodwitch_m2": {
+    "title": "Sanguine Feast",
+    "description": "Heal 4% of max health on kill. Also +8% Blood Spell Power, +2% Life Steal.",
+    "extra_description": "Blood Witch, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:blood_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:life_steal",
+          "value": 0.02,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_bloodwitch_m2",
+          "lock_command": "tag @s remove arpg_ax_bloodwitch_m2"
+        }
+      }
+    ]
+  },
+  "bloodwitch_m3": {
+    "title": "Hemorrhage",
+    "description": "25% chance on hit: Wither 1 for 4 s. Also +8% Blood Spell Power, +2% Life Steal.",
+    "extra_description": "Blood Witch, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:blood_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:life_steal",
+          "value": 0.02,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_bloodwitch_m3",
+          "lock_command": "tag @s remove arpg_ax_bloodwitch_m3"
+        }
+      }
+    ]
+  },
+  "bloodwitch_c1": {
+    "title": "Blood Moon",
+    "description": "35% more damage with blood spells. Also +12% Blood Spell Power, +3% Life Steal.",
+    "extra_description": "Blood Witch, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -259,10 +629,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "goal"
+        "frame": "challenge"
       }
     },
-    "cost": 1,
+    "size": 1.5,
+    "cost": 3,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -279,6 +650,58 @@
           "attribute": "apothic_attributes:life_steal",
           "value": 0.03,
           "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_bloodwitch_c1",
+          "lock_command": "tag @s remove arpg_ax_bloodwitch_c1"
+        }
+      }
+    ]
+  },
+  "bloodwitch_c2": {
+    "title": "Crimson Feast",
+    "description": "Heal 8% of max health on kill. Also +12% Blood Spell Power, +3% Life Steal.",
+    "extra_description": "Blood Witch, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:heart_of_the_sea"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "required_spent_points": 5,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:blood_spell_power",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:life_steal",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_bloodwitch_c2",
+          "lock_command": "tag @s remove arpg_ax_bloodwitch_c2"
         }
       }
     ]

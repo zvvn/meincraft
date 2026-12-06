@@ -26,10 +26,10 @@
       }
     ]
   },
-  "assassin_l1": {
+  "assassin_m1": {
     "title": "Ambush",
-    "description": "+3% Crit Chance, +8% Crit Damage per point (4 points)",
-    "extra_description": "Assassin, layer 1. Opens with the level-30 trial.",
+    "description": "30% more damage against enemies at full health. Also +3% Crit Chance, +8% Crit Damage.",
+    "extra_description": "Assassin, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
       "data": {
@@ -39,10 +39,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "task"
+        "frame": "goal"
       }
     },
-    "cost": 1,
+    "size": 1.25,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -59,13 +60,108 @@
           "value": 0.08,
           "operation": "addition"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_assassin_m1",
+          "lock_command": "tag @s remove arpg_ax_assassin_m1"
+        }
       }
     ]
   },
-  "assassin_l2": {
-    "title": "Killing Blow",
-    "description": "+25% Crit Damage per point (3 points)",
-    "extra_description": "Assassin, layer 2. Opens with the level-60 trial (5 points spent).",
+  "assassin_m2": {
+    "title": "Exploit Weakness",
+    "description": "20% more damage against enemies below 35% health. Also +3% Crit Chance, +8% Crit Damage.",
+    "extra_description": "Assassin, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_damage",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_assassin_m2",
+          "lock_command": "tag @s remove arpg_ax_assassin_m2"
+        }
+      }
+    ]
+  },
+  "assassin_m3": {
+    "title": "Fade",
+    "description": "On kill: Speed 2 for 3 s. Also +3% Crit Chance, +8% Crit Damage.",
+    "extra_description": "Assassin, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_damage",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_assassin_m3",
+          "lock_command": "tag @s remove arpg_ax_assassin_m3"
+        }
+      }
+    ]
+  },
+  "assassin_c1": {
+    "title": "Assassinate",
+    "description": "50% more damage against enemies below 35% health. Also +25% Crit Damage.",
+    "extra_description": "Assassin, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -75,10 +171,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "goal"
+        "frame": "challenge"
       }
     },
-    "cost": 1,
+    "size": 1.5,
+    "cost": 3,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -87,6 +184,50 @@
           "attribute": "apothic_attributes:crit_damage",
           "value": 0.25,
           "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_assassin_c1",
+          "lock_command": "tag @s remove arpg_ax_assassin_c1"
+        }
+      }
+    ]
+  },
+  "assassin_c2": {
+    "title": "Shadow Strike",
+    "description": "40% more damage against enemies at full health. On kill: Invisibility 1 for 3 s. Also +25% Crit Damage.",
+    "extra_description": "Assassin, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:heart_of_the_sea"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "required_spent_points": 5,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_damage",
+          "value": 0.25,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_assassin_c2",
+          "lock_command": "tag @s remove arpg_ax_assassin_c2"
         }
       }
     ]
@@ -118,10 +259,10 @@
       }
     ]
   },
-  "shadowdancer_l1": {
-    "title": "Shadow Step",
-    "description": "+3% Dodge Chance, +3% Movement Speed per point (4 points)",
-    "extra_description": "Shadowdancer, layer 1. Opens with the level-30 trial.",
+  "shadowdancer_m1": {
+    "title": "Evasion",
+    "description": "15% less damage taken. Also +3% Dodge Chance, +3% Movement Speed.",
+    "extra_description": "Shadowdancer, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
       "data": {
@@ -131,10 +272,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "task"
+        "frame": "goal"
       }
     },
-    "cost": 1,
+    "size": 1.25,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -151,13 +293,108 @@
           "value": 0.03,
           "operation": "multiply_base"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_shadowdancer_m1",
+          "lock_command": "tag @s remove arpg_ax_shadowdancer_m1"
+        }
       }
     ]
   },
-  "shadowdancer_l2": {
+  "shadowdancer_m2": {
+    "title": "Quickstep",
+    "description": "On kill: Speed 2 for 3 s. Also +3% Dodge Chance, +3% Movement Speed.",
+    "extra_description": "Shadowdancer, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.03,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_shadowdancer_m2",
+          "lock_command": "tag @s remove arpg_ax_shadowdancer_m2"
+        }
+      }
+    ]
+  },
+  "shadowdancer_m3": {
+    "title": "Deflect",
+    "description": "25% less damage taken from arrows. Also +3% Dodge Chance, +3% Movement Speed.",
+    "extra_description": "Shadowdancer, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.03,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_shadowdancer_m3",
+          "lock_command": "tag @s remove arpg_ax_shadowdancer_m3"
+        }
+      }
+    ]
+  },
+  "shadowdancer_c1": {
     "title": "Vanish",
-    "description": "+6% Dodge Chance per point (3 points)",
-    "extra_description": "Shadowdancer, layer 2. Opens with the level-60 trial (5 points spent).",
+    "description": "On kill: Invisibility 1 for 3 s. On kill: Speed 3 for 3 s. Also +6% Dodge Chance.",
+    "extra_description": "Shadowdancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -167,10 +404,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "goal"
+        "frame": "challenge"
       }
     },
-    "cost": 1,
+    "size": 1.5,
+    "cost": 3,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -179,6 +417,50 @@
           "attribute": "apothic_attributes:dodge_chance",
           "value": 0.06,
           "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_shadowdancer_c1",
+          "lock_command": "tag @s remove arpg_ax_shadowdancer_c1"
+        }
+      }
+    ]
+  },
+  "shadowdancer_c2": {
+    "title": "Blur",
+    "description": "Permanent Speed 1. 15% less damage taken. Also +6% Dodge Chance.",
+    "extra_description": "Shadowdancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:heart_of_the_sea"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "required_spent_points": 5,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.06,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_shadowdancer_c2",
+          "lock_command": "tag @s remove arpg_ax_shadowdancer_c2"
         }
       }
     ]
@@ -210,10 +492,10 @@
       }
     ]
   },
-  "venomblade_l1": {
+  "venomblade_m1": {
     "title": "Serrated Edge",
-    "description": "+1.5 Armor Pierce, +3% Attack Speed per point (4 points)",
-    "extra_description": "Venomblade, layer 1. Opens with the level-30 trial.",
+    "description": "30% chance on hit: Poison 1 for 4 s. Also +1.5 Armor Pierce, +3% Attack Speed.",
+    "extra_description": "Venomblade, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
       "data": {
@@ -223,10 +505,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "task"
+        "frame": "goal"
       }
     },
-    "cost": 1,
+    "size": 1.25,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -243,13 +526,108 @@
           "value": 0.03,
           "operation": "multiply_base"
         }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_venomblade_m1",
+          "lock_command": "tag @s remove arpg_ax_venomblade_m1"
+        }
       }
     ]
   },
-  "venomblade_l2": {
+  "venomblade_m2": {
+    "title": "Crippling Toxin",
+    "description": "30% chance on hit: Slowness 2 for 3 s. Also +1.5 Armor Pierce, +3% Attack Speed.",
+    "extra_description": "Venomblade, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:armor_pierce",
+          "value": 1.5,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.03,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_venomblade_m2",
+          "lock_command": "tag @s remove arpg_ax_venomblade_m2"
+        }
+      }
+    ]
+  },
+  "venomblade_m3": {
     "title": "Toxic Strike",
-    "description": "+3 Armor Pierce, +8% Melee Damage per point (3 points)",
-    "extra_description": "Venomblade, layer 2. Opens with the level-60 trial (5 points spent).",
+    "description": "15% more damage with melee attacks. Also +1.5 Armor Pierce, +3% Attack Speed.",
+    "extra_description": "Venomblade, trial 1. Pick 2 of 3.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:armor_pierce",
+          "value": 1.5,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.03,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_venomblade_m3",
+          "lock_command": "tag @s remove arpg_ax_venomblade_m3"
+        }
+      }
+    ]
+  },
+  "venomblade_c1": {
+    "title": "Virulence",
+    "description": "35% chance on hit: Wither 2 for 4 s. Also +3 Armor Pierce, +8% Melee Damage.",
+    "extra_description": "Venomblade, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -259,10 +637,11 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "goal"
+        "frame": "challenge"
       }
     },
-    "cost": 1,
+    "size": 1.5,
+    "cost": 3,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -279,6 +658,58 @@
           "attribute": "minecraft:generic.attack_damage",
           "value": 0.08,
           "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_venomblade_c1",
+          "lock_command": "tag @s remove arpg_ax_venomblade_c1"
+        }
+      }
+    ]
+  },
+  "venomblade_c2": {
+    "title": "Toxic Bloom",
+    "description": "60% chance on hit: Poison 2 for 5 s. Heal 3% of max health on kill. Also +3 Armor Pierce, +8% Melee Damage.",
+    "extra_description": "Venomblade, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:heart_of_the_sea"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.5,
+    "cost": 3,
+    "required_spent_points": 5,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:armor_pierce",
+          "value": 3,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_venomblade_c2",
+          "lock_command": "tag @s remove arpg_ax_venomblade_c2"
         }
       }
     ]

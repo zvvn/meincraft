@@ -173,10 +173,10 @@ That's about 150 points by level 100, enough for roughly a fifth of the tree, so
 | --- | --- | --- |
 | **Small passives** (white) | 1 point | Small bonuses. Each region mixes 3 kinds, so a cluster gives several different stats |
 | **Notables** (purple, 2 on each cluster) | 2 points | Bigger named bonuses with two stats |
-| **Keystones** (orange, 3 at the end of each region) | 6 points each | A large bonus with a drawback. You need 22 points spent; the cheapest path is about 25, so the first one comes around level 25 to 30 |
+| **Keystones** (orange, 3 at the end of each region) | 20 points each | A unique mechanic that changes how you play, plus big stats with a small drawback. You need 22 points spent; the cheapest path is about 25, so the first keystone costs about 45 points (around level 30 with quest points). Most builds end with 2 or 3 |
 | **Pathfinder** links between regions | 1 point | +2 Health, +1% Movement Speed |
 
-**Tree rebuild (December 2026):** everyone with a class got all their talent points refunded once when the new web went live.
+**Tree rebuilds (December 2026):** everyone with a class got all their talent and ascendancy points refunded when the web went live, and again when keystones and ascendancies got their mechanics.
 
 **Respec.** A **Scroll of Unlearning** refunds all your talent points and keeps your class and level. Gate bosses drop them (25% chance for each player nearby), some quests and bounties give one, and you can craft one: paper, 4 gold ingots and 1 gem dust, in any arrangement.
 
@@ -204,6 +204,65 @@ That's about 150 points by level 100, enough for roughly a fifth of the tree, so
 |  | Curse | Hex, Dark Pool, Malice, Doom, Malediction, Void Gaze | Void Touched, Harbinger of Doom, Hex Master |
 
 Hover a node in game for its exact numbers.
+
+### What each keystone does
+
+| Class | Keystone | Mechanic | Stats |
+| --- | --- | --- | --- |
+| Warrior | Unbreakable | Reflect 30% of melee damage taken back at the attacker. | +30% Max Health, -5% Movement Speed |
+|  | Colossus | 20% less damage taken from melee hits. | +6 Armor Toughness, +30% Knockback Resistance, -2.5% Attack Speed |
+|  | Bloodwall | On kill: Absorption 2 for 8 s. | +5% Life Steal, +10% Max Health, -5% Melee Damage |
+|  | Titan's Grip | 40% chance on melee hit: Slowness 3 for 3 s. | +25% Melee Damage, -5% Attack Speed |
+|  | Reaver | Enemies left below 15% health are executed (not bosses). | +30% Crit Damage, +5% Crit Chance, -5% Armor |
+|  | Sunder | 50% chance on melee hit: Weakness 1 for 5 s. Kills explode, dealing 25% of the victim's max health to enemies within 4 blocks. | +6 Armor Pierce, +10% Melee Damage, -2.5% Movement Speed |
+|  | Warbringer | Aura: you and allies within 8 blocks have Strength 1. | +15% Melee Damage, +15% Max Health |
+|  | Vanguard | 25% more damage while sprinting. | +10% Attack Speed, +10% Movement Speed, -5% Max Health |
+|  | Iron Banner | Aura: you and allies within 8 blocks have Resistance 1. | +20% Armor, +4 Max Health, -5% Attack Speed |
+| Paladin | Avatar of Light | Heal 10% of damage dealt with holy spells. | +30% Holy Spell Power, -5% Melee Damage |
+|  | Sanctified | Aura: you and allies within 8 blocks have Regeneration 1. | +25% Mana Regen, +100 Max Mana, -5% Armor |
+|  | Lightbringer | Kills explode, dealing 30% of the victim's max health to enemies within 5 blocks. | +15% Cooldown Reduction, +10% Holy Spell Power, -5% Max Health |
+|  | Aegis | 25% less damage taken from magic. | +25% Armor, +10% Spell Resistance |
+|  | Rampart | 20% chance when hit to gain Absorption 2 for 6 s. | +20% Spell Resistance, +4 Armor Toughness, -5% Movement Speed |
+|  | Martyr | 30% chance when hit to gain Regeneration 2 for 4 s. | +25% Max Health, -7.5% Melee Damage |
+|  | Holy Wrath | 50% chance on melee hit to set the target on fire for 3 s. | +20% Melee Damage, +15% Holy Spell Power |
+|  | Zealot | Every melee hit grants you Haste 2 for 4 s. | +15% Attack Speed, +10% Melee Damage, -5% Armor |
+|  | Final Verdict | 40% more damage against enemies below 35% health. | +10% Crit Chance, +15% Holy Spell Power, -25 Max Mana |
+| Rogue | Death Mark | 35% chance on melee hit: Wither 2 for 3 s. | +10% Crit Chance, +30% Crit Damage, -7.5% Max Health |
+|  | Phantom | 25% chance when hit to gain Invisibility 1 for 3 s. | +15% Dodge Chance, +10% Movement Speed, -5% Max Health |
+|  | Cutthroat | 35% more damage against enemies at full health. | +40% Crit Damage, -5% Attack Speed |
+|  | Thousand Cuts | Every melee hit grants you Speed 2 for 3 s. | +20% Attack Speed, -5% Melee Damage |
+|  | Whirlwind | Hits with melee attacks also deal 30% of their damage to other enemies within 3 blocks. | +10% Attack Speed, +10% Movement Speed, -5% Armor |
+|  | Duelist | 30% chance when hit to gain Strength 1 for 4 s. | +10% Dodge Chance, +10% Melee Damage, -5% Max Health |
+|  | Blight | Every melee hit applies Poison 2 for 4 s. | +4 Armor Pierce, +10% Melee Damage |
+|  | Toxic Blood | Enemies that hit you in melee get Poison 2 for 4 s. | +5% Life Steal, +15% Crit Damage, -5% Armor |
+|  | Plaguebearer | Kills spread Poison 2 (5 s) to enemies within 4 blocks. | +20% Nature Spell Power, +6 Armor Pierce, -5% Attack Speed |
+| Ranger | Sniper | 35% more damage against enemies 15 or more blocks away. | +25% Arrow Damage, -5% Draw Speed |
+|  | Bullseye | 30% more damage while you are in the air. | +10% Crit Chance, +25% Crit Damage, -5% Movement Speed |
+|  | Longshot | Hits with arrows also deal 30% of their damage to other enemies within 3 blocks. | +30% Arrow Velocity, +10% Arrow Damage, -5% Max Health |
+|  | Rapid Fire | Every arrow sets the target on fire for 4 s. | +25% Draw Speed, -5% Arrow Damage |
+|  | Apex Predator | Heal 5% of max health on kill. On kill: Speed 2 for 4 s. | +15% Arrow Damage, +10% Movement Speed, -5% Armor |
+|  | Arrow Storm | Every arrow applies Slowness 2 for 2 s. | +15% Draw Speed, +20% Arrow Velocity, -5% Crit Damage |
+|  | One With Nature | Permanent Regeneration 1. | +10% Dodge Chance, +10% Max Health |
+|  | Wild Heart | Heal 8% of damage dealt with arrows. | +20% Nature Spell Power, +5% Life Steal, -5% Arrow Damage |
+|  | Trailblazer | Permanent Speed 1. Permanent Jump Boost 1. | +15% Movement Speed, +4 Armor, -5% Draw Speed |
+| Sorcerer | Pyre Heart | Every spell sets the target on fire for 5 s. | +30% Fire Spell Power, -5% Max Health |
+|  | Wildfire | 30% more damage against burning enemies. | +15% Cooldown Reduction, +10% Fire Spell Power, -25 Max Mana |
+|  | Phoenix | Survive a killing blow at 1 health and regenerate (once every 4 min). | +15% Max Health, +10% Spell Resistance, -5% Fire Spell Power |
+|  | Absolute Zero | Every spell hit applies Slowness 3 for 3 s. | +30% Ice Spell Power, -5% Cast Time Reduction |
+|  | Glacial Shell | Enemies that hit you in melee get Slowness 3 for 3 s. | +6 Armor, +15% Spell Resistance, -5% Movement Speed |
+|  | Hypothermia | 30% more damage against slowed enemies. | +20% Ice Spell Power, +10% Cast Time Reduction, -5% Max Health |
+|  | Eye of the Storm | Hits with lightning spells also deal 35% of their damage to other enemies within 4 blocks. | +15% Cooldown Reduction, +15% Lightning Spell Power |
+|  | Supercell | 30% more damage while you are at full health. | +30% Lightning Spell Power, -10% Mana Regen |
+|  | Tempest | 25% chance on spell hit: Levitation 2 for 1 s. | +15% Cast Time Reduction, +10% Movement Speed, -5% Spell Power |
+| Necromancer | Army of the Dead | 30% chance when your summons hit: Wither 1 for 3 s. | +35% Summon Damage, -5% Spell Power |
+|  | Bone King | Heal 5% of damage dealt from your summons. | +20% Summon Damage, +100 Max Mana, -5% Movement Speed |
+|  | Ossuary | 20% less damage taken from arrows. | +20% Armor, +10% Max Health, -5% Summon Damage |
+|  | Crimson Pact | Heal 12% of damage dealt with blood spells. | +30% Blood Spell Power, -7.5% Max Mana |
+|  | Bloodbound | 30% more damage while you are below 50% health. | +8% Life Steal, +15% Blood Spell Power, -5% Armor |
+|  | Hemorrhage | 50% chance on spell hit: Wither 2 for 4 s. | +15% Cooldown Reduction, +10% Blood Spell Power, -5% Max Health |
+|  | Void Touched | Every spell hit applies Weakness 2 for 5 s. | +25% Eldritch Spell Power, +10% Spell Power, -5% Max Health |
+|  | Harbinger of Doom | Kills spread Wither 2 (5 s) to enemies within 5 blocks. | +30% Eldritch Spell Power, -5% Cast Time Reduction |
+|  | Hex Master | 30% more damage against poisoned, withered, slowed or weakened enemies. | +15% Cooldown Reduction, +15% Spell Resistance, -5% Spell Power |
 
 ### One stat sheet
 
@@ -237,28 +296,30 @@ Each trial has three steps, and the **Ascendancy Trials** chapter of the quest b
 
 An admin can also grant a trial with `/arpg ascend <player> <1|2>`. It runs the same level and gate check.
 
-**Spending the points.** Open the skill screen (K) and switch to your class's *Ascendancy* tab. Spend 1 point on your ascendancy's root, 4 points on its layer-1 node, and after trial 2, 3 points on its layer-2 node.
+**Spending the points.** Open the skill screen (K) and switch to your class's *Ascendancy* tab. Trial 1 gives 5 points: 1 for your ascendancy's root and 2 each for **two of its three major nodes**. Trial 2 gives 3 more for **one of two capstones** (taking one locks the other). Every node changes how you fight, and also adds a few stats.
 
-| Class | Ascendancy | Layer 1 (per point, ×4) | Layer 2 (per point, ×3) |
+| Class | Ascendancy | Major nodes (pick 2) | Capstones (pick 1) |
 | --- | --- | --- | --- |
-| Warrior | Juggernaut | Iron Hide: +8% Armor, +5% Max Health | Immovable: +30% Knockback Resistance, +4 Armor Toughness |
-| | Berserker | Bloodlust: +5% Attack Speed, +2% Life Steal | Rampage: +12% Melee Damage, +3% Life Steal |
-| | Warlord | Battle Cry: +3 Max Health, +4% Melee Damage | War March: +6% Movement Speed, +3 Armor |
-| Paladin | Crusader | Holy Strike: +6% Holy Spell Power, +3% Melee Damage | Divine Judgement: +5% Crit Chance, +10% Holy Spell Power |
-| | Guardian | Sacred Shield: +8% Armor, +4% Spell Resistance | Unbroken Vow: +10% Max Health, +15% Mana Regen |
-| | Inquisitor | Zealotry: +8% Holy Spell Power | Purge: +3 Armor Pierce, +8% Cooldown Reduction |
-| Rogue | Assassin | Ambush: +3% Crit Chance, +8% Crit Damage | Killing Blow: +25% Crit Damage |
-| | Shadowdancer | Shadow Step: +3% Dodge Chance, +3% Movement Speed | Vanish: +6% Dodge Chance |
-| | Venomblade | Serrated Edge: +1.5 Armor Pierce, +3% Attack Speed | Toxic Strike: +3 Armor Pierce, +8% Melee Damage |
-| Ranger | Sharpshooter | Steady Aim: +6% Arrow Damage | Headshot: +5% Crit Chance, +20% Arrow Velocity |
-| | Beastmaster | Pack Bond: +3 Max Health, +6% Summon Damage | Alpha Call: +15% Summon Damage |
-| | Warden | Grove Ward: +6% Nature Spell Power | Wild Growth: +12% Nature Spell Power, +3% Dodge Chance |
-| Sorcerer | Pyromancer | Kindle: +8% Fire Spell Power | Inferno: +15% Fire Spell Power |
-| | Cryomancer | Chill: +8% Ice Spell Power | Permafrost: +10% Ice Spell Power, +6% Spell Resistance |
-| | Stormcaller | Static: +8% Lightning Spell Power | Thunderhead: +10% Cooldown Reduction, +15% Mana Regen |
-| Necromancer | Bonelord | Raise the Fallen: +8% Summon Damage | Bone Legion: +18% Summon Damage |
-| | Lich | Soul Pool: +8% Eldritch Spell Power, +40 Max Mana | Phylactery: +10% Spell Power, +4 Max Health |
-| | Blood Witch | Blood Rite: +8% Blood Spell Power, +2% Life Steal | Crimson Feast: +12% Blood Spell Power, +3% Life Steal |
+| Warrior | Juggernaut | **Unstoppable:** 10% less damage taken.<br>**Iron Reflexes:** 20% less damage taken from arrows.<br>**Stand Firm:** 20% less damage taken while below 50% health. | **Living Fortress:** Aura: you and allies within 8 blocks have Resistance 1.<br>**Endless Will:** Survive a killing blow at 1 health and regenerate (once every 5 min). |
+|  | Berserker | **Bloodlust:** Heal 4% of max health on kill.<br>**Rage:** 25% more damage while you are below 50% health.<br>**Frenzy:** On kill: Strength 1 for 4 s. | **Rampage:** 15% more damage. On kill: Speed 2 for 4 s.<br>**Deathless Fury:** 30% less damage taken while below 50% health. 30% more damage while you are below 50% health. |
+|  | Warlord | **Battle Standard:** Aura: you and allies within 10 blocks have Speed 1.<br>**Rally:** On kill: Regeneration 2 for 3 s.<br>**Commanding Presence:** 10% more damage. | **War Banner:** Aura: you and allies within 10 blocks have Strength 1.<br>**Inspiring Leader:** Aura: you and allies within 10 blocks have Resistance 1. Aura: you and allies within 10 blocks have Regeneration 1. |
+| Paladin | Crusader | **Holy Strike:** 15% more damage with melee attacks.<br>**Rebuke:** 25% chance on hit: Weakness 1 for 4 s.<br>**Divine Fire:** 15% more damage with holy spells. | **Divine Champion:** 20% more damage with melee attacks. Heal 3% of max health on kill.<br>**Holy Avenger:** 30% more damage with holy spells. |
+|  | Guardian | **Sacred Shield:** 10% less damage taken.<br>**Blessed Ground:** Aura: you and allies within 8 blocks have Regeneration 1.<br>**Spellward:** 20% less damage taken from magic. | **Sanctuary Aura:** Aura: you and allies within 8 blocks have Resistance 1.<br>**Martyrdom:** 25% less damage taken while below 50% health. Heal 5% of max health on kill. |
+|  | Inquisitor | **Zealotry:** 20% more damage against enemies at full health.<br>**Searing Word:** 15% more damage with spells.<br>**Brand of Guilt:** 50% chance on hit: Glowing 1 for 6 s. 25% chance on hit: Weakness 1 for 4 s. | **Purge:** 35% more damage against enemies below 35% health.<br>**Inquisition:** 20% more damage with spells. 10% less damage taken from magic. |
+| Rogue | Assassin | **Ambush:** 30% more damage against enemies at full health.<br>**Exploit Weakness:** 20% more damage against enemies below 35% health.<br>**Fade:** On kill: Speed 2 for 3 s. | **Assassinate:** 50% more damage against enemies below 35% health.<br>**Shadow Strike:** 40% more damage against enemies at full health. On kill: Invisibility 1 for 3 s. |
+|  | Shadowdancer | **Evasion:** 15% less damage taken.<br>**Quickstep:** On kill: Speed 2 for 3 s.<br>**Deflect:** 25% less damage taken from arrows. | **Vanish:** On kill: Invisibility 1 for 3 s. On kill: Speed 3 for 3 s.<br>**Blur:** Permanent Speed 1. 15% less damage taken. |
+|  | Venomblade | **Serrated Edge:** 30% chance on hit: Poison 1 for 4 s.<br>**Crippling Toxin:** 30% chance on hit: Slowness 2 for 3 s.<br>**Toxic Strike:** 15% more damage with melee attacks. | **Virulence:** 35% chance on hit: Wither 2 for 4 s.<br>**Toxic Bloom:** 60% chance on hit: Poison 2 for 5 s. Heal 3% of max health on kill. |
+| Ranger | Sharpshooter | **Steady Aim:** 20% more damage with arrows.<br>**Opening Shot:** 15% more damage against enemies at full health.<br>**Pinning Shot:** 40% chance on hit: Slowness 2 for 3 s. | **Deadeye:** 35% more damage with arrows.<br>**Headhunter:** On kill: Strength 1 for 5 s. 10% more damage with arrows. |
+|  | Beastmaster | **Pack Bond:** 25% more damage from your summons.<br>**Wild Mending:** Aura: you and allies within 8 blocks have Regeneration 1.<br>**Thick Hide:** 10% less damage taken. | **Pack Leader:** 40% more damage from your summons.<br>**Alpha Call:** Aura: you and allies within 8 blocks have Strength 1. 15% more damage from your summons. |
+|  | Warden | **Grove Ward:** 20% more damage with nature spells.<br>**Thorns:** 30% chance on hit: Poison 1 for 4 s.<br>**Wild Growth:** Aura: you and allies within 6 blocks have Regeneration 1. | **Wrath of the Wild:** 35% more damage with nature spells.<br>**Verdant Ward:** 20% less damage taken. |
+| Sorcerer | Pyromancer | **Kindle:** 20% more damage with fire spells.<br>**Fireproof:** Permanent Fire Resistance 1.<br>**Searing Touch:** 50% chance on hit to set the target on fire for 4 s. | **Inferno:** 35% more damage with fire spells.<br>**Phoenix Heart:** Heal 5% of max health on kill. 15% less damage taken. |
+|  | Cryomancer | **Chill:** 20% more damage with ice spells.<br>**Frostbound:** 50% chance on hit: Slowness 2 for 3 s.<br>**Ice Skin:** 15% less damage taken. | **Glacial Prison:** 50% chance on hit: Slowness 4 for 3 s. 20% more damage with ice spells.<br>**Winter Shell:** 30% less damage taken while below 50% health. |
+|  | Stormcaller | **Static:** 20% more damage with lightning spells.<br>**Tailwind:** On kill: Speed 2 for 3 s.<br>**Shock:** 30% chance on hit: Weakness 1 for 3 s. | **Thunderlord:** 35% more damage with lightning spells.<br>**Storm Step:** Permanent Speed 1. On kill: Haste 2 for 4 s. |
+| Necromancer | Bonelord | **Raise the Fallen:** 25% more damage from your summons.<br>**Bone Plating:** 10% less damage taken.<br>**Bone Barrier:** On kill: Absorption 1 for 6 s. | **Lord of the Dead:** 45% more damage from your summons.<br>**Bone Fortress:** 20% less damage taken. On kill: Absorption 2 for 6 s. |
+|  | Lich | **Soul Pool:** 20% more damage with eldritch spells.<br>**Dark Power:** 10% more damage with spells.<br>**Withering Touch:** 30% chance on hit: Wither 1 for 4 s. | **Phylactery:** Survive a killing blow at 1 health and regenerate (once every 5 min).<br>**Soul Siphon:** Heal 6% of max health on kill. 15% more damage with spells. |
+|  | Blood Witch | **Blood Rite:** 20% more damage with blood spells.<br>**Sanguine Feast:** Heal 4% of max health on kill.<br>**Hemorrhage:** 25% chance on hit: Wither 1 for 4 s. | **Blood Moon:** 35% more damage with blood spells.<br>**Crimson Feast:** Heal 8% of max health on kill. |
+
+Every major node also gives the ascendancy's trial-1 stats, and each capstone its trial-2 stats (hover in game for numbers).
 
 ## 8. Gear, loot and gems
 
@@ -514,7 +575,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 | --- | --- |
 | Level cap | 100 |
 | Talent points | 1 per level, +1 at start for your class |
-| Keystones | Need 24 points spent (about level 30), cost 6 |
+| Keystones | Need 22 points spent, cost 20 (first one around level 30) |
 | Party / boss range | 100 blocks, same dimension |
 | Death penalty | 15% of current level's XP |
 | Hardcore bonus | +25% XP, +2 Luck |
@@ -525,6 +586,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 ## Guide changelog
 
 Newest first. One line per pack update that changes how the game plays.
+
+- **2026-12-06:** Keystones now cost 20 points, their drawbacks are halved, and each one has its own mechanic (poisoned blades, burning arrows, cleaves, executes, thorns and more). Ascendancies were rebuilt: pick 2 of 3 major nodes at trial 1 and 1 of 2 capstones at trial 2, each with real mechanics. Talent and ascendancy points were refunded once.
 
 - **2026-12-06:** The skill tree is now one shared Path of Exile style web with clusters, 18 themed regions and links between them. Quests give skill points (1 each, 2 for chapter finales). Talent points were refunded once.
 
@@ -543,7 +606,7 @@ MAINTAINERS: keep this guide in step with the pack.
 - Each numbered section has a stable anchor; add to the section, don't renumber.
 - When a 🚧 item ships, change it to ✅, move its text into the right section, and remove it from "Coming soon".
 - New quest chapter: add a row to section 9 and the gate/dimension rows in section 10.
-- Talent or ascendancy changes: section 6 and 7 tables come from tools/gen_skill_trees.py (CLASSES, EXTRA_KEYSTONES, ASC, ASC_NODE_NAMES).
+- Talent or ascendancy changes: section 6 and 7 tables come from tools/gen_skill_trees.py (CLASSES, EXTRA_KEYSTONES, KS_FX, ASC, ASC_FX); mechanics run in kubejs/server_scripts/arpg_ascendancy_fx.js.
 - Numbers (XP multipliers, ranges, drop chances, death loss): kubejs/server_scripts/00_arpg_config.js.
 - Admin commands (section 15): kubejs/server_scripts/arpg_commands.js, tags in the other server scripts.
 - Kits: kubejs/server_scripts/arpg_kits.js. Quest class rewards: kubejs/server_scripts/arpg_quests.js.
