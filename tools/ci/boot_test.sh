@@ -55,7 +55,7 @@ wait_for() {  # wait_for <pattern> <seconds>
 }
 
 STATUS=0
-if wait_for 'Done (' "$BOOT_TIMEOUT"; then
+if wait_for 'Done \(' "$BOOT_TIMEOUT"; then
   echo "== Server is up after ${SECONDS}s, running /arpg selftest"
   echo "weather clear 6000" >&3
   echo "time set day" >&3
