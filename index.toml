@@ -13,6 +13,10 @@ file = "config/ftbquests/quests/chapters/awakening.snbt"
 hash = "89e068d1ee169350136f2f8628f42b1ae14f49de4cad6e5d44ce1bd6278fb192"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/bounties.snbt"
+hash = "5533e45c472ee14579737053ba7b77748eb864522838d46830a7153a14c65ea4"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/end.snbt"
 hash = "40400bc528b3e537e2fc7f8a6bee4467808a468c900e63f2b234b2bf8b0607c9"
 
@@ -46,7 +50,7 @@ hash = "89d0f4bae53350fb27563262ef9e857a23d868b5534c551c1eddb089de52f885"
 
 [[files]]
 file = "docs/PLAYER_GUIDE.md"
-hash = "a922ce5d5766cae4e61a47d61022c7c8b94e90d6675ea1c229a804a3fe069f50"
+hash = "18bbfe8f238b227f35f242bbbe63de241effabacf1ac26dfbfc87c21164bc30c"
 
 [[files]]
 file = "kubejs/client_scripts/arpg_keybinds.js"
@@ -309,6 +313,10 @@ file = "kubejs/data/arpg/puffish_skills/config.json"
 hash = "7b9893fd873b8444f855ddbb865434e39f9f77feadc2005445573955448dca61"
 
 [[files]]
+file = "kubejs/data/arpg/tags/entity_type/gate_bosses.json"
+hash = "ea4aade740ba45486f167d1e950828e7613803061d4b679bec3db657b983764b"
+
+[[files]]
 file = "kubejs/data/arpg/tags/entity_type/hostile.json"
 hash = "49427577ec74bcb4c993f3b1ac64f1cee297f16694708260216c68438880f108"
 
@@ -397,6 +405,10 @@ file = "kubejs/server_scripts/arpg_bosses.js"
 hash = "857e408dc27161cae6c50e7ce8501d9bc4fe463265bd89ad3d181487e18197c4"
 
 [[files]]
+file = "kubejs/server_scripts/arpg_bounties.js"
+hash = "f3e39120dbf319a0aaf978b17a383fe28f4377fa0e5254b1d3c441a7c5f447a0"
+
+[[files]]
 file = "kubejs/server_scripts/arpg_classes.js"
 hash = "4ab03ca3751bd2b30ae772f4f00d22fb59c5859934e69c2fed074c8593c316c4"
 
@@ -422,7 +434,7 @@ hash = "741bfb16b7e34f2202a17f7915706976f7bed54f1a1391c92e33108d0fdaa868"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_quests.js"
-hash = "4cfa24d3ce9cf1458ed4088669c242e136951c86c83eff704ae3f474ffb31175"
+hash = "b3ca08eaca1ba28e907bf45f39bead6e438bdfaddcd0b625d712c766323912bf"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_trials.js"
