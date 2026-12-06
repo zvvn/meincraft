@@ -182,7 +182,7 @@
 			title: "Learn Your Craft"
 			description: [
 				"Casters: put your spellbook in its slot and cast a spell from it."
-				"Fighters: press R to switch to Epic Fight's combat mode and land a combo."
+				"Warriors, Paladins and Rogues fight with Epic Fight's combos: land one. Rangers: hit something with an arrow."
 				"Tick the box when you have, and claim gear for your class."
 			]
 			dependencies: [

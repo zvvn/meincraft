@@ -69,6 +69,14 @@ def structure_task(key, structure):
     return {"id": qid(key), "type": "structure", "structure": structure}
 
 
+def stat_task(key, stat, value):
+    return {"id": qid(key), "type": "stat", "stat": stat, "value": value}
+
+
+def dimension_task(key, dim):
+    return {"id": qid(key), "type": "dimension", "dimension": dim}
+
+
 def advancement_task(key, adv, criterion=""):
     return {"id": qid(key), "type": "advancement", "advancement": adv, "criterion": criterion}
 
@@ -149,7 +157,7 @@ def chapter_awakening():
               deps=[f"{k}/class"]),
         quest(f"{k}/learn", 6, -1, "Learn Your Craft",
               ["Casters: put your spellbook in its slot and cast a spell from it.",
-               "Fighters: press R to switch to Epic Fight's combat mode and land a combo.",
+               "Warriors, Paladins and Rogues fight with Epic Fight's combos: land one. Rangers: hit something with an arrow.",
                "Tick the box when you have, and claim gear for your class."],
               [checkmark(f"{k}/learn/t")],
               [command_reward(f"{k}/learn/class", "/arpg questreward {p} learn", "Class reward: 2 scrolls or a weapon or armor piece"),
@@ -178,6 +186,139 @@ def chapter_awakening():
     }
 
 
+# ---------- quest-tracking advancements (granted by kubejs/server_scripts/arpg_quests.js) ----------
+# Boss ids must match ARPG.BOSSES in kubejs/server_scripts/00_arpg_config.js.
+QUEST_BOSSES = [
+    "mowziesmobs:ferrous_wroughtnaut", "mowziesmobs:frostmaw", "mowziesmobs:umvuthi",
+    "twilightforest:naga", "twilightforest:lich", "twilightforest:minoshroom", "twilightforest:hydra",
+    "twilightforest:knight_phantom", "twilightforest:ur_ghast", "twilightforest:alpha_yeti", "twilightforest:snow_queen",
+    "cataclysm:ignis", "cataclysm:netherite_monstrosity", "cataclysm:the_harbinger", "cataclysm:ender_guardian",
+    "cataclysm:the_leviathan", "cataclysm:ancient_remnant",
+    "aether:slider", "aether:valkyrie_queen", "aether:sun_spirit",
+    "minecraft:wither", "minecraft:ender_dragon", "minecraft:elder_guardian", "minecraft:warden",
+]
+GATES = ["early", "mid", "late"]
+ADV_DIR = os.path.join(HERE, "..", "kubejs", "data", "arpg", "advancement")
+
+
+def boss_adv(entity):
+    return "arpg:boss/" + entity.replace(":", "_")
+
+
+def write_advancements():
+    impossible = '{\n  "criteria": {\n    "done": { "trigger": "minecraft:impossible" }\n  }\n}\n'
+    paths = [f"boss/{b.replace(':', '_')}" for b in QUEST_BOSSES] + [f"gate/{g}" for g in GATES] + ["elites_3"]
+    for pth in paths:
+        f = os.path.join(ADV_DIR, pth + ".json")
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        with open(f, "w") as fh:
+            fh.write(impossible)
+    return len(paths)
+
+
+def adv_done(key, adv):
+    return advancement_task(key, adv, "done")
+
+
+def chapter(k, order, title, icon, quests):
+    return {
+        "id": qid(f"chapter/{k}"),
+        "group": "",
+        "order_index": order,
+        "filename": k,
+        "title": title,
+        "icon": {"id": icon},
+        "default_quest_shape": "",
+        "default_hide_dependency_lines": False,
+        "quests": quests,
+        "quest_links": [],
+        "images": [],
+    }
+
+
+def chapter_wilds():
+    k = "wilds"
+    prev = "awakening/delve"
+    quests = [
+        quest(f"{k}/elites", 0, 0, "Elites",
+              ["Some monsters are stronger than the rest: Apotheosis elites and its named bosses, which drop affixed gear.",
+               "Kill 3 of either. Kills by anyone in your party nearby count."],
+              [adv_done(f"{k}/elites/t", "arpg:elites_3")],
+              [item_reward(f"{k}/elites/sigil", "apotheosis:sigil_of_socketing"),
+               item_reward(f"{k}/elites/dust", "apotheosis:gem_dust", 8),
+               quest_xp(f"{k}/elites", XP)],
+              deps=[prev]),
+        quest(f"{k}/gem", 2, -1, "Gem Cutter",
+              ["Find an Apotheosis gem. Elites, bosses and dungeon chests drop them.",
+               "To use it: put the gem and a socketed item in a smithing table. A Sigil of Socketing adds a socket."],
+              [item_task(f"{k}/gem/t", "apotheosis:gem")],
+              [item_reward(f"{k}/gem/sigil", "apotheosis:sigil_of_socketing", 2),
+               item_reward(f"{k}/gem/dust", "apotheosis:gem_dust", 16),
+               quest_xp(f"{k}/gem", XP)],
+              deps=[f"{k}/elites"]),
+        quest(f"{k}/waystones", 2, 1, "Waystone Network",
+              ["Activate 3 waystones by right-clicking them. Villages often have one.",
+               "Activated waystones let you travel back from any other waystone."],
+              [stat_task(f"{k}/waystones/t", "waystones:waystone_activated", 3)],
+              [item_reward(f"{k}/waystones/scroll", "waystones:warp_scroll", 5),
+               quest_xp(f"{k}/waystones", XP)],
+              deps=[f"{k}/elites"]),
+        quest(f"{k}/boss", 4, 0, "Guardian of the Wilds",
+              ["Defeat one of the overworld's great beasts:",
+               "the Ferrous Wroughtnaut (deep underground, in a stone hall),",
+               "Frostmaw (snowy biomes) or Umvuthi (savanna, in a sun temple).",
+               "",
+               "Victory opens the Twilight Forest: build a 2x2 pool of water ringed with flowers, then throw in a diamond."],
+              [adv_done(f"{k}/boss/t", "arpg:gate/early")],
+              [item_reward(f"{k}/boss/respec", "kubejs:respec_scroll"),
+               item_reward(f"{k}/boss/diamond", "minecraft:diamond", 2),
+               quest_xp(f"{k}/boss", FINALE_XP)],
+              deps=[f"{k}/gem", f"{k}/waystones"], shape="hexagon", size=1.5),
+    ]
+    return chapter(k, 1, "2. The Wilds", "minecraft:spyglass", quests)
+
+
+def chapter_twilight():
+    k = "twilight"
+    steps = [
+        ("enter", None, "Into the Twilight", "minecraft:oak_sapling",
+         ["Step through the portal. The Twilight Forest's bosses unlock its regions one by one, in order."],
+         [("item", "minecraft:golden_apple", 2)]),
+        ("naga", "twilightforest:naga", "The Naga", None,
+         ["Its courtyard sits in the open forest, walled with mossy stone."],
+         [("item", "minecraft:diamond", 2)]),
+        ("lich", "twilightforest:lich", "The Lich", None,
+         ["The Lich Tower stands above the trees. Break its shields before you can hurt it."],
+         [("item", "minecraft:diamond", 3), ("item", "apotheosis:gem_dust", 16)]),
+        ("minoshroom", "twilightforest:minoshroom", "The Minoshroom", None,
+         ["Deep in the Labyrinth beneath the mushroom swamp."],
+         [("item", "apotheosis:sigil_of_socketing", 2)]),
+        ("hydra", "twilightforest:hydra", "The Hydra", None,
+         ["In the fire swamp. Strike its heads while they are open."],
+         [("item", "minecraft:diamond", 4), ("item", "minecraft:golden_apple", 4)]),
+        ("knight_phantom", "twilightforest:knight_phantom", "The Knight Phantoms", None,
+         ["Below the Goblin Knight Stronghold, behind the trophy pedestal."],
+         [("item", "minecraft:enchanted_golden_apple", 1)]),
+    ]
+    quests, x, prev = [], 0, "wilds/boss"
+    for i, (sk, ent, title, icon, desc, rew) in enumerate(steps):
+        key = f"{k}/{sk}"
+        task = (dimension_task(key + "/t", "twilightforest:twilight_forest") if ent is None
+                else adv_done(key + "/t", boss_adv(ent)))
+        rewards = [item_reward(f"{key}/r{j}", it, n) for j, (_, it, n) in enumerate(rew)] + [quest_xp(key, XP)]
+        quests.append(quest(key, x, 0 if i % 2 == 0 else -1, title, desc, [task], rewards, deps=[prev]))
+        prev, x = key, x + 2
+    quests.append(quest(f"{k}/urghast", x, 0, "The Ur-Ghast",
+                        ["The Dark Tower stands in the Dark Forest. At its peak waits the Ur-Ghast.",
+                         "Its fall opens the Otherside and your First Ascension trial (level 30)."],
+                        [adv_done(f"{k}/urghast/t", "arpg:gate/mid")],
+                        [item_reward(f"{k}/urghast/respec", "kubejs:respec_scroll"),
+                         item_reward(f"{k}/urghast/totem", "minecraft:totem_of_undying"),
+                         quest_xp(f"{k}/urghast", FINALE_XP)],
+                        deps=[prev], shape="hexagon", size=1.5))
+    return chapter(k, 2, "3. Twilight", "minecraft:fern", quests)
+
+
 def write(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
@@ -199,10 +340,11 @@ def main():
         "drop_loot_crates": False,
     })
     write(os.path.join(OUT, "chapter_groups.snbt"), {"chapter_groups": []})
-    chapters = [chapter_awakening()]
+    chapters = [chapter_awakening(), chapter_wilds(), chapter_twilight()]
+    n_adv = write_advancements()
     for ch in chapters:
         write(os.path.join(OUT, "chapters", ch["filename"] + ".snbt"), ch)
-    print(f"chapters: {len(chapters)}, quests: {sum(len(c['quests']) for c in chapters)}")
+    print(f"chapters: {len(chapters)}, quests: {sum(len(c['quests']) for c in chapters)}, advancements: {n_adv}")
 
 
 if __name__ == "__main__":

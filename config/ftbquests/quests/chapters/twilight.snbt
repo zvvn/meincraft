@@ -1,0 +1,285 @@
+{
+	id: "375AE59F12D2E91D"
+	group: ""
+	order_index: 2
+	filename: "twilight"
+	title: "3. Twilight"
+	icon: {
+		id: "minecraft:fern"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "143B7D493AC849EE"
+			x: 0.0d
+			y: 0.0d
+			title: "Into the Twilight"
+			description: [
+				"Step through the portal. The Twilight Forest's bosses unlock its regions one by one, in order."
+			]
+			dependencies: [
+				"392DFE426FF15B68"
+			]
+			tasks: [
+				{
+					id: "58A269BE8E0D50C3"
+					type: "dimension"
+					dimension: "twilightforest:twilight_forest"
+				}
+			]
+			rewards: [
+				{
+					id: "2D304787F3FB846B"
+					type: "item"
+					item: "minecraft:golden_apple"
+					count: 2
+				}
+				{
+					id: "47D6FF1793F0166B"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "55CBF3EEE1C73453"
+			x: 2.0d
+			y: -1.0d
+			title: "The Naga"
+			description: [
+				"Its courtyard sits in the open forest, walled with mossy stone."
+			]
+			dependencies: [
+				"143B7D493AC849EE"
+			]
+			tasks: [
+				{
+					id: "49C0300BC9283BDB"
+					type: "advancement"
+					advancement: "arpg:boss/twilightforest_naga"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "49A5C51C39A97A9D"
+					type: "item"
+					item: "minecraft:diamond"
+					count: 2
+				}
+				{
+					id: "1B62B5C84AF9E37B"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "0CF1DCB1CC1D0A6D"
+			x: 4.0d
+			y: 0.0d
+			title: "The Lich"
+			description: [
+				"The Lich Tower stands above the trees. Break its shields before you can hurt it."
+			]
+			dependencies: [
+				"55CBF3EEE1C73453"
+			]
+			tasks: [
+				{
+					id: "7F54910A1B11EA33"
+					type: "advancement"
+					advancement: "arpg:boss/twilightforest_lich"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "1A8A7F7504FA5570"
+					type: "item"
+					item: "minecraft:diamond"
+					count: 3
+				}
+				{
+					id: "107DA36454BE6239"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 16
+				}
+				{
+					id: "40F9F4B895C4AB45"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "105E9A0C2CEC95C4"
+			x: 6.0d
+			y: -1.0d
+			title: "The Minoshroom"
+			description: [
+				"Deep in the Labyrinth beneath the mushroom swamp."
+			]
+			dependencies: [
+				"0CF1DCB1CC1D0A6D"
+			]
+			tasks: [
+				{
+					id: "715A3714BD8E00B3"
+					type: "advancement"
+					advancement: "arpg:boss/twilightforest_minoshroom"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "7D122B2CF4406F60"
+					type: "item"
+					item: "apotheosis:sigil_of_socketing"
+					count: 2
+				}
+				{
+					id: "2DD08797AC0E44B4"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "075253F3A02AF69E"
+			x: 8.0d
+			y: 0.0d
+			title: "The Hydra"
+			description: [
+				"In the fire swamp. Strike its heads while they are open."
+			]
+			dependencies: [
+				"105E9A0C2CEC95C4"
+			]
+			tasks: [
+				{
+					id: "3D8013E624C5875D"
+					type: "advancement"
+					advancement: "arpg:boss/twilightforest_hydra"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "0D8E0A3ACC30A6FC"
+					type: "item"
+					item: "minecraft:diamond"
+					count: 4
+				}
+				{
+					id: "501C4E6720F0A97C"
+					type: "item"
+					item: "minecraft:golden_apple"
+					count: 4
+				}
+				{
+					id: "19D090779B250228"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "079B65A2CAEEA558"
+			x: 10.0d
+			y: -1.0d
+			title: "The Knight Phantoms"
+			description: [
+				"Below the Goblin Knight Stronghold, behind the trophy pedestal."
+			]
+			dependencies: [
+				"075253F3A02AF69E"
+			]
+			tasks: [
+				{
+					id: "674859EDE3BCA304"
+					type: "advancement"
+					advancement: "arpg:boss/twilightforest_knight_phantom"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "28DD35BA7FC691C5"
+					type: "item"
+					item: "minecraft:enchanted_golden_apple"
+				}
+				{
+					id: "270A447E79E5187C"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "493C01348F1C1D75"
+			x: 12.0d
+			y: 0.0d
+			title: "The Ur-Ghast"
+			description: [
+				"The Dark Tower stands in the Dark Forest. At its peak waits the Ur-Ghast."
+				"Its fall opens the Otherside and your First Ascension trial (level 30)."
+			]
+			dependencies: [
+				"079B65A2CAEEA558"
+			]
+			tasks: [
+				{
+					id: "24E7697D1317F493"
+					type: "advancement"
+					advancement: "arpg:gate/mid"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "3C143A43690BFC0D"
+					type: "item"
+					item: "kubejs:respec_scroll"
+				}
+				{
+					id: "1F488F5B024A628C"
+					type: "item"
+					item: "minecraft:totem_of_undying"
+				}
+				{
+					id: "64F58356182A4CAA"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+	]
+	quest_links: [ ]
+	images: [ ]
+}

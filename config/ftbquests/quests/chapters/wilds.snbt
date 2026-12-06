@@ -1,0 +1,185 @@
+{
+	id: "38615E14A671F592"
+	group: ""
+	order_index: 1
+	filename: "wilds"
+	title: "2. The Wilds"
+	icon: {
+		id: "minecraft:spyglass"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "4A6E643CAA5524EA"
+			x: 0.0d
+			y: 0.0d
+			title: "Elites"
+			description: [
+				"Some monsters are stronger than the rest: Apotheosis elites and its named bosses, which drop affixed gear."
+				"Kill 3 of either. Kills by anyone in your party nearby count."
+			]
+			dependencies: [
+				"706E5EA7A54E222A"
+			]
+			tasks: [
+				{
+					id: "33CC642F1D95D74B"
+					type: "advancement"
+					advancement: "arpg:elites_3"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "22B16002BEE6A3A0"
+					type: "item"
+					item: "apotheosis:sigil_of_socketing"
+				}
+				{
+					id: "655D84746AC9FA35"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 8
+				}
+				{
+					id: "5E7238FA35CC86CE"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "2016704F4F777EB0"
+			x: 2.0d
+			y: -1.0d
+			title: "Gem Cutter"
+			description: [
+				"Find an Apotheosis gem. Elites, bosses and dungeon chests drop them."
+				"To use it: put the gem and a socketed item in a smithing table. A Sigil of Socketing adds a socket."
+			]
+			dependencies: [
+				"4A6E643CAA5524EA"
+			]
+			tasks: [
+				{
+					id: "671133D23818AFE6"
+					type: "item"
+					item: "apotheosis:gem"
+				}
+			]
+			rewards: [
+				{
+					id: "0EFA8C75352C8DD6"
+					type: "item"
+					item: "apotheosis:sigil_of_socketing"
+					count: 2
+				}
+				{
+					id: "767B7048A5B0654B"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 16
+				}
+				{
+					id: "3580527125A6C40A"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "62A8E57F642C8A73"
+			x: 2.0d
+			y: 1.0d
+			title: "Waystone Network"
+			description: [
+				"Activate 3 waystones by right-clicking them. Villages often have one."
+				"Activated waystones let you travel back from any other waystone."
+			]
+			dependencies: [
+				"4A6E643CAA5524EA"
+			]
+			tasks: [
+				{
+					id: "77BFDE0ED2E72A09"
+					type: "stat"
+					stat: "waystones:waystone_activated"
+					value: 3
+				}
+			]
+			rewards: [
+				{
+					id: "41612994B518F697"
+					type: "item"
+					item: "waystones:warp_scroll"
+					count: 5
+				}
+				{
+					id: "2B82D35DC6340343"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "392DFE426FF15B68"
+			x: 4.0d
+			y: 0.0d
+			title: "Guardian of the Wilds"
+			description: [
+				"Defeat one of the overworld's great beasts:"
+				"the Ferrous Wroughtnaut (deep underground, in a stone hall),"
+				"Frostmaw (snowy biomes) or Umvuthi (savanna, in a sun temple)."
+				""
+				"Victory opens the Twilight Forest: build a 2x2 pool of water ringed with flowers, then throw in a diamond."
+			]
+			dependencies: [
+				"2016704F4F777EB0"
+				"62A8E57F642C8A73"
+			]
+			tasks: [
+				{
+					id: "36F1A4F57218B31B"
+					type: "advancement"
+					advancement: "arpg:gate/early"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "06950FE6ED675426"
+					type: "item"
+					item: "kubejs:respec_scroll"
+				}
+				{
+					id: "512D679EE0BB235C"
+					type: "item"
+					item: "minecraft:diamond"
+					count: 2
+				}
+				{
+					id: "526D422BA925DF70"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+	]
+	quest_links: [ ]
+	images: [ ]
+}
