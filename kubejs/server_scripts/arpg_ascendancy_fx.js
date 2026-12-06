@@ -8,6 +8,9 @@
 // KubeJS renames some vanilla methods for scripts (core/mixin/*Mixin.java @RemapForJS): DamageSource
 // getDirectEntity -> getImmediate, getEntity -> getActual; Entity distanceTo(Entity) -> distanceToEntity.
 
+// Players who have not moved since the last check (arpg_uniques.js fills this every half second).
+const ARPG_STILL = {}
+
 const arpgFx = (entity) => {
   const out = []
   if (!entity || !entity.isPlayer()) return out
@@ -96,6 +99,8 @@ const arpgTakeCond = (cond, victim, typeId, direct, attacker) => {
     case 'magic': return arpgIsSpell(typeId) || typeId === 'minecraft:magic' || typeId === 'minecraft:indirect_magic'
     case 'melee': return attacker !== null && direct === attacker && !arpgIsSpell(typeId)
     case 'full_hp': return victim.health >= victim.maxHealth - 0.01
+    case 'still': return !!ARPG_STILL[String(victim.uuid)]
+    case 'ice': return typeId === 'irons_spellbooks:ice_magic' || typeId === 'minecraft:freeze'
   }
   return false
 }
@@ -154,9 +159,11 @@ EntityEvents.beforeHurt(event => {
         case 'hurt_effect': if (Math.random() < e[4]) arpgEffect(server, victim, e[1], e[2], e[3]); break
         case 'retaliate': if (meleeMob) arpgEffect(server, attacker, e[1], e[2], e[3]); break
         case 'thorns': if (meleeMob) after.push(['thorns', e[1]]); break
+        case 'hurt_burst': if (attacker && !attacker.isPlayer() && Math.random() < e[1]) after.push(['burst', e[2], e[3]]); break
       }
     })
     after.forEach(e => {
+      if (e[0] === 'burst') { arpgAreaDamage(server, victim, victim, e[2], victim.maxHealth * e[1]); return }
       if (e[0] !== 'thorns') return
       const amount = Math.round(dmg * e[1] * 10) / 10
       if (amount > 0) server.scheduleInTicks(1, () => {
@@ -187,6 +194,8 @@ EntityEvents.death(event => {
     if (e[0] === 'kill_heal') player.heal(player.maxHealth * e[1])
     else if (e[0] === 'kill_effect') arpgEffect(event.server, player, e[1], e[2], e[3])
     else if (e[0] === 'kill_burst') arpgAreaDamage(event.server, player, victim, e[2], Math.min(50, victim.maxHealth * e[1]))
+    else if (e[0] === 'kill_ignite' && (victim.isOnFire() || String(event.source.typeHolder().getRegisteredName()) === 'irons_spellbooks:fire_magic'))
+      arpgNearbyMonsters(victim, e[2]).forEach(m => m.setRemainingFireTicks(Math.max(m.getRemainingFireTicks(), e[1] * 20)))
     else if (e[0] === 'kill_spread') arpgNearbyMonsters(victim, e[4]).forEach(m => arpgEffect(event.server, m, e[1], e[2], e[3]))
   })
 })
@@ -200,6 +209,7 @@ PlayerEvents.tick(event => {
   const server = player.server
   fx.forEach(e => {
     if (e[0] === 'self_effect') arpgEffect(server, player, e[1], 3, e[2])
+    else if (e[0] === 'self_burn') player.setRemainingFireTicks(Math.max(player.getRemainingFireTicks(), 60))
     else if (e[0] === 'aura') {
       server.players.forEach(p => {
         if (arpgDim(p) === arpgDim(player) && p.distanceToEntity(player) <= e[3]) arpgEffect(server, p, e[1], 3, e[2])
