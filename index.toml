@@ -50,7 +50,7 @@ hash = "89d0f4bae53350fb27563262ef9e857a23d868b5534c551c1eddb089de52f885"
 
 [[files]]
 file = "docs/PLAYER_GUIDE.md"
-hash = "c0f9235b3e6259080d0bd4d8fcbcbdb419d92645ec98ce70ce430b7dd9418738"
+hash = "3f699ecd86b1511340665bf139ef88ac642240bccc51c30f0e3d9c74f83e1d5e"
 
 [[files]]
 file = "kubejs/client_scripts/arpg_keybinds.js"
@@ -394,7 +394,7 @@ hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
 
 [[files]]
 file = "kubejs/server_scripts/00_arpg_config.js"
-hash = "0cca98676aa6ffdfc4cd37353e41b0c17cae44811b6895f2e5955e58fdf32fa3"
+hash = "f8d860287d0b293e8218ab6180d1d0153c53bb01cb0389375e435ccf75b16b56"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_ascendancy_data.js"
@@ -402,11 +402,11 @@ hash = "0428d7b67a0ebdb5dac593c925fc5c4c2e75a865e0d548524a4d86fc17b0a044"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_ascendancy_fx.js"
-hash = "1e58de5364caaf2c566261f1bcc9b096133d39540d8190e46c36bdede518960b"
+hash = "638f7487dd041c3dee4f5e65155da9358c3f2ff5783fbdfecd319a6c3c7d7341"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_bosses.js"
-hash = "857e408dc27161cae6c50e7ce8501d9bc4fe463265bd89ad3d181487e18197c4"
+hash = "7f61dae56f0841ac3ab906df9c8c09b92c4d0355a2388e2305d21662d2059bc2"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_bounties.js"
@@ -422,7 +422,7 @@ hash = "e127588c3663f02adbb3e1e1f295d565a75a2550e197a119519a2e97d9af2259"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_commands.js"
-hash = "c98bef0699c54879b99581e4a5cc81b040f9d57a7aba8a1bda4051951b57970c"
+hash = "d0ce62a58c815e1fc831ed6b19f9ec3244e7c5b7a80bc2d82ff68d4de5b3dd08"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_death.js"
@@ -438,15 +438,15 @@ hash = "741bfb16b7e34f2202a17f7915706976f7bed54f1a1391c92e33108d0fdaa868"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_quests.js"
-hash = "b3ca08eaca1ba28e907bf45f39bead6e438bdfaddcd0b625d712c766323912bf"
+hash = "67024d874dfc517c6be3dfd92a84815b6a8b6652ef6462b7f0f16417a1ee1674"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_trials.js"
-hash = "fb03f29071ee6f372270dc15ecbdb2a563ea9943df29f30fd2c490f34f81220d"
+hash = "2f6342d1aaf5d186de1536809106be58b4e4bf741ecd96aeff1ad64c5a4090d1"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_xp.js"
-hash = "9af5e62f68560c8537e3e57bf9b03e86dc08c1e3ee64bc3e6eb45b5d24d72bfc"
+hash = "706005621328b5983a58e5763859c88d806b769cabc4825041415e4addf803d5"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_items.js"

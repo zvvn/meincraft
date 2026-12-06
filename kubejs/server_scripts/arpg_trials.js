@@ -71,7 +71,7 @@ EntityEvents.death(event => {
   const typeId = String(src.typeHolder().getRegisteredName())
 
   // Necromancer: the killer is one of Iron's summons; credit its summoner
-  const killerType = String(killer.type)
+  const killerType = arpgTypeId(killer)
   if (killerType.startsWith('irons_spellbooks:summoned_') && killer.getSummoner) {
     const owner = killer.getSummoner()
     if (owner && owner.isPlayer() && arpgClassOf(owner) === 'necromancer') arpgTrialProgress(owner)
@@ -91,7 +91,7 @@ EntityEvents.death(event => {
   } else if (cls === 'paladin') {
     if (typeId === 'irons_spellbooks:holy_magic') arpgTrialProgress(player)
   } else if (cls === 'ranger') {
-    if (direct && String(direct.type).indexOf('arrow') >= 0 && player.distanceTo(entity) >= 30) arpgTrialProgress(player)
+    if (arpgIsArrow(direct, typeId) && player.distanceTo(entity) >= 30) arpgTrialProgress(player)
   } else if (cls === 'sorcerer') {
     ;['fire', 'ice', 'lightning'].forEach(s => {
       if (typeId === `irons_spellbooks:${s}_magic`) arpgTrialProgress(player, '_' + s)

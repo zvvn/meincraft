@@ -101,3 +101,12 @@ const arpgClassOf = (player) => {
 const arpgRun = (server, cmd) => server.runCommandSilent(cmd)
 
 const arpgDim = (entity) => String(entity.level.dimension)
+
+// Registry id of an entity's type, e.g. 'minecraft:arrow'. Vanilla getEncodeId() gives the id for every saved
+// entity type (null for players), so it doesn't depend on how the script engine prints an EntityType.
+const arpgTypeId = (entity) => {
+  if (!entity) return ''
+  let id = null
+  try { id = entity.getEncodeId() } catch (e) { id = null }
+  return id ? String(id) : String(entity.type)
+}

@@ -27,7 +27,8 @@ const arpgAttacker = (att) => {
   return [null, false]
 }
 
-const arpgIsArrow = (direct) => direct && String(direct.type).indexOf('arrow') >= 0
+// Arrows: vanilla arrows deal minecraft:arrow damage; modded arrows are caught by their entity id.
+const arpgIsArrow = (direct, typeId) => typeId === 'minecraft:arrow' || (!!direct && arpgTypeId(direct).indexOf('arrow') >= 0)
 const arpgIsSpell = (typeId) => typeId.startsWith('irons_spellbooks:') && typeId.endsWith('_magic')
 
 const arpgHasEffect = (entity, ids) => {
@@ -76,7 +77,7 @@ const arpgDealCond = (cond, player, victim, typeId, direct, viaSummon) => {
     case 'target_full': return victim.health >= victim.maxHealth - 0.01
     case 'target_low': return victim.health < victim.maxHealth * 0.35
     case 'melee': return !viaSummon && direct === player && !arpgIsSpell(typeId)
-    case 'arrow': return !viaSummon && arpgIsArrow(direct)
+    case 'arrow': return !viaSummon && arpgIsArrow(direct, typeId)
     case 'spell': return !viaSummon && arpgIsSpell(typeId)
     case 'summon': return viaSummon
   }
@@ -88,7 +89,7 @@ const arpgTakeCond = (cond, victim, typeId, direct, attacker) => {
   switch (cond) {
     case 'always': return true
     case 'low_hp': return victim.health < victim.maxHealth * 0.5
-    case 'arrow': return arpgIsArrow(direct)
+    case 'arrow': return arpgIsArrow(direct, typeId)
     case 'magic': return arpgIsSpell(typeId) || typeId === 'minecraft:magic' || typeId === 'minecraft:indirect_magic'
     case 'melee': return attacker !== null && direct === attacker && !arpgIsSpell(typeId)
     case 'full_hp': return victim.health >= victim.maxHealth - 0.01
@@ -114,23 +115,29 @@ EntityEvents.beforeHurt(event => {
   // Attacker's ascendancy and keystones
   if (player && player !== victim) {
     const cond = (c) => arpgDealCond(c, player, victim, typeId, direct, viaSummon)
+    const fired = []
     arpgFx(player).forEach(e => {
       switch (e[0]) {
-        case 'dmg': if (cond(e[2])) dmg *= e[1]; break
-        case 'hit_effect': if (cond(e[5] || 'direct') && Math.random() < e[4]) arpgEffect(server, victim, e[1], e[2], e[3]); break
+        case 'dmg': if (cond(e[2])) { dmg *= e[1]; fired.push('dmg x' + e[1]) } break
+        case 'hit_effect': if (cond(e[5] || 'direct') && Math.random() < e[4]) { arpgEffect(server, victim, e[1], e[2], e[3]); fired.push(e[1].split(':')[1]) } break
         case 'ignite':
-          if (cond(e[3] || 'direct') && Math.random() < e[2]) victim.setRemainingFireTicks(Math.max(victim.getRemainingFireTicks(), e[1] * 20))
+          if (cond(e[3] || 'direct') && Math.random() < e[2]) {
+            victim.setRemainingFireTicks(Math.max(victim.getRemainingFireTicks(), e[1] * 20)); fired.push('ignite')
+          }
           break
-        case 'hit_buff': if (cond(e[5]) && Math.random() < e[4]) arpgEffect(server, player, e[1], e[2], e[3]); break
+        case 'hit_buff': if (cond(e[5]) && Math.random() < e[4]) { arpgEffect(server, player, e[1], e[2], e[3]); fired.push('buff ' + e[1].split(':')[1]) } break
         case 'splash': case 'leech': case 'execute': after.push(e); break
       }
     })
     after.forEach(e => {
-      if (e[0] === 'splash' && cond(e[3])) arpgAreaDamage(server, player, victim, e[2], dmg * e[1])
-      else if (e[0] === 'leech' && cond(e[2])) player.heal(dmg * e[1])
+      if (e[0] === 'splash' && cond(e[3])) { arpgAreaDamage(server, player, victim, e[2], dmg * e[1]); fired.push('splash') }
+      else if (e[0] === 'leech' && cond(e[2])) { player.heal(dmg * e[1]); fired.push('leech') }
       else if (e[0] === 'execute' && !victim.isPlayer() && victim.maxHealth <= 150 && !arpgIsElite(victim)
-               && victim.health - dmg > 0 && victim.health - dmg < victim.maxHealth * e[1]) dmg = victim.health + victim.maxHealth
+               && victim.health - dmg > 0 && victim.health - dmg < victim.maxHealth * e[1]) { dmg = victim.health + victim.maxHealth; fired.push('execute') }
     })
+    if (player.tags.contains('arpg_fx_debug')) {
+      player.setStatusMessage(Text.yellow(`[fx] ${typeId} via ${arpgTypeId(direct) || '-'}: ${fired.join(', ') || 'nothing fired'}`))
+    }
   }
 
   // Victim's ascendancy and keystones

@@ -1,6 +1,7 @@
 // /arpg hardcore accept      - any player, before level 5
 // /arpg ascend <player> <n>  - op level 2, used by FTB Quests trial rewards
-// /arpg info                 - shows your level, class and gates
+// /arpg info                 - shows your level, class, gates and active keystone/ascendancy mechanics
+// /arpg fxdebug              - toggles a hit-by-hit readout of which mechanics fired
 
 ServerEvents.commandRegistry(event => {
   const { commands: Commands, arguments: Arguments } = event
@@ -36,6 +37,18 @@ ServerEvents.commandRegistry(event => {
           const p = ctx.source.playerOrException
           const gates = ['early', 'mid', 'late', 'endgame'].filter(g => p.tags.contains('arpg_gate_' + g)).join(', ') || 'none'
           p.tell(`Level ${arpgLevel(p)} | Class: ${arpgClassOf(p) || 'none'} | Hardcore: ${p.tags.contains('arpg_hardcore')} | Gates: ${gates}`)
+          const fx = []
+          p.tags.forEach(t => { if (ARPG_ASC_FX[String(t)]) fx.push(String(t).replace(/^arpg_(ks|ax)_/, '')) })
+          p.tell(`Active keystone and ascendancy mechanics: ${fx.join(', ') || 'none'}`)
+          return 1
+        }))
+      // Shows which keystone and ascendancy mechanics fire on each hit, above the hotbar. Run again to turn off.
+      .then(Commands.literal('fxdebug')
+        .executes(ctx => {
+          const p = ctx.source.playerOrException
+          const on = !p.tags.contains('arpg_fx_debug')
+          if (on) p.tags.add('arpg_fx_debug'); else p.tags.remove('arpg_fx_debug')
+          p.tell(`Mechanics debug ${on ? 'on' : 'off'}`)
           return 1
         }))
   )

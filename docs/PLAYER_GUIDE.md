@@ -442,7 +442,8 @@ Everything here needs operator permission (op level 2), except where it says oth
 
 | Command | Who | What it does |
 | --- | --- | --- |
-| `/arpg info` | Anyone | Prints your level, class, hardcore status and opened gates |
+| `/arpg info` | Anyone | Prints your level, class, hardcore status, opened gates and your active keystone and ascendancy mechanics |
+| `/arpg fxdebug` | Anyone | Toggles a readout above the hotbar on every hit: the damage type, what hit, and which keystone or ascendancy mechanics fired |
 | `/arpg hardcore accept` | Anyone | Turns on hardcore (up to level 5) |
 | `/arpg ascend <player> <1\|2>` | Op | Grants ascendancy trial 1 or 2 with no challenge or arena. Still checks class, level (30 / 60) and gate (mid / late). Granting 2 directly also gives trial 1's points. |
 | `/arpg questxp <player> <percent>` | Op | Gives XP equal to that percent of the player's current level |
@@ -553,7 +554,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 | Command | What it does |
 | --- | --- |
-| `/arpg info` | Shows your level, class, hardcore status and the gates you've opened |
+| `/arpg info` | Shows your level, class, hardcore status, the gates you've opened and your active keystone and ascendancy mechanics |
+| `/arpg fxdebug` | Toggles a per-hit readout of which keystone and ascendancy mechanics fired. Handy if one seems not to work |
 | `/arpg hardcore accept` | Become hardcore (up to level 5 only) |
 | `/arpg ascend <player> <1\|2>` | Admin only. Grants an ascendancy trial without the challenge and arena, if the player meets the level and gate. All admin commands: [Admin and testing](#15-admin-and-testing) |
 | `/ftbteams party create <name>` | Make a party |
@@ -586,6 +588,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 ## Guide changelog
 
 Newest first. One line per pack update that changes how the game plays.
+
+- **2026-12-06:** Fix: arrow detection for keystones (Rapid Fire burning arrows) and the Ranger trial now uses the damage type and entity id. New `/arpg fxdebug` shows which mechanics fire on each hit; `/arpg info` lists your active ones.
 
 - **2026-12-06:** Keystones now cost 20 points, their drawbacks are halved, and each one has its own mechanic (poisoned blades, burning arrows, cleaves, executes, thorns and more). Ascendancies were rebuilt: pick 2 of 3 major nodes at trial 1 and 1 of 2 capstones at trial 2, each with real mechanics. Talent and ascendancy points were refunded once.
 

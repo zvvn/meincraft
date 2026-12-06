@@ -3,7 +3,7 @@
 // Scale boss health by the number of players nearby when it first appears.
 EntityEvents.spawned(event => {
   const entity = event.entity
-  const id = String(entity.type)
+  const id = arpgTypeId(entity)
   if (!Object.prototype.hasOwnProperty.call(ARPG.BOSSES, id)) return
   if (entity.persistentData.getBoolean('arpg_scaled')) return
   entity.persistentData.putBoolean('arpg_scaled', true)
@@ -22,7 +22,7 @@ EntityEvents.spawned(event => {
 // Gate tags, World Tier advancements and loot for everyone who fought nearby.
 EntityEvents.death(event => {
   const entity = event.entity
-  const id = String(entity.type)
+  const id = arpgTypeId(entity)
   const cfg = ARPG
   if (!Object.prototype.hasOwnProperty.call(cfg.BOSSES, id)) return
   const gate = cfg.BOSSES[id]
