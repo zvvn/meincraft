@@ -39,7 +39,7 @@ const arpgStResult = (st, status, name, detail) => {
   else if (status === 'FAIL') { st.fail++; st.failed.push(name) }
   else st.skip++
   // Passes are logged but only failures and skips are sent to the player, to keep chat readable.
-  const line = `${status} ${name}${detail ? ': ' + detail : ''}`
+  var line = `${status} ${name}${detail ? ': ' + detail : ''}`
   if (status === 'PASS') console.info(`[selftest] ${line}`)
   else arpgStSay(st, line, status === 'FAIL' ? 'red' : 'gray')
 }
@@ -49,31 +49,31 @@ const arpgStHasIn = (reg, id) => reg != null && reg.containsKey(ArpgRL.parse(id)
 const arpgStDynReg = (server, key) => server.registryAccess().registryOrThrow(key)
 
 const arpgStData = (st) => {
-  const server = st.server
-  const check = (group, id, ok) => {
+  var server = st.server
+  var check = (group, id, ok) => {
     if (!ok) arpgStResult(st, 'FAIL', `data.${group}`, `${id} does not exist in this game`)
     else st.pass++
   }
-  const spells = ArpgStBuiltIn.REGISTRY.get(ArpgRL.parse('irons_spellbooks:spells'))
-  const items = ArpgStBuiltIn.ITEM, ents = ArpgStBuiltIn.ENTITY_TYPE
-  const itemId = (s) => String(s).replace(/^\d+x /, '')
-  const before = st.pass
+  var spells = ArpgStBuiltIn.REGISTRY.get(ArpgRL.parse('irons_spellbooks:spells'))
+  var items = ArpgStBuiltIn.ITEM, ents = ArpgStBuiltIn.ENTITY_TYPE
+  var itemId = (s) => String(s).replace(/^\d+x /, '')
+  var before = st.pass
 
   // Bosses and dimensions in 00_arpg_config.js
   Object.keys(ARPG.BOSSES).forEach(id => check('boss', id, arpgStHasIn(ents, id)))
-  const dims = []
+  var dims = []
   server.levelKeys().forEach(k => dims.push(String(k.location())))
   Object.keys(ARPG.DIMENSION_XP).concat(Object.keys(ARPG.DIMENSION_GATES))
     .forEach(id => check('dimension', id, dims.indexOf(id) >= 0))
 
   // Kits and quest rewards
-  const spellList = (arr) => (arr || []).map(s => Array.isArray(s) ? s[0] : s)
+  var spellList = (arr) => (arr || []).map(s => Array.isArray(s) ? s[0] : s)
   Object.keys(ARPG_KITS).forEach(cls => {
     ARPG_KITS[cls].items.forEach(i => check('kit_item', itemId(i), arpgStHasIn(items, itemId(i))))
     spellList(ARPG_KITS[cls].book).forEach(s => check('kit_spell', s, arpgStHasIn(spells, 'irons_spellbooks:' + s)))
   })
   Object.keys(ARPG_QUEST_REWARDS).forEach(r => Object.keys(ARPG_QUEST_REWARDS[r]).forEach(cls => {
-    const rw = ARPG_QUEST_REWARDS[r][cls]
+    var rw = ARPG_QUEST_REWARDS[r][cls]
     ;(rw.items || []).forEach(i => check('reward_item', `${r}.${cls} ${itemId(i)}`, arpgStHasIn(items, itemId(i))))
     ;(rw.chance || []).forEach(c => check('reward_item', `${r}.${cls} ${c[0]}`, arpgStHasIn(items, c[0])))
     spellList(rw.scrolls).concat(spellList(rw.book), spellList(rw.pool))
@@ -89,14 +89,14 @@ const arpgStData = (st) => {
   }))
 
   // Generated list: skill tree attributes, quest book items, entities, advancements, ...
-  const ids = ARPG_SELFTEST_IDS
+  var ids = ARPG_SELFTEST_IDS
   ids.item.forEach(id => check('item', id, arpgStHasIn(items, id)))
   ids.entity.forEach(id => check('entity', id, arpgStHasIn(ents, id)))
   ids.attribute.forEach(id => check('attribute', id, arpgStHasIn(ArpgStBuiltIn.ATTRIBUTE, id)))
   ids.stat.forEach(id => check('stat', id, arpgStHasIn(ArpgStBuiltIn.CUSTOM_STAT, id)))
   ids.dimension.forEach(id => check('dimension', id, dims.indexOf(id) >= 0))
   ids.advancement.forEach(id => check('advancement', id, server.getAdvancements().get(ArpgRL.parse(id)) != null))
-  const structures = arpgStDynReg(server, ArpgStRegistries.STRUCTURE)
+  var structures = arpgStDynReg(server, ArpgStRegistries.STRUCTURE)
   ids.structure.forEach(id => {
     if (id.startsWith('#')) return
     check('structure', id, arpgStHasIn(structures, id))
@@ -106,13 +106,13 @@ const arpgStData = (st) => {
 
 // ---------------------------------------------------------------- live test helpers
 const arpgStDamageSource = (server, typeId, direct, causing) => {
-  const key = ArpgStResourceKey.create(ArpgStRegistries.DAMAGE_TYPE, ArpgRL.parse(typeId))
-  const holder = arpgStDynReg(server, ArpgStRegistries.DAMAGE_TYPE).getHolderOrThrow(key)
+  var key = ArpgStResourceKey.create(ArpgStRegistries.DAMAGE_TYPE, ArpgRL.parse(typeId))
+  var holder = arpgStDynReg(server, ArpgStRegistries.DAMAGE_TYPE).getHolderOrThrow(key)
   return new ArpgStDamageSource(holder, direct, causing)
 }
 
 const arpgStSpawn = (ctx, type, dx, dz, maxHealth) => {
-  const e = ctx.level.createEntity(type)
+  var e = ctx.level.createEntity(type)
   e.setPos(ctx.x + dx, ctx.y, ctx.z + dz)
   if (e.setNoAi) e.setNoAi(true)
   e.addTag(ARPG_ST_TAG)
@@ -129,8 +129,8 @@ const arpgStCleanup = (ctx) => {
   // (drops only within 5 blocks of the test spot, so nothing of yours lying around is touched)
   ctx.level.getEntitiesWithin(ctx.box).forEach(e => {
     if (e.isPlayer()) return
-    const t = arpgStType(e)
-    const close = Math.abs(e.x - ctx.x) <= 5 && Math.abs(e.y - ctx.y) <= 5 && Math.abs(e.z - ctx.z) <= 5
+    var t = arpgStType(e)
+    var close = Math.abs(e.x - ctx.x) <= 5 && Math.abs(e.y - ctx.y) <= 5 && Math.abs(e.z - ctx.z) <= 5
     if (e.tags.contains(ARPG_ST_TAG) || (close && (t === 'minecraft:item' || t === 'minecraft:arrow' || t === 'minecraft:experience_orb'))) e.discard()
   })
 }
@@ -140,7 +140,7 @@ const arpgStEffectOn = (entity, id) => arpgHasEffect(entity, [id])
 // Puts the test player in the state a condition needs. Returns a function that undoes it, or a string
 // when the condition can't be set up (the check is then skipped).
 const arpgStPrepare = (ctx, cond, victim) => {
-  const p = ctx.player
+  var p = ctx.player
   switch (cond) {
     case 'always': case 'direct': case 'melee': case 'arrow': case 'spell': case 'summon': case 'magic': case 'target_full':
       return () => {}
@@ -149,7 +149,7 @@ const arpgStPrepare = (ctx, cond, victim) => {
     case 'cursed': arpgRun(ctx.server, `effect give ${victim.uuid} minecraft:poison 30 0 true`); return () => {}
     case 'target_low': victim.setHealth(victim.maxHealth * 0.3); return () => {}
     case 'full_hp': p.setHealth(p.maxHealth); return () => {}
-    case 'low_hp': { const h = p.health; p.setHealth(p.maxHealth * 0.4); return () => p.setHealth(h) }
+    case 'low_hp': { var h = p.health; p.setHealth(p.maxHealth * 0.4); return () => p.setHealth(h) }
     case 'sprinting': p.setSprinting(true); return () => p.setSprinting(false)
     case 'airborne': p.setOnGround(false); return () => p.setOnGround(true)
     case 'far': { victim.setPos(victim.x + 16, victim.y, victim.z); return () => {} }
@@ -161,16 +161,16 @@ const arpgStPrepare = (ctx, cond, victim) => {
 // Makes the hit a condition needs: the attacker is the test player (or their tamed wolf for 'summon').
 // Returns the damage source.
 const arpgStHitSource = (ctx, cond) => {
-  const s = ctx.server, p = ctx.player
+  var s = ctx.server, p = ctx.player
   if (cond === 'arrow') {
-    const arrow = ctx.level.createEntity('minecraft:arrow')
+    var arrow = ctx.level.createEntity('minecraft:arrow')
     arrow.setOwner(p)
     return arpgStDamageSource(s, 'minecraft:arrow', arrow, p)
   }
   if (cond === 'spell') return arpgStDamageSource(s, 'irons_spellbooks:fire_magic', p, p)
   if (cond.startsWith('spell:')) return arpgStDamageSource(s, `irons_spellbooks:${cond.substring(6)}_magic`, p, p)
   if (cond === 'summon') {
-    const wolf = arpgStSpawn(ctx, 'minecraft:wolf', 0, -3)
+    var wolf = arpgStSpawn(ctx, 'minecraft:wolf', 0, -3)
     wolf.tame(p)
     return arpgStDamageSource(s, 'minecraft:mob_attack', wolf, wolf)
   }
@@ -180,7 +180,7 @@ const arpgStHitSource = (ctx, cond) => {
 // Damage the victim takes from one hit, with invulnerability frames cleared first.
 const arpgStHit = (victim, source, amount) => {
   victim.invulnerableTime = 0
-  const before = victim.health
+  var before = victim.health
   victim.hurt(source, amount)
   return before - victim.health
 }
@@ -202,46 +202,46 @@ const arpgStCondOf = (e) => {
 // ---------------------------------------------------------------- one check per effect tuple
 // Each returns ['PASS'|'FAIL'|'SKIP', detail] or a function(done) for checks that need ticks to pass.
 const arpgStFxCheck = (ctx, tag, e) => {
-  const p = ctx.player, s = ctx.server
-  const realOnly = (what) => ctx.fake ? ['SKIP', `${what} needs a real player (run /arpg selftest in game)`] : null
-  const cond = arpgStCondOf(e)
-  const type = e[0]
+  var p = ctx.player, s = ctx.server
+  var realOnly = (what) => ctx.fake ? ['SKIP', `${what} needs a real player (run /arpg selftest in game)`] : null
+  var cond = arpgStCondOf(e)
+  var type = e[0]
 
   // ---- attacker side: hit a fresh husk with the hit the condition asks for
   if (['dmg', 'hit_effect', 'ignite', 'hit_buff', 'splash', 'leech', 'execute'].indexOf(type) >= 0) {
     if (type === 'hit_buff' && ctx.fake) return realOnly('a buff given by command')
     if (type === 'splash' && ctx.fake) return realOnly('splash damage dealt by command')
-    const victim = arpgStSpawn(ctx, 'minecraft:husk', 0, 0, 100)
-    const undo = arpgStPrepare(ctx, cond, victim)
+    var victim = arpgStSpawn(ctx, 'minecraft:husk', 0, 0, 100)
+    var undo = arpgStPrepare(ctx, cond, victim)
     if (typeof undo === 'string') { victim.discard(); return ['SKIP', undo] }
     try {
-      const src = arpgStHitSource(ctx, cond)
-      const viaSummon = cond === 'summon'
-      const typeId = String(src.typeHolder().getRegisteredName())
+      var src = arpgStHitSource(ctx, cond)
+      var viaSummon = cond === 'summon'
+      var typeId = String(src.typeHolder().getRegisteredName())
       if (!arpgDealCond(cond, p, victim, typeId, src.getImmediate(), viaSummon))
         return ['FAIL', `condition '${cond}' is false for a real ${cond} hit (damage type ${typeId}, direct ${arpgStType(src.getImmediate())})`]
-      const chance = type === 'ignite' ? e[2] : (type === 'hit_effect' || type === 'hit_buff') ? e[4] : 1
-      const tries = chance >= 1 ? 1 : 40
+      var chance = type === 'ignite' ? e[2] : (type === 'hit_effect' || type === 'hit_buff') ? e[4] : 1
+      var tries = chance >= 1 ? 1 : 40
       if (type === 'dmg') {
         // Compare with the same hit on a twin husk without the tag
         p.removeTag(tag)
-        const twin = arpgStSpawn(ctx, 'minecraft:husk', 0, 2, 100)
+        var twin = arpgStSpawn(ctx, 'minecraft:husk', 0, 2, 100)
         arpgStPrepare(ctx, cond === 'far' ? 'always' : cond, twin)
         if (cond === 'far') twin.setPos(victim.x, victim.y, victim.z + 2)
         if (cond === 'target_low') twin.setHealth(victim.health)
-        const base = arpgStHit(twin, src, 4)
+        var base = arpgStHit(twin, src, 4)
         p.addTag(tag)
-        const got = arpgStHit(victim, src, 4)
+        var got = arpgStHit(victim, src, 4)
         if (base <= 0) return ['FAIL', `baseline hit did no damage`]
-        let want = 1
+        var want = 1
         ARPG_ASC_FX[tag].forEach(x => { if (x[0] === 'dmg' && arpgDealCond(x[2], p, victim, typeId, src.getImmediate(), viaSummon)) want *= x[1] })
         return arpgStNear(got / base, want) ? ['PASS', `x${(got / base).toFixed(2)}`] : ['FAIL', `damage x${(got / base).toFixed(2)}, expected x${want}`]
       }
       if (type === 'leech') {
         p.setHealth(p.maxHealth * 0.5)
-        const h = p.health
-        const dealt = arpgStHit(victim, src, 4)
-        const healed = p.health - h
+        var h = p.health
+        var dealt = arpgStHit(victim, src, 4)
+        var healed = p.health - h
         p.setHealth(p.maxHealth)
         return healed > 0 ? ['PASS', `healed ${healed.toFixed(2)} of ${dealt.toFixed(2)}`] : ['FAIL', `no heal after a ${cond} hit`]
       }
@@ -251,11 +251,11 @@ const arpgStFxCheck = (ctx, tag, e) => {
         return victim.isAlive() ? ['FAIL', `target at ${victim.health.toFixed(1)}/${victim.maxHealth} HP was not executed`] : ['PASS', 'executed']
       }
       if (type === 'splash') {
-        const other = arpgStSpawn(ctx, 'minecraft:husk', 1.5, 0, 100)
+        var other = arpgStSpawn(ctx, 'minecraft:husk', 1.5, 0, 100)
         arpgStHit(victim, src, 4)
         return (done) => s.scheduleInTicks(3, () => done(other.health < other.maxHealth ? ['PASS', `neighbour took ${(other.maxHealth - other.health).toFixed(1)}`] : ['FAIL', 'neighbour took no splash damage']))
       }
-      for (let i = 0; i < tries; i++) {
+      for (var i = 0; i < tries; i++) {
         arpgStHit(victim, src, 1)
         if (type === 'ignite' && victim.isOnFire()) return ['PASS', `burning after ${i + 1} hit(s)`]
         if (type === 'hit_effect' && arpgStEffectOn(victim, e[1])) return ['PASS', `${e[1]} after ${i + 1} hit(s)`]
@@ -268,14 +268,14 @@ const arpgStFxCheck = (ctx, tag, e) => {
   // ---- kill effects: kill a 1 HP husk with a melee hit
   if (['kill_heal', 'kill_effect', 'kill_burst', 'kill_spread'].indexOf(type) >= 0) {
     if ((type === 'kill_effect' || type === 'kill_burst') && ctx.fake) return realOnly('an on-kill command')
-    const victim = arpgStSpawn(ctx, 'minecraft:husk', 0, 0, 20)
-    const other = arpgStSpawn(ctx, 'minecraft:husk', 1.5, 0, 100)
+    var victim = arpgStSpawn(ctx, 'minecraft:husk', 0, 0, 20)
+    var other = arpgStSpawn(ctx, 'minecraft:husk', 1.5, 0, 100)
     victim.setHealth(1)
     p.setHealth(p.maxHealth * 0.5)
-    const h = p.health
+    var h = p.health
     arpgStHit(victim, arpgStHitSource(ctx, 'melee'), 5)
     if (victim.isAlive()) return ['FAIL', 'test husk did not die']
-    if (type === 'kill_heal') { const r = p.health > h; p.setHealth(p.maxHealth); return r ? ['PASS', 'healed on kill'] : ['FAIL', 'no heal on kill'] }
+    if (type === 'kill_heal') { var r = p.health > h; p.setHealth(p.maxHealth); return r ? ['PASS', 'healed on kill'] : ['FAIL', 'no heal on kill'] }
     if (type === 'kill_effect') return arpgStEffectOn(p, e[1]) ? ['PASS', e[1]] : ['FAIL', `you did not get ${e[1]} on kill`]
     if (type === 'kill_spread') return arpgStEffectOn(other, e[1]) ? ['PASS', e[1]] : ['FAIL', `nearby monster did not get ${e[1]}`]
     return (done) => s.scheduleInTicks(3, () => done(other.health < other.maxHealth ? ['PASS', 'burst hit a nearby monster'] : ['FAIL', 'no burst damage on a nearby monster']))
@@ -285,29 +285,29 @@ const arpgStFxCheck = (ctx, tag, e) => {
   if (['taken', 'hurt_effect', 'retaliate', 'thorns'].indexOf(type) >= 0) {
     if (ctx.fake) return realOnly('damage taken')
     if (p.isCreative() || p.isSpectator()) return ['SKIP', 'switch to survival to test damage taken']
-    const husk = arpgStSpawn(ctx, 'minecraft:husk', 0, 0, 100)
-    const prev = p.health
-    const undo = arpgStPrepare(ctx, cond, husk)
+    var husk = arpgStSpawn(ctx, 'minecraft:husk', 0, 0, 100)
+    var prev = p.health
+    var undo = arpgStPrepare(ctx, cond, husk)
     try {
-      let src
-      if (cond === 'arrow') { const a = ctx.level.createEntity('minecraft:arrow'); a.setOwner(husk); src = arpgStDamageSource(s, 'minecraft:arrow', a, husk) }
+      var src
+      if (cond === 'arrow') { var a = ctx.level.createEntity('minecraft:arrow'); a.setOwner(husk); src = arpgStDamageSource(s, 'minecraft:arrow', a, husk) }
       else if (cond === 'magic') src = arpgStDamageSource(s, 'minecraft:magic', husk, husk)
       else src = arpgStDamageSource(s, 'minecraft:mob_attack', husk, husk)
       p.setAbsorptionAmount(0)
       if (type === 'taken') {
-        const keepLow = cond === 'low_hp' ? p.health : null
+        var keepLow = cond === 'low_hp' ? p.health : null
         p.removeTag(tag)
-        const base = arpgStHit(p, src, 4)
+        var base = arpgStHit(p, src, 4)
         if (keepLow !== null) p.setHealth(keepLow)
         p.addTag(tag)
-        const got = arpgStHit(p, src, 4)
+        var got = arpgStHit(p, src, 4)
         if (base <= 0) return ['SKIP', 'you took no damage (peaceful, or invulnerable)']
-        let want = 1
+        var want = 1
         ARPG_ASC_FX[tag].forEach(x => { if (x[0] === 'taken' && arpgTakeCond(x[2], p, String(src.typeHolder().getRegisteredName()), src.getImmediate(), husk)) want *= x[1] })
         return arpgStNear(got / base, want) ? ['PASS', `x${(got / base).toFixed(2)}`] : ['FAIL', `damage taken x${(got / base).toFixed(2)}, expected x${want}`]
       }
       if (type === 'hurt_effect') {
-        for (let i = 0; i < 40; i++) { arpgStHit(p, src, 0.5); p.setHealth(p.maxHealth); if (arpgStEffectOn(p, e[1])) return ['PASS', e[1]] }
+        for (var i = 0; i < 40; i++) { arpgStHit(p, src, 0.5); p.setHealth(p.maxHealth); if (arpgStEffectOn(p, e[1])) return ['PASS', e[1]] }
         return ['FAIL', `you never got ${e[1]} when hit`]
       }
       if (type === 'retaliate') { arpgStHit(p, src, 1); return arpgStEffectOn(husk, e[1]) ? ['PASS', e[1]] : ['FAIL', `attacker did not get ${e[1]}`] }
@@ -329,14 +329,14 @@ const arpgStFxCheck = (ctx, tag, e) => {
 // A real arrow from the test player falls on a 1 HP cow. Burning mobs drop cooked meat, so the drop
 // shows whether the arrow set the cow on fire.
 const arpgStFireArrow = (ctx, withTag, done) => {
-  const tag = 'arpg_ks_ranger_hunter_keystone'
-  const p = ctx.player
+  var tag = 'arpg_ks_ranger_hunter_keystone'
+  var p = ctx.player
   if (withTag) p.addTag(tag); else p.removeTag(tag)
   if (withTag && !p.tags.contains(tag)) { done(['FAIL', `could not give the test player ${tag}`]); return }
-  const cow = arpgStSpawn(ctx, 'minecraft:cow', 0, 0)
+  var cow = arpgStSpawn(ctx, 'minecraft:cow', 0, 0)
   cow.setHealth(1)
-  const box = cow.getBoundingBox().inflate(3)
-  const arrow = ctx.level.createEntity('minecraft:arrow')
+  var box = cow.getBoundingBox().inflate(3)
+  var arrow = ctx.level.createEntity('minecraft:arrow')
   arrow.setOwner(p)
   arrow.setPos(cow.x, cow.y + 3, cow.z)
   arrow.setDeltaMovement(0, -2, 0)
@@ -344,9 +344,9 @@ const arpgStFireArrow = (ctx, withTag, done) => {
   arrow.spawn()
   ctx.server.scheduleInTicks(20, () => {
     if (withTag) p.removeTag(tag)
-    const drops = []
+    var drops = []
     ctx.level.getEntitiesWithin(box).forEach(e => { if (arpgStType(e) === 'minecraft:item') drops.push(String(e.item.id)) })
-    const cooked = drops.indexOf('minecraft:cooked_beef') >= 0, raw = drops.indexOf('minecraft:beef') >= 0
+    var cooked = drops.indexOf('minecraft:cooked_beef') >= 0, raw = drops.indexOf('minecraft:beef') >= 0
     if (cow.isAlive()) done(['FAIL', 'the arrow did not kill the cow (missed?)'])
     else if (withTag) done(cooked ? ['PASS', 'cow dropped cooked beef'] : ['FAIL', `cow dropped ${drops.join(', ') || 'nothing'}: the arrow did not set it on fire`])
     else done(raw ? ['PASS', 'control cow dropped raw beef'] : ['FAIL', `control cow dropped ${drops.join(', ') || 'nothing'}`])
@@ -355,16 +355,16 @@ const arpgStFireArrow = (ctx, withTag, done) => {
 
 // ---------------------------------------------------------------- runner
 const arpgStSaveTags = (p) => {
-  const mine = []
+  var mine = []
   p.tags.forEach(t => { if (arpgStFxTag(String(t))) mine.push(String(t)) })
   if (mine.length && !p.persistentData.contains('arpg_selftest_saved')) p.persistentData.putString('arpg_selftest_saved', mine.join(','))
   mine.forEach(t => p.removeTag(t))
 }
 const arpgStRestoreTags = (p) => {
-  const all = []
+  var all = []
   p.tags.forEach(t => all.push(String(t)))
   all.forEach(t => { if (arpgStFxTag(t)) p.removeTag(t) })
-  const saved = p.persistentData.getString('arpg_selftest_saved')
+  var saved = p.persistentData.getString('arpg_selftest_saved')
   if (saved) saved.split(',').forEach(t => p.addTag(t))
   p.persistentData.remove('arpg_selftest_saved')
 }
@@ -373,18 +373,18 @@ PlayerEvents.loggedIn(event => {
 })
 
 const arpgStContext = (st) => {
-  const src = st.source
-  let player = null
+  var src = st.source
+  var player = null
   try { player = src.getPlayer() } catch (e) { player = null }
-  const fake = !player
-  const level = fake ? st.server.overworld() : player.level
+  var fake = !player
+  var level = fake ? st.server.overworld() : player.level
   if (fake) {
-    const spawn = level.sharedSpawnPos
+    var spawn = level.sharedSpawnPos
     player = ArpgStFakePlayers.getMinecraft(level)
     player.setPos(spawn.x + 0.5, spawn.y, spawn.z + 0.5)
     player.setHealth(player.maxHealth)
   }
-  const x = Math.floor(player.x) + 4.5, y = player.y, z = Math.floor(player.z) + 0.5
+  var x = Math.floor(player.x) + 4.5, y = player.y, z = Math.floor(player.z) + 0.5
   return { server: st.server, level: level, player: player, fake: fake, x: x, y: y, z: z, box: player.getBoundingBox().move(4, 0, 0).inflate(20) }
 }
 
@@ -394,7 +394,7 @@ const arpgStRun = (st, what) => {
   }
   if (what === 'data') { arpgStFinish(st, null); return }
 
-  let ctx
+  var ctx
   try {
     ctx = arpgStContext(st)
     if (!ctx.fake) arpgStSaveTags(ctx.player)
@@ -408,7 +408,7 @@ const arpgStRun = (st, what) => {
     if (ctx.level.isRainingAt(ctx.player.blockPosition())) arpgStSay(st, 'it is raining here: fire tests may fail, stand under a roof', 'yellow')
   } catch (e) { /* weather check is only advice */ }
 
-  const queue = []
+  var queue = []
   if (what === 'all' || what === 'fire') {
     queue.push(['fire.control', (done) => arpgStFireArrow(ctx, false, done)])
     queue.push(['fire.rapid_fire', (done) => arpgStFireArrow(ctx, true, done)])
@@ -417,18 +417,18 @@ const arpgStRun = (st, what) => {
     Object.keys(ARPG_ASC_FX).forEach(tag => ARPG_ASC_FX[tag].forEach((e, i) => {
       queue.push([`fx.${tag.substring(5)}.${e[0]}${ARPG_ASC_FX[tag].length > 1 ? '#' + i : ''}`, (done) => {
         ctx.player.addTag(tag)
-        const r = arpgStFxCheck(ctx, tag, e)
-        const finish = (res) => { ctx.player.removeTag(tag); done(res) }
+        var r = arpgStFxCheck(ctx, tag, e)
+        var finish = (res) => { ctx.player.removeTag(tag); done(res) }
         if (typeof r === 'function') r(finish); else finish(r)
       }])
     }))
   }
 
-  const next = (i) => {
+  var next = (i) => {
     if (i >= queue.length) { arpgStCleanup(ctx); arpgStFinish(st, ctx); return }
-    const [name, fn] = queue[i]
-    let finished = false
-    const done = (res) => {
+    var [name, fn] = queue[i]
+    var finished = false
+    var done = (res) => {
       if (finished) return
       finished = true
       arpgStResult(st, res[0], name, res[1])
@@ -448,9 +448,9 @@ const arpgStFinish = (st, ctx) => {
 }
 
 ServerEvents.commandRegistry(event => {
-  const { commands: Commands } = event
-  const run = (what) => (ctx) => {
-    const st = arpgStNew(ctx.source.server, ctx.source)
+  var { commands: Commands } = event
+  var run = (what) => (ctx) => {
+    var st = arpgStNew(ctx.source.server, ctx.source)
     try { arpgStRun(st, what) } catch (e) { arpgStResult(st, 'FAIL', 'selftest', `crashed: ${e}`); arpgStFinish(st, null) }
     return 1
   }
