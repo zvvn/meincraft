@@ -1,0 +1,292 @@
+// The Ninth Bell: Lanternfall's townsfolk, their dialogue, story progress and the chapter 1 gate defense.
+// Dialogue and lore text live in arpg_story_data.js. NPC bodies are Easy NPC humanoids (skins and poses
+// can be changed in game with Easy NPC's editor); what they say is driven from here, so it can follow the
+// player's progress through the story.
+//
+// Right-click an NPC: their dialogue for your story stage appears in chat, with clickable replies.
+// Talking to an NPC grants arpg:story/talk_<npc>_<stage>, which quests use as tasks.
+//
+// /arpg talk <npc> <node>        any player standing within 8 blocks of that NPC (what the chat buttons run)
+// /arpg lore <player> <id>       op: give a lore book (ARPG_LORE), used by quest rewards
+// /arpg story <player> <flag>    op: set story flag arpg_story_<flag>, used by quest rewards
+// /arpg town info|tp|npcs|build|rebuild|export   op: see arpg_town.js
+
+const ARPG_NPC_ENTITY = 'easy_npc:humanoid'
+const ARPG_NPC_FALLBACK = 'minecraft:villager'
+const ARPG_STORY_STAGES = ['arrive', 'ch1', 'ch2', 'later']
+const ARPG_TALK_RANGE = 8
+const ArpgStoryBuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
+
+// Which NPC stands on which town spot (spots come from tools/gen_town.py)
+const ARPG_NPC_SPOTS = {
+  harrow: 'harrow', sabeline: 'sabeline', odile: 'odile', fen: 'fen', tamsin: 'tamsin',
+  guard_w: 'guard', guard_e: 'guard'
+}
+
+const arpgStoryStage = (player) => {
+  if (player.tags.contains('arpg_gate_early')) return 'later'
+  if (player.tags.contains('arpg_story_ch1')) return 'ch2'
+  if (arpgClassOf(player)) return 'ch1'
+  return 'arrive'
+}
+
+// ---------------------------------------------------------------- NPC bodies
+const arpgYaw = (face) => ({ south: 0, west: 90, north: 180, east: -90 })[face] || 0
+
+const arpgNpcSummonNbt = (key, npc, face) => {
+  const stack = (id) => id ? '{id:"' + id + '",count:1}' : '{}'
+  const items = (a, b) => '[' + stack(a) + ',' + stack(b) + ']'
+  const name = npc.title ? `${npc.name}, ${npc.title}` : npc.name
+  let nbt = `Tags:["arpg_npc","arpg_npc_${key}"],CustomName:'${JSON.stringify(name).replace(/'/g, "\\'")}',CustomNameVisible:1b,` +
+    `Invulnerable:1b,PersistenceRequired:1b,Silent:1b,Rotation:[${arpgYaw(face)}f,0f]`
+  if (npc.hand) nbt += `,HandItems:${items(npc.hand, npc.offhand)}`
+  if (npc.armor) nbt += ',ArmorItems:[' + npc.armor.map(stack).join(',') + ']'
+  return nbt
+}
+
+const arpgTownSpawnNpcs = (server) => {
+  const level = server.overworld()
+  const ent = ArpgStoryBuiltIn.ENTITY_TYPE.containsKey(ArpgRL.parse(ARPG_NPC_ENTITY)) ? ARPG_NPC_ENTITY : ARPG_NPC_FALLBACK
+  let n = 0
+  Object.keys(ARPG_NPC_SPOTS).forEach(spot => {
+    const key = ARPG_NPC_SPOTS[spot]
+    const s = arpgTownSpot(server, spot)
+    if (!s) return
+    level.getChunk(s.x >> 4, s.z >> 4)
+    arpgRun(server, `execute in minecraft:overworld run kill @e[tag=arpg_npc_${key},x=${s.x},y=${s.y},z=${s.z},distance=..3]`)
+    let nbt = arpgNpcSummonNbt(key, ARPG_NPCS[key], s.face)
+    if (ent === ARPG_NPC_FALLBACK) nbt += ',NoAI:1b,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}'
+    n += arpgRun(server, `execute in minecraft:overworld run summon ${ent} ${s.x + 0.5} ${s.y} ${s.z + 0.5} {${nbt}}`) > 0 ? 1 : 0
+  })
+  console.info(`[story] spawned ${n} townsfolk as ${ent}`)
+  return n
+}
+
+// ---------------------------------------------------------------- dialogue
+const arpgNode = (npc, id) => {
+  let node = npc.nodes ? npc.nodes[id] : null
+  let guard = 0
+  while (node && node.same && guard++ < 4) node = npc.nodes[node.same]
+  return node
+}
+
+const arpgTalk = (player, key, nodeId) => {
+  const npc = ARPG_NPCS[key]
+  if (!npc) return 0
+  const server = player.server
+  const stage = arpgStoryStage(player)
+  const header = Text.of(npc.name).bold()[npc.color]()
+  player.tell(Text.of(' '))
+  if (npc.random) {
+    player.tell(Text.of('').append(header).append(Text.gray(': ')).append(Text.white(npc.random[Math.floor(Math.random() * npc.random.length)])))
+    return 1
+  }
+  const id = nodeId || stage
+  const node = arpgNode(npc, id)
+  if (!node) return 0
+  player.tell(npc.title ? Text.of('').append(header).append(Text.gray(`, ${npc.title}`)) : header)
+  node.text.forEach(line => {
+    if (line.startsWith('*')) player.tell(Text.gray(line.substring(1)).italic())
+    else player.tell(Text.white(`"${line}"`))
+  })
+  ;(node.opts || []).forEach(o => {
+    player.tell(Text.of(`  > ${o[0]}`)[npc.color]()
+      .clickRunCommand(`/arpg talk ${key} ${o[1]}`)
+      .hover(Text.gray('Click to ask')))
+  })
+  // Talking at a stage also counts for every earlier stage, so a quest that wanted an earlier talk
+  // can't get stuck when the player moved on first.
+  if (!nodeId) ARPG_STORY_STAGES.slice(0, ARPG_STORY_STAGES.indexOf(stage) + 1)
+    .forEach(st => arpgRun(server, `advancement grant ${player.username} only arpg:story/talk_${key}_${st}`))
+  if (node.action === 'surge_ready') {
+    player.tags.add('arpg_surge_ready')
+    player.tell(Text.yellow('Quest: go to the south gate of Lanternfall and stand in the arch.'))
+  }
+  return 1
+}
+
+const arpgNearNpc = (player, key) =>
+  arpgRun(player.server, `execute as ${player.username} at @s if entity @e[tag=arpg_npc_${key},distance=..${ARPG_TALK_RANGE}]`) > 0
+
+ItemEvents.entityInteracted(event => {
+  if (String(event.hand) !== 'MAIN_HAND') return
+  const target = event.target
+  if (!target || !target.tags.contains('arpg_npc')) return
+  const player = event.player
+  const pd = player.persistentData
+  const last = pd.getInt('arpg_talk_tick')
+  if (player.tickCount >= last && player.tickCount - last < 10) { event.cancel(); return }
+  pd.putInt('arpg_talk_tick', player.tickCount)
+  let key = null
+  target.tags.forEach(t => { const s = String(t); if (s.startsWith('arpg_npc_')) key = s.substring(9) })
+  if (key && ARPG_NPCS[key]) {
+    arpgTalk(player, key, null)
+    event.cancel()
+  }
+})
+
+// ---------------------------------------------------------------- chapter 1: the gate at night
+// Sabeline's "I'm ready" tags the player; standing in the south gate starts three waves from the fields.
+const ARPG_SURGE = {
+  START_RANGE: 6,
+  LEASH: 64,       // leaving this far from the gate cancels the defense
+  WAVES: [
+    [['minecraft:zombie', 4]],
+    [['minecraft:skeleton', 3], ['minecraft:zombie', 2]],
+    [['minecraft:spider', 2], ['minecraft:zombie', 2], ['minecraft:husk', 1, 'Stormwrack', 60]]
+  ]
+}
+
+const arpgSurgeTag = (player) => `arpg_surge_${player.username}`.toLowerCase()
+
+const arpgSurgeSpawn = (player, wave) => {
+  const server = player.server
+  const level = server.overworld()
+  const g = arpgTownSpot(server, 'guard_w')
+  const cx = g.x + 5, cz = g.z + 18   // the fields south of the gate, outside the wall
+  const tag = arpgSurgeTag(player)
+  ARPG_SURGE.WAVES[wave].forEach(spec => {
+    for (let i = 0; i < spec[1]; i++) {
+      var x = cx + Math.floor(Math.random() * 13) - 6
+      var z = cz + Math.floor(Math.random() * 6)
+      var y = level.getHeight(ArpgTownHm.MOTION_BLOCKING_NO_LEAVES, x, z)
+      var nbt = `Tags:["arpg_surge","${tag}"],PersistenceRequired:1b,ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",count:1}]`
+      if (spec[2]) nbt += `,CustomName:'"${spec[2]}"',CustomNameVisible:1b,Health:${spec[3]}f,attributes:[{id:"minecraft:generic.max_health",base:${spec[3]}}]`
+      arpgRun(server, `execute in minecraft:overworld run summon ${spec[0]} ${x} ${y} ${z} {${nbt}}`)
+    }
+  })
+  arpgRun(server, `execute in minecraft:overworld run effect give @e[tag=${tag}] minecraft:glowing 600 0 true`)
+  player.tell(Text.red(wave === 0 ? 'Shapes in the fields. They\'re coming for the gate!' :
+    wave === ARPG_SURGE.WAVES.length - 1 ? 'Something bigger walks behind them: a Stormwrack.' : 'More of them!'))
+}
+
+const arpgSurgeEnd = (player, won) => {
+  const pd = player.persistentData
+  arpgRun(player.server, `kill @e[tag=${arpgSurgeTag(player)}]`)
+  pd.remove('arpg_surge_wave')
+  if (won) {
+    player.tags.remove('arpg_surge_ready')
+    arpgRun(player.server, `advancement grant ${player.username} only arpg:story/surge`)
+    player.tell(Text.gold('The fields go quiet. Up on Bell Hill, Harrow rings once: the all-clear.'))
+  } else {
+    player.tell(Text.gray('The defense is over. Talk to Sabeline when you want to try again.'))
+  }
+}
+
+PlayerEvents.tick(event => {
+  const player = event.player
+  if (player.tickCount % 20 !== 0) return
+  const pd = player.persistentData
+  const active = pd.contains('arpg_surge_wave')
+  if (!active && !player.tags.contains('arpg_surge_ready')) return
+  const server = player.server
+  const g = arpgTownSpot(server, 'guard_w')
+  if (!g || String(player.level.dimension) !== 'minecraft:overworld') return
+  const gx = g.x + 5, gz = g.z + 6   // middle of the gate arch (guard_w stands 5 west of the road's centre, inside the gate)
+  const dist = Math.hypot(player.x - gx, player.z - gz)
+  if (!active) {
+    if (dist <= ARPG_SURGE.START_RANGE) {
+      pd.putInt('arpg_surge_wave', 0)
+      arpgSurgeSpawn(player, 0)
+    }
+    return
+  }
+  if (!player.isAlive() || dist > ARPG_SURGE.LEASH) { arpgSurgeEnd(player, false); return }
+  const left = arpgRun(server, `execute if entity @e[tag=${arpgSurgeTag(player)}]`)
+  if (left > 0) return
+  const next = pd.getInt('arpg_surge_wave') + 1
+  if (next >= ARPG_SURGE.WAVES.length) { arpgSurgeEnd(player, true); return }
+  pd.putInt('arpg_surge_wave', next)
+  arpgSurgeSpawn(player, next)
+})
+
+PlayerEvents.loggedOut(event => {
+  if (event.player.persistentData.contains('arpg_surge_wave')) arpgSurgeEnd(event.player, false)
+})
+
+// ---------------------------------------------------------------- lore books
+const arpgSnbtStr = (s) => "'" + s.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"
+
+const arpgGiveLore = (player, id) => {
+  const book = ARPG_LORE[id]
+  if (!book) return 0
+  const pages = book.pages.map(p => arpgSnbtStr(JSON.stringify(p))).join(',')
+  const comp = `written_book_content={title:${JSON.stringify(book.title)},author:${JSON.stringify(book.author)},pages:[${pages}]}`
+  return arpgRun(player.server, `give ${player.username} minecraft:written_book[${comp}] 1`) > 0 ? 1 : 0
+}
+
+// ---------------------------------------------------------------- commands
+ServerEvents.commandRegistry(event => {
+  const { commands: Commands, arguments: Arguments } = event
+  event.register(
+    Commands.literal('arpg')
+      .then(Commands.literal('talk')
+        .then(Commands.argument('npc', Arguments.STRING.create(event))
+          .then(Commands.argument('node', Arguments.STRING.create(event))
+            .executes(ctx => {
+              const p = ctx.source.playerOrException
+              const key = Arguments.STRING.getResult(ctx, 'npc')
+              const node = Arguments.STRING.getResult(ctx, 'node')
+              const npc = ARPG_NPCS[key]
+              if (!npc || !npc.nodes || !npc.nodes[node]) return 0
+              if (!arpgNearNpc(p, key)) { p.setStatusMessage(Text.gray(`You are too far away from ${npc.name}.`)); return 0 }
+              return arpgTalk(p, key, node)
+            }))))
+      .then(Commands.literal('lore')
+        .requires(src => src.hasPermission(2))
+        .then(Commands.argument('target', Arguments.PLAYER.create(event))
+          .then(Commands.argument('id', Arguments.STRING.create(event))
+            .executes(ctx => arpgGiveLore(Arguments.PLAYER.getResult(ctx, 'target'), Arguments.STRING.getResult(ctx, 'id'))))))
+      .then(Commands.literal('story')
+        .requires(src => src.hasPermission(2))
+        .then(Commands.argument('target', Arguments.PLAYER.create(event))
+          .then(Commands.argument('flag', Arguments.STRING.create(event))
+            .executes(ctx => {
+              Arguments.PLAYER.getResult(ctx, 'target').tags.add('arpg_story_' + Arguments.STRING.getResult(ctx, 'flag'))
+              return 1
+            }))))
+      .then(Commands.literal('town')
+        .requires(src => src.hasPermission(2))
+        .then(Commands.literal('info').executes(ctx => arpgTownInfo(ctx.source)))
+        .then(Commands.literal('tp').executes(ctx => {
+          const s = arpgTownSpot(ctx.source.server, 'spawn')
+          if (!s) return 0
+          arpgRun(ctx.source.server, `execute in minecraft:overworld run tp ${ctx.source.playerOrException.username} ${s.x + 0.5} ${s.y} ${s.z + 0.5}`)
+          return 1
+        }))
+        .then(Commands.literal('npcs').executes(ctx => arpgTownSpawnNpcs(ctx.source.server)))
+        .then(Commands.literal('export').executes(ctx => arpgTownExport(ctx.source)))
+        .then(Commands.literal('build').executes(ctx => {
+          // Place the town centred on you (only if this world has none yet)
+          const server = ctx.source.server
+          const p = ctx.source.playerOrException
+          if (arpgTownState(server)) { p.tell('Lanternfall already exists in this world: /arpg town rebuild re-places it.'); return 0 }
+          const y = server.overworld().getHeight(ArpgTownHm.MOTION_BLOCKING_NO_LEAVES, Math.floor(p.x), Math.floor(p.z)) - 1
+          const ok = arpgTownBuild(server, { x: Math.floor(p.x) - ARPG_TOWN.size / 2, z: Math.floor(p.z) - ARPG_TOWN.size / 2, y: y, score: 0 })
+          arpgTownSpawnNpcs(server)
+          return ok ? 1 : 0
+        }))
+        .then(Commands.literal('rebuild').executes(ctx => {
+          const server = ctx.source.server
+          const t = arpgTownState(server)
+          if (!t) return 0
+          ARPG_TOWN.tiles.forEach(tile => arpgRun(server, `execute in minecraft:overworld run place template ${tile.id} ${t.x + tile.dx} ${t.y} ${t.z + tile.dz}`))
+          return arpgTownCheck(server) ? 1 : 0
+        })))
+  )
+})
+
+// Called from arpgStData (arpg_selftest.js): every NPC answers at every stage and every reply leads somewhere.
+const arpgStorySelftest = (st, check) => {
+  Object.keys(ARPG_NPCS).forEach(key => {
+    const npc = ARPG_NPCS[key]
+    if (!npc.nodes) return
+    ARPG_STORY_STAGES.forEach(stage => check('dialogue', `${key}.${stage}`, arpgNode(npc, stage) != null))
+    Object.keys(npc.nodes).forEach(id => {
+      const n = arpgNode(npc, id)
+      ;((n && n.opts) || []).forEach(o => check('dialogue', `${key}.${id} -> ${o[1]}`, npc.nodes[o[1]] != null))
+    })
+    if (npc.hand) check('npc_item', `${key} ${npc.hand}`, ArpgStoryBuiltIn.ITEM.containsKey(ArpgRL.parse(npc.hand)))
+  })
+  Object.keys(ARPG_LORE).forEach(id => check('lore', id, ARPG_LORE[id].title.length <= 32))
+}

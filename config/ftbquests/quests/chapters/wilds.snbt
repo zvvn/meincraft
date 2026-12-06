@@ -11,12 +11,105 @@
 	default_hide_dependency_lines: false
 	quests: [
 		{
+			id: "7B531D3E0B371F41"
+			x: -1.0d
+			y: -2.0d
+			title: "The Ledger's Offer"
+			description: [
+				"Marrow's map marks three Sealkeepers in the wild country. Odile Venn of the Ledger wants one broken: whatever lies behind a seal hasn't been looted in a thousand years."
+				""
+				"Talk to Odile at the counting house on Ledger Row."
+			]
+			dependencies: [
+				"706E5EA7A54E222A"
+			]
+			tasks: [
+				{
+					id: "0E1060416C43D039"
+					type: "advancement"
+					advancement: "arpg:story/talk_odile_ch2"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "43F4419748BE08BB"
+					type: "item"
+					item: "minecraft:emerald"
+					count: 16
+				}
+				{
+					id: "193377F4FDBD4B37"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "1B8FCA104593C086"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "0E01BD2CB4859D02"
+			x: -1.0d
+			y: 2.0d
+			title: "The Choir's Warning"
+			description: [
+				"Brother Fen has read about the Sealkeepers. He would rather you left them alone."
+				"\"Nobody builds a lock for an empty room.\""
+				""
+				"Talk to Fen in the Choir's tower."
+			]
+			dependencies: [
+				"706E5EA7A54E222A"
+			]
+			tasks: [
+				{
+					id: "1131359614B901DA"
+					type: "advancement"
+					advancement: "arpg:story/talk_fen_ch2"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "61A753CD78A71DAF"
+					type: "item"
+					item: "minecraft:lapis_lazuli"
+					count: 16
+				}
+				{
+					id: "67EB7F0F90C1AC0F"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "63E4C5ED46E0424C"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
 			id: "4A6E643CAA5524EA"
 			x: 0.0d
 			y: 0.0d
-			title: "Elites"
+			title: "Storm-Touched"
 			description: [
-				"Some monsters are stronger than the rest: Apotheosis elites and its named bosses, which drop affixed gear."
+				"Out in the wilds, the Storm's touch makes some monsters stronger than the rest: Apotheosis elites and named bosses. They drop affixed gear."
 				"Kill 3 of either. Kills by anyone within 100 blocks of you count."
 			]
 			dependencies: [
@@ -66,7 +159,7 @@
 			y: -1.0d
 			title: "Gem Cutter"
 			description: [
-				"Find an Apotheosis gem. Elites, bosses and dungeon chests drop them."
+				"Tamsin will trade gossip for gem dust. Find an Apotheosis gem: elites, bosses and dungeon chests drop them."
 				"To use it: put the gem and a socketed item in a smithing table. A Sigil of Socketing adds a socket."
 			]
 			dependencies: [
@@ -114,8 +207,9 @@
 			id: "62A8E57F642C8A73"
 			x: 2.0d
 			y: 1.0d
-			title: "Waystone Network"
+			title: "The Old Roads"
 			description: [
+				"Before the Storm, the old world walked between waystones. Some still work."
 				"Activate 3 waystones by right-clicking them. Villages often have one."
 				"Activated waystones let you travel back from any other waystone."
 			]
@@ -159,17 +253,21 @@
 			id: "392DFE426FF15B68"
 			x: 4.0d
 			y: 0.0d
-			title: "Guardian of the Wilds"
+			title: "Break a Seal"
 			description: [
-				"Defeat one of the overworld's great beasts:"
+				"Defeat one of the three Sealkeepers on Marrow's map:"
 				"the Ferrous Wroughtnaut (deep underground, in a stone hall),"
 				"Frostmaw (snowy biomes) or Umvuthi (savanna, in a sun temple)."
+				"Marrow's crew got to one of them first. You may find it already wounded."
 				""
-				"Victory opens the Twilight Forest: build a 2x2 pool of water ringed with flowers, then throw in a diamond."
+				"Breaking a seal opens the Twilight Forest: build a 2x2 pool of water ringed with flowers, then throw in a diamond."
+				"Then go home. Lanternfall will want to hear about it, and Fen will want what was written on the seal."
 			]
 			dependencies: [
 				"2016704F4F777EB0"
 				"62A8E57F642C8A73"
+				"7B531D3E0B371F41"
+				"0E01BD2CB4859D02"
 			]
 			tasks: [
 				{
@@ -190,6 +288,14 @@
 					type: "item"
 					item: "minecraft:diamond"
 					count: 2
+				}
+				{
+					id: "60603A54CB25D5EE"
+					type: "command"
+					command: "/arpg lore {p} sealkeeper"
+					permission_level: 2
+					silent: true
+					title: "Lore: Copied from a Seal"
 				}
 				{
 					id: "526D422BA925DF70"

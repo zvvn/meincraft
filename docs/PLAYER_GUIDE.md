@@ -2,7 +2,7 @@
 
 How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge). Read it top to bottom on your first day, then use the [Quick reference](#quick-reference) as a cheat sheet.
 
-> **Pack version:** 0.3.4 · **Guide last updated:** 2026-12-06
+> **Pack version:** 0.4.0 · **Guide last updated:** 2026-12-06
 >
 > **Status markers:** ✅ in the pack now · 🚧 being built, not playable yet · 💭 idea under discussion, may change
 
@@ -37,6 +37,7 @@ How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge
 
 ## 2. Your first hour
 
+0. **You wake up in Lanternfall,** the walled town at world spawn, on the plaza below the great bell. Right-click **Harrow**, the Bellwright, by the bell tower door. See [Lanternfall](#lanternfall) for who else lives there.
 1. **Open the quest book.** Press **`** (the grave accent key, left of 1), or click the book icon at the top left of your inventory screen. Chapter 1, *Awakening*, walks you through everything below.
 2. **Decide on hardcore now, if you want it.** Hardcore is optional and can only be chosen up to level 5: type `/arpg hardcore accept`. Read [Death and hardcore](#12-death-and-hardcore) first.
 3. **Pick a class.** Press **K** to open the skill tree. You start with 1 point. Spend it on one of the six large class nodes around the centre of the *Character* tree. The other five lock.
@@ -44,6 +45,25 @@ How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge
 5. **Casters: equip your spellbook.** It goes in the spellbook slot in your inventory, not your hand.
 6. **Kill monsters.** All XP comes from killing hostile mobs and from quest rewards. Every level gives one talent point.
 7. **Follow chapter 1:** kill 10 monsters, craft an iron pickaxe and a shield, try your class's fighting style, then find your first dungeon.
+
+### Lanternfall
+
+Lanternfall is the starter town and your respawn point. It is built at world spawn the first time the server starts, on the flattest dry ground nearby. Inside its walls you can't break or place blocks, explosions do no damage and monsters don't spawn.
+
+**Talk to people** by right-clicking them. What they say changes as the story moves on. Click a reply in chat to ask about it (you need to stay within 8 blocks).
+
+| Who | Where | What they do |
+| --- | --- | --- |
+| **Harrow**, the Bellwright | Bell tower, centre of town | The main story. Rings the bell that brings Stormborn back |
+| **Sabeline**, the Trialmaster | Wake Yard, north | Classes, the chapter 1 gate defense, ascendancy trials |
+| **Odile Venn** of the Ledger | Counting house, Ledger Row (east) | Gold, bounties (the board is next to her) |
+| **Brother Fen** of the Choir | Round tower, west | Spells and the Inscription Table |
+| **Tamsin Kell**, the Smith | Forge, south-east | Gear and gems |
+| Gate guards | South gate | Local gossip |
+
+The story so far is told in the quest book, in what the townsfolk say, and in lore books that quests give you. *Night Watch* (chapter 1) is a fight: stand in the south gate's arch and hold it against three waves.
+
+![Lanternfall from the south-east](images/lanternfall_iso.png)
 
 ## 3. Classes
 
@@ -493,7 +513,8 @@ These are planned or undecided. They are **not** in the game yet.
 | Item | Status | Notes |
 | --- | --- | --- |
 | Exploration quests | 🚧 | One quest per structure mod |
-| Towns, merchants and quest-giver NPCs | 🚧 | Easy NPC is in the pack, but no NPCs are placed yet |
+| Story for chapters 3 to 7 | 🚧 | Chapters 1 and 2 are written. The rest, outposts in each realm, and the siege of Lanternfall come one chapter at a time |
+| Lanternfall's look | 🚧 | The town is a generated first version; a hand-built beauty pass is planned. NPCs still use the default Easy NPC skin |
 | Custom party mod | 💭 | Would replace FTB Teams parties and the 100-block sharing |
 | Class, level and ascendancy HUD | 💭 | Today: skill screen (K) and `/arpg info` |
 | Hunger and food | 💭 | Vanilla hunger for now. After playtesting: keep it, turn it off, or turn food into timed buffs |
@@ -513,6 +534,13 @@ Everything here needs operator permission (op level 2), except where it says oth
 | `/arpg unique <player> <id>` | Op | Gives a unique item: lich_crown, naga_girdle, ghastflame_crown, heartforge_plate, ignis_penance, harbinger_overclock, leviathan_maw |
 | `/arpg fxdebug` | Anyone | Toggles a readout above the hotbar on every hit: the damage type, what hit, and which keystone or ascendancy mechanics fired |
 | `/arpg hardcore accept` | Anyone | Turns on hardcore (up to level 5) |
+| `/arpg talk <npc> <topic>` | Anyone | What the chat replies run. Only works within 8 blocks of that NPC |
+| `/arpg town info` / `tp` | Op | Where Lanternfall is and whether its bell is in place / teleport to the plaza |
+| `/arpg town npcs` | Op | Respawns the townsfolk at their spots |
+| `/arpg town build` | Op | Builds Lanternfall centred on you, only in a world that has none yet |
+| `/arpg town rebuild` | Op | Places the town's tiles again at the same spot: undoes every change inside the town |
+| `/arpg town export` | Op | Saves the town as it stands into `<world>/generated/arpg/structures/lanternfall/` (for the build pass) |
+| `/arpg lore <player> <id>` / `/arpg story <player> <flag>` | Op | Gives a lore book / sets a story flag. Quest rewards use these |
 | `/arpg ascend <player> <1\|2>` | Op | Grants ascendancy trial 1 or 2 with no challenge or arena. Still checks class, level (30 / 60) and gate (mid / late). Granting 2 directly also gives trial 1's points. |
 | `/arpg questxp <player> <percent>` | Op | Gives XP equal to that percent of the player's current level |
 | `/arpg questreward <player> <reward>` | Op | Gives a class reward. `<reward>` is one of `learn` (chapter 1), `book` (chapter 4), `sky1`, `sky2`, `sky3` (chapter 5 bosses). The player needs a class. |
@@ -704,6 +732,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 ## Guide changelog
 
 Newest first. One line per pack update that changes how the game plays.
+
+- **2026-12-06:** Lanternfall, the starter town, is built at world spawn with six townsfolk to talk to. Chapters 1 and 2 now tell the story of *The Ninth Bell*, with new quests (*Night Watch*, *The Ledger's Offer*, *The Choir's Warning*) and two lore books. Existing worlds: an op can run `/arpg town build` where the town should go.
 
 - **2026-12-06:** Seven hand-made uniques drop from the Twilight Lich, Naga, Ur-Ghast, Netherite Monstrosity, Ignis, The Harbinger and The Leviathan (25% per player in range). See [Gear](#8-gear-loot-and-gems).
 
