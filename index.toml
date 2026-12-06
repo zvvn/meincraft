@@ -13,6 +13,10 @@ file = "config/ftbquests/quests/chapters/awakening.snbt"
 hash = "89e068d1ee169350136f2f8628f42b1ae14f49de4cad6e5d44ce1bd6278fb192"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/end.snbt"
+hash = "40400bc528b3e537e2fc7f8a6bee4467808a468c900e63f2b234b2bf8b0607c9"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/otherside.snbt"
 hash = "550a286ca95bae721951acd45bea9f05580412f353d3dc6930703a74ddcae1e2"
 
@@ -27,6 +31,10 @@ hash = "e73c796a3ab011fd7b3bec69435920e81d84cb6595e56c49c04e87f159b31b80"
 [[files]]
 file = "config/ftbquests/quests/chapters/twilight.snbt"
 hash = "d65c05557a7bd6fe70075c8e8e720ee4393516d94ddd1af98681c3a3eba40bf1"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/wastes.snbt"
+hash = "6a48001a5443c2e73e10c9aed1766ab2627934dcbcff9fb3eb7e3e4591cc118f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/wilds.snbt"
@@ -150,6 +158,10 @@ hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/gate/early.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/gate/endgame.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
@@ -306,11 +318,11 @@ hash = "82378c8808d276dae41b1ea70addf2a2e32ce49d2350f66fb4c0abbdaf49f51f"
 
 [[files]]
 file = "kubejs/server_scripts/00_arpg_config.js"
-hash = "6ec2eaee4505d72162c4829ac845304c48473504b4b1784045fac43925530ce9"
+hash = "0cca98676aa6ffdfc4cd37353e41b0c17cae44811b6895f2e5955e58fdf32fa3"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_bosses.js"
-hash = "04494a5dbeae2d3dc97d49121b2b539599e45de557f3518cf783f2d53e35d542"
+hash = "857e408dc27161cae6c50e7ce8501d9bc4fe463265bd89ad3d181487e18197c4"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_classes.js"
@@ -322,7 +334,7 @@ hash = "e127588c3663f02adbb3e1e1f295d565a75a2550e197a119519a2e97d9af2259"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_commands.js"
-hash = "b459d62d82b6b22c26b0ab475b2a49d1c8cd221ed8933c2d9e5808be47f6069f"
+hash = "c98bef0699c54879b99581e4a5cc81b040f9d57a7aba8a1bda4051951b57970c"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_death.js"
@@ -338,7 +350,7 @@ hash = "741bfb16b7e34f2202a17f7915706976f7bed54f1a1391c92e33108d0fdaa868"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_quests.js"
-hash = "a1a2b76e52bd0be94df5a4848c0f70f24f77670108e64591a73202af5fed66bf"
+hash = "4cfa24d3ce9cf1458ed4088669c242e136951c86c83eff704ae3f474ffb31175"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_trials.js"
