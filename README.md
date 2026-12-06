@@ -1,5 +1,7 @@
 # Meincraft: ARPG modpack configs and scripts
 
+See [ROADMAP.md](ROADMAP.md) for phase status and planned work.
+
 Phase 3 integration files for a Diablo-style ARPG modpack on **Minecraft 1.21.1, NeoForge, Java 21**.
 The mod list is in the Phase 2 doc. This repo holds what goes on top of it.
 

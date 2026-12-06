@@ -1,0 +1,24 @@
+# Roadmap
+
+| Phase | Status |
+| --- | --- |
+| 1. Core design doc | Done |
+| 2. Mod selection | Done |
+| 3. Integration (KubeJS, skill trees, configs) | Done, waiting on first-boot checks |
+| 4. Quest book | Next |
+| 5. Server setup, testing and launch | Planned |
+| 6. Balancing and updates | Planned |
+
+## Planned: after Phase 5 — evaluate small custom mods
+
+Once the main build is fleshed out and Phase 5 testing is done, look at writing small NeoForge 1.21.1 mods for the few things KubeJS and config can't do well. Only build one if testing shows a real gap.
+
+| Candidate | Why it might need a mod | Keep KubeJS if |
+| --- | --- | --- |
+| Hardcore mode | Reliable gear wipe (Curios slots, backpacks), hardcore status stored on the player, a visible marker, edge cases like dying while logging out | The `arpg_death.js` script handles every death case in testing |
+| Shared stat bridge | One place where talents, Apotheosis affixes and Iron's Spells power read the same stats, if the compat mods leave gaps | The existing attributes and compat add-ons already line up |
+| Class, level and ascendancy HUD | An on-screen panel for class, level, XP bar, ascendancy and hardcore status; KubeJS can't draw client UI well | Pufferfish's Skills screen plus `/arpg info` is enough |
+
+**Trade-off:** a custom mod is ours to maintain. Every Minecraft or NeoForge update, and any change in a mod it hooks into, means rebuilding and retesting it. Prefer the fewest, smallest mods, keep them in this repo, and drop them if an existing mod later covers the need.
+
+**Revisit:** after Phase 5 testing.

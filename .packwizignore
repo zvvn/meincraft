@@ -6,3 +6,4 @@ dist/
 *.mrpack
 MODS-NOT-ON-MODRINTH.md
 mods/.gitkeep
+ROADMAP.md
