@@ -36,7 +36,7 @@ How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge
 
 ## 2. Your first hour
 
-1. **Open the quest book.** Click the book icon at the top left of your inventory screen. Chapter 1, *Awakening*, walks you through everything below.
+1. **Open the quest book.** Press **`** (the grave accent key, left of 1), or click the book icon at the top left of your inventory screen. Chapter 1, *Awakening*, walks you through everything below.
 2. **Decide on hardcore now, if you want it.** Hardcore is optional and can only be chosen up to level 5: type `/arpg hardcore accept`. Read [Death and hardcore](#12-death-and-hardcore) first.
 3. **Pick a class.** Press **K** to open the skill tree. You start with 1 point. Spend it on one of the six large class nodes around the centre of the *Character* tree. The other five lock.
 4. **Collect your starter kit.** It arrives a couple of seconds after you pick a class: a class weapon or spellbook plus bread. Casters also get an **Inscription Table**.
@@ -100,6 +100,19 @@ Spells come from **Iron's Spells 'n Spellbooks**. Sorcerers and Necromancers liv
 | Warrior | Iron chestplate |
 | Rogue | Iron tachi |
 | Ranger | Crossbow, 32 arrows |
+
+**Later class rewards:**
+
+| Class | Chapter 4: *Beyond the Veil* | Chapter 5: Slider | Chapter 5: Valkyrie Queen | Chapter 5: Sun Spirit |
+| --- | --- | --- | --- | --- |
+| Warrior | Diamond chestplate | Diamond greatsword | Diamond helmet and leggings | Netherite greatsword |
+| Paladin | Gold spellbook with *Heal*, *Wisp*, *Guiding Bolt* | *Divine Smite* scroll | Diamond longsword, *Greater Heal* scroll | Netherite longsword, *Sunbeam* scroll |
+| Rogue | Diamond chestplate | Two diamond daggers | Diamond tachi | Two netherite daggers |
+| Ranger | Inscription Table | *Arrow Volley* scroll | *Poison Arrow* scroll | *Root* scroll |
+| Sorcerer | Gold spellbook with *Firebolt*, *Icicle*, *Magic Missile*, *Scorch* | *Fireball* scroll | *Blizzard* scroll | *Chain Lightning* scroll |
+| Necromancer | Gold spellbook with *Raise Dead* (level 2), *Blood Needles*, *Wither Skull* | *Summon Vex* scroll | *Ray of Siphoning* scroll | *Sculk Tentacles* scroll |
+
+The gold spellbook has 8 slots. Swap it into your spellbook slot. Chapter 5 scrolls are level 3.
 
 ## 6. Levels, XP and the skill tree
 
@@ -180,14 +193,29 @@ Talents, ascendancies, Apotheosis affixes, gems and spellbook bonuses all add to
 
 An ascendancy is a specialization inside your class. Each class has three. Choosing one locks the other two.
 
-**How to unlock (✅ the system is live, 🚧 the trial quests are not):**
+Each trial has three steps, and the **Ascendancy Trials** chapter of the quest book tracks them.
 
-| Trial | Needs | Gives |
+| Trial | 1. Get ready | 2. Class challenge | 3. The arena | Gives |
+| --- | --- | --- | --- | --- |
+| **First Ascension** | Level 30, and the **mid** gate (kill the Ur-Ghast) | See below | Trial Champion and two Trial Guards | Opens your class's ascendancy tab with 5 points |
+| **Second Ascension** | Level 60, and the **late** gate (kill the Netherite Monstrosity or The Harbinger) | See below, doubled | Ignis, the flaming knight | +3 points (8 total) |
+
+**1. Get ready.** The challenge only starts counting once you have both the level and the gate.
+
+**2. Class challenge.** Progress shows above your hotbar. Finishing it gives you a **Trial Key**.
+
+| Class | First Ascension | Second Ascension |
 | --- | --- | --- |
-| Trial 1 | Level 30, and the **mid** gate (kill the Ur-Ghast) | Opens your class's ascendancy tab with 5 points |
-| Trial 2 | Level 60, and the **late** gate (kill the Netherite Monstrosity or The Harbinger) | +3 points (8 total) |
+| Warrior | Kill 3 elites while wearing no armor | 6 elites |
+| Paladin | Kill 20 monsters with holy spells | 40 |
+| Rogue | Kill 5 elites without being hit by a mob in the 20 seconds before each kill | 10 |
+| Ranger | Kill 15 monsters with arrows from 30 or more blocks away | 30 |
+| Sorcerer | Kill 10 monsters each with fire, ice and lightning spells | 20 each |
+| Necromancer | Get 25 kills with your summons | 50 |
 
-The trials are meant to be quests in the quest book. 🚧 **Those quests are not in the book yet** (they arrive with chapter 4 and later). Until then, once you meet the requirements, ask a server admin to run `/arpg ascend <your name> 1` (or `2`). The command checks your level and gate itself and refuses if you are not ready.
+**3. The arena.** Right-click the Trial Key **in the overworld**. You are taken to a sealed arena in the sky. It's a solo fight. Kill everything to ascend. If you die or log out before you win, the key comes back and you can try again. After the win, loot the two chests, then step onto the crying obsidian pad to go back to where you used the key.
+
+An admin can also grant a trial with `/arpg ascend <player> <1|2>`. It runs the same level and gate check.
 
 **Spending the points.** Open the skill screen (K) and switch to your class's *Ascendancy* tab. Spend 1 point on your ascendancy's root, 4 points on its layer-1 node, and after trial 2, 3 points on its layer-2 node.
 
@@ -222,14 +250,17 @@ The trials are meant to be quests in the quest book. 🚧 **Those quests are not
 
 ## 9. The quest book
 
-The quest book follows your whole journey and hands out XP, gear, gems and respec scrolls. Open it with the book icon at the top left of your inventory. FTB Quests also has an **Open Quest Book** key that is unbound by default: set one in **Options > Controls**.
+The quest book follows your whole journey and hands out XP, gear, gems and respec scrolls. Open it with **`** (grave accent), or with the book icon at the top left of your inventory. The pack sets the key the first time you join. If you already set your own key, it keeps yours.
 
 | Chapter | Status | What it covers |
 | --- | --- | --- |
 | 1. Awakening | ✅ | Welcome, choose your class, first kills, tools, learn your class (class reward), find your first dungeon |
 | 2. The Wilds | ✅ | Kill 3 elites, find a gem, activate 3 waystones, beat an overworld guardian boss (early gate) |
 | 3. Twilight | ✅ | Enter the Twilight Forest and beat its bosses in order: Naga, Lich, Minoshroom, Hydra, Knight Phantoms, then the Ur-Ghast (mid gate) |
-| 4 and later | 🚧 | Otherside, Cataclysm bosses, Aether and End, plus the ascendancy trials, side quests and bounties |
+| 4. The Otherside | ✅ | Find an Ancient City, kill the Warden, enter the Otherside (class reward), enter the Nether, then beat the Netherite Monstrosity or The Harbinger (late gate) |
+| 5. Skyward | ✅ | Enter the Aether and beat the Slider, the Valkyrie Queen and the Sun Spirit, each with a class reward |
+| Ascendancy Trials | ✅ | Both trials: get ready, class challenge, arena (see [Ascendancies](#7-ascendancies)) |
+| 6 and 7 | 🚧 | The End and the endgame, plus side quests and bounties |
 
 - Rewards are claimed by each player, not shared automatically.
 - Boss and elite quests count for **everyone within 100 blocks** of the kill, so a party can do them together.
@@ -242,8 +273,8 @@ Progress is gated by bosses. Killing a **gate boss** opens the next dimension fo
 | Tier | Where you fight | Gate boss (any one) | Opens | Unlocks |
 | --- | --- | --- | --- | --- |
 | **Early** | Overworld and Nether, dungeons | Ferrous Wroughtnaut, Frostmaw or Umvuthi (Mowzie's Mobs) | Twilight Forest | Chapter 3 |
-| **Mid** | Twilight Forest | Ur-Ghast (top of the Dark Tower) | Otherside (Deeper and Darker) | Ascendancy trial 1 at level 30 |
-| **Late** | Otherside, Cataclysm structures | Netherite Monstrosity or The Harbinger (L_Ender's Cataclysm) | Aether and the End | Ascendancy trial 2 at level 60 |
+| **Mid** | Twilight Forest | Ur-Ghast (top of the Dark Tower) | Otherside (Deeper and Darker) | Chapter 4, ascendancy trial 1 at level 30 |
+| **Late** | Otherside, Nether, Cataclysm structures | Netherite Monstrosity (Nether, Soul Black Smith) or The Harbinger (overworld, Ancient Factory) | Aether and the End | Chapter 5, ascendancy trial 2 at level 60 |
 | **Endgame** | Aether, the End | 🚧 not set yet | | |
 
 **Where to find the early gate bosses:**
@@ -253,8 +284,8 @@ Progress is gated by bosses. Killing a **gate boss** opens the next dimension fo
 
 **Getting into each dimension:**
 - **Twilight Forest:** build a 2×2 pool of water ringed with flowers, then throw in a diamond.
-- **Otherside:** see the Deeper and Darker entry in JEI for its portal. 🚧 A quest for it comes with chapter 4.
-- **Aether:** a glowstone portal frame lit with a water bucket.
+- **Otherside:** find an Ancient City in the Deep Dark and kill the Warden. It drops the Heart of the Deep, which lights the portal in the city's reinforced deepslate frame. Move quietly: sculk shriekers call the Warden.
+- **Aether:** a glowstone portal frame lit with a bucket of water.
 - **The End:** vanilla End portal.
 
 **Other bosses.** These count for quests and give big XP, but don't open gates: Twilight's Naga, Lich, Minoshroom, Hydra, Knight Phantoms, Alpha Yeti and Snow Queen; Cataclysm's Ignis, Ender Guardian, Leviathan and Ancient Remnant; the Aether's Slider, Valkyrie Queen and Sun Spirit; and the Wither, Ender Dragon, Elder Guardian and Warden.
@@ -303,8 +334,7 @@ These are planned or undecided. They are **not** in the game yet.
 
 | Item | Status | Notes |
 | --- | --- | --- |
-| Quest chapters 4 to 7 | 🚧 | Otherside, Cataclysm, Aether and End chapters, side quests, bounties |
-| Ascendancy trial quests | 🚧 | Until then, an admin runs `/arpg ascend` (see [Ascendancies](#7-ascendancies)) |
+| Quest chapters 6 and 7 | 🚧 | The End and endgame chapters, side quests, bounties |
 | Endgame boss gate | 🚧 | Aether and End bosses exist but don't gate anything yet |
 | Towns, merchants and quest-giver NPCs | 🚧 | Easy NPC is in the pack, but no NPCs are placed yet |
 | Apotheosis World Tiers tied to gates | 🚧 | Waiting on in-game checks |
@@ -330,7 +360,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 | **Left Alt** | Dodge (Epic Fight) | Warrior, Paladin, Rogue |
 | **Right click** (hold) | Guard (Epic Fight) | Warrior, Paladin, Rogue |
 | **M** | Full map | Everyone |
-| Inventory book icon | Quest book (no key by default) | Everyone |
+| **`** (grave accent) | Quest book | Everyone |
 | *(unbound)* | Epic Fight switch mode: disabled, the pack sets it | — |
 
 ### Commands
@@ -339,7 +369,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 | --- | --- |
 | `/arpg info` | Shows your level, class, hardcore status and the gates you've opened |
 | `/arpg hardcore accept` | Become hardcore (up to level 5 only) |
-| `/arpg ascend <player> <1\|2>` | Admin only. Grants an ascendancy trial if the player meets the level and gate |
+| `/arpg ascend <player> <1\|2>` | Admin only. Grants an ascendancy trial without the challenge and arena, if the player meets the level and gate |
 | `/ftbteams party create <name>` | Make a party |
 | `/ftbteams party invite <player>` | Invite someone to your party |
 
@@ -347,8 +377,9 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 | Item | Effect | Where from |
 | --- | --- | --- |
-| **Scroll of Unlearning** | Refunds all talent points; keeps class and level | Gate bosses (25%), quest rewards |
-| **Tome of Rebirth** | Removes class, talents and ascendancy; keeps level; pick a new class | Late gate bosses and End kills (10%) |
+| **Scroll of Unlearning** | Refunds all talent points; keeps class and level | Gate bosses (25%), quest rewards, trial arena chest |
+| **Tome of Rebirth** | Removes class, talents and ascendancy; keeps level; pick a new class | Late gate bosses and End kills (10%), chapter 4 finale |
+| **Trial Key: First / Second Ascension** | Right-click in the overworld to enter the ascendancy trial arena | Your class challenge |
 | **Inscription Table** | Writes scrolls into your spellbook | Caster starter kits, craftable |
 | **Sigil of Socketing** | Adds a gem socket | Elites, quest rewards |
 
@@ -369,6 +400,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 ## Guide changelog
 
 Newest first. One line per pack update that changes how the game plays.
+
+- **2026-12-06:** Quest chapters 4 (The Otherside) and 5 (Skyward) and the Ascendancy Trials chapter are live: class challenges, Trial Keys and the sky arena. Later class rewards, including the gold spellbook. The quest book opens with **`**.
 
 - **2026-12-06 (0.3.4):** First version of the guide. Covers classes and combat modes, Iron's Spells, skill tree with keystones at level 30, ascendancies, quest chapters 1 to 3, 100-block boss/XP/elite sharing, gates and dimensions.
 
