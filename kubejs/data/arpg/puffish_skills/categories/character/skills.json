@@ -3545,10 +3545,15 @@
     "y": -263,
     "definition": "necromancer_curse_keystone_3"
   },
+  "bridge_paladin_holy_1_1": {
+    "x": 332,
+    "y": -121,
+    "definition": "jewel_socket"
+  },
   "bridge_paladin_holy_2_1": {
     "x": 539,
     "y": -193,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_paladin_holy_3_1": {
     "x": 782,
@@ -3558,17 +3563,22 @@
   "bridge_paladin_holy_3_2": {
     "x": 769,
     "y": -280,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_paladin_holy_3_3": {
     "x": 757,
     "y": -314,
     "definition": "bridge"
   },
+  "bridge_paladin_bulwark_1_1": {
+    "x": 271,
+    "y": -227,
+    "definition": "jewel_socket"
+  },
   "bridge_paladin_bulwark_2_1": {
     "x": 441,
     "y": -366,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_paladin_bulwark_3_1": {
     "x": 651,
@@ -3578,17 +3588,22 @@
   "bridge_paladin_bulwark_3_2": {
     "x": 627,
     "y": -526,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_paladin_bulwark_3_3": {
     "x": 604,
     "y": -554,
     "definition": "bridge"
   },
+  "bridge_paladin_zeal_1_1": {
+    "x": 177,
+    "y": -306,
+    "definition": "jewel_socket"
+  },
   "bridge_paladin_zeal_2_1": {
     "x": 289,
     "y": -494,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_paladin_zeal_3_1": {
     "x": 441,
@@ -3598,17 +3613,22 @@
   "bridge_paladin_zeal_3_2": {
     "x": 409,
     "y": -709,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_paladin_zeal_3_3": {
     "x": 378,
     "y": -727,
     "definition": "bridge"
   },
+  "bridge_warrior_defense_1_1": {
+    "x": 61,
+    "y": -348,
+    "definition": "jewel_socket"
+  },
   "bridge_warrior_defense_2_1": {
     "x": 102,
     "y": -564,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_warrior_defense_3_1": {
     "x": 178,
@@ -3618,17 +3638,22 @@
   "bridge_warrior_defense_3_2": {
     "x": 142,
     "y": -806,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_warrior_defense_3_3": {
     "x": 106,
     "y": -813,
     "definition": "bridge"
   },
+  "bridge_warrior_twohanded_1_1": {
+    "x": -61,
+    "y": -348,
+    "definition": "jewel_socket"
+  },
   "bridge_warrior_twohanded_2_1": {
     "x": -96,
     "y": -565,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_warrior_twohanded_3_1": {
     "x": -106,
@@ -3638,17 +3663,22 @@
   "bridge_warrior_twohanded_3_2": {
     "x": -142,
     "y": -806,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_warrior_twohanded_3_3": {
     "x": -178,
     "y": -800,
     "definition": "bridge"
   },
+  "bridge_warrior_command_1_1": {
+    "x": -177,
+    "y": -306,
+    "definition": "jewel_socket"
+  },
   "bridge_warrior_command_2_1": {
     "x": -284,
     "y": -498,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_warrior_command_3_1": {
     "x": -378,
@@ -3658,17 +3688,22 @@
   "bridge_warrior_command_3_2": {
     "x": -409,
     "y": -709,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_warrior_command_3_3": {
     "x": -441,
     "y": -691,
     "definition": "bridge"
   },
+  "bridge_necromancer_bone_1_1": {
+    "x": -271,
+    "y": -227,
+    "definition": "jewel_socket"
+  },
   "bridge_necromancer_bone_2_1": {
     "x": -437,
     "y": -371,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_necromancer_bone_3_1": {
     "x": -604,
@@ -3678,17 +3713,22 @@
   "bridge_necromancer_bone_3_2": {
     "x": -627,
     "y": -526,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_necromancer_bone_3_3": {
     "x": -651,
     "y": -498,
     "definition": "bridge"
   },
+  "bridge_necromancer_blood_1_1": {
+    "x": -332,
+    "y": -121,
+    "definition": "jewel_socket"
+  },
   "bridge_necromancer_blood_2_1": {
     "x": -537,
     "y": -199,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_necromancer_blood_3_1": {
     "x": -757,
@@ -3698,17 +3738,22 @@
   "bridge_necromancer_blood_3_2": {
     "x": -769,
     "y": -280,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_necromancer_blood_3_3": {
     "x": -782,
     "y": -246,
     "definition": "bridge"
   },
+  "bridge_necromancer_curse_1_1": {
+    "x": -353,
+    "y": 0,
+    "definition": "jewel_socket"
+  },
   "bridge_necromancer_curse_2_1": {
     "x": -573,
     "y": -3,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_necromancer_curse_3_1": {
     "x": -819,
@@ -3718,17 +3763,22 @@
   "bridge_necromancer_curse_3_2": {
     "x": -819,
     "y": 0,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_necromancer_curse_3_3": {
     "x": -819,
     "y": 37,
     "definition": "bridge"
   },
+  "bridge_sorcerer_fire_1_1": {
+    "x": -332,
+    "y": 121,
+    "definition": "jewel_socket"
+  },
   "bridge_sorcerer_fire_2_1": {
     "x": -539,
     "y": 193,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_sorcerer_fire_3_1": {
     "x": -782,
@@ -3738,17 +3788,22 @@
   "bridge_sorcerer_fire_3_2": {
     "x": -769,
     "y": 280,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_sorcerer_fire_3_3": {
     "x": -757,
     "y": 314,
     "definition": "bridge"
   },
+  "bridge_sorcerer_ice_1_1": {
+    "x": -271,
+    "y": 227,
+    "definition": "jewel_socket"
+  },
   "bridge_sorcerer_ice_2_1": {
     "x": -441,
     "y": 366,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_sorcerer_ice_3_1": {
     "x": -651,
@@ -3758,17 +3813,22 @@
   "bridge_sorcerer_ice_3_2": {
     "x": -627,
     "y": 526,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_sorcerer_ice_3_3": {
     "x": -604,
     "y": 554,
     "definition": "bridge"
   },
+  "bridge_sorcerer_storm_1_1": {
+    "x": -177,
+    "y": 306,
+    "definition": "jewel_socket"
+  },
   "bridge_sorcerer_storm_2_1": {
     "x": -289,
     "y": 494,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_sorcerer_storm_3_1": {
     "x": -441,
@@ -3778,17 +3838,22 @@
   "bridge_sorcerer_storm_3_2": {
     "x": -409,
     "y": 709,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_sorcerer_storm_3_3": {
     "x": -378,
     "y": 727,
     "definition": "bridge"
   },
+  "bridge_ranger_marksman_1_1": {
+    "x": -61,
+    "y": 348,
+    "definition": "jewel_socket"
+  },
   "bridge_ranger_marksman_2_1": {
     "x": -102,
     "y": 564,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_ranger_marksman_3_1": {
     "x": -178,
@@ -3798,17 +3863,22 @@
   "bridge_ranger_marksman_3_2": {
     "x": -142,
     "y": 806,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_ranger_marksman_3_3": {
     "x": -106,
     "y": 813,
     "definition": "bridge"
   },
+  "bridge_ranger_hunter_1_1": {
+    "x": 61,
+    "y": 348,
+    "definition": "jewel_socket"
+  },
   "bridge_ranger_hunter_2_1": {
     "x": 96,
     "y": 565,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_ranger_hunter_3_1": {
     "x": 106,
@@ -3818,17 +3888,22 @@
   "bridge_ranger_hunter_3_2": {
     "x": 142,
     "y": 806,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_ranger_hunter_3_3": {
     "x": 178,
     "y": 800,
     "definition": "bridge"
   },
+  "bridge_ranger_survival_1_1": {
+    "x": 177,
+    "y": 306,
+    "definition": "jewel_socket"
+  },
   "bridge_ranger_survival_2_1": {
     "x": 284,
     "y": 498,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_ranger_survival_3_1": {
     "x": 378,
@@ -3838,17 +3913,22 @@
   "bridge_ranger_survival_3_2": {
     "x": 409,
     "y": 709,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_ranger_survival_3_3": {
     "x": 441,
     "y": 691,
     "definition": "bridge"
   },
+  "bridge_rogue_shadow_1_1": {
+    "x": 271,
+    "y": 227,
+    "definition": "jewel_socket"
+  },
   "bridge_rogue_shadow_2_1": {
     "x": 437,
     "y": 371,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_rogue_shadow_3_1": {
     "x": 604,
@@ -3858,17 +3938,22 @@
   "bridge_rogue_shadow_3_2": {
     "x": 627,
     "y": 526,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_rogue_shadow_3_3": {
     "x": 651,
     "y": 498,
     "definition": "bridge"
   },
+  "bridge_rogue_blades_1_1": {
+    "x": 332,
+    "y": 121,
+    "definition": "jewel_socket"
+  },
   "bridge_rogue_blades_2_1": {
     "x": 537,
     "y": 199,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_rogue_blades_3_1": {
     "x": 757,
@@ -3878,17 +3963,22 @@
   "bridge_rogue_blades_3_2": {
     "x": 769,
     "y": 280,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_rogue_blades_3_3": {
     "x": 782,
     "y": 246,
     "definition": "bridge"
   },
+  "bridge_rogue_venom_1_1": {
+    "x": 353,
+    "y": 0,
+    "definition": "jewel_socket"
+  },
   "bridge_rogue_venom_2_1": {
     "x": 573,
     "y": 3,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_rogue_venom_3_1": {
     "x": 819,
@@ -3898,7 +3988,7 @@
   "bridge_rogue_venom_3_2": {
     "x": 819,
     "y": 0,
-    "definition": "bridge"
+    "definition": "jewel_socket"
   },
   "bridge_rogue_venom_3_3": {
     "x": 819,

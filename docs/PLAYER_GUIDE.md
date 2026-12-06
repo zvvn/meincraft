@@ -175,10 +175,13 @@ That's about 150 points by level 100, enough for roughly a fifth of the tree, so
 | **Notables** (purple, 2 on each cluster) | 2 points | Bigger named bonuses with two stats |
 | **Keystones** (orange, 3 at the end of each region) | 20 points each | A unique mechanic that changes how you play, plus big stats with a small drawback. You need 22 points spent; the cheapest path is about 25, so the first keystone costs about 45 points (around level 30 with quest points). Most builds end with 2 or 3 |
 | **Pathfinder** links between regions | 1 point | +2 Health, +1% Movement Speed |
+| **Jewel Socket** (green, the middle of every link between regions, 54 in all) | 1 point | Opens one jewel slot in your Curios inventory (see [Jewels](#8-gear-loot-and-gems)) |
 
 **Tree rebuilds (December 2026):** everyone with a class got all their talent and ascendancy points refunded when the web went live, and again when keystones and ascendancies got their mechanics.
 
-**Respec.** A **Scroll of Unlearning** refunds all your talent points and keeps your class and level. Gate bosses drop them (25% chance for each player nearby), some quests and bounties give one, and you can craft one: paper, 4 gold ingots and 1 gem dust, in any arrangement.
+**Respec.** Type `/arpg respec` to see the price, then `/arpg respec confirm` to pay **gold** and get all your talent points back (class and level stay). It costs 50 gold per level. A **Scroll of Unlearning** does the same for free: gate bosses drop them (25% chance for each player nearby), and some quests and bounties give one. Scrolls can no longer be crafted.
+
+**Gold.** Every monster you or your party kill gives gold to everyone in range: about a quarter of the monster's max health, ×5 for elites, ×50 for bosses, and +50% for each World Tier above 1. `/arpg info` shows your gold.
 
 ### Regions, notables and keystones per class
 
@@ -360,6 +363,7 @@ Stat affixes are flat or % stats. Effect and ability affixes add special effects
 The ranges go from Common (low end) to Legendary (high end).
 - **Elites.** Some monsters spawn stronger, with a name above their head. They are worth 3× XP and drop affixed gear.
 - **Gems and sockets.** Gems drop from elites, bosses and dungeon chests. Put a socketed item and a gem in a **smithing table** to socket it. A **Sigil of Socketing** adds a socket to an item. Chapter 2 gives you sigils and gem dust.
+- **Jewels.** Jewel Socket nodes in the skill tree each open a jewel slot in your Curios inventory (the button next to your armor). Jewels drop from every boss (one for each player in range) and 15% of elites (for the killer). A jewel rolls 1 to 3 stats from a pool of 24 (health, armor, crit, life steal, dodge, arrow damage, spell power per school, mana, cooldowns, summon damage and more); higher World Tiers roll more and bigger stats. Jewels stay in their slots when you die.
 - **Epic Fight weapons** (greatswords, longswords, daggers, tachis and more) give melee classes their movesets. Craft or loot better materials as you progress.
 - **Look things up.** JEI (the item list on the right of your inventory) shows every recipe. Jade shows what you are looking at.
 
@@ -394,6 +398,21 @@ The quest book follows your whole journey and hands out XP, gear, gems and respe
 - Class rewards look at your current class. If you claim one before picking a class, it tells you to pick first and claim again.
 
 ## 10. Progression: bosses, gates and dimensions
+
+### World Tiers
+
+Every zone has a **World Tier** from 1 to 7, one for each quest chapter. Your tier is the tier of the zone you are standing in, and it is shown above your hotbar when it changes. Higher tiers drop better rarities (through Apotheosis's own world tiers), give more gold and roll better jewels.
+
+| Tier | Chapter | Zone | Apotheosis tier |
+| --- | --- | --- | --- |
+| 1 | Awakening | Overworld | Haven |
+| 2 | The Wilds | Nether | Frontier |
+| 3 | Twilight | Twilight Forest | Frontier |
+| 4 | The Otherside | Otherside | Ascent |
+| 5 | Skyward | Aether | Summit |
+| 6 | The Forsaken Wastes | No zone yet: it arrives with the world building update | Summit |
+| 7 | The End of All Things | The End | Pinnacle |
+
 
 Progress is gated by bosses. Killing a **gate boss** opens the next dimension for **every player within 100 blocks** of it. If you enter a gated dimension too early, a force throws you back to world spawn.
 
@@ -463,7 +482,6 @@ These are planned or undecided. They are **not** in the game yet.
 | --- | --- | --- |
 | Exploration quests | 🚧 | One quest per structure mod |
 | Towns, merchants and quest-giver NPCs | 🚧 | Easy NPC is in the pack, but no NPCs are placed yet |
-| Apotheosis World Tiers tied to gates | 🚧 | Waiting on in-game checks |
 | Custom party mod | 💭 | Would replace FTB Teams parties and the 100-block sharing |
 | Class, level and ascendancy HUD | 💭 | Today: skill screen (K) and `/arpg info` |
 | Hunger and food | 💭 | Vanilla hunger for now. After playtesting: keep it, turn it off, or turn food into timed buffs |
@@ -476,7 +494,10 @@ Everything here needs operator permission (op level 2), except where it says oth
 
 | Command | Who | What it does |
 | --- | --- | --- |
-| `/arpg info` | Anyone | Prints your level, class, hardcore status, opened gates and your active keystone and ascendancy mechanics |
+| `/arpg info` | Anyone | Prints your level, class, hardcore status, opened gates your active keystone and ascendancy mechanics, World Tier, gold and respec cost |
+| `/arpg respec` | Anyone | Shows the gold price of a talent reset; `/arpg respec confirm` pays it |
+| `/arpg gold <player> <amount>` | Op | Adds gold (a negative amount takes it away) |
+| `/arpg jewel <player> <tier>` | Op | Gives a random jewel rolled at that World Tier |
 | `/arpg fxdebug` | Anyone | Toggles a readout above the hotbar on every hit: the damage type, what hit, and which keystone or ascendancy mechanics fired |
 | `/arpg hardcore accept` | Anyone | Turns on hardcore (up to level 5) |
 | `/arpg ascend <player> <1\|2>` | Op | Grants ascendancy trial 1 or 2 with no challenge or arena. Still checks class, level (30 / 60) and gate (mid / late). Granting 2 directly also gives trial 1's points. |
@@ -644,7 +665,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 | Item | Effect | Where from |
 | --- | --- | --- |
-| **Scroll of Unlearning** | Refunds all talent points; keeps class and level | Gate bosses (25%), quest rewards, bounties, trial arena chest, crafting (paper, 4 gold, 1 gem dust) |
+| **Scroll of Unlearning** | Refunds all talent points; keeps class and level | Gate bosses (25%), quest rewards, bounties, trial arena chest |
+| **Jewel** | Goes in a jewel slot for 1 to 3 random stats | Every boss, 15% of elites |
 | **Tome of Rebirth** | Removes class, talents and ascendancy; keeps level; pick a new class | Late and endgame gate bosses and End kills (10%), chapter 4 finale |
 | **Trial Key: First / Second Ascension** | Right-click in the overworld to enter the ascendancy trial arena | Your class challenge |
 | **Inscription Table** | Writes scrolls into your spellbook | Caster starter kits, craftable |
@@ -658,6 +680,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 | Talent points | 1 per level, +1 at start for your class |
 | Keystones | Need 22 points spent, cost 20 (first one around level 30) |
 | Party / boss range | 100 blocks, same dimension |
+| Respec | 50 gold × your level, or a Scroll of Unlearning |
+| Gold per kill | ¼ of the monster's max health; ×5 elite, ×50 boss; +50% per World Tier above 1 |
 | Death penalty | 15% of current level's XP |
 | Hardcore bonus | +25% XP, +2 Luck |
 | Boss health per extra player | +60% |
@@ -667,6 +691,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 ## Guide changelog
 
 Newest first. One line per pack update that changes how the game plays.
+
+- **2026-12-06:** Jewel sockets: the middle of every link between regions is now a Jewel Socket node (54 in all) that opens a jewel slot; jewels drop from bosses and elites. Gold drops from every kill and pays for respecs (`/arpg respec`); the Scroll of Unlearning recipe is gone. World Tiers 1 to 7 now follow the zone you are in. Talent points were refunded once.
 
 - **2026-12-06:** Gear rarities are now Common (white), Uncommon (green), Rare (gold), Unique (orange) and Legendary (cosmic violet). Armor can roll 17 new playstyle affixes: spell power per school, mana, cooldowns, summon damage, arrow damage, draw speed and melee damage.
 

@@ -1,4 +1,31 @@
 {
+  "jewel_socket": {
+    "title": "Jewel Socket",
+    "description": "Opens a jewel slot (Curios inventory). Put a jewel in it for its stats.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:emerald"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "curios add jewel @s 1",
+          "lock_command": "curios remove jewel @s 1"
+        }
+      }
+    ]
+  },
   "bridge": {
     "title": "Pathfinder: +2 Health, +1% Movement Speed",
     "description": "Links two regions of the tree.",

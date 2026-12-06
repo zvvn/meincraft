@@ -46,10 +46,19 @@ EntityEvents.death(event => {
   const n = receivers.length
   const share = base * (1 + cfg.PARTY_BONUS * (n - 1)) / n
   const cat = arpgCat(cfg.CATEGORY)
+  const isElite = !isBoss && (entity.hasCustomName() || arpgIsElite(entity))
+  const gold = arpgKillGold(entity, isBoss, isElite)
+  const tier = arpgZoneTier(entity).tier
   receivers.forEach(p => {
     let xp = share
     if (p.tags.contains('arpg_hardcore')) xp *= cfg.HARDCORE_XP
     xp = Math.max(1, Math.floor(xp))
     arpgSkills().addExperience(p, cat, xp)
+    // Gold: everyone in the party gets the full amount
+    arpgAddGold(p, gold)
+    if (gold >= 10) p.setStatusMessage(Text.gold(`+${gold} gold`))
+    // Jewels: bosses for everyone in range, elites for the killer
+    if (isBoss && Math.random() < cfg.JEWEL_BOSS_CHANCE) arpgGiveJewel(p, tier)
+    else if (isElite && p === killer && Math.random() < cfg.JEWEL_ELITE_CHANCE) arpgGiveJewel(p, tier)
   })
 })

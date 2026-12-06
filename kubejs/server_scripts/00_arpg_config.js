@@ -68,6 +68,30 @@ const ARPG = {
   // Fill these with the advancement ids that unlock each tier (see README). Empty = Apotheosis defaults stay.
   APOTH_TIER_ADVANCEMENTS: { early: '', mid: '', late: '', endgame: '' },
 
+  // ---- ARPG World Tiers: one per quest chapter, set by the zone (dimension) you are in ----
+  // apoth = the Apotheosis world tier (loot rarity and monster augments) applied while you are in the zone.
+  // Tier 6 has no zone yet: the world building phase adds one. Unlisted dimensions count as tier 1.
+  WORLD_TIERS: [
+    { tier: 1, name: 'Awakening', apoth: 'haven', dims: ['minecraft:overworld'] },
+    { tier: 2, name: 'The Wilds', apoth: 'frontier', dims: ['minecraft:the_nether'] },
+    { tier: 3, name: 'Twilight', apoth: 'frontier', dims: ['twilightforest:twilight_forest'] },
+    { tier: 4, name: 'The Otherside', apoth: 'ascent', dims: ['deeperdarker:otherside'] },
+    { tier: 5, name: 'Skyward', apoth: 'summit', dims: ['aether:the_aether'] },
+    { tier: 6, name: 'The Forsaken Wastes', apoth: 'summit', dims: [] },
+    { tier: 7, name: 'The End of All Things', apoth: 'pinnacle', dims: ['minecraft:the_end'] }
+  ],
+
+  // ---- Gold: earned per kill, spent on respecs ----
+  GOLD_PER_HEALTH: 0.25,     // gold per point of the monster's max health
+  GOLD_ELITE: 5,             // x for elites (Apotheosis elites and named mobs)
+  GOLD_BOSS: 50,             // x for bosses
+  GOLD_PER_TIER: 0.5,        // +50% per World Tier above 1 (tier 7 = x4)
+  RESPEC_GOLD_PER_LEVEL: 50, // /arpg respec costs this x your level
+
+  // ---- Jewels: socketed in jewel slots from the skill tree's jewel nodes (Curios slot 'jewel') ----
+  JEWEL_ELITE_CHANCE: 0.15,  // per elite kill, for the killer
+  JEWEL_BOSS_CHANCE: 1.0,    // per boss kill, for each player in range
+
   // ---- Ascendancy trials ----
   ASCENDANCY: {
     1: { level: 30, gate: 'mid', points: 5 },
@@ -101,6 +125,13 @@ const arpgClassOf = (player) => {
 const arpgRun = (server, cmd) => server.runCommandSilent(cmd)
 
 const arpgDim = (entity) => String(entity.level.dimension)
+
+// World Tier (1-7) of the zone an entity is in.
+const arpgZoneTier = (entity) => {
+  const dim = arpgDim(entity)
+  for (const t of ARPG.WORLD_TIERS) { if (t.dims.indexOf(dim) >= 0) return t }
+  return ARPG.WORLD_TIERS[0]
+}
 
 // Registry id of an entity's type, e.g. 'minecraft:arrow'. Vanilla getEncodeId() gives the id for every saved
 // entity type (null for players), so it doesn't depend on how the script engine prints an EntityType.
