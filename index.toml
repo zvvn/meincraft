@@ -130,11 +130,11 @@ hash = "e046cbcaf41239546b59495bf12eeb2194d47a1fde8d5f2af28e7dfcb9e92378"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_bosses.js"
-hash = "db923790ab123d1ec36634e473e97567d4ca5d7b0e59846520802909007425b3"
+hash = "252a42fbce2c846b86d836c75940001b968383e05e4e6232df3922218ec2c42f"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_classes.js"
-hash = "4a1273e47d8305ec6cc31a53d41da38e89d1a2be513464215d62287f42a53fe7"
+hash = "4ab03ca3751bd2b30ae772f4f00d22fb59c5859934e69c2fed074c8593c316c4"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_commands.js"
@@ -147,6 +147,10 @@ hash = "9cb723852368f2594abe9242265e1277091ae84937ef16f5f72d05686241ed3a"
 [[files]]
 file = "kubejs/server_scripts/arpg_hardcore.js"
 hash = "10f6d47d7a11f38e5d099c0e93d7cfb7c92c51fb9a237086d7ad8920c0c7f16a"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_kits.js"
+hash = "aaf93d394c3575df2463df9a27185bd45e51b7d159be5563b96644591b8bda1d"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_xp.js"
