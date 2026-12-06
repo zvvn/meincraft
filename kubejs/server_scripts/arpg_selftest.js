@@ -386,10 +386,11 @@ const ARPG_ST_ITEM_PROP = { head: 'headArmorItem', chest: 'chestArmorItem', legs
 const arpgStUnique = (ctx, id) => {
   var u = ARPG_UNIQUES[id]
   var stand = arpgStSpawn(ctx, 'minecraft:armor_stand', 0, 0)
-  var ok = ctx.server.runCommandSilent(`item replace entity ${stand.uuid} ${ARPG_ST_SLOTS[u.slot]} with ${u.give}`)
-  if (!ok) return ['FAIL', `/item replace rejected the item string (bad component syntax?)`]
-  var prop = ARPG_ST_ITEM_PROP[u.slot]
-  var st = stand[prop]
+  // runCommandSilent's return value is not the command result on 1.21, so check the slot itself
+  ctx.server.runCommandSilent(`item replace entity ${stand.uuid} ${ARPG_ST_SLOTS[u.slot]} with ${u.give}`)
+  var st = stand[ARPG_ST_ITEM_PROP[u.slot]]
+  if (!st || st.isEmpty()) return ['FAIL', `/item replace left ${u.slot} empty (item string rejected?)`]
+  if (String(st.id) !== u.give.split('[')[0]) return ['FAIL', `${u.slot} holds ${st.id}, expected ${u.give.split('[')[0]}`]
   if (arpgUniqueOf(st) !== id) return ['FAIL', `item in ${u.slot} has unique id '${arpgUniqueOf(st)}'`]
   arpgSyncUniques(stand)
   if (!stand.tags.contains('arpg_un_' + id)) return ['FAIL', 'equipping it did not add its mechanic tag']
