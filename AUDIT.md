@@ -1,10 +1,20 @@
 # Dependency audit
 
-Minecraft 1.21.1, NeoForge 21.1.268, 86 mod ids found in 36 jars (nested jars included).
+Minecraft 1.21.1, NeoForge 21.1.268, 93 mod ids found in 43 jars (nested jars included).
 
 ## Result
 
 PASS: every required dependency is present and in range.
+
+## Hand-installed dependencies (not checked)
+
+These come from CurseForge and are added in Prism by hand, so their versions and their own dependencies are not audited. Pick the 1.21.1 NeoForge file that matches the range shown.
+
+- `ftbchunks` needs `ftblibrary` [2101.1.39,): hand-installed (FTB Library), version not checked
+- `ftbchunks` needs `ftbteams` [2101.1.9,): hand-installed (FTB Teams), version not checked
+- `ftbquests` needs `ftblibrary` [2101.1.40,): hand-installed (FTB Library), version not checked
+- `ftbquests` needs `ftbteams` [2101.1.9,): hand-installed (FTB Teams), version not checked
+- `ftbteams` needs `ftblibrary` [2101.1.37,): hand-installed (FTB Library), version not checked
 
 ## Mods in the pack
 
@@ -28,6 +38,7 @@ PASS: every required dependency is present and in range.
 | `easy_npc` | 7.22.2 | easy_npc-neoforge-1.21.1-7.22.2.jar |
 | `easy_npc_bundle` | 7.22.2 | easy_npc_bundle-neoforge-1.21.1-7.22.2.jar |
 | `easy_npc_config_ui` | 7.22.2 | easy_npc_config_ui-neoforge-1.21.1-7.22.2.jar |
+| `efiscompat` | 2.6.0-neoforge-1.21.1-port | efiscompat-2.6.0-neoforge-1.21.1-port.jar |
 | `entityculling` | 1.12.2 | entityculling-neoforge-1.12.2-mc1.21.1.jar |
 | `epicfight` | 21.17.2 | epic-fight-21.17.2-mc1.21.1-neoforge.jar |
 | `fabric_api` | 0.116.15+2.3.6+1.21.1 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar |
@@ -77,7 +88,12 @@ PASS: every required dependency is present and in range.
 | `fabric_transitive_access_wideners_v1` | 6.2.0+6c854b6f19 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar > fabric-transitive-access-wideners-v1-6.2.0+6c854b6f19.jar |
 | `ferritecore` | 7.0.3 | ferritecore-7.0.3-neoforge.jar |
 | `forgified_fabric_api` | 0.116.15+2.3.6+1.21.1 | forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar |
+| `ftbchunks` | 2101.1.24 | ftb-chunks-neoforge-2101.1.24.jar |
+| `ftblibrary` | 2101.1.40 | ftb-library-neoforge-2101.1.40.jar |
+| `ftbquests` | 2101.1.39 | ftb-quests-neoforge-2101.1.39.jar |
+| `ftbteams` | 2101.1.12 | ftb-teams-neoforge-2101.1.12.jar |
 | `geckolib` | 4.9.6 | geckolib-neoforge-1.21.1-4.9.6.jar |
+| `irons_apothic` | 2.2.8 | irons_apothic-2.2.8.jar |
 | `irons_lib` | 1.21.1-2.4.0 | irons_lib-1.21.1-2.4.0.jar |
 | `irons_spellbooks` | 1.21.1-3.16.4 | irons_spellbooks-1.21.1-3.16.4.jar |
 | `kubejs` | 2101.7.2-build.381 | kubejs-neoforge-2101.7.2-build.381.jar |
@@ -95,4 +111,5 @@ PASS: every required dependency is present and in range.
 | `spark` | 1.10.124 | spark-1.10.124-neoforge.jar |
 | `transition` | 1.0.28 | entityculling-neoforge-1.12.2-mc1.21.1.jar > TRansition-1.0.28-1.21.1-neoforge-SNAPSHOT.jar |
 | `trender` | 1.0.17 | entityculling-neoforge-1.12.2-mc1.21.1.jar > TRender-1.0.17-1.21.1-neoforge-SNAPSHOT.jar |
+| `twilightforest` | 4.8.3345 | twilightforest-1.21.1-4.8.3345-universal.jar |
 | `yungsapi` | 1.21.1-NeoForge-5.1.9 | YungsApi-1.21.1-NeoForge-5.1.9.jar |
