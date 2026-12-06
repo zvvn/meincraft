@@ -78,6 +78,17 @@ else:
     if m and int(m.group(2)) and not any(e.startswith("selftest FAIL") for e in errors):
         errors.append(f"selftest reported {m.group(2)} failure(s)")
 
+def dedupe(lines: list[str]) -> list[str]:
+    # The same runtime error repeats on every hit: show each one once, with a count.
+    counts: dict[str, int] = {}
+    for l in lines:
+        key = re.sub(r"^\S*\[\d\d:\d\d:\d\d(\.\d+)?\]\s*|\[\d+\w+\d+ [\d:.]+\]\s*", "", l)
+        key = re.sub(r"\[\d\d:\d\d:\d\d\]\s*", "", key)
+        counts[key] = counts.get(key, 0) + 1
+    return [k + (f"  (x{n})" if n > 1 else "") for k, n in counts.items()]
+
+
+errors, warnings = dedupe(errors), dedupe(warnings)
 for w in warnings:
     print(f"::warning::{w}" if GH else f"warning: {w}")
 for e in errors:
