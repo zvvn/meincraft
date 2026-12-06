@@ -22,3 +22,15 @@ Once the main build is fleshed out and Phase 5 testing is done, look at writing 
 **Trade-off:** a custom mod is ours to maintain. Every Minecraft or NeoForge update, and any change in a mod it hooks into, means rebuilding and retesting it. Prefer the fewest, smallest mods, keep them in this repo, and drop them if an existing mod later covers the need.
 
 **Revisit:** after Phase 5 testing.
+
+## Open decisions
+
+### Hunger and food
+
+Undecided. During playtesting, watch whether many useful items or effects are gated behind eating (food buffs from mods, spell or boss loot that needs food, and so on). Then choose one of:
+
+- keep vanilla hunger as is,
+- turn hunger off,
+- or turn food into ARPG-style buffs (for example, timed stat boosts).
+
+No config changes until then.
