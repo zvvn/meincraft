@@ -1,0 +1,2 @@
+# Regexes (one per line) for log lines that are known to be harmless. scan_logs.py skips matching lines.
+# Add a comment above each entry saying why it is safe.

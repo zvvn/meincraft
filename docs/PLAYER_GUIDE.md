@@ -515,6 +515,51 @@ Other tags the pack uses:
 
 To test the class challenge instead of skipping it, do steps 1 to 3 and then kill monsters the way your class's challenge asks. Progress shows above the hotbar.
 
+### Testing the pack
+
+Three layers, from cheapest to most thorough. The first two run on GitHub by themselves; the third is you.
+
+**1. Static checks (every push and pull request, under a minute).** `python3 tools/ci/check_pack.py` catches:
+
+- File names under `kubejs/data` that aren't valid Minecraft ids (uppercase letters, spaces). This is what stopped the server with the README crash.
+- Broken JSON or TOML, unbalanced quest SNBT, duplicate quest ids, quest dependencies that point nowhere, `/arpg questreward` names that don't exist.
+- JavaScript syntax errors, and the same top-level name declared in two server scripts.
+- Skill trees: nodes that use missing definitions, connections to missing nodes, categories missing from `config.json`.
+- Keystones and ascendancy nodes: a node that adds a tag with no mechanics behind it, a mechanic with the wrong number of fields, or a condition the scripts don't understand (which would make it silently never fire).
+
+**2. Server boot test (every push and pull request, about 5 to 10 minutes).** The "Test pack" workflow on GitHub installs NeoForge, downloads every server-side mod, boots a real server, runs `/arpg selftest` from the console, and fails on any KubeJS error, any datapack, tag or quest loading error, a crash, or a failed self-test check. The server log is attached to each run as `server-logs`. Pull requests show a red X until it passes. To run it on your own machine: `tools/ci/boot_test.sh` (needs Java 21 and Python 3.11).
+
+**3. `/arpg selftest` in game (op).** Run it in a flat, open spot (it spawns test mobs 4 blocks east of you), in survival, in clear weather or under a roof.
+
+| Command | What it checks |
+| --- | --- |
+| `/arpg selftest` | Everything below |
+| `/arpg selftest data` | Every id the pack uses exists: bosses, dimensions, kit and reward items and spells, keystone effects, skill tree attributes, quest items, entities and advancements |
+| `/arpg selftest fire` | Rapid Fire end to end: a real arrow from you kills a 1 HP cow. With the keystone the cow must drop cooked beef; a control cow without it drops raw beef |
+| `/arpg selftest fx` | Every keystone and ascendancy mechanic, one at a time: it gives you that node's tag, makes the hit it needs (arrow, melee, spell, summon, kill, getting hit) on a test husk, and checks the result: damage ratio, effect applied, fire, heal, splash, thorns, aura |
+
+Chat shows only failures, skips and a final `ARPG SELFTEST RESULT: passed=… failed=… skipped=…` line. Passes are in `logs/kubejs/server.log`. Your own keystone and ascendancy tags are taken off during the test and put back at the end (or at your next login if the server stops mid-test). It may give you a little XP from the test kills. Undying, trials, bounties and the quest flow aren't automated; they're in the checklist below.
+
+**Before you push (2 minutes).**
+
+- [ ] Changed the quest book or skill trees? Run `python3 tools/gen_quests.py` or `tools/gen_skill_trees.py`, then `python3 tools/ci/gen_selftest_ids.py`.
+- [ ] `python3 tools/ci/check_pack.py` says `0 error(s)`.
+- [ ] New mechanic or effect type? Add a test case for it in `kubejs/server_scripts/arpg_selftest.js` (the `fx` tests pick up new keystones by themselves, but not new effect types).
+
+**After a push, before players join (5 to 10 minutes).**
+
+- [ ] The "Test pack" run on GitHub is green.
+- [ ] On the server: `/reload` (or restart for startup script changes), then `/arpg selftest`. It should end with `failed=0`.
+- [ ] Anything new that the self-test can't see, tried by hand once. The ones that need hands:
+  - New class or kit: pick the class with K and check the kit arrives.
+  - Trials: use the "test an ascension quickly" recipe above, enter the arena with a key, win, and step on the exit pad.
+  - Bounties: open the Bounties chapter, complete one, and check the reward.
+  - Undying keystones: with `/arpg fxdebug` on, take a lethal hit and check "You refuse to fall!".
+  - Quest chapters: open the book and check new quests show up with their rewards.
+- [ ] Mark it tested in the commit or changelog, so "not tested in game" doesn't pile up.
+
+**When something breaks.** Check `/arpg fxdebug` while you hit things (it shows which mechanics fire), `logs/kubejs/server.log` for script errors, and `logs/latest.log` for crashes. If a self-test check fails, its line says what it expected and what happened.
+
 ### Other server commands
 
 | Command | What it does |
