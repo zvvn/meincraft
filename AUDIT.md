@@ -1,10 +1,14 @@
 # Dependency audit
 
-Minecraft 1.21.1, NeoForge 21.1.268, 93 mod ids found in 43 jars (nested jars included).
+Minecraft 1.21.1, NeoForge 21.1.268, 100 mod ids found in 49 jars (nested jars included).
 
 ## Result
 
 PASS: every required dependency is present and in range.
+
+## Jars that could not be read or are the wrong build
+
+- mezz_config-1.21.1-neoforge-0.7.1-standalone.jar: no META-INF/neoforge.mods.toml, so it is not a NeoForge 1.21.1 build
 
 ## Hand-installed dependencies (not checked)
 
@@ -26,7 +30,9 @@ These come from CurseForge and are added in Prism by hand, so their versions and
 | `apothic_attributes` | 2.11.0 | ApothicAttributes-1.21.1-2.11.0.jar |
 | `apothic_enchanting` | 1.6.4 | ApothicEnchanting-1.21.1-1.6.4.jar |
 | `apothic_spawners` | 1.4.0 | ApothicSpawners-1.21.1-1.4.0.jar |
+| `appleskin` | 3.0.9+mc1.21 | appleskin-neoforge-mc1.21-3.0.9.jar |
 | `architectury` | 13.0.12 | architectury-13.0.12-neoforge.jar |
+| `balm` | 21.0.68 | balm-neoforge-1.21.1-21.0.68.jar |
 | `betteradvancedtooltips` | 2101.1.0-build.5 | better-advanced-tooltips-2101.1.0-build.5.jar |
 | `betterdungeons` | 1.21.1-NeoForge-5.1.4 | YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar |
 | `cataclysm` | 2.66-1.21.1 | L_Ender's Cataclysm-2.66-1.21.1.jar |
@@ -96,8 +102,12 @@ These come from CurseForge and are added in Prism by hand, so their versions and
 | `irons_apothic` | 2.2.8 | irons_apothic-2.2.8.jar |
 | `irons_lib` | 1.21.1-2.4.0 | irons_lib-1.21.1-2.4.0.jar |
 | `irons_spellbooks` | 1.21.1-3.16.4 | irons_spellbooks-1.21.1-3.16.4.jar |
+| `jade` | 15.10.6+neoforge | Jade-1.21.1-NeoForge-15.10.6.jar |
+| `jei` | 19.76.1.484 | jei-1.21.1-neoforge-19.76.1.484.jar |
 | `kubejs` | 2101.7.2-build.381 | kubejs-neoforge-2101.7.2-build.381.jar |
+| `kuma_api` | 21.0.8 | balm-neoforge-1.21.1-21.0.68.jar > kuma-api-neoforge-21.0.8+1.21.jar |
 | `lionfishapi` | 3.1 | lionfishapi-3.1.jar |
+| `mezz_config` | 0.7.1 | mezz_config-1.21.1-neoforge-0.7.1-standalone.jar > mezz_config-1.21.1-neoforge-0.7.1.jar |
 | `modernfix` | 5.22.0+mc1.21.1 | modernfix-neoforge-5.22.0+mc1.21.1.jar |
 | `mowziesmobs` | 1.8.2 | mowziesmobs-1.21.1-1.8.2.jar |
 | `nitrogen_internals` | 1.1.23 | aether-1.21.1-1.5.8-neoforge.jar > nitrogen_internals-1.21.1-1.1.23-neoforge.jar |
@@ -112,4 +122,5 @@ These come from CurseForge and are added in Prism by hand, so their versions and
 | `transition` | 1.0.28 | entityculling-neoforge-1.12.2-mc1.21.1.jar > TRansition-1.0.28-1.21.1-neoforge-SNAPSHOT.jar |
 | `trender` | 1.0.17 | entityculling-neoforge-1.12.2-mc1.21.1.jar > TRender-1.0.17-1.21.1-neoforge-SNAPSHOT.jar |
 | `twilightforest` | 4.8.3345 | twilightforest-1.21.1-4.8.3345-universal.jar |
+| `waystones` | 21.1.48 | waystones-neoforge-1.21.1-21.1.48.jar |
 | `yungsapi` | 1.21.1-NeoForge-5.1.9 | YungsApi-1.21.1-NeoForge-5.1.9.jar |
