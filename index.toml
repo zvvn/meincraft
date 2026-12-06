@@ -37,8 +37,12 @@ file = "config/ftbquests/quests/data.snbt"
 hash = "89d0f4bae53350fb27563262ef9e857a23d868b5534c551c1eddb089de52f885"
 
 [[files]]
+file = "docs/PLAYER_GUIDE.md"
+hash = "f377f5ea9dc53121fea06f67fd0a51e3a21de56cecbca460d2e2eba27568f107"
+
+[[files]]
 file = "kubejs/client_scripts/arpg_keybinds.js"
-hash = "dda8d8445d9cc529941c585647e3f83886966ce402e60430ac41db189766df1d"
+hash = "9bdfa9f5dd0753f2c0db60018f3ed4771a18c46a57e38f222a4136a58fb0be6b"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/boss/aether_slider.json"
