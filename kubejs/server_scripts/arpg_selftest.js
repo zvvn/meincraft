@@ -181,7 +181,7 @@ const arpgStHitSource = (ctx, cond) => {
 const arpgStHit = (victim, source, amount) => {
   victim.invulnerableTime = 0
   var before = victim.health
-  victim.hurt(source, amount)
+  victim.attack(source, amount)
   return before - victim.health
 }
 
@@ -339,7 +339,7 @@ const arpgStFireArrow = (ctx, withTag, done) => {
   var arrow = ctx.level.createEntity('minecraft:arrow')
   arrow.setOwner(p)
   arrow.setPos(cow.x, cow.y + 3, cow.z)
-  arrow.setDeltaMovement(0, -2, 0)
+  arrow.setMotion(0, -2, 0)
   arrow.addTag(ARPG_ST_TAG)
   arrow.spawn()
   ctx.server.scheduleInTicks(20, () => {
