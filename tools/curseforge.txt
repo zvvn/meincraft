@@ -1,0 +1,12 @@
+# CurseForge-only mods. One CurseForge slug per line (the part after /mc-mods/ in the URL).
+# The build adds each one without its dependencies (those come from Modrinth via modlist.txt,
+# and the dependency audit checks them). If a mod's author does not allow third-party
+# downloads, the build moves it to tools/curseforge_manual.txt and lists it in
+# MODS-NOT-ON-MODRINTH.md for players to add by hand.
+ftb-library-forge
+ftb-teams-forge
+ftb-quests-forge
+ftb-chunks-forge
+the-twilight-forest
+neo-forge-epic-fight-x-irons-spells-enhanced
+apotheosis-x-irons-spellbooks-compat

@@ -18,6 +18,7 @@ import io
 import re
 import sys
 import tomllib
+import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -212,6 +213,11 @@ def main():
     for pw in sorted(MODS.glob("*.pw.toml")):
         meta = tomllib.loads(pw.read_text())
         url = meta.get("download", {}).get("url")
+        cf = meta.get("update", {}).get("curseforge")
+        if not url and cf:  # CurseForge metadata entries carry a file id instead of a URL
+            fid = int(cf["file-id"])
+            url = (f"https://mediafilez.forgecdn.net/files/{fid // 1000}/{fid % 1000}/"
+                   + urllib.parse.quote(meta["filename"]))
         if not url:
             continue
         print(f"== {meta['filename']}")

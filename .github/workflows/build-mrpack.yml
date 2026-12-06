@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pack.toml index.toml mods MODS-NOT-ON-MODRINTH.md AUDIT.md
+          git add pack.toml index.toml mods MODS-NOT-ON-MODRINTH.md AUDIT.md tools/curseforge_manual.txt
           if ! git diff --cached --quiet; then
             git commit -m "Pin mod versions and hashes [skip ci]"
             git push
@@ -59,6 +59,36 @@ jobs:
           packwiz modrinth export -o "dist/Meincraft-${ver}.mrpack"
           ls -la dist
 
+      - name: Build Prism instance with auto-update
+        run: |
+          nf=$(grep '^neoforge' pack.toml | cut -d'"' -f2)
+          mc=$(grep '^minecraft' pack.toml | cut -d'"' -f2)
+          inst=dist/prism/Meincraft
+          mkdir -p "$inst/minecraft"
+          curl -fsSL -o "$inst/minecraft/packwiz-installer-bootstrap.jar" \
+            https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar
+          cat > "$inst/mmc-pack.json" <<EOF
+          {
+            "components": [
+              { "uid": "net.minecraft", "version": "$mc", "important": true },
+              { "uid": "net.neoforged", "version": "$nf" }
+            ],
+            "formatVersion": 1
+          }
+          EOF
+          cat > "$inst/instance.cfg" <<'EOF'
+          InstanceType=OneSix
+          name=Meincraft
+          OverrideMemory=true
+          MinMemAlloc=2048
+          MaxMemAlloc=6144
+          OverrideCommands=true
+          PreLaunchCommand=$INST_JAVA -jar packwiz-installer-bootstrap.jar https://raw.githubusercontent.com/zvvn/meincraft/main/pack.toml
+          EOF
+          sed -i 's/^          //' "$inst/mmc-pack.json" "$inst/instance.cfg"
+          (cd "$inst" && zip -r ../../Meincraft-Prism.zip .)
+          ls -la dist
+
       - uses: actions/upload-artifact@v4
         with:
           name: meincraft-mrpack
@@ -69,6 +99,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest dist/*.mrpack MODS-NOT-ON-MODRINTH.md AUDIT.md \
+          gh release create latest dist/Meincraft-Prism.zip dist/*.mrpack MODS-NOT-ON-MODRINTH.md AUDIT.md \
             --title "Meincraft (latest build)" \
-            --notes "Import the .mrpack in Prism Launcher, then add the mods listed in MODS-NOT-ON-MODRINTH.md."
+            --notes "Easiest: in Prism Launcher, Add Instance > Import, pick Meincraft-Prism.zip, then launch. It updates itself on every launch. Add any mods listed in MODS-NOT-ON-MODRINTH.md by hand."
