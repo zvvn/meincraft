@@ -174,11 +174,11 @@ hash = "10f6d47d7a11f38e5d099c0e93d7cfb7c92c51fb9a237086d7ad8920c0c7f16a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_kits.js"
-hash = "aaf93d394c3575df2463df9a27185bd45e51b7d159be5563b96644591b8bda1d"
+hash = "65a853b6760848490ec6592c74c45f19da95b197d774ab270d866edfe641afa0"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_quests.js"
-hash = "d877879947af700bb1f9e77048661e0770e772a89d46124625efd158f89527b3"
+hash = "0454e69caf4d4d63e3ebd19a38e4b2736c9f714205a1a8de5f1ee3442347c6ca"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_xp.js"
