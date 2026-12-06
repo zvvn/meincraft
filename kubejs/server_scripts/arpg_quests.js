@@ -20,6 +20,40 @@ const ARPG_QUEST_REWARDS = {
     ranger:      { items: ['minecraft:crossbow', '32x minecraft:arrow'], scrolls: [] },
     sorcerer:    { items: [], scrolls: [['magic_missile', 1], ['scorch', 1]] },
     necromancer: { items: [], scrolls: [['wither_skull', 1], ['raise_dead', 2]] }
+  },
+  // Chapter 4: a gold spellbook (8 slots) with the kit and chapter 1 spells already inscribed
+  book: {
+    warrior:     { items: ['minecraft:diamond_chestplate'], scrolls: [] },
+    paladin:     { items: [], scrolls: [], book: ['heal', 'wisp', 'guiding_bolt'] },
+    rogue:       { items: ['minecraft:diamond_chestplate'], scrolls: [] },
+    ranger:      { items: ['irons_spellbooks:inscription_table'], scrolls: [], book: [] },
+    sorcerer:    { items: [], scrolls: [], book: ['firebolt', 'icicle', 'magic_missile', 'scorch'] },
+    necromancer: { items: [], scrolls: [], book: [['raise_dead', 2], 'blood_needles', 'wither_skull'] }
+  },
+  // Chapter 5: one per Aether boss (Slider, Valkyrie Queen, Sun Spirit). Rare scrolls are level 3.
+  sky1: {
+    warrior:     { items: ['epicfight:diamond_greatsword'], scrolls: [] },
+    paladin:     { items: [], scrolls: [['divine_smite', 3]] },
+    rogue:       { items: ['2x epicfight:diamond_dagger'], scrolls: [] },
+    ranger:      { items: [], scrolls: [['arrow_volley', 3]] },
+    sorcerer:    { items: [], scrolls: [['fireball', 3]] },
+    necromancer: { items: [], scrolls: [['summon_vex', 3]] }
+  },
+  sky2: {
+    warrior:     { items: ['minecraft:diamond_helmet', 'minecraft:diamond_leggings'], scrolls: [] },
+    paladin:     { items: ['epicfight:diamond_longsword'], scrolls: [['greater_heal', 3]] },
+    rogue:       { items: ['epicfight:diamond_tachi'], scrolls: [] },
+    ranger:      { items: [], scrolls: [['poison_arrow', 3]] },
+    sorcerer:    { items: [], scrolls: [['blizzard', 3]] },
+    necromancer: { items: [], scrolls: [['ray_of_siphoning', 3]] }
+  },
+  sky3: {
+    warrior:     { items: ['epicfight:netherite_greatsword'], scrolls: [] },
+    paladin:     { items: ['epicfight:netherite_longsword'], scrolls: [['sunbeam', 3]] },
+    rogue:       { items: ['2x epicfight:netherite_dagger'], scrolls: [] },
+    ranger:      { items: [], scrolls: [['root', 3]] },
+    sorcerer:    { items: [], scrolls: [['chain_lightning', 3]] },
+    necromancer: { items: [], scrolls: [['sculk_tentacles', 3]] }
   }
 }
 
@@ -28,6 +62,10 @@ const arpgQuestReward = (player, reward) => {
   const set = ARPG_QUEST_REWARDS[reward]
   if (!set || !cls || !set[cls]) { player.tell(Text.red('Pick a class first, then claim this reward again.')); return 0 }
   set[cls].items.forEach(i => player.give(i))
+  if (set[cls].book) {
+    arpgRun(player.server, arpgBookCommand(player.username, set[cls].book, 'gold_spell_book', 8))
+    player.tell(Text.aqua('A gold spellbook (8 slots) with your spells already inscribed. Swap it into your spellbook slot.'))
+  }
   set[cls].scrolls.forEach(([s, lvl]) => arpgRun(player.server, `execute as ${player.username} run createScroll irons_spellbooks:${s} ${lvl}`))
   if (set[cls].scrolls.length) player.tell(Text.aqua('Inscribe these scrolls into your spellbook at the Inscription Table. Summons like Raise Dead only cast from a book.'))
   return 1

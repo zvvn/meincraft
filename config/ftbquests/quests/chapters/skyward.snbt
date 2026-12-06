@@ -1,0 +1,167 @@
+{
+	id: "2ACA173D47E1AE30"
+	group: ""
+	order_index: 4
+	filename: "skyward"
+	title: "5. Skyward"
+	icon: {
+		id: "minecraft:feather"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "02DC68063FA92E14"
+			x: 0.0d
+			y: 0.0d
+			title: "Skyward"
+			description: [
+				"Build a glowstone portal frame and light it with a bucket of water to reach the Aether."
+			]
+			dependencies: [
+				"3B2E43ED047E4CAB"
+			]
+			tasks: [
+				{
+					id: "140A836F853D8E16"
+					type: "dimension"
+					dimension: "aether:the_aether"
+				}
+			]
+			rewards: [
+				{
+					id: "5967845DA7BCC4D7"
+					type: "item"
+					item: "minecraft:feather"
+					count: 16
+				}
+				{
+					id: "41FA4ABD130343C7"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "02814565217A47AD"
+			x: 2.0d
+			y: 0.0d
+			title: "The Slider"
+			description: [
+				"Defeat the Slider in the Bronze Dungeon. Rewards a rare spell scroll or weapon for your class."
+			]
+			dependencies: [
+				"02DC68063FA92E14"
+			]
+			tasks: [
+				{
+					id: "37DB47F57C6832D5"
+					type: "advancement"
+					advancement: "arpg:boss/aether_slider"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "2DAA4F916B2D90CE"
+					type: "command"
+					command: "/arpg questreward {p} sky1"
+					permission_level: 2
+					silent: true
+					title: "Class reward: rare scroll or weapon"
+				}
+				{
+					id: "6891BD1CD382FA29"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "05727FB192286394"
+			x: 4.0d
+			y: 0.0d
+			title: "The Valkyrie Queen"
+			description: [
+				"Defeat the Valkyrie Queen in the Silver Dungeon. Rewards a rare spell scroll or weapon for your class."
+			]
+			dependencies: [
+				"02814565217A47AD"
+			]
+			tasks: [
+				{
+					id: "0AE206F8E5B1C10F"
+					type: "advancement"
+					advancement: "arpg:boss/aether_valkyrie_queen"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "4F40BA0492396329"
+					type: "command"
+					command: "/arpg questreward {p} sky2"
+					permission_level: 2
+					silent: true
+					title: "Class reward: rare scroll or weapon"
+				}
+				{
+					id: "005207E56B0B8DC6"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "2065063592190151"
+			x: 6.0d
+			y: 0.0d
+			title: "The Sun Spirit"
+			description: [
+				"Defeat the Sun Spirit in the Gold Dungeon. Rewards a rare spell scroll or weapon for your class."
+			]
+			dependencies: [
+				"05727FB192286394"
+			]
+			tasks: [
+				{
+					id: "3B237A0169803A86"
+					type: "advancement"
+					advancement: "arpg:boss/aether_sun_spirit"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "02C6343E306A8697"
+					type: "command"
+					command: "/arpg questreward {p} sky3"
+					permission_level: 2
+					silent: true
+					title: "Class reward: rare scroll or weapon"
+				}
+				{
+					id: "5CDDC99D2CAA4601"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+	]
+	quest_links: [ ]
+	images: [ ]
+}

@@ -16,9 +16,13 @@ const ARPG_KITS = {
 }
 
 // Component format from Iron's SpellContainer.CODEC (1.21 branch): maxSpells, spellWheel, mustEquip, data[{id, index, level}]
-const arpgBookCommand = (name, spells) => {
-  const data = spells.map((s, i) => `{id:"irons_spellbooks:${s}",index:${i},level:1}`).join(',')
-  return `give ${name} irons_spellbooks:copper_spell_book[irons_spellbooks:spell_container={maxSpells:5,spellWheel:1b,mustEquip:1b,data:[${data}]}]`
+// spells: 'id' or ['id', level]. Book items and slot counts from Iron's ItemRegistry (copper 5, iron 6, gold 8, diamond 10).
+const arpgBookCommand = (name, spells, book, slots) => {
+  const data = spells.map((s, i) => {
+    const [id, lvl] = Array.isArray(s) ? s : [s, 1]
+    return `{id:"irons_spellbooks:${id}",index:${i},level:${lvl}}`
+  }).join(',')
+  return `give ${name} irons_spellbooks:${book || 'copper_spell_book'}[irons_spellbooks:spell_container={maxSpells:${slots || 5},spellWheel:1b,mustEquip:1b,data:[${data}]}]`
 }
 
 const arpgGiveKit = (player, cls) => {
