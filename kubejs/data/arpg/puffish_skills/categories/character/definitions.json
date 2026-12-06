@@ -41,7 +41,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -77,7 +77,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -105,7 +105,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -133,7 +133,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -161,7 +161,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -176,7 +176,7 @@
   "warrior_defense_keystone": {
     "title": "Keystone: Unbreakable",
     "description": "+30% Max Health, -10% Movement Speed",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -190,8 +190,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -226,7 +226,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -254,7 +254,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -282,7 +282,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -310,7 +310,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -338,7 +338,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -353,7 +353,7 @@
   "warrior_twohanded_keystone": {
     "title": "Keystone: Titan's Grip",
     "description": "+25% Melee Damage, -10% Attack Speed",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -367,8 +367,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -403,7 +403,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -439,7 +439,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -467,7 +467,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -495,7 +495,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -531,7 +531,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -546,7 +546,7 @@
   "warrior_command_keystone": {
     "title": "Keystone: Warbringer",
     "description": "+15% Melee Damage, +15% Max Health",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -560,8 +560,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -623,7 +623,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -651,7 +651,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -679,7 +679,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -707,7 +707,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -735,7 +735,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -750,7 +750,7 @@
   "paladin_holy_keystone": {
     "title": "Keystone: Avatar of Light",
     "description": "+30% Holy Spell Power, -10% Melee Damage",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -764,8 +764,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -800,7 +800,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -836,7 +836,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -864,7 +864,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -892,7 +892,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -920,7 +920,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -935,7 +935,7 @@
   "paladin_bulwark_keystone": {
     "title": "Keystone: Aegis",
     "description": "+25% Armor, +10% Spell Resistance",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -949,8 +949,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -985,7 +985,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1013,7 +1013,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1041,7 +1041,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1069,7 +1069,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1097,7 +1097,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1120,7 +1120,7 @@
   "paladin_zeal_keystone": {
     "title": "Keystone: Holy Wrath",
     "description": "+20% Melee Damage, +15% Holy Spell Power",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -1134,8 +1134,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1197,7 +1197,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1225,7 +1225,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1253,7 +1253,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1281,7 +1281,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1309,7 +1309,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1324,7 +1324,7 @@
   "rogue_shadow_keystone": {
     "title": "Keystone: Death Mark",
     "description": "+10% Crit Chance, +30% Crit Damage, -15% Max Health",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -1338,8 +1338,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1382,7 +1382,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1410,7 +1410,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1438,7 +1438,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1466,7 +1466,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1494,7 +1494,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1509,7 +1509,7 @@
   "rogue_blades_keystone": {
     "title": "Keystone: Thousand Cuts",
     "description": "+20% Attack Speed, -10% Melee Damage",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -1523,8 +1523,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1559,7 +1559,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1587,7 +1587,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1615,7 +1615,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1643,7 +1643,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1671,7 +1671,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1686,7 +1686,7 @@
   "rogue_venom_keystone": {
     "title": "Keystone: Blight",
     "description": "+4 Armor Pierce, +10% Melee Damage",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -1700,8 +1700,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1763,7 +1763,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1791,7 +1791,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1819,7 +1819,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1847,7 +1847,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1875,7 +1875,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1890,7 +1890,7 @@
   "ranger_marksman_keystone": {
     "title": "Keystone: Sniper",
     "description": "+25% Arrow Damage, -10% Draw Speed",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -1904,8 +1904,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1940,7 +1940,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1968,7 +1968,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1996,7 +1996,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2024,7 +2024,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2052,7 +2052,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2067,7 +2067,7 @@
   "ranger_hunter_keystone": {
     "title": "Keystone: Rapid Fire",
     "description": "+25% Draw Speed, -10% Arrow Damage",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -2081,8 +2081,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2117,7 +2117,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2145,7 +2145,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2173,7 +2173,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2201,7 +2201,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2229,7 +2229,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2244,7 +2244,7 @@
   "ranger_survival_keystone": {
     "title": "Keystone: One With Nature",
     "description": "+10% Dodge Chance, +10% Max Health",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -2258,8 +2258,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2321,7 +2321,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2349,7 +2349,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2377,7 +2377,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2405,7 +2405,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2433,7 +2433,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2448,7 +2448,7 @@
   "sorcerer_fire_keystone": {
     "title": "Keystone: Pyre Heart",
     "description": "+30% Fire Spell Power, -10% Max Health",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -2462,8 +2462,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2498,7 +2498,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2526,7 +2526,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2554,7 +2554,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2582,7 +2582,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2610,7 +2610,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2625,7 +2625,7 @@
   "sorcerer_ice_keystone": {
     "title": "Keystone: Absolute Zero",
     "description": "+30% Ice Spell Power, -10% Cast Time Reduction",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -2639,8 +2639,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2675,7 +2675,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2703,7 +2703,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2731,7 +2731,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2759,7 +2759,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2787,7 +2787,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2802,7 +2802,7 @@
   "sorcerer_storm_keystone": {
     "title": "Keystone: Eye of the Storm",
     "description": "+15% Cooldown Reduction, +15% Lightning Spell Power",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -2816,8 +2816,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2879,7 +2879,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2907,7 +2907,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2935,7 +2935,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2963,7 +2963,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2991,7 +2991,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3006,7 +3006,7 @@
   "necromancer_bone_keystone": {
     "title": "Keystone: Army of the Dead",
     "description": "+35% Summon Damage, -10% Spell Power",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -3020,8 +3020,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3056,7 +3056,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3084,7 +3084,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3112,7 +3112,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3140,7 +3140,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3168,7 +3168,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3183,7 +3183,7 @@
   "necromancer_blood_keystone": {
     "title": "Keystone: Crimson Pact",
     "description": "+30% Blood Spell Power, -15% Max Mana",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -3197,8 +3197,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3233,7 +3233,7 @@
         "frame": "task"
       }
     },
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3261,7 +3261,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3289,7 +3289,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3317,7 +3317,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3345,7 +3345,7 @@
       }
     },
     "size": 1.25,
-    "cost": 4,
+    "cost": 3,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3360,7 +3360,7 @@
   "necromancer_curse_keystone": {
     "title": "Keystone: Void Touched",
     "description": "+25% Eldritch Spell Power, +10% Spell Power, -10% Max Health",
-    "extra_description": "Needs 120 points spent in your tree.",
+    "extra_description": "Needs 70 points spent in your tree.",
     "icon": {
       "type": "item",
       "data": {
@@ -3374,8 +3374,8 @@
       }
     },
     "size": 1.5,
-    "cost": 8,
-    "required_spent_points": 120,
+    "cost": 6,
+    "required_spent_points": 70,
     "rewards": [
       {
         "type": "puffish_skills:attribute",

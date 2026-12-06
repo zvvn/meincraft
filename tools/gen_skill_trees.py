@@ -145,9 +145,9 @@ CLASSES = {
      ("Void Touched", "+25% Eldritch Spell Power, +10% Spell Power, -10% Max Health", [attr(IS+"eldritch_spell_power", 0.25, "multiply_base"), attr(IS+"spell_power", 0.10, "multiply_base"), attr(MC+"max_health", -0.10, "multiply_base")]))]},
 }
 
-MINOR_COST, NOTABLE_COST, KEYSTONE_COST = 2, 4, 8
+MINOR_COST, NOTABLE_COST, KEYSTONE_COST = 1, 3, 6   # 1 point per level; a full class tree costs 102, you have 99 by level 100
 MINORS_PER_BRANCH = 16          # notables after every 4th minor
-KEYSTONE_SPENT = 120            # keystones open at Endgame (~level 90+)
+KEYSTONE_SPENT = 70             # keystones open around level 70
 SPACING = 34
 
 def frame(kind):
