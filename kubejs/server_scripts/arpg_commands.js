@@ -2,6 +2,9 @@
 // /arpg ascend <player> <n>  - op level 2, used by FTB Quests trial rewards
 // /arpg info                 - shows your level, class, gates and active keystone/ascendancy mechanics
 // /arpg fxdebug              - toggles a hit-by-hit readout of which mechanics fired
+// /arpg respec [confirm]     - pay gold to reset your talents
+// /arpg gold <player> <n>    - op: add or take gold
+// /arpg jewel <player> <t>   - op: give a random jewel rolled at World Tier t
 
 ServerEvents.commandRegistry(event => {
   const { commands: Commands, arguments: Arguments } = event
@@ -40,8 +43,34 @@ ServerEvents.commandRegistry(event => {
           const fx = []
           p.tags.forEach(t => { if (ARPG_ASC_FX[String(t)]) fx.push(String(t).replace(/^arpg_(ks|ax)_/, '')) })
           p.tell(`Active keystone and ascendancy mechanics: ${fx.join(', ') || 'none'}`)
+          const zt = arpgZoneTier(p)
+          p.tell(`World Tier ${zt.tier} (${zt.name}) | Gold: ${arpgGold(p)} | Respec cost: ${arpgRespecCost(p)}`)
           return 1
         }))
+      // Pay gold to reset your talents (keeps class and level)
+      .then(Commands.literal('respec')
+        .executes(ctx => arpgRespec(ctx.source.playerOrException, false))
+        .then(Commands.literal('confirm')
+          .executes(ctx => arpgRespec(ctx.source.playerOrException, true))))
+      // Admin: add (or with a negative number, take) gold; give a test jewel
+      .then(Commands.literal('gold')
+        .requires(src => src.hasPermission(2))
+        .then(Commands.argument('target', Arguments.PLAYER.create(event))
+          .then(Commands.argument('amount', Arguments.INTEGER.create(event))
+            .executes(ctx => {
+              const p = Arguments.PLAYER.getResult(ctx, 'target')
+              arpgAddGold(p, Arguments.INTEGER.getResult(ctx, 'amount'))
+              ctx.source.sendSystemMessage(Text.of(`${p.username} now has ${arpgGold(p)} gold`))
+              return 1
+            }))))
+      .then(Commands.literal('jewel')
+        .requires(src => src.hasPermission(2))
+        .then(Commands.argument('target', Arguments.PLAYER.create(event))
+          .then(Commands.argument('tier', Arguments.INTEGER.create(event))
+            .executes(ctx => {
+              arpgGiveJewel(Arguments.PLAYER.getResult(ctx, 'target'), Arguments.INTEGER.getResult(ctx, 'tier'))
+              return 1
+            }))))
       // Shows which keystone and ascendancy mechanics fire on each hit, above the hotbar. Run again to turn off.
       .then(Commands.literal('fxdebug')
         .executes(ctx => {

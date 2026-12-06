@@ -317,17 +317,28 @@ def character_category():
         if root:
             skills[sid]["root"] = True
 
-    def line(a, b, ax, ay, bx, by, prefix, d):
-        """Connect a to b, inserting evenly spaced nodes of definition d if they are far apart."""
-        n = max(0, round(math.hypot(bx - ax, by - ay) / STEP) - 1)
+    def line(a, b, ax, ay, bx, by, prefix, d, mid=None):
+        """Connect a to b, inserting evenly spaced nodes of definition d if they are far apart.
+        mid: definition for the middle node instead (with an even count, the one farther from the centre)."""
+        n = max(1 if mid else 0, round(math.hypot(bx - ax, by - ay) / STEP) - 1)
+        pts = [(ax + (bx - ax) * i / (n + 1), ay + (by - ay) * i / (n + 1)) for i in range(1, n + 1)]
+        mid_i = None
+        if mid and n:
+            cands = [n // 2] if n % 2 else [n // 2 - 1, n // 2]
+            mid_i = max(cands, key=lambda i: math.hypot(*pts[i]))
         prev = a
-        for i in range(1, n + 1):
-            sid = f"{prefix}_{i}"
-            add(sid, ax + (bx - ax) * i / (n + 1), ay + (by - ay) * i / (n + 1), d)
+        for i, (x, y) in enumerate(pts):
+            sid = f"{prefix}_{i + 1}"
+            add(sid, x, y, mid if i == mid_i else d)
             conns.append([prev, sid]); prev = sid
         conns.append([prev, b])
         return n
 
+    defs["jewel_socket"] = {"title": "Jewel Socket", "description": "Opens a jewel slot (Curios inventory). Put a jewel in it for its stats.",
+                            "icon": {"type": "item", "data": {"item": "minecraft:emerald"}},
+                            "frame": frame("goal"), "size": 1.25, "cost": MINOR_COST,
+                            "rewards": [{"type": "puffish_skills:command", "data": {
+                                "unlock_command": "curios add jewel @s 1", "lock_command": "curios remove jewel @s 1"}}]}
     defs["bridge"] = {"title": BRIDGE[0], "description": "Links two regions of the tree.",
                       "icon": {"type": "item", "data": {"item": "minecraft:string"}},
                       "frame": frame("task"), "cost": MINOR_COST, "rewards": BRIDGE[1]}
@@ -416,7 +427,7 @@ def character_category():
         for wi, (_, _, n) in enumerate(WHEELS):
             s0, x0, y0 = r0[wi][(3 * n) // 4]   # side facing the higher angle
             s1, x1, y1 = r1[wi][n // 4]         # side facing the lower angle
-            line(s0, s1, x0, y0, x1, y1, f"bridge_{c0}_{b0}_{wi + 1}", "bridge")
+            line(s0, s1, x0, y0, x1, y1, f"bridge_{c0}_{b0}_{wi + 1}", "bridge", mid="jewel_socket")
     base = os.path.join(OUT, "categories", "character")
     write(os.path.join(base, "category.json"), {
         "title": "Character", "description": "Your level, class and talent tree.",

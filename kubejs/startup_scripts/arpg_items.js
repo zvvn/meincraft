@@ -21,4 +21,10 @@ StartupEvents.registry('item', event => {
     .displayName('Trial Key: Second Ascension')
     .maxStackSize(1)
     .rarity('epic')
+
+  // Jewel: goes in a jewel slot (Curios) opened by the skill tree's jewel nodes. Its stats are rolled when it drops.
+  event.create('jewel')
+    .displayName('Jewel')
+    .maxStackSize(1)
+    .rarity('uncommon')
 })
