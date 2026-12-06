@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Draws the 16x16 item textures for the pack's custom KubeJS items (startup_scripts/arpg_items.js).
+
+KubeJS gives an item made with event.create('<id>') the model kubejs:item/<id>, which uses the texture
+kubejs/assets/kubejs/textures/item/<id>.png. Without that file the item shows the purple/black missing texture.
+tools/ci/check_pack.py fails if a created item has no texture.
+
+Run: python3 -I tools/gen_item_textures.py
+"""
+import os
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "kubejs", "assets", "kubejs", "textures", "item")
+
+# Each sprite is 16 rows of 16 characters; '.' is transparent, other characters index the palette.
+GEM = [
+    "................",
+    "................",
+    "....kkkkkkkk....",
+    "...kLLlLLlLLk...",
+    "..kLWLlLLlLWLk..",
+    ".kllllllllllllk.",
+    ".kmmmMmmmmMmmmk.",
+    "..kmmMmmmmMmmk..",
+    "...kmmMmmMmmk...",
+    "....kmmMMmmk....",
+    ".....kmMMmk.....",
+    "......kddk......",
+    ".......kk.......",
+    "................",
+    "................",
+    "................",
+]
+GEM_PAL = {"k": (40, 16, 64), "L": (230, 190, 255), "W": (255, 255, 255), "l": (190, 120, 240),
+           "m": (140, 60, 210), "M": (175, 95, 235), "d": (90, 30, 140)}
+
+SCROLL = [
+    "................",
+    "..kkkkkkkkkkk...",
+    ".krRRRRRRRRRrk..",
+    ".kkkkkkkkkkkkk..",
+    "..kppppppppk....",
+    "..kpiiiiippk....",
+    "..kppppppppk....",
+    "..kpiiiipppk....",
+    "..kppppppppk....",
+    "..kpiiiiippk....",
+    "..kppppppsk.....",
+    "..kpppppssk.....",
+    ".kkkkkkkkkkkkk..",
+    ".krRRRRRRRRRrk..",
+    "..kkkkkkkkkkk...",
+    "................",
+]
+SCROLL_PAL = {"k": (60, 40, 20), "r": (120, 80, 40), "R": (170, 120, 60), "p": (240, 225, 180),
+              "i": (120, 90, 160), "s": (200, 180, 130)}
+
+TOME = [
+    "................",
+    "...kkkkkkkkkk...",
+    "..kbBBBBBBBBbk..",
+    "..kbBBBggBBBbk..",
+    "..kbBBgGGgBBbk..",
+    "..kbBgGyyGgBbk..",
+    "..kbBgGyyGgBbk..",
+    "..kbBBgGGgBBbk..",
+    "..kbBBBggBBBbk..",
+    "..kbBBBBBBBBbk..",
+    "..kbBBBBBBBBbk..",
+    "..kbwwwwwwwwwk..",
+    "..kbkkkkkkkkkk..",
+    "...kkkkkkkkkk...",
+    "................",
+    "................",
+]
+TOME_PAL = {"k": (30, 10, 30), "b": (90, 20, 70), "B": (140, 40, 110), "g": (180, 130, 30),
+            "G": (240, 200, 60), "y": (255, 250, 200), "w": (235, 225, 200)}
+
+KEY = [
+    "................",
+    "................",
+    "....kkkk........",
+    "...kmMMmk.......",
+    "..kmk..kmk......",
+    "..kMk..kMk......",
+    "..kmk..kmk......",
+    "...kmMMmkkkkkkk.",
+    "....kkkkmMMMMMMk",
+    "........kkkkmkmk",
+    "............kkkk",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+]
+KEY1_PAL = {"k": (40, 40, 50), "m": (150, 160, 175), "M": (215, 225, 235)}
+KEY2_PAL = {"k": (50, 20, 50), "m": (190, 140, 40), "M": (250, 215, 90)}
+
+ITEMS = {
+    "jewel": (GEM, GEM_PAL),
+    "respec_scroll": (SCROLL, SCROLL_PAL),
+    "tome_of_rebirth": (TOME, TOME_PAL),
+    "trial_key_1": (KEY, KEY1_PAL),
+    "trial_key_2": (KEY, KEY2_PAL),
+}
+
+
+def draw(rows, pal):
+    assert len(rows) == 16 and all(len(r) == 16 for r in rows), "sprites are 16x16"
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c != ".":
+                img.putpixel((x, y), pal[c] + (255,))
+    return img
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    for name, (rows, pal) in ITEMS.items():
+        draw(rows, pal).save(os.path.join(OUT, name + ".png"), optimize=True)
+    print(f"wrote {len(ITEMS)} textures to {os.path.relpath(OUT, ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

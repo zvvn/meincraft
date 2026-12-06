@@ -175,7 +175,7 @@ That's about 150 points by level 100, enough for roughly a fifth of the tree, so
 | **Notables** (purple, 2 on each cluster) | 2 points | Bigger named bonuses with two stats |
 | **Keystones** (orange, 3 at the end of each region) | 20 points each | A unique mechanic that changes how you play, plus big stats with a small drawback. You need 22 points spent; the cheapest path is about 25, so the first keystone costs about 45 points (around level 30 with quest points). Most builds end with 2 or 3 |
 | **Pathfinder** links between regions | 1 point | +2 Health, +1% Movement Speed |
-| **Jewel Socket** (green, the middle of every link between regions, 54 in all) | 1 point | Opens one jewel slot in your Curios inventory (see [Jewels](#8-gear-loot-and-gems)) |
+| **Jewel Socket** (green, the middle of every link between regions, 54 in all) | 1 point | Opens one jewel slot. Right-click a jewel to socket it; press **G** to see your jewel slots (see [Jewels](#8-gear-loot-and-gems)) |
 
 **Tree rebuilds (December 2026):** everyone with a class got all their talent and ascendancy points refunded when the web went live, and again when keystones and ascendancies got their mechanics.
 
@@ -363,7 +363,7 @@ Stat affixes are flat or % stats. Effect and ability affixes add special effects
 The ranges go from Common (low end) to Legendary (high end).
 - **Elites.** Some monsters spawn stronger, with a name above their head. They are worth 3× XP and drop affixed gear.
 - **Gems and sockets.** Gems drop from elites, bosses and dungeon chests. Put a socketed item and a gem in a **smithing table** to socket it. A **Sigil of Socketing** adds a socket to an item. Chapter 2 gives you sigils and gem dust.
-- **Jewels.** Jewel Socket nodes in the skill tree each open a jewel slot in your Curios inventory (the button next to your armor). Jewels drop from every boss (one for each player in range) and 15% of elites (for the killer). A jewel rolls 1 to 3 stats from a pool of 24 (health, armor, crit, life steal, dodge, arrow damage, spell power per school, mana, cooldowns, summon damage and more); higher World Tiers roll more and bigger stats. Jewels stay in their slots when you die.
+- **Jewels.** Jewel Socket nodes in the skill tree each open a jewel slot. **To socket a jewel, right-click it** and it goes into your first empty slot. Your jewel slots are in the Curios inventory: press **G** (or click the small button next to your character in the inventory) to see them, take jewels out or swap them. The jewel slots only show up there once you have at least one socket. Jewels drop from every boss (one for each player in range) and 15% of elites (for the killer). A jewel rolls 1 to 3 stats from a pool of 24 (health, armor, crit, life steal, dodge, arrow damage, spell power per school, mana, cooldowns, summon damage and more); higher World Tiers roll more and bigger stats. Jewels stay in their slots when you die.
 - **Uniques.** Hand-made items with fixed stats and a mechanic that changes your build, in Unique orange. Each boss below has a 25% chance per player in range to drop its unique. Armor works while worn, weapons while held in your main hand.
 
 | Unique | Slot | Drops from | Stats | Mechanic |
@@ -371,7 +371,7 @@ The ranges go from Common (low end) to Legendary (high end).
 | **Crown of the Twilight Lich** | Helmet (diamond helmet) | Twilight Lich | +3 Armor, +20% Summon Damage, +50 Max Mana | Every summon hit applies Wither 2 for 3 s. Heal 2% of max health on kill. |
 | **Naga Scale Girdle** | Leggings (diamond leggings) | Naga | +6 Armor, +2 Armor Toughness, +100% Knockback Resistance, -10% Movement Speed | 20% less damage taken while standing still. |
 | **Ghastflame Crown** | Helmet (diamond helmet) | Ur-Ghast | +3 Armor, +30% Fire Spell Power, +40 Max Mana | Killing a burning enemy sets enemies within 4 blocks on fire for 5 s. 25% more damage taken from ice and freezing. |
-| **Heartforge Plate** | Chestplate (netherite chestplate) | Netherite Monstrosity | +12 Armor, +4 Armor Toughness, +20% Knockback Resistance, +6 Max Health, -10% Movement Speed | 25% chance when hit to erupt, dealing 15% of your max health to enemies within 4 blocks. |
+| **Heartforge Plate** | Chestplate (netherite chestplate) | Netherite Monstrosity | +12 Armor, +4 Armor Toughness, +20% Knockback Resistance, +6 Max Health, -10% Movement Speed | 25% chance when a mob hits you to erupt, dealing 15% of your max health to enemies within 4 blocks and always to the mob that hit you. |
 | **Penance of Ignis** | Weapon (netherite sword) | Ignis | +9 Melee Damage, -2.4 Attack Speed | Every melee hit sets the target on fire for 4 s. 40% more damage against burning enemies. You are always on fire. |
 | **Harbinger Overclock** | Boots (netherite boots) | The Harbinger | +3 Armor, +3 Armor Toughness, +20% Movement Speed | Hits while sprinting also deal 40% of their damage to other enemies within 3 blocks. |
 | **Maw of the Leviathan** | Weapon (bow) | The Leviathan | +25% Arrow Damage, +10% Draw Speed | Every arrow applies Slowness 3 for 3 s. Every arrow applies Glowing 1 for 5 s. 30% more damage against slowed enemies. |
@@ -605,12 +605,15 @@ Three layers, from cheapest to most thorough. The first two run on GitHub by the
 | `/arpg selftest data` | Every id the pack uses exists: bosses, dimensions, kit and reward items and spells, keystone effects, skill tree attributes, quest items, entities and advancements |
 | `/arpg selftest fire` | Rapid Fire end to end: a real arrow from you kills a 1 HP cow. With the keystone the cow must drop cooked beef; a control cow without it drops raw beef |
 | `/arpg selftest fx` | Every keystone and ascendancy mechanic, one at a time: it gives you that node's tag, makes the hit it needs (arrow, melee, spell, summon, kill, getting hit) on a test mob (a vindicator with no AI), and checks the result: damage ratio, effect applied, fire, heal, splash, thorns, aura |
+| `/arpg selftest uniques` | Each unique item is put on a test armor stand; wearing or holding it must add its mechanic, taking it off must remove it |
+| `/arpg selftest jewels` | Jewels can go in Curios jewel slots; the Jewel Socket node's function adds a slot, right-click socketing fills it, and the refund removes it |
 
 Chat shows only failures, skips and a final `ARPG SELFTEST RESULT: passed=… failed=… skipped=…` line. Passes are in `logs/kubejs/server.log`. Your own keystone and ascendancy tags are taken off during the test and put back at the end (or at your next login if the server stops mid-test). It may give you a little XP from the test kills. Undying, trials, bounties and the quest flow aren't automated; they're in the checklist below.
 
 **Before you push (2 minutes).**
 
 - [ ] Changed the quest book or skill trees? Run `python3 tools/gen_quests.py` or `tools/gen_skill_trees.py`, then `python3 tools/ci/gen_selftest_ids.py`.
+- [ ] New custom item in `startup_scripts`? Draw it in `tools/gen_item_textures.py` and run it (check_pack fails on items without a texture).
 - [ ] `python3 tools/ci/check_pack.py` says `0 error(s)`.
 - [ ] New mechanic or effect type? Add a test case for it in `kubejs/server_scripts/arpg_selftest.js` (the `fx` tests pick up new keystones by themselves, but not new effect types).
 
@@ -707,6 +710,7 @@ Newest first. One line per pack update that changes how the game plays.
 
 - **2026-12-06:** Seven hand-made uniques drop from the Twilight Lich, Naga, Ur-Ghast, Netherite Monstrosity, Ignis, The Harbinger and The Leviathan (25% per player in range). See [Gear](#8-gear-loot-and-gems).
 
+- **2026-12-06 (later):** Jewels, scrolls, tomes and trial keys have real textures (they showed purple/black). Right-click a jewel to socket it, and opening a socket now tells you where the slots are (G). Heartforge Plate's eruption always hits the mob that hit you.
 - **2026-12-06:** Jewel sockets: the middle of every link between regions is now a Jewel Socket node (54 in all) that opens a jewel slot; jewels drop from bosses and elites. Gold drops from every kill and pays for respecs (`/arpg respec`); the Scroll of Unlearning recipe is gone. World Tiers 1 to 7 now follow the zone you are in. Talent points were refunded once.
 
 - **2026-12-06:** Gear rarities are now Common (white), Uncommon (green), Rare (gold), Unique (orange) and Legendary (cosmic violet). Armor can roll 17 new playstyle affixes: spell power per school, mana, cooldowns, summon damage, arrow damage, draw speed and melee damage.

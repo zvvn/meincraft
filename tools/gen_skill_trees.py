@@ -334,11 +334,11 @@ def character_category():
         conns.append([prev, b])
         return n
 
-    defs["jewel_socket"] = {"title": "Jewel Socket", "description": "Opens a jewel slot (Curios inventory). Put a jewel in it for its stats.",
+    defs["jewel_socket"] = {"title": "Jewel Socket", "description": "Opens a jewel slot. Right-click a jewel to socket it; press G to see your jewel slots.",
                             "icon": {"type": "item", "data": {"item": "minecraft:emerald"}},
                             "frame": frame("goal"), "size": 1.25, "cost": MINOR_COST,
                             "rewards": [{"type": "puffish_skills:command", "data": {
-                                "unlock_command": "curios add jewel @s 1", "lock_command": "curios remove jewel @s 1"}}]}
+                                "unlock_command": "function arpg:jewel_socket_open", "lock_command": "function arpg:jewel_socket_close"}}]}
     defs["bridge"] = {"title": BRIDGE[0], "description": "Links two regions of the tree.",
                       "icon": {"type": "item", "data": {"item": "minecraft:string"}},
                       "frame": frame("task"), "cost": MINOR_COST, "rewards": BRIDGE[1]}

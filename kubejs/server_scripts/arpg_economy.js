@@ -112,8 +112,50 @@ const arpgGiveJewel = (player, tier) => {
   })
   const grade = ARPG_JEWEL_GRADES[rolls - 1]
   const name = `'{"text":"${grade[0]}","color":"${grade[1]}","italic":false}'`
-  arpgRun(player.server, `give ${player.username} kubejs:jewel[curios:attribute_modifiers={modifiers:[${mods.join(',')}]},custom_name=${name}]`)
+  arpgRun(player.server, `give ${player.username} kubejs:jewel[curios:attribute_modifiers={modifiers:[${mods.join(',')}]},custom_name=${name},lore=[${ARPG_JEWEL_LORE}]]`)
 }
+
+// ---------- Socketing ----------
+// Jewel slots live in the Curios inventory (press G, or the small button next to your character in the inventory).
+// Each Jewel Socket node on the skill tree adds one. Right-clicking a jewel puts it in the first empty socket.
+// Curios 9.6.1 API (neoforge/.../api/CuriosApi.java, ICuriosItemHandler, ICurioStacksHandler, IDynamicStackHandler).
+const ArpgCuriosApi = Java.loadClass('top.theillusivec4.curios.api.CuriosApi')
+const ARPG_JEWEL_LORE = [
+  'Right-click to socket it.',
+  'Sockets: Jewel Socket nodes on the skill tree.',
+  'Socketed jewels: press G (Curios inventory).'
+].map(t => `'{"text":"${t}","color":"gray","italic":false}'`).join(',')
+
+// The player's jewel slot handler (IDynamicStackHandler), or null.
+const arpgJewelSlots = (player) => {
+  var inv = ArpgCuriosApi.getCuriosInventory(player).orElse(null)
+  if (!inv) return null
+  var h = inv.getStacksHandler('jewel').orElse(null)
+  return h ? h.getStacks() : null
+}
+
+// Puts one of `stack` into the first empty jewel slot. Returns the slot index, -1 if all are full, -2 if none exist.
+const arpgSocketJewel = (player, stack) => {
+  var slots = arpgJewelSlots(player)
+  if (!slots || slots.getSlots() === 0) return -2
+  for (var i = 0; i < slots.getSlots(); i++) {
+    if (slots.getStackInSlot(i).isEmpty()) {
+      slots.setStackInSlot(i, stack.copyWithCount(1))
+      stack.shrink(1)
+      return i
+    }
+  }
+  return -1
+}
+
+ItemEvents.rightClicked('kubejs:jewel', event => {
+  var player = event.player
+  var r = arpgSocketJewel(player, event.item)
+  if (r >= 0) player.tell(Text.green(`Jewel socketed (socket ${r + 1}). Press G to see your sockets.`))
+  else if (r === -1) player.tell(Text.yellow('All your jewel sockets are full. Press G to swap jewels, or allocate another Jewel Socket node.'))
+  else player.tell(Text.yellow('You have no jewel sockets yet. Allocate a Jewel Socket node on the skill tree (the middle node of a bridge).'))
+  event.cancel()
+})
 
 ServerEvents.tags('item', event => {
   event.add('curios:jewel', 'kubejs:jewel')

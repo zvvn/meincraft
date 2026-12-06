@@ -18,6 +18,9 @@ Catches the mistakes that otherwise only show up when the server boots or a play
      ARPG_ASC_FX (and the other way round), every effect type and condition is one that
      arpg_ascendancy_fx.js handles, and every tuple has the right number of fields.
   7. kubejs/server_scripts/arpg_selftest_ids.js is up to date (tools/ci/gen_selftest_ids.py).
+  8. Every item made in startup_scripts with event.create('<id>') has kubejs/assets/kubejs/textures/item/<id>.png
+     (or sets its own .texture/.model), so nothing shows the purple/black missing texture.
+  9. Every `function <ns>:<name>` run by a skill-tree reward exists as kubejs/data/<ns>/function/<name>.mcfunction.
 
 Usage: python3 tools/ci/check_pack.py [repo dir]     exit code 1 on any error
 """
@@ -360,6 +363,34 @@ def check_selftest_ids() -> None:
         err(f"{rel(out)} is out of date: run python3 tools/ci/gen_selftest_ids.py")
 
 
+# ---------------------------------------------------------------- 8. item textures
+def check_item_textures() -> None:
+    tex = ROOT / "kubejs" / "assets" / "kubejs" / "textures" / "item"
+    for f in sorted((ROOT / "kubejs" / "startup_scripts").glob("*.js")):
+        text = f.read_text(encoding="utf-8")
+        for m in re.finditer(r"event\.create\(\s*'([a-z0-9_/]+)'\s*\)((?:\s*\.\w+\([^)]*\))*)", text):
+            item, chain = m.group(1), m.group(2)
+            if ".texture(" in chain or ".model(" in chain or ".parentModel(" in chain:
+                continue
+            if not (tex / f"{item}.png").is_file():
+                err(f"{rel(f)}: item kubejs:{item} has no texture {rel(tex / (item + '.png'))} "
+                    f"(it will show the missing texture; run tools/gen_item_textures.py)")
+
+
+# ---------------------------------------------------------------- 9. functions run by skill rewards
+def check_reward_functions() -> None:
+    for f in sorted((ROOT / "kubejs" / "data").glob("*/puffish_skills/categories/*/definitions.json")):
+        for did, d in load_json(f).items():
+            for r in d.get("rewards", []):
+                if r.get("type") != "puffish_skills:command":
+                    continue
+                for key in ("unlock_command", "lock_command"):
+                    for ns, name in re.findall(r"\bfunction ([a-z0-9_.-]+):([a-z0-9_./-]+)", r["data"].get(key, "")):
+                        fn = ROOT / "kubejs" / "data" / ns / "function" / f"{name}.mcfunction"
+                        if not fn.is_file():
+                            err(f"{rel(f)}: '{did}' {key} runs function {ns}:{name} but {rel(fn)} does not exist")
+
+
 def main() -> None:
     check_resource_paths()
     check_json_toml()
@@ -369,6 +400,8 @@ def main() -> None:
     tags = check_skill_trees()
     check_fx(tags)
     check_selftest_ids()
+    check_item_textures()
+    check_reward_functions()
 
     gh = "GITHUB_ACTIONS" in __import__("os").environ
     for w in warnings:

@@ -58,9 +58,14 @@ const arpgNearbyMonsters = (center, radius) => {
 }
 
 // Keystone damage, one tick later and attributed to the player.
-const arpgAreaDamage = (server, player, center, radius, amount) => {
+// `also` (optional) is hit too even if it is not a monster or stands outside the radius, e.g. the mob that hit you.
+// Counts of proc-based effects that fired, read by the self-test to tell "never fired" from "fired but missed".
+const ARPG_FX_COUNT = {}
+
+const arpgAreaDamage = (server, player, center, radius, amount, also) => {
   if (amount <= 0) return
   const targets = arpgNearbyMonsters(center, radius)
+  if (also && also.isAlive() && !also.isPlayer() && !targets.some(t => String(t.uuid) === String(also.uuid))) targets.push(also)
   if (!targets.length) return
   const dmg = Math.round(amount * 10) / 10
   server.scheduleInTicks(1, () => {
@@ -163,7 +168,7 @@ EntityEvents.beforeHurt(event => {
       }
     })
     after.forEach(e => {
-      if (e[0] === 'burst') { arpgAreaDamage(server, victim, victim, e[2], victim.maxHealth * e[1]); return }
+      if (e[0] === 'burst') { ARPG_FX_COUNT.burst = (ARPG_FX_COUNT.burst || 0) + 1; arpgAreaDamage(server, victim, victim, e[2], victim.maxHealth * e[1], attacker); return }
       if (e[0] !== 'thorns') return
       const amount = Math.round(dmg * e[1] * 10) / 10
       if (amount > 0) server.scheduleInTicks(1, () => {
