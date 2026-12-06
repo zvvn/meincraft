@@ -38,7 +38,7 @@ hash = "89d0f4bae53350fb27563262ef9e857a23d868b5534c551c1eddb089de52f885"
 
 [[files]]
 file = "docs/PLAYER_GUIDE.md"
-hash = "f377f5ea9dc53121fea06f67fd0a51e3a21de56cecbca460d2e2eba27568f107"
+hash = "1cb991796d4b8772cec86b4bd1319e31ae607431d8372a016cae9ccd4045e6c5"
 
 [[files]]
 file = "kubejs/client_scripts/arpg_keybinds.js"
