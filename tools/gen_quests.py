@@ -58,10 +58,12 @@ def item_task(key, item, count=1):
     return t
 
 
-def kill_task(key, value, entity="minecraft:zombie", tag=None):
+def kill_task(key, value, entity="minecraft:zombie", tag=None, nbt_filter=None):
     t = {"id": qid(key), "type": "kill", "entity": entity, "value": value}
     if tag:
         t["entityTypeTag"] = tag
+    if nbt_filter:
+        t["nbt_filter"] = nbt_filter
     return t
 
 
@@ -99,7 +101,7 @@ def quest_xp(key, percent):
     return command_reward(key + "/xp", f"/arpg questxp {{p}} {percent}", f"Bonus XP ({percent}% of a level)")
 
 
-def quest(key, x, y, title, desc, tasks, rewards, deps=(), shape=None, size=None):
+def quest(key, x, y, title, desc, tasks, rewards, deps=(), shape=None, size=None, repeat=0):
     q = {
         "id": qid(key),
         "x": float(x),
@@ -114,6 +116,9 @@ def quest(key, x, y, title, desc, tasks, rewards, deps=(), shape=None, size=None
         q["shape"] = shape
     if size:
         q["size"] = float(size)
+    if repeat:
+        q["can_repeat"] = True
+        q["repeat_cooldown"] = repeat   # seconds after completion before it can be done again
     return q
 
 
@@ -469,6 +474,51 @@ def chapter_end():
     return chapter(k, 6, "7. The End of All Things", "minecraft:dragon_head", quests)
 
 
+DAY, WEEK = 86400, 604800
+ELITE_FILTER = '{Tags:["arpg_elite"]}'
+
+
+def chapter_bounties():
+    k = "bounties"
+    quests = [
+        quest(f"{k}/common", 0, 0, "Bounty: Restless Dead",
+              ["Daily bounty. Kill 20 undead: zombies, skeletons, drowned, phantoms and their kin.",
+               "Repeats 24 hours after you complete it."],
+              [kill_task(f"{k}/common/t", 20, tag="minecraft:undead")],
+              [item_reward(f"{k}/common/food", "minecraft:cooked_beef", 16),
+               item_reward(f"{k}/common/dust", "apotheosis:gem_dust", 4),
+               quest_xp(f"{k}/common", 10)],
+              deps=["awakening/class"], repeat=DAY),
+        quest(f"{k}/elite", 2, 0, "Bounty: Elite Hunt",
+              ["Daily bounty. Kill 3 Apotheosis elites or named bosses yourself.",
+               "Opens after the early gate. Repeats 24 hours after you complete it."],
+              [kill_task(f"{k}/elite/t", 3, tag="arpg:hostile", nbt_filter=ELITE_FILTER)],
+              [item_reward(f"{k}/elite/sigil", "apotheosis:sigil_of_socketing"),
+               item_reward(f"{k}/elite/dust", "apotheosis:gem_dust", 8),
+               quest_xp(f"{k}/elite", 15)],
+              deps=["wilds/boss"], repeat=DAY),
+        quest(f"{k}/boss", 4, 0, "Bounty: Giant Slayer",
+              ["Daily bounty. Kill any gate boss again: the Wroughtnaut, Frostmaw, Umvuthi, the Ur-Ghast,",
+               "the Netherite Monstrosity, The Harbinger or the Leviathan.",
+               "Opens after the mid gate. Repeats 24 hours after you complete it."],
+              [kill_task(f"{k}/boss/t", 1, tag="arpg:gate_bosses")],
+              [command_reward(f"{k}/boss/class", "/arpg questreward {p} bounty_boss",
+                              "Rare scroll for your class (or sigils and dust), 25% Scroll of Unlearning"),
+               quest_xp(f"{k}/boss", XP)],
+              deps=["twilight/urghast"], repeat=DAY),
+        quest(f"{k}/weekly", 2, 2, "Weekly Bounty: Warlord's Contract",
+              ["Weekly bounty. Kill a gate boss and 50 elites or named bosses.",
+               "Opens after the mid gate. Repeats 7 days after you complete it."],
+              [kill_task(f"{k}/weekly/boss", 1, tag="arpg:gate_bosses"),
+               kill_task(f"{k}/weekly/elites", 50, tag="arpg:hostile", nbt_filter=ELITE_FILTER)],
+              [command_reward(f"{k}/weekly/class", "/arpg questreward {p} bounty_boss", "Rare scroll for your class (or sigils and dust)"),
+               item_reward(f"{k}/weekly/respec", "kubejs:respec_scroll"),
+               quest_xp(f"{k}/weekly", FINALE_XP)],
+              deps=["twilight/urghast"], repeat=WEEK, shape="hexagon", size=1.5),
+    ]
+    return chapter(k, 11, "Bounty Board", "minecraft:paper", quests)
+
+
 def chapter_trials():
     k = "trials"
     quests = []
@@ -524,7 +574,7 @@ def main():
         "drop_loot_crates": False,
     })
     write(os.path.join(OUT, "chapter_groups.snbt"), {"chapter_groups": []})
-    chapters = [chapter_awakening(), chapter_wilds(), chapter_twilight(), chapter_otherside(), chapter_skyward(), chapter_wastes(), chapter_end(), chapter_trials()]
+    chapters = [chapter_awakening(), chapter_wilds(), chapter_twilight(), chapter_otherside(), chapter_skyward(), chapter_wastes(), chapter_end(), chapter_trials(), chapter_bounties()]
     n_adv = write_advancements()
     for ch in chapters:
         write(os.path.join(OUT, "chapters", ch["filename"] + ".snbt"), ch)

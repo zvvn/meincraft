@@ -55,6 +55,15 @@ const ARPG_QUEST_REWARDS = {
     sorcerer:    { items: [], scrolls: [['chain_lightning', 3]] },
     necromancer: { items: [], scrolls: [['sculk_tentacles', 3]] }
   },
+  // Bounties: 'pool' gives one random scroll from the list (level 3), 'chance' items roll separately.
+  bounty_boss: {
+    warrior:     { items: ['2x apotheosis:sigil_of_socketing', '16x apotheosis:gem_dust'], scrolls: [], chance: [['kubejs:respec_scroll', 0.25]] },
+    paladin:     { items: [], scrolls: [], pool: ['divine_smite', 'greater_heal', 'sunbeam', 'fortify', 'healing_circle'], chance: [['kubejs:respec_scroll', 0.25]] },
+    rogue:       { items: ['2x apotheosis:sigil_of_socketing', '16x apotheosis:gem_dust'], scrolls: [], chance: [['kubejs:respec_scroll', 0.25]] },
+    ranger:      { items: [], scrolls: [], pool: ['arrow_volley', 'poison_arrow', 'root', 'firefly_swarm', 'acid_orb'], chance: [['kubejs:respec_scroll', 0.25]] },
+    sorcerer:    { items: [], scrolls: [], pool: ['fireball', 'blizzard', 'chain_lightning', 'ball_lightning', 'ice_spikes', 'magma_bomb'], chance: [['kubejs:respec_scroll', 0.25]] },
+    necromancer: { items: [], scrolls: [], pool: ['summon_vex', 'ray_of_siphoning', 'sculk_tentacles', 'blood_slash', 'devour', 'sacrifice'], chance: [['kubejs:respec_scroll', 0.25]] }
+  },
   // Chapter 7 finale: a legendary piece for the class. Casters get an empty netherite spellbook
   // (12 slots, Iron's ItemRegistry) to move their spells into, plus a top-tier scroll.
   final: {
@@ -77,7 +86,10 @@ const arpgQuestReward = (player, reward) => {
     player.tell(Text.aqua('A gold spellbook (8 slots) with your spells already inscribed. Swap it into your spellbook slot.'))
   }
   set[cls].scrolls.forEach(([s, lvl]) => arpgRun(player.server, `execute as ${player.username} run createScroll irons_spellbooks:${s} ${lvl}`))
-  if (set[cls].scrolls.length) player.tell(Text.aqua('Inscribe these scrolls into your spellbook at the Inscription Table. Summons like Raise Dead only cast from a book.'))
+  const pick = set[cls].pool
+  if (pick) arpgRun(player.server, `execute as ${player.username} run createScroll irons_spellbooks:${pick[Math.floor(Math.random() * pick.length)]} 3`)
+  ;(set[cls].chance || []).forEach(([item, c]) => { if (Math.random() < c) player.give(item) })
+  if (set[cls].scrolls.length || pick) player.tell(Text.aqua('Inscribe these scrolls into your spellbook at the Inscription Table. Summons like Raise Dead only cast from a book.'))
   return 1
 }
 

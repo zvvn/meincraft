@@ -172,7 +172,7 @@ Each class has **3 branches** that run outward from the class node. Each branch 
 
 A full branch costs 50 points and the whole tree 151. At level 100 you have about 100 points, so you can max two branches, or one plus most of the other two.
 
-**Respec.** A **Scroll of Unlearning** refunds all your talent points and keeps your class and level. Gate bosses drop them (25% chance for each player nearby) and some quests give one.
+**Respec.** A **Scroll of Unlearning** refunds all your talent points and keeps your class and level. Gate bosses drop them (25% chance for each player nearby), some quests and bounties give one, and you can craft one: paper, 4 gold ingots and 1 gem dust, in any arrangement.
 
 ### Branches and keystones per class
 
@@ -276,7 +276,17 @@ The quest book follows your whole journey and hands out XP, gear, gems and respe
 | Ascendancy Trials | ✅ | Both trials: get ready, class challenge, arena (see [Ascendancies](#7-ascendancies)) |
 | 6. The Forsaken Wastes | ✅ | Elder Guardian, the Ancient Remnant (Cursed Pyramid, desert), Ignis (Burning Arena, Nether), then the Leviathan (Sunken City, deep ocean; endgame gate) |
 | 7. The End of All Things | ✅ | Enter the End, the Ender Dragon, the Ender Guardian (Ruined Citadel), then the Wither: class legendary reward and your name announced to the server |
-| Side quests and bounties | 🚧 | Daily and weekly bounties, exploration quests |
+| Bounty Board | ✅ | Repeatable bounties, below |
+| Exploration quests | 🚧 | One quest per structure mod |
+
+**Bounty Board.** Bounties repeat a set time after you complete them (real time, per player or party).
+
+| Bounty | Opens | Task | Reward | Repeats |
+| --- | --- | --- | --- | --- |
+| Restless Dead | After choosing a class | Kill 20 undead | 16 cooked beef, 4 gem dust, 10% XP | Daily |
+| Elite Hunt | Early gate | Kill 3 elites or named bosses (vanilla monster types) | Sigil of Socketing, 8 gem dust, 15% XP | Daily |
+| Giant Slayer | Mid gate | Kill any gate boss again | Random level 3 class scroll (fighters: sigils and gem dust), 25% Scroll of Unlearning | Daily |
+| Warlord's Contract | Mid gate | Kill a gate boss and 50 elites | Random level 3 class scroll (fighters: sigils and gem dust), a Scroll of Unlearning | Weekly |
 
 - Rewards are claimed by each player, not shared automatically.
 - Boss and elite quests count for **everyone within 100 blocks** of the kill, so a party can do them together.
@@ -350,7 +360,7 @@ These are planned or undecided. They are **not** in the game yet.
 
 | Item | Status | Notes |
 | --- | --- | --- |
-| Side quests and bounties | 🚧 | Daily and weekly bounties, exploration quests |
+| Exploration quests | 🚧 | One quest per structure mod |
 | Towns, merchants and quest-giver NPCs | 🚧 | Easy NPC is in the pack, but no NPCs are placed yet |
 | Apotheosis World Tiers tied to gates | 🚧 | Waiting on in-game checks |
 | Custom party mod | 💭 | Would replace FTB Teams parties and the 100-block sharing |
@@ -486,7 +496,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 | Item | Effect | Where from |
 | --- | --- | --- |
-| **Scroll of Unlearning** | Refunds all talent points; keeps class and level | Gate bosses (25%), quest rewards, trial arena chest |
+| **Scroll of Unlearning** | Refunds all talent points; keeps class and level | Gate bosses (25%), quest rewards, bounties, trial arena chest, crafting (paper, 4 gold, 1 gem dust) |
 | **Tome of Rebirth** | Removes class, talents and ascendancy; keeps level; pick a new class | Late and endgame gate bosses and End kills (10%), chapter 4 finale |
 | **Trial Key: First / Second Ascension** | Right-click in the overworld to enter the ascendancy trial arena | Your class challenge |
 | **Inscription Table** | Writes scrolls into your spellbook | Caster starter kits, craftable |
@@ -509,6 +519,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 ## Guide changelog
 
 Newest first. One line per pack update that changes how the game plays.
+
+- **2026-12-06:** Bounty Board is live (three daily bounties and one weekly). The Scroll of Unlearning can be crafted.
 
 - **2026-12-06:** Quest chapters 6 (The Forsaken Wastes) and 7 (The End of All Things) are live. The Leviathan is the new endgame gate and the End needs it. Every spell can now reach level 5.
 

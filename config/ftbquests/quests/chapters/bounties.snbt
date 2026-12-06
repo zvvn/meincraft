@@ -1,0 +1,208 @@
+{
+	id: "60AE6ECEDAB2A20A"
+	group: ""
+	order_index: 11
+	filename: "bounties"
+	title: "Bounty Board"
+	icon: {
+		id: "minecraft:paper"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "14B2919027F7EA89"
+			x: 0.0d
+			y: 0.0d
+			title: "Bounty: Restless Dead"
+			description: [
+				"Daily bounty. Kill 20 undead: zombies, skeletons, drowned, phantoms and their kin."
+				"Repeats 24 hours after you complete it."
+			]
+			dependencies: [
+				"1545AE0C3AA212B8"
+			]
+			tasks: [
+				{
+					id: "590AA7D59C27F6EC"
+					type: "kill"
+					entity: "minecraft:zombie"
+					value: 20
+					entityTypeTag: "minecraft:undead"
+				}
+			]
+			rewards: [
+				{
+					id: "5DD771CC61F4B3BD"
+					type: "item"
+					item: "minecraft:cooked_beef"
+					count: 16
+				}
+				{
+					id: "4CF6C4BA2F922E7D"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 4
+				}
+				{
+					id: "49809B0E62B4C127"
+					type: "command"
+					command: "/arpg questxp {p} 10"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (10% of a level)"
+				}
+			]
+			can_repeat: true
+			repeat_cooldown: 86400
+		}
+		{
+			id: "299EC72C1805010D"
+			x: 2.0d
+			y: 0.0d
+			title: "Bounty: Elite Hunt"
+			description: [
+				"Daily bounty. Kill 3 Apotheosis elites or named bosses yourself."
+				"Opens after the early gate. Repeats 24 hours after you complete it."
+			]
+			dependencies: [
+				"392DFE426FF15B68"
+			]
+			tasks: [
+				{
+					id: "5498795FE8C0C3F6"
+					type: "kill"
+					entity: "minecraft:zombie"
+					value: 3
+					entityTypeTag: "arpg:hostile"
+					nbt_filter: "{Tags:[\"arpg_elite\"]}"
+				}
+			]
+			rewards: [
+				{
+					id: "42865E17085784AB"
+					type: "item"
+					item: "apotheosis:sigil_of_socketing"
+				}
+				{
+					id: "772622EA979F5D74"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 8
+				}
+				{
+					id: "2017062608C22C78"
+					type: "command"
+					command: "/arpg questxp {p} 15"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (15% of a level)"
+				}
+			]
+			can_repeat: true
+			repeat_cooldown: 86400
+		}
+		{
+			id: "257065DF23D4F368"
+			x: 4.0d
+			y: 0.0d
+			title: "Bounty: Giant Slayer"
+			description: [
+				"Daily bounty. Kill any gate boss again: the Wroughtnaut, Frostmaw, Umvuthi, the Ur-Ghast,"
+				"the Netherite Monstrosity, The Harbinger or the Leviathan."
+				"Opens after the mid gate. Repeats 24 hours after you complete it."
+			]
+			dependencies: [
+				"493C01348F1C1D75"
+			]
+			tasks: [
+				{
+					id: "169707206A3AABA1"
+					type: "kill"
+					entity: "minecraft:zombie"
+					value: 1
+					entityTypeTag: "arpg:gate_bosses"
+				}
+			]
+			rewards: [
+				{
+					id: "31D96F2B7DD408F0"
+					type: "command"
+					command: "/arpg questreward {p} bounty_boss"
+					permission_level: 2
+					silent: true
+					title: "Rare scroll for your class (or sigils and dust), 25% Scroll of Unlearning"
+				}
+				{
+					id: "7DAF7B0504FBA60F"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			can_repeat: true
+			repeat_cooldown: 86400
+		}
+		{
+			id: "40714D5CB03A4858"
+			x: 2.0d
+			y: 2.0d
+			title: "Weekly Bounty: Warlord's Contract"
+			description: [
+				"Weekly bounty. Kill a gate boss and 50 elites or named bosses."
+				"Opens after the mid gate. Repeats 7 days after you complete it."
+			]
+			dependencies: [
+				"493C01348F1C1D75"
+			]
+			tasks: [
+				{
+					id: "65E0184EAF155C12"
+					type: "kill"
+					entity: "minecraft:zombie"
+					value: 1
+					entityTypeTag: "arpg:gate_bosses"
+				}
+				{
+					id: "49318B6C217E63FE"
+					type: "kill"
+					entity: "minecraft:zombie"
+					value: 50
+					entityTypeTag: "arpg:hostile"
+					nbt_filter: "{Tags:[\"arpg_elite\"]}"
+				}
+			]
+			rewards: [
+				{
+					id: "36BD39F99D7AA96A"
+					type: "command"
+					command: "/arpg questreward {p} bounty_boss"
+					permission_level: 2
+					silent: true
+					title: "Rare scroll for your class (or sigils and dust)"
+				}
+				{
+					id: "0D1523A30134015C"
+					type: "item"
+					item: "kubejs:respec_scroll"
+				}
+				{
+					id: "7764A2AA92B08214"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			can_repeat: true
+			repeat_cooldown: 604800
+		}
+	]
+	quest_links: [ ]
+	images: [ ]
+}

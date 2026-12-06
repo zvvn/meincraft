@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "mowziesmobs:ferrous_wroughtnaut", "required": false },
+    { "id": "mowziesmobs:frostmaw", "required": false },
+    { "id": "mowziesmobs:umvuthi", "required": false },
+    { "id": "twilightforest:ur_ghast", "required": false },
+    { "id": "cataclysm:netherite_monstrosity", "required": false },
+    { "id": "cataclysm:the_harbinger", "required": false },
+    { "id": "cataclysm:the_leviathan", "required": false }
+  ]
+}
