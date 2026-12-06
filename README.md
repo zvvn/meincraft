@@ -17,7 +17,7 @@ The folders mirror the pack instance. Copy `kubejs/` into the root of both the s
 | `tools/gen_skill_trees.py` | Generates all of the above. Edit the tables at the top and run `python3 tools/gen_skill_trees.py` instead of hand-editing JSON. |
 | `kubejs/startup_scripts/arpg_items.js` | Adds two items: Scroll of Unlearning (talent reset) and Tome of Rebirth (class change). |
 | `kubejs/server_scripts/00_arpg_config.js` | Every number and id the scripts use: XP multipliers, boss list, gates, death penalty, drop chances. Tune here. |
-| `kubejs/server_scripts/arpg_xp.js` | All kill XP: mob health x dimension x elite/boss rank, shared with FTB Teams party members within 64 blocks (+10% per extra member), +25% for hardcore. |
+| `kubejs/server_scripts/arpg_xp.js` | All kill XP: mob health x dimension x elite/boss rank, shared with FTB Teams party members within 100 blocks (+10% per extra member), +25% for hardcore. |
 | `kubejs/server_scripts/arpg_death.js` | Forces `keepInventory`. On death: lose 15% of the current level's XP (never a level). Hardcore death clears gear, removes the bonus and makes the character normal. |
 | `kubejs/server_scripts/arpg_hardcore.js` | `/arpg hardcore accept` (before level 5): +25% XP and +2 Luck until death. |
 | `kubejs/server_scripts/arpg_classes.js` | Scroll of Unlearning, Tome of Rebirth, and ascendancy trials (`/arpg ascend`). |
@@ -31,7 +31,7 @@ The folders mirror the pack instance. Copy `kubejs/` into the root of both the s
 - **Class = root node.** All six class roots sit in one tree with `exclusive_root`, so choosing one locks the others. The root adds the tag `arpg_class_<class>`; scripts and quests read that tag.
 - **XP curve.** Values per level are in `experience.json`, fitted to roughly 6 h to level 20, 30 h to 45, 120 h to 70, 300 h to 90 and 580 h to 100 for an average player.
 - **Tree size.** Each class has 3 branches. A branch is 16 minor nodes (1 point each), 4 notables (2 points) with 2 side passives each (1 point), and 3 keystones at the end (6 points each, need 24 points spent, so the first one is affordable around level 30). A full branch costs 50 and a full tree 151. A level-100 player has about 100 points: two full branches, or one and most of the other two.
-- **Boss gates.** Killing a gate boss gives every player within 64 blocks the tag `arpg_gate_<early|mid|late>`:
+- **Boss gates.** Killing a gate boss gives every player within 100 blocks the tag `arpg_gate_<early|mid|late>`:
 
 | Gate | Bosses (any one) | Opens |
 | --- | --- | --- |
