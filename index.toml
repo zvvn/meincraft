@@ -10,7 +10,15 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/awakening.snbt"
-hash = "1cda10c62a5aed0dc0d2914fe49963dad26ea88fda6bd34ce6505e61df954b02"
+hash = "89e068d1ee169350136f2f8628f42b1ae14f49de4cad6e5d44ce1bd6278fb192"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/twilight.snbt"
+hash = "d65c05557a7bd6fe70075c8e8e720ee4393516d94ddd1af98681c3a3eba40bf1"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/wilds.snbt"
+hash = "b408e22938ccc3b38ce3280a8e4a2880294b024c7187002db5cfe73846fd30d5"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -21,8 +29,120 @@ file = "kubejs/client_scripts/arpg_keybinds.js"
 hash = "dda8d8445d9cc529941c585647e3f83886966ce402e60430ac41db189766df1d"
 
 [[files]]
+file = "kubejs/data/arpg/advancement/boss/aether_slider.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/aether_sun_spirit.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/aether_valkyrie_queen.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/cataclysm_ancient_remnant.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/cataclysm_ender_guardian.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/cataclysm_ignis.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/cataclysm_netherite_monstrosity.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/cataclysm_the_harbinger.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/cataclysm_the_leviathan.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/minecraft_elder_guardian.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/minecraft_ender_dragon.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/minecraft_warden.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/minecraft_wither.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/mowziesmobs_ferrous_wroughtnaut.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/mowziesmobs_frostmaw.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/mowziesmobs_umvuthi.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/twilightforest_alpha_yeti.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/twilightforest_hydra.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/twilightforest_knight_phantom.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/twilightforest_lich.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/twilightforest_minoshroom.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/twilightforest_naga.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/twilightforest_snow_queen.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/twilightforest_ur_ghast.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
 file = "kubejs/data/arpg/advancement/class_chosen.json"
 hash = "eab5f3064f03bad3da78a8a2a54df496bfcec959428b6668a97b1d9332e60f7d"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/elites_3.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/gate/early.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/gate/late.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/gate/mid.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/asc_necromancer/category.json"
@@ -154,11 +274,11 @@ hash = "82378c8808d276dae41b1ea70addf2a2e32ce49d2350f66fb4c0abbdaf49f51f"
 
 [[files]]
 file = "kubejs/server_scripts/00_arpg_config.js"
-hash = "e046cbcaf41239546b59495bf12eeb2194d47a1fde8d5f2af28e7dfcb9e92378"
+hash = "6ec2eaee4505d72162c4829ac845304c48473504b4b1784045fac43925530ce9"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_bosses.js"
-hash = "252a42fbce2c846b86d836c75940001b968383e05e4e6232df3922218ec2c42f"
+hash = "04494a5dbeae2d3dc97d49121b2b539599e45de557f3518cf783f2d53e35d542"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_classes.js"
@@ -186,7 +306,7 @@ hash = "65a853b6760848490ec6592c74c45f19da95b197d774ab270d866edfe641afa0"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_quests.js"
-hash = "0454e69caf4d4d63e3ebd19a38e4b2736c9f714205a1a8de5f1ee3442347c6ca"
+hash = "10228a46c899ff032340dfbc7bbaeccdb34df958cf59e516da7ac622ede977e4"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_xp.js"
