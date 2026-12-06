@@ -41,6 +41,9 @@ HAND_INSTALLED = {
     "irons_apothic": "Apotheosis x Iron's Spellbooks Compat",
 }
 ALWAYS_PRESENT = {"java", "javafml", "lowcodefml", "mcp", "forge"}
+# FML's VersionSupportMatrix: on Minecraft 1.21.1 it also accepts mods whose
+# minecraft range only covers 1.21, so NeoForge loads them without complaint.
+MC_SUPPORT_MATRIX = {"1.21.1": ["1.21"]}
 
 
 # ---------------------------------------------------------------- versions
@@ -166,7 +169,9 @@ def check(found, deps, versions):
         if d["type"] == "required":
             if have is None:
                 problems.append(("missing", d, None))
-            elif not in_range(have[0], d["range"]):
+            elif not in_range(have[0], d["range"]) and not (
+                    did == "minecraft" and any(in_range(v, d["range"])
+                                               for v in MC_SUPPORT_MATRIX.get(have[0], []))):
                 problems.append(("version", d, have))
         elif d["type"] == "incompatible" and have is not None and in_range(have[0], d["range"]):
             problems.append(("incompatible", d, have))
