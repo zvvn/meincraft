@@ -1,0 +1,186 @@
+{
+	id: "3E2B0F6EAA04949C"
+	group: ""
+	order_index: 5
+	filename: "wastes"
+	title: "6. The Forsaken Wastes"
+	icon: {
+		id: "minecraft:trident"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "1BB63422DD028D37"
+			x: 0.0d
+			y: 0.0d
+			title: "The Drowned Monument"
+			description: [
+				"Defeat an Elder Guardian in an ocean monument. Bring water breathing and a pickaxe with Efficiency."
+			]
+			dependencies: [
+				"2065063592190151"
+			]
+			tasks: [
+				{
+					id: "123ADCBDD2D377F2"
+					type: "advancement"
+					advancement: "arpg:boss/minecraft_elder_guardian"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "3E2656F5DD74BF13"
+					type: "item"
+					item: "minecraft:sponge"
+					count: 4
+				}
+				{
+					id: "487401D9D52A2C46"
+					type: "item"
+					item: "minecraft:diamond"
+					count: 4
+				}
+				{
+					id: "01E65C31C8B56E89"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "1151A126797263B5"
+			x: 2.0d
+			y: -1.0d
+			title: "The Ancient Remnant"
+			description: [
+				"The Ancient Remnant sleeps in the Cursed Pyramid, out in the desert."
+			]
+			dependencies: [
+				"1BB63422DD028D37"
+			]
+			tasks: [
+				{
+					id: "65A1932844A0B74F"
+					type: "advancement"
+					advancement: "arpg:boss/cataclysm_ancient_remnant"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "26E706E86B210802"
+					type: "item"
+					item: "minecraft:netherite_scrap"
+					count: 2
+				}
+				{
+					id: "15303F576ED8CB3E"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 24
+				}
+				{
+					id: "7AD245C563577D09"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "08AD70060895F09B"
+			x: 4.0d
+			y: 0.0d
+			title: "Ignis"
+			description: [
+				"Ignis waits in the Burning Arena, deep in the Nether. Fire resistance helps but won't save you."
+			]
+			dependencies: [
+				"1151A126797263B5"
+			]
+			tasks: [
+				{
+					id: "4B6A10E5D53D4763"
+					type: "advancement"
+					advancement: "arpg:boss/cataclysm_ignis"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "418E6F9539499E33"
+					type: "item"
+					item: "minecraft:netherite_scrap"
+					count: 2
+				}
+				{
+					id: "15A630ED66AF1ABC"
+					type: "item"
+					item: "apotheosis:sigil_of_socketing"
+					count: 2
+				}
+				{
+					id: "5297F7EDA25D0A05"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "5AC9FEE3ADD75756"
+			x: 6.0d
+			y: 0.0d
+			title: "The Leviathan"
+			description: [
+				"Find the Sunken City in a deep ocean and defeat the Leviathan in its flooded halls."
+				"Its fall opens the End to you and your party."
+			]
+			dependencies: [
+				"08AD70060895F09B"
+			]
+			tasks: [
+				{
+					id: "2C2CBD85325CC587"
+					type: "advancement"
+					advancement: "arpg:gate/endgame"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "65329EAE17CB942D"
+					type: "item"
+					item: "minecraft:netherite_ingot"
+					count: 2
+				}
+				{
+					id: "16F7155FB8761C74"
+					type: "item"
+					item: "kubejs:respec_scroll"
+				}
+				{
+					id: "06EB8EFA6998D497"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+	]
+	quest_links: [ ]
+	images: [ ]
+}

@@ -34,7 +34,7 @@ ServerEvents.commandRegistry(event => {
       .then(Commands.literal('info')
         .executes(ctx => {
           const p = ctx.source.playerOrException
-          const gates = ['early', 'mid', 'late'].filter(g => p.tags.contains('arpg_gate_' + g)).join(', ') || 'none'
+          const gates = ['early', 'mid', 'late', 'endgame'].filter(g => p.tags.contains('arpg_gate_' + g)).join(', ') || 'none'
           p.tell(`Level ${arpgLevel(p)} | Class: ${arpgClassOf(p) || 'none'} | Hardcore: ${p.tags.contains('arpg_hardcore')} | Gates: ${gates}`)
           return 1
         }))

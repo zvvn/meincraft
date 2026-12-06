@@ -1,0 +1,188 @@
+{
+	id: "70F8433DAB661C8E"
+	group: ""
+	order_index: 6
+	filename: "end"
+	title: "7. The End of All Things"
+	icon: {
+		id: "minecraft:dragon_head"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "545D434F1D7D8D61"
+			x: 0.0d
+			y: 0.0d
+			title: "The End of All Things"
+			description: [
+				"Fill an End Portal with Eyes of Ender. A stronghold lies where they lead."
+			]
+			dependencies: [
+				"5AC9FEE3ADD75756"
+			]
+			tasks: [
+				{
+					id: "751DD5E88DCE123F"
+					type: "dimension"
+					dimension: "minecraft:the_end"
+				}
+			]
+			rewards: [
+				{
+					id: "6AF060DE6CE55BC9"
+					type: "item"
+					item: "minecraft:ender_pearl"
+					count: 16
+				}
+				{
+					id: "724D13199880FE6E"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "4396CAABE0963B78"
+			x: 2.0d
+			y: 0.0d
+			title: "The Ender Dragon"
+			description: [
+				"Destroy the crystals on the obsidian pillars, then bring the dragon down."
+			]
+			dependencies: [
+				"545D434F1D7D8D61"
+			]
+			tasks: [
+				{
+					id: "260B59EDD18C6C7E"
+					type: "advancement"
+					advancement: "arpg:boss/minecraft_ender_dragon"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "7C1D7B1312DF9D99"
+					type: "item"
+					item: "minecraft:elytra"
+				}
+				{
+					id: "20DF8D544B6DCF20"
+					type: "item"
+					item: "minecraft:diamond"
+					count: 8
+				}
+				{
+					id: "2AB1531F3F189281"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "5B9972EC0C1A5B06"
+			x: 4.0d
+			y: -1.0d
+			title: "The Ender Guardian"
+			description: [
+				"In the outer End islands, the Ender Guardian holds the Ruined Citadel."
+			]
+			dependencies: [
+				"4396CAABE0963B78"
+			]
+			tasks: [
+				{
+					id: "376A1F17642AA5A3"
+					type: "advancement"
+					advancement: "arpg:boss/cataclysm_ender_guardian"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "0B5F2AA135A6FEE4"
+					type: "item"
+					item: "minecraft:netherite_ingot"
+					count: 2
+				}
+				{
+					id: "7BA1EC33ABFBD813"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 32
+				}
+				{
+					id: "0C29DE6B561D7A96"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "40A62B8B04C36538"
+			x: 6.0d
+			y: 0.0d
+			title: "The Last Storm"
+			description: [
+				"Summon the Wither with soul sand and three wither skeleton skulls, and end it."
+				"The whole server hears of it."
+			]
+			dependencies: [
+				"5B9972EC0C1A5B06"
+			]
+			tasks: [
+				{
+					id: "1FBBBC2F1F432B87"
+					type: "advancement"
+					advancement: "arpg:boss/minecraft_wither"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "3594F97E311FDF86"
+					type: "command"
+					command: "/arpg questreward {p} final"
+					permission_level: 2
+					silent: true
+					title: "Class reward: a legendary item for your class"
+				}
+				{
+					id: "667458B766E64D0A"
+					type: "command"
+					command: "/tellraw @a {\"text\":\"{p} has ended all things.\",\"color\":\"gold\",\"bold\":true}"
+					permission_level: 2
+					silent: true
+					title: "Your name, announced to the server"
+				}
+				{
+					id: "6923BC323D09AFF4"
+					type: "item"
+					item: "minecraft:nether_star"
+				}
+				{
+					id: "66BCADFAB95A83FD"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+			]
+			shape: "hexagon"
+			size: 2.0d
+		}
+	]
+	quest_links: [ ]
+	images: [ ]
+}

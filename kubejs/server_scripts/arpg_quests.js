@@ -54,6 +54,16 @@ const ARPG_QUEST_REWARDS = {
     ranger:      { items: [], scrolls: [['root', 3]] },
     sorcerer:    { items: [], scrolls: [['chain_lightning', 3]] },
     necromancer: { items: [], scrolls: [['sculk_tentacles', 3]] }
+  },
+  // Chapter 7 finale: a legendary piece for the class. Casters get an empty netherite spellbook
+  // (12 slots, Iron's ItemRegistry) to move their spells into, plus a top-tier scroll.
+  final: {
+    warrior:     { items: ['epicfight:netherite_greatsword', 'minecraft:netherite_chestplate'], scrolls: [] },
+    paladin:     { items: ['irons_spellbooks:netherite_spell_book', 'minecraft:netherite_chestplate'], scrolls: [['fortify', 5]] },
+    rogue:       { items: ['epicfight:netherite_tachi', 'minecraft:netherite_chestplate'], scrolls: [] },
+    ranger:      { items: ['irons_spellbooks:netherite_spell_book', 'minecraft:netherite_chestplate'], scrolls: [['arrow_volley', 5]] },
+    sorcerer:    { items: ['irons_spellbooks:netherite_spell_book'], scrolls: [['ball_lightning', 5]] },
+    necromancer: { items: ['irons_spellbooks:netherite_spell_book'], scrolls: [['raise_dead', 5]] }
   }
 }
 
@@ -107,7 +117,7 @@ EntityEvents.death(event => {
 PlayerEvents.tick(event => {
   const player = event.player
   if (player.tickCount % 40 !== 17) return
-  ;['early', 'mid', 'late'].forEach(g => {
+  ;['early', 'mid', 'late', 'endgame'].forEach(g => {
     if (!player.tags.contains('arpg_gate_' + g) || player.tags.contains('arpg_adv_gate_' + g)) return
     player.tags.add('arpg_adv_gate_' + g)
     arpgRun(player.server, `advancement grant ${player.username} only arpg:gate/${g}`)

@@ -33,15 +33,16 @@ The folders mirror the pack instance. Copy `kubejs/` into the root of both the s
 - **Class = root node.** All six class roots sit in one tree with `exclusive_root`, so choosing one locks the others. The root adds the tag `arpg_class_<class>`; scripts and quests read that tag.
 - **XP curve.** Values per level are in `experience.json`, fitted to roughly 6 h to level 20, 30 h to 45, 120 h to 70, 300 h to 90 and 580 h to 100 for an average player.
 - **Tree size.** Each class has 3 branches. A branch is 16 minor nodes (1 point each), 4 notables (2 points) with 2 side passives each (1 point), and 3 keystones at the end (6 points each, need 24 points spent, so the first one is affordable around level 30). A full branch costs 50 and a full tree 151. A level-100 player has about 100 points: two full branches, or one and most of the other two.
-- **Boss gates.** Killing a gate boss gives every player within 100 blocks the tag `arpg_gate_<early|mid|late>`:
+- **Boss gates.** Killing a gate boss gives every player within 100 blocks the tag `arpg_gate_<early|mid|late|endgame>`:
 
 | Gate | Bosses (any one) | Opens |
 | --- | --- | --- |
 | early | Ferrous Wroughtnaut, Frostmaw, Umvuthi (Mowzie's Mobs) | Twilight Forest |
 | mid | Ur-Ghast (Twilight Forest) | Otherside (Deeper and Darker), ascendancy trial 1 at level 30 |
-| late | Netherite Monstrosity or The Harbinger (Cataclysm) | Aether and the End, ascendancy trial 2 at level 60 |
+| late | Netherite Monstrosity or The Harbinger (Cataclysm) | Aether, ascendancy trial 2 at level 60 |
+| endgame | The Leviathan (Cataclysm) | The End |
 
-- **Ascendancies.** The FTB Quests trial quest rewards a command, `/arpg ascend @p 1` (or `2`). The script checks level and gate, then unlocks the player's `asc_<class>` tree with 5 points (trial 1) or 8 total (trial 2). A Tome of Rebirth resets the ascendancy, and the earned trials carry over to the next class.
+- **Ascendancies.** Each trial is a class challenge, then a Trial Key that opens a sky arena (`arpg_trials.js`). Clearing the arena runs the same check as `/arpg ascend <player> 1` (or `2`, op only, for testing): level and gate, then unlocks the player's `asc_<class>` tree with 5 points (trial 1) or 8 total (trial 2). A Tome of Rebirth resets the ascendancy, and the earned trials carry over to the next class.
 
 
 ## Auto-update in Prism (recommended)

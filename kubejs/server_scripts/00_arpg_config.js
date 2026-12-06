@@ -44,7 +44,7 @@ const ARPG = {
     'cataclysm:netherite_monstrosity': 'late',
     'cataclysm:the_harbinger': 'late',
     'cataclysm:ender_guardian': null,
-    'cataclysm:the_leviathan': null,
+    'cataclysm:the_leviathan': 'endgame',
     'cataclysm:ancient_remnant': null,
     'aether:slider': null,
     'aether:valkyrie_queen': null,
@@ -61,12 +61,12 @@ const ARPG = {
     'twilightforest:twilight_forest': 'early',
     'deeperdarker:otherside': 'mid',
     'aether:the_aether': 'late',
-    'minecraft:the_end': 'late'
+    'minecraft:the_end': 'endgame'
   },
 
   // ---- Apotheosis World Tiers ----
   // Fill these with the advancement ids that unlock each tier (see README). Empty = Apotheosis defaults stay.
-  APOTH_TIER_ADVANCEMENTS: { early: '', mid: '', late: '' },
+  APOTH_TIER_ADVANCEMENTS: { early: '', mid: '', late: '', endgame: '' },
 
   // ---- Ascendancy trials ----
   ASCENDANCY: {
@@ -76,7 +76,7 @@ const ARPG = {
 
   // ---- Boss loot ----
   RESPEC_DROP_CHANCE: 0.25,  // per player, from any gate boss
-  REBIRTH_DROP_CHANCE: 0.10  // per player, from 'late' gate bosses and anything in the End
+  REBIRTH_DROP_CHANCE: 0.10  // per player, from 'late' and 'endgame' gate bosses and anything in the End
 }
 
 // ---------- helpers ----------

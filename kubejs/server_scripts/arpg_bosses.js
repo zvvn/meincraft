@@ -33,12 +33,12 @@ EntityEvents.death(event => {
     if (p.distanceTo(entity) > cfg.BOSS_RANGE) return
     if (gate && !p.tags.contains('arpg_gate_' + gate)) {
       p.tags.add('arpg_gate_' + gate)
-      p.tell(Text.gold(`Tier boss defeated: the ${gate === 'early' ? 'Twilight Forest' : gate === 'mid' ? 'Otherside' : 'Aether and the End'} is open to you.`))
+      p.tell(Text.gold(`Tier boss defeated: ${{ early: 'the Twilight Forest is', mid: 'the Otherside is', late: 'the Aether is', endgame: 'the End is' }[gate]} open to you.`))
       const adv = cfg.APOTH_TIER_ADVANCEMENTS[gate]
       if (adv) arpgRun(event.server, `advancement grant ${p.username} only ${adv}`)
     }
     if (gate && Math.random() < cfg.RESPEC_DROP_CHANCE) p.give('kubejs:respec_scroll')
-    if ((gate === 'late' || inEnd) && Math.random() < cfg.REBIRTH_DROP_CHANCE) p.give('kubejs:tome_of_rebirth')
+    if ((gate === 'late' || gate === 'endgame' || inEnd) && Math.random() < cfg.REBIRTH_DROP_CHANCE) p.give('kubejs:tome_of_rebirth')
   })
 })
 

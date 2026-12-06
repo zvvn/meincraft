@@ -197,7 +197,7 @@ QUEST_BOSSES = [
     "aether:slider", "aether:valkyrie_queen", "aether:sun_spirit",
     "minecraft:wither", "minecraft:ender_dragon", "minecraft:elder_guardian", "minecraft:warden",
 ]
-GATES = ["early", "mid", "late"]
+GATES = ["early", "mid", "late", "endgame"]
 ADV_DIR = os.path.join(HERE, "..", "kubejs", "data", "arpg", "advancement")
 
 
@@ -402,6 +402,73 @@ CHALLENGE_TEXT = [
 ]
 
 
+def boss_chain(k, start_deps, steps, x0=0):
+    """steps: (key, entity, title, desc lines, [(item, count)], extra rewards). Returns quests in a row."""
+    quests, prev, x = [], start_deps, x0
+    for i, (sk, ent, title, desc, items) in enumerate(steps):
+        key = f"{k}/{sk}"
+        quests.append(quest(key, x, 0 if i % 2 == 0 else -1, title, desc,
+                            [adv_done(key + "/t", boss_adv(ent))],
+                            [item_reward(f"{key}/r{j}", it, n) for j, (it, n) in enumerate(items)] + [quest_xp(key, XP)],
+                            deps=prev))
+        prev, x = [key], x + 2
+    return quests, prev, x
+
+
+def chapter_wastes():
+    k = "wastes"
+    quests, prev, x = boss_chain(k, ["skyward/sunspirit"], [
+        ("monument", "minecraft:elder_guardian", "The Drowned Monument",
+         ["Defeat an Elder Guardian in an ocean monument. Bring water breathing and a pickaxe with Efficiency."],
+         [("minecraft:sponge", 4), ("minecraft:diamond", 4)]),
+        ("remnant", "cataclysm:ancient_remnant", "The Ancient Remnant",
+         ["The Ancient Remnant sleeps in the Cursed Pyramid, out in the desert."],
+         [("minecraft:netherite_scrap", 2), ("apotheosis:gem_dust", 24)]),
+        ("ignis", "cataclysm:ignis", "Ignis",
+         ["Ignis waits in the Burning Arena, deep in the Nether. Fire resistance helps but won't save you."],
+         [("minecraft:netherite_scrap", 2), ("apotheosis:sigil_of_socketing", 2)]),
+    ])
+    quests.append(quest(f"{k}/leviathan", x, 0, "The Leviathan",
+                        ["Find the Sunken City in a deep ocean and defeat the Leviathan in its flooded halls.",
+                         "Its fall opens the End to you and your party."],
+                        [adv_done(f"{k}/leviathan/t", "arpg:gate/endgame")],
+                        [item_reward(f"{k}/leviathan/netherite", "minecraft:netherite_ingot", 2),
+                         item_reward(f"{k}/leviathan/respec", "kubejs:respec_scroll"),
+                         quest_xp(f"{k}/leviathan", FINALE_XP)],
+                        deps=prev, shape="hexagon", size=1.5))
+    return chapter(k, 5, "6. The Forsaken Wastes", "minecraft:trident", quests)
+
+
+def chapter_end():
+    k = "end"
+    quests = [quest(f"{k}/enter", 0, 0, "The End of All Things",
+                    ["Fill an End Portal with Eyes of Ender. A stronghold lies where they lead."],
+                    [dimension_task(f"{k}/enter/t", "minecraft:the_end")],
+                    [item_reward(f"{k}/enter/pearls", "minecraft:ender_pearl", 16), quest_xp(f"{k}/enter", XP)],
+                    deps=["wastes/leviathan"])]
+    chain, prev, x = boss_chain(k, [f"{k}/enter"], [
+        ("dragon", "minecraft:ender_dragon", "The Ender Dragon",
+         ["Destroy the crystals on the obsidian pillars, then bring the dragon down."],
+         [("minecraft:elytra", 1), ("minecraft:diamond", 8)]),
+        ("guardian", "cataclysm:ender_guardian", "The Ender Guardian",
+         ["In the outer End islands, the Ender Guardian holds the Ruined Citadel."],
+         [("minecraft:netherite_ingot", 2), ("apotheosis:gem_dust", 32)]),
+    ], x0=2)
+    quests += chain
+    quests.append(quest(f"{k}/wither", x, 0, "The Last Storm",
+                        ["Summon the Wither with soul sand and three wither skeleton skulls, and end it.",
+                         "The whole server hears of it."],
+                        [adv_done(f"{k}/wither/t", boss_adv("minecraft:wither"))],
+                        [command_reward(f"{k}/wither/class", "/arpg questreward {p} final", "Class reward: a legendary item for your class"),
+                         command_reward(f"{k}/wither/broadcast",
+                                        '/tellraw @a {"text":"{p} has ended all things.","color":"gold","bold":true}',
+                                        "Your name, announced to the server"),
+                         item_reward(f"{k}/wither/star", "minecraft:nether_star"),
+                         quest_xp(f"{k}/wither", FINALE_XP)],
+                        deps=prev, shape="hexagon", size=2.0))
+    return chapter(k, 6, "7. The End of All Things", "minecraft:dragon_head", quests)
+
+
 def chapter_trials():
     k = "trials"
     quests = []
@@ -457,7 +524,7 @@ def main():
         "drop_loot_crates": False,
     })
     write(os.path.join(OUT, "chapter_groups.snbt"), {"chapter_groups": []})
-    chapters = [chapter_awakening(), chapter_wilds(), chapter_twilight(), chapter_otherside(), chapter_skyward(), chapter_trials()]
+    chapters = [chapter_awakening(), chapter_wilds(), chapter_twilight(), chapter_otherside(), chapter_skyward(), chapter_wastes(), chapter_end(), chapter_trials()]
     n_adv = write_advancements()
     for ch in chapters:
         write(os.path.join(OUT, "chapters", ch["filename"] + ".snbt"), ch)
