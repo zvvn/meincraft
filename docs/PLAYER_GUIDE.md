@@ -115,6 +115,19 @@ Spells come from **Iron's Spells 'n Spellbooks**. Sorcerers and Necromancers liv
 
 The gold spellbook has 8 slots. Swap it into your spellbook slot. Chapter 5 scrolls are level 3.
 
+**Chapter 7 finale (*The Last Storm*):**
+
+| Class | Reward |
+| --- | --- |
+| Warrior | Netherite greatsword, netherite chestplate |
+| Paladin | Netherite spellbook (12 slots, empty), netherite chestplate, *Fortify* scroll (level 5) |
+| Rogue | Netherite tachi, netherite chestplate |
+| Ranger | Netherite spellbook (12 slots, empty), netherite chestplate, *Arrow Volley* scroll (level 5) |
+| Sorcerer | Netherite spellbook (12 slots, empty), *Ball Lightning* scroll (level 5) |
+| Necromancer | Netherite spellbook (12 slots, empty), *Raise Dead* scroll (level 5) |
+
+Every spell can reach at least level 5. Spells that already went higher keep their own maximum.
+
 ## 6. Levels, XP and the skill tree
 
 ### Earning XP
@@ -261,7 +274,9 @@ The quest book follows your whole journey and hands out XP, gear, gems and respe
 | 4. The Otherside | ✅ | Find an Ancient City, kill the Warden, enter the Otherside (class reward), enter the Nether, then beat the Netherite Monstrosity or The Harbinger (late gate) |
 | 5. Skyward | ✅ | Enter the Aether and beat the Slider, the Valkyrie Queen and the Sun Spirit, each with a class reward |
 | Ascendancy Trials | ✅ | Both trials: get ready, class challenge, arena (see [Ascendancies](#7-ascendancies)) |
-| 6 and 7 | 🚧 | The End and the endgame, plus side quests and bounties |
+| 6. The Forsaken Wastes | ✅ | Elder Guardian, the Ancient Remnant (Cursed Pyramid, desert), Ignis (Burning Arena, Nether), then the Leviathan (Sunken City, deep ocean; endgame gate) |
+| 7. The End of All Things | ✅ | Enter the End, the Ender Dragon, the Ender Guardian (Ruined Citadel), then the Wither: class legendary reward and your name announced to the server |
+| Side quests and bounties | 🚧 | Daily and weekly bounties, exploration quests |
 
 - Rewards are claimed by each player, not shared automatically.
 - Boss and elite quests count for **everyone within 100 blocks** of the kill, so a party can do them together.
@@ -275,8 +290,8 @@ Progress is gated by bosses. Killing a **gate boss** opens the next dimension fo
 | --- | --- | --- | --- | --- |
 | **Early** | Overworld and Nether, dungeons | Ferrous Wroughtnaut, Frostmaw or Umvuthi (Mowzie's Mobs) | Twilight Forest | Chapter 3 |
 | **Mid** | Twilight Forest | Ur-Ghast (top of the Dark Tower) | Otherside (Deeper and Darker) | Chapter 4, ascendancy trial 1 at level 30 |
-| **Late** | Otherside, Nether, Cataclysm structures | Netherite Monstrosity (Nether, Soul Black Smith) or The Harbinger (overworld, Ancient Factory) | Aether and the End | Chapter 5, ascendancy trial 2 at level 60 |
-| **Endgame** | Aether, the End | 🚧 not set yet | | |
+| **Late** | Otherside, Nether, Cataclysm structures | Netherite Monstrosity (Nether, Soul Black Smith) or The Harbinger (overworld, Ancient Factory) | Aether | Chapter 5, ascendancy trial 2 at level 60 |
+| **Endgame** | Aether, Cataclysm structures, deep ocean | The Leviathan (Sunken City) | The End | Chapter 7 |
 
 **Where to find the early gate bosses:**
 - **Ferrous Wroughtnaut:** deep underground, in a stone hall.
@@ -289,11 +304,11 @@ Progress is gated by bosses. Killing a **gate boss** opens the next dimension fo
 - **Aether:** a glowstone portal frame lit with a bucket of water.
 - **The End:** vanilla End portal.
 
-**Other bosses.** These count for quests and give big XP, but don't open gates: Twilight's Naga, Lich, Minoshroom, Hydra, Knight Phantoms, Alpha Yeti and Snow Queen; Cataclysm's Ignis, Ender Guardian, Leviathan and Ancient Remnant; the Aether's Slider, Valkyrie Queen and Sun Spirit; and the Wither, Ender Dragon, Elder Guardian and Warden.
+**Other bosses.** These count for quests and give big XP, but don't open gates: Twilight's Naga, Lich, Minoshroom, Hydra, Knight Phantoms, Alpha Yeti and Snow Queen; Cataclysm's Ignis, Ender Guardian and Ancient Remnant; the Aether's Slider, Valkyrie Queen and Sun Spirit; and the Wither, Ender Dragon, Elder Guardian and Warden.
 
 **Boss scaling.** A boss gets +60% health for each extra player within 100 blocks when it spawns. Three players means about 2.2× health.
 
-**Boss drops (gate bosses):** 25% chance per nearby player for a Scroll of Unlearning. Late gate bosses and anything killed in the End have a 10% chance per player for a Tome of Rebirth.
+**Boss drops (gate bosses):** 25% chance per nearby player for a Scroll of Unlearning. Late and endgame gate bosses and anything killed in the End have a 10% chance per player for a Tome of Rebirth.
 
 ## 11. Playing with friends
 
@@ -335,8 +350,7 @@ These are planned or undecided. They are **not** in the game yet.
 
 | Item | Status | Notes |
 | --- | --- | --- |
-| Quest chapters 6 and 7 | 🚧 | The End and endgame chapters, side quests, bounties |
-| Endgame boss gate | 🚧 | Aether and End bosses exist but don't gate anything yet |
+| Side quests and bounties | 🚧 | Daily and weekly bounties, exploration quests |
 | Towns, merchants and quest-giver NPCs | 🚧 | Easy NPC is in the pack, but no NPCs are placed yet |
 | Apotheosis World Tiers tied to gates | 🚧 | Waiting on in-game checks |
 | Custom party mod | 💭 | Would replace FTB Teams parties and the 100-block sharing |
@@ -383,8 +397,9 @@ The character category is `arpg:character`. Each class's ascendancy is `arpg:asc
 | --- | --- |
 | `/tag <player> add arpg_gate_early` | Opens the Twilight Forest without killing an early boss |
 | `/tag <player> add arpg_gate_mid` | Opens the Otherside and the level-30 trial |
-| `/tag <player> add arpg_gate_late` | Opens the Aether and the End, and the level-60 trial |
-| `/tag <player> remove arpg_gate_<early\|mid\|late>` | Closes a gate again. The matching quest stays complete. |
+| `/tag <player> add arpg_gate_late` | Opens the Aether and the level-60 trial |
+| `/tag <player> add arpg_gate_endgame` | Opens the End |
+| `/tag <player> remove arpg_gate_<early\|mid\|late\|endgame>` | Closes a gate again. The matching quest stays complete. |
 | `/tag <player> list` | Shows every pack tag on a player |
 
 Other tags the pack uses:
@@ -472,7 +487,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 | Item | Effect | Where from |
 | --- | --- | --- |
 | **Scroll of Unlearning** | Refunds all talent points; keeps class and level | Gate bosses (25%), quest rewards, trial arena chest |
-| **Tome of Rebirth** | Removes class, talents and ascendancy; keeps level; pick a new class | Late gate bosses and End kills (10%), chapter 4 finale |
+| **Tome of Rebirth** | Removes class, talents and ascendancy; keeps level; pick a new class | Late and endgame gate bosses and End kills (10%), chapter 4 finale |
 | **Trial Key: First / Second Ascension** | Right-click in the overworld to enter the ascendancy trial arena | Your class challenge |
 | **Inscription Table** | Writes scrolls into your spellbook | Caster starter kits, craftable |
 | **Sigil of Socketing** | Adds a gem socket | Elites, quest rewards |
@@ -494,6 +509,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 ## Guide changelog
 
 Newest first. One line per pack update that changes how the game plays.
+
+- **2026-12-06:** Quest chapters 6 (The Forsaken Wastes) and 7 (The End of All Things) are live. The Leviathan is the new endgame gate and the End needs it. Every spell can now reach level 5.
 
 - **2026-12-06:** Added [Admin and testing](#15-admin-and-testing): every admin command, gate tags, trial keys, XP-per-level table and a quick ascension test recipe.
 
