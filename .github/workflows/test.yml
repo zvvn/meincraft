@@ -1,0 +1,68 @@
+name: Test pack
+
+# Static checks on every push and pull request; then a real NeoForge server boots the pack and runs
+# /arpg selftest. See docs/PLAYER_GUIDE.md (Admin: testing) for what each step covers.
+on:
+  push:
+    paths-ignore: ['docs/**', '**.md']
+  pull_request:
+    paths-ignore: ['docs/**', '**.md']
+  workflow_dispatch:
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Static checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check paths, JSON, quests, scripts, skill trees and keystone mechanics
+        run: python3 tools/ci/check_pack.py
+
+  boot:
+    name: Server boot and self-test
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Cache mods and the NeoForge install
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ runner.temp }}/mod-cache
+            ${{ runner.temp }}/server/libraries
+            ${{ runner.temp }}/server/run.sh
+            ${{ runner.temp }}/server/user_jvm_args.txt
+          key: server-${{ hashFiles('pack.toml', 'mods/*.pw.toml') }}
+          restore-keys: server-
+      - name: Boot the server and run /arpg selftest
+        env:
+          MOD_CACHE: ${{ runner.temp }}/mod-cache
+        run: tools/ci/boot_test.sh "${{ runner.temp }}/server"
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-logs
+          path: |
+            ${{ runner.temp }}/server/server.out
+            ${{ runner.temp }}/server/logs/
+            ${{ runner.temp }}/server/crash-reports/
+          if-no-files-found: ignore

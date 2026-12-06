@@ -9,3 +9,4 @@ mods/.gitkeep
 ROADMAP.md
 AUDIT.md
 __pycache__/
+.ci-server/
