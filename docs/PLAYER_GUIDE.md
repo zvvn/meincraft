@@ -536,7 +536,7 @@ Three layers, from cheapest to most thorough. The first two run on GitHub by the
 | `/arpg selftest` | Everything below |
 | `/arpg selftest data` | Every id the pack uses exists: bosses, dimensions, kit and reward items and spells, keystone effects, skill tree attributes, quest items, entities and advancements |
 | `/arpg selftest fire` | Rapid Fire end to end: a real arrow from you kills a 1 HP cow. With the keystone the cow must drop cooked beef; a control cow without it drops raw beef |
-| `/arpg selftest fx` | Every keystone and ascendancy mechanic, one at a time: it gives you that node's tag, makes the hit it needs (arrow, melee, spell, summon, kill, getting hit) on a test husk, and checks the result: damage ratio, effect applied, fire, heal, splash, thorns, aura |
+| `/arpg selftest fx` | Every keystone and ascendancy mechanic, one at a time: it gives you that node's tag, makes the hit it needs (arrow, melee, spell, summon, kill, getting hit) on a test mob (a vindicator with no AI), and checks the result: damage ratio, effect applied, fire, heal, splash, thorns, aura |
 
 Chat shows only failures, skips and a final `ARPG SELFTEST RESULT: passed=… failed=… skipped=…` line. Passes are in `logs/kubejs/server.log`. Your own keystone and ascendancy tags are taken off during the test and put back at the end (or at your next login if the server stops mid-test). It may give you a little XP from the test kills. Undying, trials, bounties and the quest flow aren't automated; they're in the checklist below.
 
