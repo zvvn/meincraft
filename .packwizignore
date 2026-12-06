@@ -8,3 +8,4 @@ MODS-NOT-ON-MODRINTH.md
 mods/.gitkeep
 ROADMAP.md
 AUDIT.md
+__pycache__/
