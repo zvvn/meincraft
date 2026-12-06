@@ -49,6 +49,14 @@
 					silent: true
 					title: "Bonus XP (20% of a level)"
 				}
+				{
+					id: "1CB945257A51A96C"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
 			]
 			shape: "gear"
 			size: 1.5d
@@ -81,6 +89,14 @@
 					permission_level: 2
 					silent: true
 					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "1E5B8130019FF737"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
 				}
 			]
 		}
@@ -118,6 +134,14 @@
 					permission_level: 2
 					silent: true
 					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "51A6866BDB5C1097"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
 				}
 			]
 		}
@@ -173,6 +197,14 @@
 					silent: true
 					title: "Bonus XP (20% of a level)"
 				}
+				{
+					id: "350AEC61B0FEF3E6"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
 			]
 		}
 		{
@@ -211,6 +243,14 @@
 					silent: true
 					title: "Bonus XP (20% of a level)"
 				}
+				{
+					id: "408D589B498EC2FD"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
 			]
 		}
 		{
@@ -246,6 +286,14 @@
 					permission_level: 2
 					silent: true
 					title: "Bonus XP (35% of a level)"
+				}
+				{
+					id: "74F42ECE767F4EF8"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 2"
+					permission_level: 2
+					silent: true
+					title: "+2 skill points"
 				}
 			]
 			shape: "hexagon"

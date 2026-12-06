@@ -159,43 +159,49 @@ All XP is pack XP shown in the *Character* tab of the skill screen (K). Vanilla 
 
 ### The skill tree (press K)
 
-The *Character* tree holds your class and all your talents. You get **1 point per level**, plus the 1 starting point you spend on your class.
+The *Character* tree holds your class and all your talents. It is one big shared web, like Path of Exile's.
 
-Each class has **3 branches** that run outward from the class node. Each branch has:
+**Skill points.** You get points from:
+- **Levels:** 1 per level, plus 1 starting point you spend on your class.
+- **Quests:** 1 the first time you complete any quest-book quest, 2 for a chapter finale. Repeatable bounties don't give points.
+
+That's about 150 points by level 100, enough for roughly a fifth of the tree, so choices matter.
+
+**Shape.** The 6 classes start around the center. Each class owns **3 themed regions** (for example Fire, Ice and Storm for the Sorcerer). A region is a short path out to **3 circular clusters**, ending in **3 keystones**. Neighbouring regions are linked ring to ring, so you can walk into another class's theme for a hybrid build.
 
 | Node | Cost | What it gives |
 | --- | --- | --- |
-| **Minor** nodes (16 per branch) | 1 point | Small bonus, the same in the whole branch |
-| **Notables** (4 per branch, one after every 4 minors) | 2 points | A bigger named bonus |
-| **Side passives** (2 off each notable) | 1 point each | Extra minor bonuses you can skip or come back for |
-| **Keystones** (3 at the end of each branch) | 6 points each | A large bonus with a drawback. You need 24 points spent in the tree, so the first one is affordable at about level 30. You can buy all three. |
+| **Small passives** (white) | 1 point | Small bonuses. Each region mixes 3 kinds, so a cluster gives several different stats |
+| **Notables** (purple, 2 on each cluster) | 2 points | Bigger named bonuses with two stats |
+| **Keystones** (orange, 3 at the end of each region) | 6 points each | A large bonus with a drawback. You need 22 points spent; the cheapest path is about 25, so the first one comes around level 25 to 30 |
+| **Pathfinder** links between regions | 1 point | +2 Health, +1% Movement Speed |
 
-A full branch costs 50 points and the whole tree 151. At level 100 you have about 100 points, so you can max two branches, or one plus most of the other two.
+**Tree rebuild (December 2026):** everyone with a class got all their talent points refunded once when the new web went live.
 
 **Respec.** A **Scroll of Unlearning** refunds all your talent points and keeps your class and level. Gate bosses drop them (25% chance for each player nearby), some quests and bounties give one, and you can craft one: paper, 4 gold ingots and 1 gem dust, in any arrangement.
 
-### Branches and keystones per class
+### Regions, notables and keystones per class
 
-| Class | Branch | Notables | Keystones |
+| Class | Region | Notables | Keystones |
 | --- | --- | --- | --- |
-| Warrior | Defense | Iron Skin, Stalwart, Fortified, Last Stand | Unbreakable, Colossus, Bloodwall |
-| | Two-Handed | Heavy Blows, Cleaver, Brutality, Executioner | Titan's Grip, Reaver, Sunder |
-| | Command | Rallying Presence, Veteran, Battle Hardened, Commander | Warbringer, Vanguard, Iron Banner |
-| Paladin | Holy | Smiter, Devotion, Radiance, Divine Favor | Avatar of Light, Sanctified, Lightbringer |
-| | Bulwark | Shield Wall, Steadfast, Sacred Guard, Bastion | Aegis, Bastion, Martyr |
-| | Zeal | Righteous Strikes, Fervor, Judgement, Crusade | Holy Wrath, Zealot, Judgement |
-| Rogue | Shadow | Ambush, Fleet, Evasion, Assassinate | Death Mark, Phantom, Cutthroat |
-| | Blades | Flurry, Keen Edge, Bloodletting, Whirling Steel | Thousand Cuts, Whirlwind, Duelist |
-| | Venom | Toxic Edge, Lingering, Virulence, Plaguebringer | Blight, Toxic Blood, Plaguebearer |
-| Ranger | Marksman | Deadeye, Power Shot, Velocity, Headhunter | Sniper, Deadeye, Longshot |
-| | Hunter | Quick Draw, Tracker, Volley, Predator | Rapid Fire, Predator, Volley |
-| | Survival | Nimble, Hardy, Light Step, Wild Instinct | One With Nature, Wild Heart, Trailblazer |
-| Sorcerer | Fire | Kindling, Mana Font, Quick Cast, Inferno | Pyre Heart, Wildfire, Phoenix |
-| | Ice | Frostbite, Glacial Ward, Clear Mind, Permafrost | Absolute Zero, Glacial Shell, Frostbite |
-| | Storm | Static, Overcharge, Arc Mastery, Thunderhead | Eye of the Storm, Overcharge, Tempest |
-| Necromancer | Bone | Grave Call, Bone Armor, Legion, Lord of Bones | Army of the Dead, Bone King, Bone Armor |
-| | Blood | Sanguine, Vitae, Leech, Hemomancy | Crimson Pact, Sanguine, Hemorrhage |
-| | Curse | Hex, Dark Pool, Malice, Doom | Void Touched, Doom, Hex Master |
+| Warrior | Defense | Iron Skin, Stalwart, Fortified, Last Stand, Bulwark Stance, Iron Will | Unbreakable, Colossus, Bloodwall |
+|  | Two-Handed | Heavy Blows, Cleaver, Brutality, Executioner, Overhead Smash, Bloodied Edge | Titan's Grip, Reaver, Sunder |
+|  | Command | Rallying Presence, Veteran, Battle Hardened, Commander, Inspiring Cry, Forced March | Warbringer, Vanguard, Iron Banner |
+| Paladin | Holy | Smiter, Devotion, Radiance, Divine Favor, Consecration, Blessed Reserves | Avatar of Light, Sanctified, Lightbringer |
+|  | Bulwark | Shield Wall, Steadfast, Sacred Guard, Bastion, Sanctuary, Unyielding | Aegis, Rampart, Martyr |
+|  | Zeal | Righteous Strikes, Fervor, Judgement, Crusade, Sacred Blade, Relentless Faith | Holy Wrath, Zealot, Final Verdict |
+| Rogue | Shadow | Ambush, Fleet, Evasion, Assassinate, Night Stalker, Vital Strike | Death Mark, Phantom, Cutthroat |
+|  | Blades | Flurry, Keen Edge, Bloodletting, Whirling Steel, Blade Storm, Dancing Steel | Thousand Cuts, Whirlwind, Duelist |
+|  | Venom | Toxic Edge, Lingering, Virulence, Plaguebringer, Neurotoxin, Leeching Poison | Blight, Toxic Blood, Plaguebearer |
+| Ranger | Marksman | Deadeye, Power Shot, Velocity, Headhunter, Eagle Eye, Piercing Shot | Sniper, Bullseye, Longshot |
+|  | Hunter | Quick Draw, Tracker, Volley, Predator, Pursuit, Thrill of the Hunt | Rapid Fire, Apex Predator, Arrow Storm |
+|  | Survival | Nimble, Hardy, Light Step, Wild Instinct, Herbalism, Thornhide | One With Nature, Wild Heart, Trailblazer |
+| Sorcerer | Fire | Kindling, Mana Font, Quick Cast, Inferno, Combustion, Flame Ward | Pyre Heart, Wildfire, Phoenix |
+|  | Ice | Frostbite, Glacial Ward, Clear Mind, Permafrost, Winter's Grasp, Ice Armor | Absolute Zero, Glacial Shell, Hypothermia |
+|  | Storm | Static, Overcharge, Arc Mastery, Thunderhead, Overload, Stormrider | Eye of the Storm, Supercell, Tempest |
+| Necromancer | Bone | Grave Call, Bone Armor, Legion, Lord of Bones, Bone Shield, Grave Legion | Army of the Dead, Bone King, Ossuary |
+|  | Blood | Sanguine, Vitae, Leech, Hemomancy, Blood Pact, Transfusion | Crimson Pact, Bloodbound, Hemorrhage |
+|  | Curse | Hex, Dark Pool, Malice, Doom, Malediction, Void Gaze | Void Touched, Harbinger of Doom, Hex Master |
 
 Hover a node in game for its exact numbers.
 
@@ -519,6 +525,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 ## Guide changelog
 
 Newest first. One line per pack update that changes how the game plays.
+
+- **2026-12-06:** The skill tree is now one shared Path of Exile style web with clusters, 18 themed regions and links between them. Quests give skill points (1 each, 2 for chapter finales). Talent points were refunded once.
 
 - **2026-12-06:** Bounty Board is live (three daily bounties and one weekly). The Scroll of Unlearning can be crafted.
 

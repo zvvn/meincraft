@@ -60,3 +60,19 @@ PlayerEvents.tick(event => {
   arpgRun(s, `${ARPG_SKILLS} points set ${n} ${cat} ${points}`)
   player.persistentData.putString('arpg_asc_class', cls + ':' + layers)
 })
+
+// One-time refund when the Character tree layout changes (skill ids change, so old picks no longer fit).
+// Bump ARPG_TREE_VERSION whenever tools/gen_skill_trees.py moves or renames character skills.
+const ARPG_TREE_VERSION = 2
+PlayerEvents.loggedIn(event => {
+  const player = event.player
+  const pd = player.persistentData
+  if (pd.getInt('arpg_tree_version') >= ARPG_TREE_VERSION) return
+  pd.putInt('arpg_tree_version', ARPG_TREE_VERSION)
+  const cls = arpgClassOf(player)
+  if (!cls) return
+  const s = player.server, n = player.username, cat = ARPG.CATEGORY
+  arpgRun(s, `${ARPG_SKILLS} skills reset ${n} ${cat}`)
+  arpgRun(s, `${ARPG_SKILLS} skills unlock ${n} ${cat} ${cls}_root`)
+  player.tell(Text.gold('The talent tree has been rebuilt: all your points are refunded. Press K to spend them.'))
+})

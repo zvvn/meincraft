@@ -119,6 +119,11 @@ def quest(key, x, y, title, desc, tasks, rewards, deps=(), shape=None, size=None
     if repeat:
         q["can_repeat"] = True
         q["repeat_cooldown"] = repeat   # seconds after completion before it can be done again
+    else:
+        # skill points on first completion: 2 for a chapter finale (hexagon), 1 for any other quest
+        pts = 2 if shape == "hexagon" else 1
+        q["rewards"] = q["rewards"] + [command_reward(key + "/points", f"/puffish_skills points add {{p}} arpg:character {pts}",
+                                                      f"+{pts} skill point{'s' if pts > 1 else ''}")]
     return q
 
 

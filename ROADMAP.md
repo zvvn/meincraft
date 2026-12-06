@@ -9,6 +9,10 @@
 | 5. Server setup, testing and launch | Planned |
 | 6. Balancing and updates | Planned |
 
+## Planned: after the skill tree, ascendancy and gear revamp — world building
+
+Story, towns, NPCs and the world itself: a starter town (structure file), Easy NPC characters (Guide, Quartermaster, Arcanist, Smith, Trialmaster, bounty board), a story thread through the quest chapters, and world details that tie the dimensions together. Details to be defined with Zach.
+
 ## Planned: after Phase 5 — evaluate small custom mods
 
 Once the main build is fleshed out and Phase 5 testing is done, look at writing small NeoForge 1.21.1 mods for the few things KubeJS and config can't do well. Only build one if testing shows a real gap.
