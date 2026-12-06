@@ -114,7 +114,7 @@ hash = "e43294e2d0aecd433fd9efdf9a13843d40da4f19e8db1f51cc69a57e80381cc5"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/experience.json"
-hash = "6949c3f317b1992c699b5fc0db5829983cbec53d2bf26ea360cd7e8d1cc495da"
+hash = "643fd7a45c7a84b4a599f6de9c2615f963c84dcd3f06818bf30aaf54aac4435f"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/skills.json"
