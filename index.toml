@@ -10,7 +10,7 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/awakening.snbt"
-hash = "89e068d1ee169350136f2f8628f42b1ae14f49de4cad6e5d44ce1bd6278fb192"
+hash = "d3cd2f034e61d9b77c641bc88cd8869fd6dfe7983476a92acd436178065fc82b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/bounties.snbt"
@@ -18,31 +18,31 @@ hash = "5533e45c472ee14579737053ba7b77748eb864522838d46830a7153a14c65ea4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/end.snbt"
-hash = "40400bc528b3e537e2fc7f8a6bee4467808a468c900e63f2b234b2bf8b0607c9"
+hash = "0f08a91323a2f697a45c9696e9fab7b3a7e74abe452d6cc398ab22c6581a946a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/otherside.snbt"
-hash = "550a286ca95bae721951acd45bea9f05580412f353d3dc6930703a74ddcae1e2"
+hash = "0fe2485da60c73f6fcfecbfe69c9b7fdc31d335720f4773065175400172bfb6c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/skyward.snbt"
-hash = "0044f12976be90b6e7840b02fd38db3db5033740c07e795faa0d025afc8962b4"
+hash = "15fc5bfdb6e11ccf402920cf0c33f6eff8696fa7c8762932fa6db1af0db96067"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/trials.snbt"
-hash = "e73c796a3ab011fd7b3bec69435920e81d84cb6595e56c49c04e87f159b31b80"
+hash = "0448a835cd5daa0d9ec5d9118e115336d6fda8cacdddd3fd96dfd117e770f605"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/twilight.snbt"
-hash = "d65c05557a7bd6fe70075c8e8e720ee4393516d94ddd1af98681c3a3eba40bf1"
+hash = "59a2470a3cf738d9a8afadca09f6a62f30fe44de0f66117737c77ae22d26a279"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/wastes.snbt"
-hash = "6a48001a5443c2e73e10c9aed1766ab2627934dcbcff9fb3eb7e3e4591cc118f"
+hash = "4b8bbc295f893097510bcd3944f1b3196da8962baf1daab77adb451433cafc86"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/wilds.snbt"
-hash = "b408e22938ccc3b38ce3280a8e4a2880294b024c7187002db5cfe73846fd30d5"
+hash = "43476b42510d65ba36f4f884156fd0b85b0023dbab7337d939274e444f44b5ac"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -50,7 +50,7 @@ hash = "89d0f4bae53350fb27563262ef9e857a23d868b5534c551c1eddb089de52f885"
 
 [[files]]
 file = "docs/PLAYER_GUIDE.md"
-hash = "18bbfe8f238b227f35f242bbbe63de241effabacf1ac26dfbfc87c21164bc30c"
+hash = "b27eadf6cbfbcb7af9db0cabe2daeea420fbdaf815b5ff29df9905275c9c81ac"
 
 [[files]]
 file = "kubejs/client_scripts/arpg_keybinds.js"
@@ -202,7 +202,7 @@ hash = "aa3a4826a9f10f0ce8ee81be3383189313c9eef928ce5f9126ad71c7887ea69c"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/asc_necromancer/definitions.json"
-hash = "64b1551df2c7490f78859fbbe685e3e06fbd90193f7e5ffd48f7d68fbab4cc00"
+hash = "d7982823b9206b33cd49d7fd7b062f1351df095ef7142c7c30f944003a5b1b7d"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/asc_necromancer/skills.json"
@@ -294,11 +294,11 @@ hash = "f195ac3f22b1f1f5a59f19686649328c35779a587ebf06545ffced644422bddf"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/connections.json"
-hash = "0e1482a9a263df4029a7985d7376e170146423e4b13324754198b875aa335303"
+hash = "ded21511921342a0a93699f9e65781614ecc5e46c794cc927df50c2e33914872"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/definitions.json"
-hash = "c3121bebd4f806ffb00016637d7a1d6e045ae6f354f7ba5b20cc1ae259767fbf"
+hash = "770d353f0343eea4477b84590c22187e6ce8c0272f518ec0e2361ca71024993a"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/experience.json"
@@ -306,7 +306,7 @@ hash = "643fd7a45c7a84b4a599f6de9c2615f963c84dcd3f06818bf30aaf54aac4435f"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/skills.json"
-hash = "c0ff5de9f2b81a343dbf05ec17e98572c343b1cf393e452285c3db748a5fccfc"
+hash = "a48b99b6ec9714eb489214563e82b3c6fac6252fc7b5753873c721036bc448a1"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/config.json"
@@ -410,7 +410,7 @@ hash = "f3e39120dbf319a0aaf978b17a383fe28f4377fa0e5254b1d3c441a7c5f447a0"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_classes.js"
-hash = "4ab03ca3751bd2b30ae772f4f00d22fb59c5859934e69c2fed074c8593c316c4"
+hash = "b3d1dfc2255a6b220c0252ce04e71fff067494564417ef6caae91aab9a7313e3"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_combat_mode.js"
