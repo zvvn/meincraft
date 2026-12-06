@@ -32,7 +32,6 @@ jobs:
 
   boot:
     name: Server boot and self-test
-    needs: static
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

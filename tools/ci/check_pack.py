@@ -10,6 +10,8 @@ Catches the mistakes that otherwise only show up when the server boots or a play
   4. KubeJS scripts: each file parses (node --check), uses no syntax Rhino rejects (tools/ci/rhino_lint.mjs,
      e.g. shorthand properties { a, b }), and no top-level name is declared in two files
      (all server scripts share one scope, so a duplicate const breaks every script after it).
+     Also flags vanilla Java method names that KubeJS renames or hides (getDirectEntity, distanceTo, ...),
+     and Java.loadClass inside functions; both only fail at runtime, when the event fires.
   5. Pufferfish's Skills trees: skills point at existing definitions, connections at existing skills,
      each category has one root per class, and config.json lists every category folder.
   6. Keystones and ascendancy nodes: every arpg_ks_/arpg_ax_ tag a skill adds has mechanics in
@@ -163,11 +165,40 @@ def check_scripts() -> None:
                 r = subprocess.run(["node", str(lint), str(f)], capture_output=True, text=True)
                 if r.returncode != 0:
                     err(f"{rel(f)}: syntax KubeJS (Rhino) can't load:\n{(r.stdout + r.stderr).strip()}")
+            check_kubejs_names(f, f.read_text(encoding="utf-8"))
             for name in TOP_DECL.findall(f.read_text(encoding="utf-8")):
                 if name in seen:
                     err(f"{rel(f)}: top-level '{name}' is already declared in {seen[name]} "
                         "(all scripts in a folder share one scope)")
                 seen[name] = rel(f)
+
+
+# Java methods KubeJS 2101 renames or hides for scripts (@RemapForJS / @HideFromJS in KubeJS's core mixins).
+# Calling the vanilla name throws "Cannot find function" at runtime, every time the event fires, while the
+# script still loads with 0 errors. This is what broke every keystone (Rapid Fire, Apex Predator, ...).
+KUBEJS_RENAMED = [
+    (r"\.getDirectEntity\(", "DamageSource.getDirectEntity() is getImmediate() in KubeJS"),
+    (r"\.getEntity\(\)", "DamageSource.getEntity() is getActual() in KubeJS"),
+    (r"\.getMsgId\(", "DamageSource.getMsgId() is getType() in KubeJS"),
+    (r"\.distanceTo\(", "Entity.distanceTo(entity) is distanceToEntity(entity) in KubeJS"),
+    (r"\.getUUID\(", "Entity.getUUID() is getUuid() (or .uuid) in KubeJS"),
+    (r"\.level\(\)", "Entity.level() is hidden in KubeJS: use .level"),
+    (r"\.getEntities\(", "Level.getEntities is hidden in KubeJS: use level.getEntitiesWithin(aabb)"),
+    (r"\.getType\(\)", "Entity.getType() is getEntityType() in KubeJS (entity.type is the id string)"),
+]
+LOADCLASS_IN_FN = re.compile(r"^[ \t]+(?:const|let|var)\s+\w+\s*=\s*Java\.loadClass\(", re.M)
+
+
+def check_kubejs_names(f: Path, text: str) -> None:
+    for i, line in enumerate(text.splitlines(), 1):
+        code = line.split("//", 1)[0]
+        for pat, msg in KUBEJS_RENAMED:
+            if re.search(pat, code):
+                err(f"{rel(f)}:{i}: {msg}")
+    for m in LOADCLASS_IN_FN.finditer(text):
+        line = text.count("\n", 0, m.start()) + 1
+        err(f"{rel(f)}:{line}: Java.loadClass inside a function throws 'redeclaration of var' on the second call: "
+            "load the class once at the top of the file")
 
 
 def js_object(path: Path, name: str):

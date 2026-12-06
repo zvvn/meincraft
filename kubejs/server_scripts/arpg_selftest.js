@@ -127,7 +127,7 @@ const arpgStSpawn = (ctx, type, dx, dz, maxHealth) => {
 const arpgStCleanup = (ctx) => {
   // Test mobs, their drops and arrows around the test spot
   // (drops only within 5 blocks of the test spot, so nothing of yours lying around is touched)
-  ctx.level.getEntities(null, ctx.box).forEach(e => {
+  ctx.level.getEntitiesWithin(ctx.box).forEach(e => {
     if (e.isPlayer()) return
     const t = arpgStType(e)
     const close = Math.abs(e.x - ctx.x) <= 5 && Math.abs(e.y - ctx.y) <= 5 && Math.abs(e.z - ctx.z) <= 5
@@ -218,8 +218,8 @@ const arpgStFxCheck = (ctx, tag, e) => {
       const src = arpgStHitSource(ctx, cond)
       const viaSummon = cond === 'summon'
       const typeId = String(src.typeHolder().getRegisteredName())
-      if (!arpgDealCond(cond, p, victim, typeId, src.getDirectEntity(), viaSummon))
-        return ['FAIL', `condition '${cond}' is false for a real ${cond} hit (damage type ${typeId}, direct ${arpgStType(src.getDirectEntity())})`]
+      if (!arpgDealCond(cond, p, victim, typeId, src.getImmediate(), viaSummon))
+        return ['FAIL', `condition '${cond}' is false for a real ${cond} hit (damage type ${typeId}, direct ${arpgStType(src.getImmediate())})`]
       const chance = type === 'ignite' ? e[2] : (type === 'hit_effect' || type === 'hit_buff') ? e[4] : 1
       const tries = chance >= 1 ? 1 : 40
       if (type === 'dmg') {
@@ -234,7 +234,7 @@ const arpgStFxCheck = (ctx, tag, e) => {
         const got = arpgStHit(victim, src, 4)
         if (base <= 0) return ['FAIL', `baseline hit did no damage`]
         let want = 1
-        ARPG_ASC_FX[tag].forEach(x => { if (x[0] === 'dmg' && arpgDealCond(x[2], p, victim, typeId, src.getDirectEntity(), viaSummon)) want *= x[1] })
+        ARPG_ASC_FX[tag].forEach(x => { if (x[0] === 'dmg' && arpgDealCond(x[2], p, victim, typeId, src.getImmediate(), viaSummon)) want *= x[1] })
         return arpgStNear(got / base, want) ? ['PASS', `x${(got / base).toFixed(2)}`] : ['FAIL', `damage x${(got / base).toFixed(2)}, expected x${want}`]
       }
       if (type === 'leech') {
@@ -303,7 +303,7 @@ const arpgStFxCheck = (ctx, tag, e) => {
         const got = arpgStHit(p, src, 4)
         if (base <= 0) return ['SKIP', 'you took no damage (peaceful, or invulnerable)']
         let want = 1
-        ARPG_ASC_FX[tag].forEach(x => { if (x[0] === 'taken' && arpgTakeCond(x[2], p, String(src.typeHolder().getRegisteredName()), src.getDirectEntity(), husk)) want *= x[1] })
+        ARPG_ASC_FX[tag].forEach(x => { if (x[0] === 'taken' && arpgTakeCond(x[2], p, String(src.typeHolder().getRegisteredName()), src.getImmediate(), husk)) want *= x[1] })
         return arpgStNear(got / base, want) ? ['PASS', `x${(got / base).toFixed(2)}`] : ['FAIL', `damage taken x${(got / base).toFixed(2)}, expected x${want}`]
       }
       if (type === 'hurt_effect') {
@@ -345,7 +345,7 @@ const arpgStFireArrow = (ctx, withTag, done) => {
   ctx.server.scheduleInTicks(20, () => {
     if (withTag) p.removeTag(tag)
     const drops = []
-    ctx.level.getEntities(null, box).forEach(e => { if (arpgStType(e) === 'minecraft:item') drops.push(String(e.item.id)) })
+    ctx.level.getEntitiesWithin(box).forEach(e => { if (arpgStType(e) === 'minecraft:item') drops.push(String(e.item.id)) })
     const cooked = drops.indexOf('minecraft:cooked_beef') >= 0, raw = drops.indexOf('minecraft:beef') >= 0
     if (cow.isAlive()) done(['FAIL', 'the arrow did not kill the cow (missed?)'])
     else if (withTag) done(cooked ? ['PASS', 'cow dropped cooked beef'] : ['FAIL', `cow dropped ${drops.join(', ') || 'nothing'}: the arrow did not set it on fire`])
