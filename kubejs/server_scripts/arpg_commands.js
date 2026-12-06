@@ -16,6 +16,21 @@ ServerEvents.commandRegistry(event => {
             .executes(ctx => arpgAscend(
               Arguments.PLAYER.getResult(ctx, 'target'),
               Arguments.INTEGER.getResult(ctx, 'layer'))))))
+      // Quest book rewards (run by FTB Quests command rewards at permission level 2)
+      .then(Commands.literal('questxp')
+        .requires(src => src.hasPermission(2))
+        .then(Commands.argument('target', Arguments.PLAYER.create(event))
+          .then(Commands.argument('percent', Arguments.INTEGER.create(event))
+            .executes(ctx => arpgQuestXp(
+              Arguments.PLAYER.getResult(ctx, 'target'),
+              Arguments.INTEGER.getResult(ctx, 'percent'))))))
+      .then(Commands.literal('questreward')
+        .requires(src => src.hasPermission(2))
+        .then(Commands.argument('target', Arguments.PLAYER.create(event))
+          .then(Commands.argument('reward', Arguments.STRING.create(event))
+            .executes(ctx => arpgQuestReward(
+              Arguments.PLAYER.getResult(ctx, 'target'),
+              Arguments.STRING.getResult(ctx, 'reward'))))))
       .then(Commands.literal('info')
         .executes(ctx => {
           const p = ctx.source.playerOrException

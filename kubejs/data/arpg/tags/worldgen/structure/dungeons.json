@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "betterdungeons:small_dungeon", "required": false },
+    { "id": "betterdungeons:zombie_dungeon", "required": false },
+    { "id": "betterdungeons:spider_dungeon", "required": false },
+    { "id": "betterdungeons:skeleton_dungeon", "required": false },
+    { "id": "minecraft:mineshaft", "required": false },
+    { "id": "minecraft:trial_chambers", "required": false }
+  ]
+}

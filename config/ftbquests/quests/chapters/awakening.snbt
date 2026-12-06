@@ -1,0 +1,257 @@
+{
+	id: "519DCA519D17C275"
+	group: ""
+	order_index: 0
+	filename: "awakening"
+	title: "1. Awakening"
+	icon: {
+		id: "minecraft:writable_book"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "0DA49C7E7086A7DA"
+			x: 0.0d
+			y: 0.0d
+			title: "Welcome, Wanderer"
+			description: [
+				"This book follows your whole journey: from this town to the End."
+				""
+				"Kill monsters to level up. Each level gives a talent point: press K to open your skill tree."
+				"Hardcore is optional: type /arpg hardcore accept before level 5 for +25% XP, at the risk of losing your gear."
+			]
+			dependencies: [ ]
+			tasks: [
+				{
+					id: "1C720FE6DD456915"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "2FBB92B150560E79"
+					type: "item"
+					item: "minecraft:bread"
+					count: 16
+				}
+				{
+					id: "1B298428BD605636"
+					type: "item"
+					item: "minecraft:emerald"
+					count: 8
+				}
+				{
+					id: "4174ABF7886BCA1F"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+		}
+		{
+			id: "1545AE0C3AA212B8"
+			x: 2.0d
+			y: 0.0d
+			title: "Choose Your Path"
+			description: [
+				"Press K and spend your first point on one of the six class nodes in the middle of the Character tree."
+				"Your class starter kit arrives a moment later."
+			]
+			dependencies: [
+				"0DA49C7E7086A7DA"
+			]
+			tasks: [
+				{
+					id: "2C355FDE9E03B79E"
+					type: "advancement"
+					advancement: "arpg:class_chosen"
+					criterion: "chosen"
+				}
+			]
+			rewards: [
+				{
+					id: "4DD625967A728D4F"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "41BAE44E4B2A84A3"
+			x: 4.0d
+			y: -1.0d
+			title: "First Blood"
+			description: [
+				"Kill 10 hostile monsters. Zombies, skeletons, spiders and creepers all count."
+			]
+			dependencies: [
+				"1545AE0C3AA212B8"
+			]
+			tasks: [
+				{
+					id: "3CBF558B39AF1AB3"
+					type: "kill"
+					entity: "minecraft:zombie"
+					value: 10
+					entityTypeTag: "arpg:hostile"
+				}
+			]
+			rewards: [
+				{
+					id: "451A578702454544"
+					type: "item"
+					item: "minecraft:iron_ingot"
+					count: 12
+				}
+				{
+					id: "162562F1DB3E6969"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "32FB2D75A9378B56"
+			x: 4.0d
+			y: 1.0d
+			title: "Tools of the Trade"
+			description: [
+				"Craft an iron pickaxe and a shield."
+			]
+			dependencies: [
+				"1545AE0C3AA212B8"
+			]
+			tasks: [
+				{
+					id: "5D9985981DA8D0C3"
+					type: "item"
+					item: "minecraft:iron_pickaxe"
+				}
+				{
+					id: "49684F6C388F7526"
+					type: "item"
+					item: "minecraft:shield"
+				}
+			]
+			rewards: [
+				{
+					id: "0130670922D3116D"
+					type: "item"
+					item: "minecraft:chainmail_helmet"
+				}
+				{
+					id: "14B14D2D4434BC45"
+					type: "item"
+					item: "minecraft:chainmail_chestplate"
+				}
+				{
+					id: "0E187F4B5075946C"
+					type: "item"
+					item: "minecraft:chainmail_leggings"
+				}
+				{
+					id: "721ACB176D1F0F75"
+					type: "item"
+					item: "minecraft:chainmail_boots"
+				}
+				{
+					id: "1F7FABFE5C72B34E"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "7C7B1390D56D0CEC"
+			x: 6.0d
+			y: -1.0d
+			title: "Learn Your Craft"
+			description: [
+				"Casters: put your spellbook in its slot and cast a spell from it."
+				"Fighters: press R to switch to Epic Fight's combat mode and land a combo."
+				"Tick the box when you have, and claim gear for your class."
+			]
+			dependencies: [
+				"41BAE44E4B2A84A3"
+			]
+			tasks: [
+				{
+					id: "5503BF9E7E11E378"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "2188B4698FBD8C44"
+					type: "command"
+					command: "/arpg questreward {p} learn"
+					permission_level: 2
+					silent: true
+					title: "Class reward: 2 scrolls or a weapon or armor piece"
+				}
+				{
+					id: "77461ED033B4043D"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+		}
+		{
+			id: "706E5EA7A54E222A"
+			x: 6.0d
+			y: 1.0d
+			title: "Delve"
+			description: [
+				"Find a dungeon: a YUNG's Better Dungeons crypt, a mineshaft or trial chambers."
+				"Dungeons Arise structures are bigger and tougher: save them for chapter 2."
+			]
+			dependencies: [
+				"32FB2D75A9378B56"
+			]
+			tasks: [
+				{
+					id: "7F3E5183EB195A41"
+					type: "structure"
+					structure: "#arpg:dungeons"
+				}
+			]
+			rewards: [
+				{
+					id: "4271E5CEC261C19E"
+					type: "item"
+					item: "minecraft:experience_bottle"
+					count: 8
+				}
+				{
+					id: "26C69E1F3EFE6108"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+		}
+	]
+	quest_links: [ ]
+	images: [ ]
+}

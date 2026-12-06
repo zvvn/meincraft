@@ -1,0 +1,13 @@
+{
+	version: 13
+	title: "Meincraft"
+	default_reward_team: false
+	default_consume_items: false
+	default_autoclaim_rewards: "disabled"
+	default_quest_shape: "circle"
+	default_quest_disable_jei: false
+	lock_message: ""
+	detection_delay: 20
+	pause_game: false
+	drop_loot_crates: false
+}
