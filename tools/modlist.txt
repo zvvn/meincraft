@@ -17,7 +17,8 @@ curios                       # newest; Iron's Spellbooks needs >= 9.5.1
 # World content
 fnAffV0n                     # Deeper and Darker
 aether                       IOyjRzWX
-l_enders-cataclysm           5Jdv2V6q
+# L_Ender's Cataclysm comes from CurseForge (tools/curseforge.txt): Modrinth stops at 2.66 for 1.21.1,
+# which crashes against Lionfish API 3.x (AbstractMethodError in Deepling_Model.root()).
 mowzies-mobs
 yungs-better-dungeons
 when-dungeons-arise
