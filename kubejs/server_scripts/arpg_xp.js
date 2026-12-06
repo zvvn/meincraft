@@ -8,7 +8,7 @@ EntityEvents.death(event => {
   if (!killer) return
 
   const cfg = ARPG
-  const typeId = String(entity.type)
+  const typeId = arpgTypeId(entity)
   const isBoss = Object.prototype.hasOwnProperty.call(cfg.BOSSES, typeId)
   if (!isBoss && !entity.isMonster()) return
 

@@ -106,7 +106,7 @@ PlayerEvents.tick(event => {
 // Boss kills: everyone in the party nearby gets arpg:boss/<namespace>_<path>.
 EntityEvents.death(event => {
   const entity = event.entity
-  const id = String(entity.type)
+  const id = arpgTypeId(entity)
   const pd = entity.persistentData
   const isBoss = Object.prototype.hasOwnProperty.call(ARPG.BOSSES, id)
   // Apotheosis marks its named bosses with apoth.boss and its elites with apoth.miniboss
