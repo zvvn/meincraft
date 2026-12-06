@@ -5,6 +5,22 @@ file = "config/epicfight-client.toml"
 hash = "27de375aa2deba355498a4bdd4b98084eba7c73566198922a6d7d1065d8dabe5"
 
 [[files]]
+file = "config/ftbquests/quests/chapter_groups.snbt"
+hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/awakening.snbt"
+hash = "1cda10c62a5aed0dc0d2914fe49963dad26ea88fda6bd34ce6505e61df954b02"
+
+[[files]]
+file = "config/ftbquests/quests/data.snbt"
+hash = "89d0f4bae53350fb27563262ef9e857a23d868b5534c551c1eddb089de52f885"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/class_chosen.json"
+hash = "eab5f3064f03bad3da78a8a2a54df496bfcec959428b6668a97b1d9332e60f7d"
+
+[[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/asc_necromancer/category.json"
 hash = "2dac13d2320abe9d917e3ee0bfc72ce0983827ce9bac1eb0a0fec62b7d9d94c1"
 
@@ -125,6 +141,14 @@ file = "kubejs/data/arpg/puffish_skills/config.json"
 hash = "7b9893fd873b8444f855ddbb865434e39f9f77feadc2005445573955448dca61"
 
 [[files]]
+file = "kubejs/data/arpg/tags/entity_type/hostile.json"
+hash = "49427577ec74bcb4c993f3b1ac64f1cee297f16694708260216c68438880f108"
+
+[[files]]
+file = "kubejs/data/arpg/tags/worldgen/structure/dungeons.json"
+hash = "82378c8808d276dae41b1ea70addf2a2e32ce49d2350f66fb4c0abbdaf49f51f"
+
+[[files]]
 file = "kubejs/server_scripts/00_arpg_config.js"
 hash = "e046cbcaf41239546b59495bf12eeb2194d47a1fde8d5f2af28e7dfcb9e92378"
 
@@ -138,7 +162,7 @@ hash = "4ab03ca3751bd2b30ae772f4f00d22fb59c5859934e69c2fed074c8593c316c4"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_commands.js"
-hash = "56928085e9731e8a6525a02c09af86549cf9c50f811bdd6189bbbedb93af233a"
+hash = "b459d62d82b6b22c26b0ab475b2a49d1c8cd221ed8933c2d9e5808be47f6069f"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_death.js"
@@ -151,6 +175,10 @@ hash = "10f6d47d7a11f38e5d099c0e93d7cfb7c92c51fb9a237086d7ad8920c0c7f16a"
 [[files]]
 file = "kubejs/server_scripts/arpg_kits.js"
 hash = "aaf93d394c3575df2463df9a27185bd45e51b7d159be5563b96644591b8bda1d"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_quests.js"
+hash = "d877879947af700bb1f9e77048661e0770e772a89d46124625efd158f89527b3"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_xp.js"
