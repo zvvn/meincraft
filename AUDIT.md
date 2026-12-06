@@ -2,16 +2,9 @@
 
 Minecraft 1.21.1, NeoForge 21.1.268, 42 mod ids found in 35 jars (nested jars included).
 
-NeoForge bumped from 21.1.219 to 21.1.268 because a mod required a newer one.
-
 ## Result
 
-FAIL: 2 problem(s).
-
-| Problem | Mod (jar) | Needs | Range | Pack has |
-| --- | --- | --- | --- | --- |
-| version | `puffish_skills` (puffish_skills-0.19.2-1.21-neoforge.jar) | `minecraft` | `[1.21,1.21.1)` | 1.21.1 (pack.toml) |
-| version | `dungeons_arise` (DungeonsArise-1.21.1-2.1.68-release.jar) | `minecraft` | `[1.21,1.21.1)` | 1.21.1 (pack.toml) |
+PASS: every required dependency is present and in range.
 
 ## Mods in the pack
 
