@@ -6,10 +6,6 @@ Minecraft 1.21.1, NeoForge 21.1.268, 100 mod ids found in 49 jars (nested jars i
 
 PASS: every required dependency is present and in range.
 
-## Jars that could not be read or are the wrong build
-
-- mezz_config-1.21.1-neoforge-0.7.1-standalone.jar: no META-INF/neoforge.mods.toml, so it is not a NeoForge 1.21.1 build
-
 ## Hand-installed dependencies (not checked)
 
 These come from CurseForge and are added in Prism by hand, so their versions and their own dependencies are not audited. Pick the 1.21.1 NeoForge file that matches the range shown.
