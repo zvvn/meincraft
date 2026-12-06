@@ -31,7 +31,7 @@ These come from CurseForge and are added in Prism by hand, so their versions and
 | `balm` | 21.0.68 | balm-neoforge-1.21.1-21.0.68.jar |
 | `betteradvancedtooltips` | 2101.1.0-build.5 | better-advanced-tooltips-2101.1.0-build.5.jar |
 | `betterdungeons` | 1.21.1-NeoForge-5.1.4 | YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar |
-| `cataclysm` | 2.66-1.21.1 | L_Ender's Cataclysm-2.66-1.21.1.jar |
+| `cataclysm` | 3.33 | L_Ender's Cataclysm 1.21.1-3.33.jar |
 | `chunky` | 1.4.23 | Chunky-NeoForge-1.4.23.jar |
 | `cumulus_menus` | 2.0.5 | aether-1.21.1-1.5.8-neoforge.jar > cumulus_menus-1.21.1-2.0.5-neoforge.jar |
 | `curios` | 9.6.1+1.21.1 | curios-neoforge-9.6.1+1.21.1.jar |
