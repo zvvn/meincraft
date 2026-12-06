@@ -223,10 +223,16 @@ def main():
         print(f"== {meta['filename']}")
         try:
             with zipfile.ZipFile(io.BytesIO(fetch(url))) as zf:
-                if "META-INF/neoforge.mods.toml" not in zf.namelist():
-                    # Wrong loader (Forge/Fabric build) or not a NeoForge 1.21 jar at all.
-                    errors.append(f"{meta['filename']}: no META-INF/neoforge.mods.toml, "
-                                  "so it is not a NeoForge 1.21.1 build")
+                manifest = zf.read("META-INF/MANIFEST.MF") if "META-INF/MANIFEST.MF" in zf.namelist() else b""
+                is_library = re.search(rb"FMLModType:\s*(GAME)?LIBRARY", manifest) is not None
+                names = set(zf.namelist())
+                if "META-INF/neoforge.mods.toml" not in names and not is_library:
+                    if "fabric.mod.json" in names or "META-INF/mods.toml" in names or "quilt.mod.json" in names:
+                        # A Fabric, Quilt or old Forge build: NeoForge 1.21.1 would not load it as a mod.
+                        errors.append(f"{meta['filename']}: Fabric/Forge metadata but no "
+                                      "META-INF/neoforge.mods.toml, so it is not a NeoForge 1.21.1 build")
+                    else:
+                        print(f"NOTE: {meta['filename']} has no mod metadata; treated as a plain library")
                 read_mods_toml(zf, meta["filename"], found, deps)
         except Exception as e:  # noqa: BLE001
             errors.append(f"{meta['filename']}: {e}")
