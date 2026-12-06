@@ -72,5 +72,11 @@ exec 3>&-
 for _ in $(seq 1 60); do kill -0 $PID 2>/dev/null || break; sleep 2; done
 kill -9 $PID 2>/dev/null || true
 
+echo "== Self-test output (passes are in logs/kubejs/server.log)"
+grep -aE "selftest|ARPG SELFTEST|Unknown or incomplete" server.out | cut -c1-300 | tail -250 || true
+grep -a "\[selftest\]" logs/kubejs/server.log 2>/dev/null | grep -av " PASS " | cut -c1-300 | tail -100 || true
+echo "== Last lines of the server output"
+tail -25 server.out | cut -c1-300
+
 python3 -I "$REPO/tools/ci/scan_logs.py" "$SRV" || STATUS=1
 exit $STATUS
