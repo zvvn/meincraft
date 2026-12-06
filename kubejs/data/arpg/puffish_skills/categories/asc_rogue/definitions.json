@@ -27,8 +27,9 @@
     ]
   },
   "assassin_l1": {
-    "title": "Assassin I",
-    "description": "Layer 1 passive",
+    "title": "Ambush",
+    "description": "+3% Crit Chance, +8% Crit Damage per point (4 points)",
+    "extra_description": "Assassin, layer 1. Opens with the level-30 trial.",
     "icon": {
       "type": "item",
       "data": {
@@ -62,9 +63,9 @@
     ]
   },
   "assassin_l2": {
-    "title": "Assassin II",
-    "description": "Layer 2 passive",
-    "extra_description": "Opens after the level-60 trial (5 points spent).",
+    "title": "Killing Blow",
+    "description": "+25% Crit Damage per point (3 points)",
+    "extra_description": "Assassin, layer 2. Opens with the level-60 trial (5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -118,8 +119,9 @@
     ]
   },
   "shadowdancer_l1": {
-    "title": "Shadowdancer I",
-    "description": "Layer 1 passive",
+    "title": "Shadow Step",
+    "description": "+3% Dodge Chance, +3% Movement Speed per point (4 points)",
+    "extra_description": "Shadowdancer, layer 1. Opens with the level-30 trial.",
     "icon": {
       "type": "item",
       "data": {
@@ -153,9 +155,9 @@
     ]
   },
   "shadowdancer_l2": {
-    "title": "Shadowdancer II",
-    "description": "Layer 2 passive",
-    "extra_description": "Opens after the level-60 trial (5 points spent).",
+    "title": "Vanish",
+    "description": "+6% Dodge Chance per point (3 points)",
+    "extra_description": "Shadowdancer, layer 2. Opens with the level-60 trial (5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -209,8 +211,9 @@
     ]
   },
   "venomblade_l1": {
-    "title": "Venomblade I",
-    "description": "Layer 1 passive",
+    "title": "Serrated Edge",
+    "description": "+1.5 Armor Pierce, +3% Attack Speed per point (4 points)",
+    "extra_description": "Venomblade, layer 1. Opens with the level-30 trial.",
     "icon": {
       "type": "item",
       "data": {
@@ -244,9 +247,9 @@
     ]
   },
   "venomblade_l2": {
-    "title": "Venomblade II",
-    "description": "Layer 2 passive",
-    "extra_description": "Opens after the level-60 trial (5 points spent).",
+    "title": "Toxic Strike",
+    "description": "+3 Armor Pierce, +8% Melee Damage per point (3 points)",
+    "extra_description": "Venomblade, layer 2. Opens with the level-60 trial (5 points spent).",
     "icon": {
       "type": "item",
       "data": {

@@ -30,7 +30,7 @@ The folders mirror the pack instance. Copy `kubejs/` into the root of both the s
 - **Level = talent points.** Pufferfish's Skills gives one point per level in the `character` tree. The tree starts with 1 point to pick a class.
 - **Class = root node.** All six class roots sit in one tree with `exclusive_root`, so choosing one locks the others. The root adds the tag `arpg_class_<class>`; scripts and quests read that tag.
 - **XP curve.** Values per level are in `experience.json`, fitted to roughly 6 h to level 20, 30 h to 45, 120 h to 70, 300 h to 90 and 580 h to 100 for an average player.
-- **Tree size.** Each class has 3 branches of 16 minor nodes (2 points), 4 notables (4 points) and 1 keystone (8 points, needs 120 spent), about 169 points per class. A level-100 player has about 100 points, so you fill roughly 60% of your tree.
+- **Tree size.** Each class has 3 branches. A branch is 16 minor nodes (1 point each), 4 notables (2 points) with 2 side passives each (1 point), and 3 keystones at the end (6 points each, need 24 points spent, so the first one is affordable around level 30). A full branch costs 50 and a full tree 151. A level-100 player has about 100 points: two full branches, or one and most of the other two.
 - **Boss gates.** Killing a gate boss gives every player within 64 blocks the tag `arpg_gate_<early|mid|late>`:
 
 | Gate | Bosses (any one) | Opens |

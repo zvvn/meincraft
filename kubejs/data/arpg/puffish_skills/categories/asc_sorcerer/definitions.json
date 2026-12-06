@@ -27,8 +27,9 @@
     ]
   },
   "pyromancer_l1": {
-    "title": "Pyromancer I",
-    "description": "Layer 1 passive",
+    "title": "Kindle",
+    "description": "+8% Fire Spell Power per point (4 points)",
+    "extra_description": "Pyromancer, layer 1. Opens with the level-30 trial.",
     "icon": {
       "type": "item",
       "data": {
@@ -54,9 +55,9 @@
     ]
   },
   "pyromancer_l2": {
-    "title": "Pyromancer II",
-    "description": "Layer 2 passive",
-    "extra_description": "Opens after the level-60 trial (5 points spent).",
+    "title": "Inferno",
+    "description": "+15% Fire Spell Power per point (3 points)",
+    "extra_description": "Pyromancer, layer 2. Opens with the level-60 trial (5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -110,8 +111,9 @@
     ]
   },
   "cryomancer_l1": {
-    "title": "Cryomancer I",
-    "description": "Layer 1 passive",
+    "title": "Chill",
+    "description": "+8% Ice Spell Power per point (4 points)",
+    "extra_description": "Cryomancer, layer 1. Opens with the level-30 trial.",
     "icon": {
       "type": "item",
       "data": {
@@ -137,9 +139,9 @@
     ]
   },
   "cryomancer_l2": {
-    "title": "Cryomancer II",
-    "description": "Layer 2 passive",
-    "extra_description": "Opens after the level-60 trial (5 points spent).",
+    "title": "Permafrost",
+    "description": "+10% Ice Spell Power, +6% Spell Resistance per point (3 points)",
+    "extra_description": "Cryomancer, layer 2. Opens with the level-60 trial (5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -201,8 +203,9 @@
     ]
   },
   "stormcaller_l1": {
-    "title": "Stormcaller I",
-    "description": "Layer 1 passive",
+    "title": "Static",
+    "description": "+8% Lightning Spell Power per point (4 points)",
+    "extra_description": "Stormcaller, layer 1. Opens with the level-30 trial.",
     "icon": {
       "type": "item",
       "data": {
@@ -228,9 +231,9 @@
     ]
   },
   "stormcaller_l2": {
-    "title": "Stormcaller II",
-    "description": "Layer 2 passive",
-    "extra_description": "Opens after the level-60 trial (5 points spent).",
+    "title": "Thunderhead",
+    "description": "+10% Cooldown Reduction, +15% Mana Regen per point (3 points)",
+    "extra_description": "Stormcaller, layer 2. Opens with the level-60 trial (5 points spent).",
     "icon": {
       "type": "item",
       "data": {

@@ -27,8 +27,9 @@
     ]
   },
   "sharpshooter_l1": {
-    "title": "Sharpshooter I",
-    "description": "Layer 1 passive",
+    "title": "Steady Aim",
+    "description": "+6% Arrow Damage per point (4 points)",
+    "extra_description": "Sharpshooter, layer 1. Opens with the level-30 trial.",
     "icon": {
       "type": "item",
       "data": {
@@ -54,9 +55,9 @@
     ]
   },
   "sharpshooter_l2": {
-    "title": "Sharpshooter II",
-    "description": "Layer 2 passive",
-    "extra_description": "Opens after the level-60 trial (5 points spent).",
+    "title": "Headshot",
+    "description": "+5% Crit Chance, +20% Arrow Velocity per point (3 points)",
+    "extra_description": "Sharpshooter, layer 2. Opens with the level-60 trial (5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -118,8 +119,9 @@
     ]
   },
   "beastmaster_l1": {
-    "title": "Beastmaster I",
-    "description": "Layer 1 passive",
+    "title": "Pack Bond",
+    "description": "+3 Max Health, +6% Summon Damage per point (4 points)",
+    "extra_description": "Beastmaster, layer 1. Opens with the level-30 trial.",
     "icon": {
       "type": "item",
       "data": {
@@ -153,9 +155,9 @@
     ]
   },
   "beastmaster_l2": {
-    "title": "Beastmaster II",
-    "description": "Layer 2 passive",
-    "extra_description": "Opens after the level-60 trial (5 points spent).",
+    "title": "Alpha Call",
+    "description": "+15% Summon Damage per point (3 points)",
+    "extra_description": "Beastmaster, layer 2. Opens with the level-60 trial (5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -209,8 +211,9 @@
     ]
   },
   "warden_l1": {
-    "title": "Warden I",
-    "description": "Layer 1 passive",
+    "title": "Grove Ward",
+    "description": "+6% Nature Spell Power per point (4 points)",
+    "extra_description": "Warden, layer 1. Opens with the level-30 trial.",
     "icon": {
       "type": "item",
       "data": {
@@ -236,9 +239,9 @@
     ]
   },
   "warden_l2": {
-    "title": "Warden II",
-    "description": "Layer 2 passive",
-    "extra_description": "Opens after the level-60 trial (5 points spent).",
+    "title": "Wild Growth",
+    "description": "+12% Nature Spell Power, +3% Dodge Chance per point (3 points)",
+    "extra_description": "Warden, layer 2. Opens with the level-60 trial (5 points spent).",
     "icon": {
       "type": "item",
       "data": {

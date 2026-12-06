@@ -27,8 +27,9 @@
     ]
   },
   "crusader_l1": {
-    "title": "Crusader I",
-    "description": "Layer 1 passive",
+    "title": "Holy Strike",
+    "description": "+6% Holy Spell Power, +3% Melee Damage per point (4 points)",
+    "extra_description": "Crusader, layer 1. Opens with the level-30 trial.",
     "icon": {
       "type": "item",
       "data": {
@@ -62,9 +63,9 @@
     ]
   },
   "crusader_l2": {
-    "title": "Crusader II",
-    "description": "Layer 2 passive",
-    "extra_description": "Opens after the level-60 trial (5 points spent).",
+    "title": "Divine Judgement",
+    "description": "+5% Crit Chance, +10% Holy Spell Power per point (3 points)",
+    "extra_description": "Crusader, layer 2. Opens with the level-60 trial (5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -126,8 +127,9 @@
     ]
   },
   "guardian_l1": {
-    "title": "Guardian I",
-    "description": "Layer 1 passive",
+    "title": "Sacred Shield",
+    "description": "+8% Armor, +4% Spell Resistance per point (4 points)",
+    "extra_description": "Guardian, layer 1. Opens with the level-30 trial.",
     "icon": {
       "type": "item",
       "data": {
@@ -161,9 +163,9 @@
     ]
   },
   "guardian_l2": {
-    "title": "Guardian II",
-    "description": "Layer 2 passive",
-    "extra_description": "Opens after the level-60 trial (5 points spent).",
+    "title": "Unbroken Vow",
+    "description": "+10% Max Health, +15% Mana Regen per point (3 points)",
+    "extra_description": "Guardian, layer 2. Opens with the level-60 trial (5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -225,8 +227,9 @@
     ]
   },
   "inquisitor_l1": {
-    "title": "Inquisitor I",
-    "description": "Layer 1 passive",
+    "title": "Zealotry",
+    "description": "+8% Holy Spell Power per point (4 points)",
+    "extra_description": "Inquisitor, layer 1. Opens with the level-30 trial.",
     "icon": {
       "type": "item",
       "data": {
@@ -252,9 +255,9 @@
     ]
   },
   "inquisitor_l2": {
-    "title": "Inquisitor II",
-    "description": "Layer 2 passive",
-    "extra_description": "Opens after the level-60 trial (5 points spent).",
+    "title": "Purge",
+    "description": "+3 Armor Pierce, +8% Cooldown Reduction per point (3 points)",
+    "extra_description": "Inquisitor, layer 2. Opens with the level-60 trial (5 points spent).",
     "icon": {
       "type": "item",
       "data": {

@@ -27,8 +27,9 @@
     ]
   },
   "juggernaut_l1": {
-    "title": "Juggernaut I",
-    "description": "Layer 1 passive",
+    "title": "Iron Hide",
+    "description": "+8% Armor, +5% Max Health per point (4 points)",
+    "extra_description": "Juggernaut, layer 1. Opens with the level-30 trial.",
     "icon": {
       "type": "item",
       "data": {
@@ -62,9 +63,9 @@
     ]
   },
   "juggernaut_l2": {
-    "title": "Juggernaut II",
-    "description": "Layer 2 passive",
-    "extra_description": "Opens after the level-60 trial (5 points spent).",
+    "title": "Immovable",
+    "description": "+30% Knockback Resistance, +4 Armor Toughness per point (3 points)",
+    "extra_description": "Juggernaut, layer 2. Opens with the level-60 trial (5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -126,8 +127,9 @@
     ]
   },
   "berserker_l1": {
-    "title": "Berserker I",
-    "description": "Layer 1 passive",
+    "title": "Bloodlust",
+    "description": "+5% Attack Speed, +2% Life Steal per point (4 points)",
+    "extra_description": "Berserker, layer 1. Opens with the level-30 trial.",
     "icon": {
       "type": "item",
       "data": {
@@ -161,9 +163,9 @@
     ]
   },
   "berserker_l2": {
-    "title": "Berserker II",
-    "description": "Layer 2 passive",
-    "extra_description": "Opens after the level-60 trial (5 points spent).",
+    "title": "Rampage",
+    "description": "+12% Melee Damage, +3% Life Steal per point (3 points)",
+    "extra_description": "Berserker, layer 2. Opens with the level-60 trial (5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -225,8 +227,9 @@
     ]
   },
   "warlord_l1": {
-    "title": "Warlord I",
-    "description": "Layer 1 passive",
+    "title": "Battle Cry",
+    "description": "+3 Max Health, +4% Melee Damage per point (4 points)",
+    "extra_description": "Warlord, layer 1. Opens with the level-30 trial.",
     "icon": {
       "type": "item",
       "data": {
@@ -260,9 +263,9 @@
     ]
   },
   "warlord_l2": {
-    "title": "Warlord II",
-    "description": "Layer 2 passive",
-    "extra_description": "Opens after the level-60 trial (5 points spent).",
+    "title": "War March",
+    "description": "+6% Movement Speed, +3 Armor per point (3 points)",
+    "extra_description": "Warlord, layer 2. Opens with the level-60 trial (5 points spent).",
     "icon": {
       "type": "item",
       "data": {
