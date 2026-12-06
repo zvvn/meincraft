@@ -305,15 +305,26 @@ const arpgStFxCheck = (ctx, tag, e) => {
       else src = arpgStDamageSource(s, 'minecraft:mob_attack', husk, husk)
       p.setAbsorptionAmount(0)
       if (type === 'taken') {
-        var keepLow = cond === 'low_hp' ? p.health : null
-        p.removeTag(tag)
-        var base = arpgStHit(p, src, 4)
-        if (keepLow !== null) p.setHealth(keepLow)
-        p.addTag(tag)
-        var got = arpgStHit(p, src, 4)
-        if (base <= 0) return ['SKIP', 'you took no damage (peaceful, or invulnerable)']
+        // Mobs can land random critical hits (x1.5, Apothic Attributes), so each side takes 3 hits from the
+        // same health and the smallest non-zero hit is kept. The expected multiplier is worked out first.
         var want = 1
-        ARPG_ASC_FX[tag].forEach(x => { if (x[0] === 'taken' && arpgTakeCond(x[2], p, String(src.typeHolder().getRegisteredName()), src.getImmediate(), husk)) want *= x[1] })
+        var typeName = String(src.typeHolder().getRegisteredName())
+        ARPG_ASC_FX[tag].forEach(x => { if (x[0] === 'taken' && arpgTakeCond(x[2], p, typeName, src.getImmediate(), husk)) want *= x[1] })
+        var minTaken = () => {
+          var h0 = p.health, best = 0
+          for (var n = 0; n < 3; n++) {
+            p.setHealth(h0)
+            var d = arpgStHit(p, src, 4)
+            if (d > 0 && (best === 0 || d < best)) best = d
+          }
+          p.setHealth(h0)
+          return best
+        }
+        p.removeTag(tag)
+        var base = minTaken()
+        p.addTag(tag)
+        var got = minTaken()
+        if (base <= 0) return ['SKIP', 'you took no damage (peaceful, or invulnerable)']
         return arpgStNear(got / base, want) ? ['PASS', `x${(got / base).toFixed(2)}`] : ['FAIL', `damage taken x${(got / base).toFixed(2)}, expected x${want}`]
       }
       if (type === 'hurt_effect') {
