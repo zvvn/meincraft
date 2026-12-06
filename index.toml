@@ -49,10 +49,6 @@ file = "config/ftbquests/quests/data.snbt"
 hash = "89d0f4bae53350fb27563262ef9e857a23d868b5534c551c1eddb089de52f885"
 
 [[files]]
-file = "docs/PLAYER_GUIDE.md"
-hash = "6bb72553a5d63e2ac84bb7cf51a5809f824274e639596580df37a35ebe4b6825"
-
-[[files]]
 file = "kubejs/assets/apotheosis/lang/en_us.json"
 hash = "82169992bd0f25a4c13a8ce94a99769d29fa8273745fccf6d69508732cd2fc9f"
 
