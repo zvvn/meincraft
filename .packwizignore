@@ -1,0 +1,8 @@
+# Files in the repo that are not part of the modpack
+README.md
+tools/
+.github/
+dist/
+*.mrpack
+MODS-NOT-ON-MODRINTH.md
+mods/.gitkeep

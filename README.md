@@ -10,6 +10,7 @@ The folders mirror the pack instance. Copy `kubejs/` into the root of both the s
 | Path | What it does |
 | --- | --- |
 | `kubejs/data/arpg/puffish_skills/` | Pufferfish's Skills data, loaded as a datapack by KubeJS. One `character` tree holds level, class and talents. Six `asc_<class>` trees hold the ascendancies. |
+| `pack.toml`, `index.toml`, `mods/`, `tools/modlist.txt`, `tools/resolve_mods.sh`, `.github/workflows/build-mrpack.yml` | The packwiz pack definition and the Action that builds the `.mrpack`. |
 | `tools/gen_skill_trees.py` | Generates all of the above. Edit the tables at the top and run `python3 tools/gen_skill_trees.py` instead of hand-editing JSON. |
 | `kubejs/startup_scripts/arpg_items.js` | Adds two items: Scroll of Unlearning (talent reset) and Tome of Rebirth (class change). |
 | `kubejs/server_scripts/00_arpg_config.js` | Every number and id the scripts use: XP multipliers, boss list, gates, death penalty, drop chances. Tune here. |
@@ -37,7 +38,22 @@ The folders mirror the pack instance. Copy `kubejs/` into the root of both the s
 
 - **Ascendancies.** The FTB Quests trial quest rewards a command, `/arpg ascend @p 1` (or `2`). The script checks level and gate, then unlocks the player's `asc_<class>` tree with 5 points (trial 1) or 8 total (trial 2). A Tome of Rebirth resets the ascendancy, and the earned trials carry over to the next class.
 
-## Install
+
+## Install in Prism Launcher (one-file import)
+
+Every push to `main` runs the **Build .mrpack** GitHub Action. It pins every Modrinth mod in `tools/modlist.txt` (with its download URL and sha1/sha512 hashes) into `mods/*.pw.toml`, commits those pins back, and publishes `Meincraft-<version>.mrpack` on the repo's [`latest` release](../../releases/tag/latest). The `kubejs/` folder ships inside it as overrides.
+
+1. Open the `latest` release on GitHub (signed in, since the repo is private) and download `Meincraft-<version>.mrpack`.
+2. In Prism: **Add Instance** > **Import** > **Browse**, select the `.mrpack`, then **OK**. Prism downloads NeoForge and every Modrinth mod.
+3. Add the CurseForge-only mods listed in `MODS-NOT-ON-MODRINTH.md` (also attached to the release): select the instance > **Edit** > **Mods** > **Download mods** > **CurseForge** tab, search each name, pick the 1.21.1 NeoForge file, **Review and confirm**. Today that is FTB Library, FTB Teams, FTB Quests, FTB Chunks, The Twilight Forest and the two Iron's Spells compat add-ons.
+4. **Edit** > **Settings** > **Java**: tick *Memory*, set maximum to 6144 to 8192 MiB. Prism picks or downloads Java 21 automatically.
+5. Launch once, then run the first-boot checks below.
+
+To update later: import the new `.mrpack` as a new instance and copy your `saves/` folder over.
+
+To change the mod list: edit `tools/modlist.txt` and push. To bump one mod, delete its file in `mods/` and push; the Action re-pins it to the newest 1.21.1 NeoForge build.
+
+## Install (manual)
 
 1. Build the pack from the Phase 2 list in your launcher (CurseForge app, Prism or Modrinth app), 1.21.1 NeoForge.
 2. Copy this repo's `kubejs/` folder into the instance root. Do the same on the server.

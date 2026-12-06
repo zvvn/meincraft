@@ -1,0 +1,28 @@
+# Phase 2 mods on Modrinth. One per line: <slug or project id> [version id or version number to pin]
+# Required dependencies (GeckoLib, Player Animator, Placebo, Apothic Attributes, Architectury...) are added automatically.
+# No version = newest 1.21.1 NeoForge build at the time the workflow first runs; the result is then committed and stays pinned.
+
+# Core RPG
+epic-fight                   21.17.2-mc1.21.1-neoforge
+irons-spells-n-spellbooks
+apotheosis
+skills                       # Pufferfish's Skills
+kubejs
+curios                       9.4.0+1.21.1
+
+# World content
+fnAffV0n                     # Deeper and Darker
+aether                       IOyjRzWX
+l_enders-cataclysm           5Jdv2V6q
+mowzies-mobs
+yungs-better-dungeons
+when-dungeons-arise
+easy-npc
+
+# Server and performance
+modernfix                    RU9sGOmD
+ferrite-core
+spark
+chunky
+sodium
+entityculling

@@ -1,0 +1,56 @@
+name: Build .mrpack
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+
+      - name: Install packwiz
+        run: go install github.com/packwiz/packwiz@latest && echo "$HOME/go/bin" >> "$GITHUB_PATH"
+
+      - name: Resolve and pin mods from Modrinth
+        run: tools/resolve_mods.sh
+
+      - name: Commit pinned mod files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pack.toml index.toml mods MODS-NOT-ON-MODRINTH.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Pin mod versions and hashes [skip ci]"
+            git push
+          fi
+
+      - name: Export .mrpack
+        run: |
+          mkdir -p dist
+          ver=$(grep '^version' pack.toml | cut -d'"' -f2)
+          packwiz modrinth export -o "dist/Meincraft-${ver}.mrpack"
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meincraft-mrpack
+          path: dist/*.mrpack
+
+      - name: Publish to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest dist/*.mrpack MODS-NOT-ON-MODRINTH.md \
+            --title "Meincraft (latest build)" \
+            --notes "Import the .mrpack in Prism Launcher, then add the mods listed in MODS-NOT-ON-MODRINTH.md."
