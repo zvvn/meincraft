@@ -6,14 +6,14 @@
 //   fire  End-to-end Rapid Fire check: a real arrow owned by you kills a 1 HP cow. With the keystone tag the
 //         cow must drop cooked beef, without it raw beef.
 //   fx    Every keystone and ascendancy node (each arpg_ks_/arpg_ax_ tag in ARPG_ASC_FX): the test gives you
-//         that one tag, makes the hit its effect needs (arrow, melee, spell, summon, kill, ...) on a test husk
+//         that one tag, makes the hit its effect needs (arrow, melee, spell, summon, kill, ...) on a test mob
 //         next to you, and checks the result (damage ratio, effect applied, fire, heal, splash, ...).
 //
 // Run it as a player (op, in survival for the damage-taken tests) for full coverage. Your own keystone and
 // ascendancy tags are taken off during the run and put back at the end (also on your next login if the
 // server stops mid-test). From the console the tests use a NeoForge fake player at world spawn; checks that
 // need a real player (effects given by command, ticking auras, damage taken) are then reported as SKIP.
-// Test mobs are husks and cows tagged arpg_selftest, spawned 4 blocks east of you and removed afterwards.
+// Test mobs are vindicators (no AI) and cows tagged arpg_selftest, spawned 4 blocks east of you and removed afterwards.
 // Results: one line per check, then "ARPG SELFTEST RESULT: passed=X failed=Y skipped=Z" (CI greps this).
 // Not covered here (manual checklist in docs/PLAYER_GUIDE.md): undying, trials, bounties, quest flow, class kits.
 
@@ -24,6 +24,8 @@ const ArpgStDamageSource = Java.loadClass('net.minecraft.world.damagesource.Dama
 const ArpgStFakePlayers = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayerFactory')
 
 const ARPG_ST_TAG = 'arpg_selftest'
+// Test target: a monster that is not undead (undead ignore poison and wither) and doesn't burn in daylight.
+const ARPG_ST_MOB = 'minecraft:vindicator'
 const arpgStType = (e) => arpgTypeId(e)
 const arpgStFxTag = (t) => t.startsWith('arpg_ks_') || t.startsWith('arpg_ax_')
 
@@ -207,11 +209,12 @@ const arpgStFxCheck = (ctx, tag, e) => {
   var cond = arpgStCondOf(e)
   var type = e[0]
 
-  // ---- attacker side: hit a fresh husk with the hit the condition asks for
+  // ---- attacker side: hit a fresh test mob with the hit the condition asks for
   if (['dmg', 'hit_effect', 'ignite', 'hit_buff', 'splash', 'leech', 'execute'].indexOf(type) >= 0) {
     if (type === 'hit_buff' && ctx.fake) return realOnly('a buff given by command')
     if (type === 'splash' && ctx.fake) return realOnly('splash damage dealt by command')
-    var victim = arpgStSpawn(ctx, 'minecraft:husk', 0, 0, 100)
+    if (cond === 'summon' && ctx.fake) return realOnly('a pet hit (a pet can only find a real owner)')
+    var victim = arpgStSpawn(ctx, ARPG_ST_MOB, 0, 0, 100)
     var undo = arpgStPrepare(ctx, cond, victim)
     if (typeof undo === 'string') { victim.discard(); return ['SKIP', undo] }
     try {
@@ -223,18 +226,25 @@ const arpgStFxCheck = (ctx, tag, e) => {
       var chance = type === 'ignite' ? e[2] : (type === 'hit_effect' || type === 'hit_buff') ? e[4] : 1
       var tries = chance >= 1 ? 1 : 40
       if (type === 'dmg') {
-        // Compare with the same hit on a twin husk without the tag
+        // Compare with the same hit on a twin mob without the tag. Each side is hit 3 times from the same
+        // health and the smallest result is kept, so a random critical hit (Apothic Attributes gives
+        // players crit chance) can't skew the ratio. The expected multiplier is worked out before the hit.
+        var want = 1
+        ARPG_ASC_FX[tag].forEach(x => { if (x[0] === 'dmg' && arpgDealCond(x[2], p, victim, typeId, src.getImmediate(), viaSummon)) want *= x[1] })
         p.removeTag(tag)
-        var twin = arpgStSpawn(ctx, 'minecraft:husk', 0, 2, 100)
+        var twin = arpgStSpawn(ctx, ARPG_ST_MOB, 0, 2, 100)
         arpgStPrepare(ctx, cond === 'far' ? 'always' : cond, twin)
         if (cond === 'far') twin.setPos(victim.x, victim.y, victim.z + 2)
         if (cond === 'target_low') twin.setHealth(victim.health)
-        var base = arpgStHit(twin, src, 4)
+        var minHit = (mob) => {
+          var h0 = mob.health, best = 1e9
+          for (var n = 0; n < 3; n++) { mob.setHealth(h0); best = Math.min(best, arpgStHit(mob, src, 4)) }
+          return best
+        }
+        var base = minHit(twin)
         p.addTag(tag)
-        var got = arpgStHit(victim, src, 4)
+        var got = minHit(victim)
         if (base <= 0) return ['FAIL', `baseline hit did no damage`]
-        var want = 1
-        ARPG_ASC_FX[tag].forEach(x => { if (x[0] === 'dmg' && arpgDealCond(x[2], p, victim, typeId, src.getImmediate(), viaSummon)) want *= x[1] })
         return arpgStNear(got / base, want) ? ['PASS', `x${(got / base).toFixed(2)}`] : ['FAIL', `damage x${(got / base).toFixed(2)}, expected x${want}`]
       }
       if (type === 'leech') {
@@ -251,7 +261,7 @@ const arpgStFxCheck = (ctx, tag, e) => {
         return victim.isAlive() ? ['FAIL', `target at ${victim.health.toFixed(1)}/${victim.maxHealth} HP was not executed`] : ['PASS', 'executed']
       }
       if (type === 'splash') {
-        var other = arpgStSpawn(ctx, 'minecraft:husk', 1.5, 0, 100)
+        var other = arpgStSpawn(ctx, ARPG_ST_MOB, 1.5, 0, 100)
         arpgStHit(victim, src, 4)
         return (done) => s.scheduleInTicks(3, () => done(other.health < other.maxHealth ? ['PASS', `neighbour took ${(other.maxHealth - other.health).toFixed(1)}`] : ['FAIL', 'neighbour took no splash damage']))
       }
@@ -265,27 +275,27 @@ const arpgStFxCheck = (ctx, tag, e) => {
     } finally { undo() }
   }
 
-  // ---- kill effects: kill a 1 HP husk with a melee hit
+  // ---- kill effects: kill a 1 HP test mob with a melee hit
   if (['kill_heal', 'kill_effect', 'kill_burst', 'kill_spread'].indexOf(type) >= 0) {
     if ((type === 'kill_effect' || type === 'kill_burst') && ctx.fake) return realOnly('an on-kill command')
-    var victim = arpgStSpawn(ctx, 'minecraft:husk', 0, 0, 20)
-    var other = arpgStSpawn(ctx, 'minecraft:husk', 1.5, 0, 100)
+    var victim = arpgStSpawn(ctx, ARPG_ST_MOB, 0, 0, 20)
+    var other = arpgStSpawn(ctx, ARPG_ST_MOB, 1.5, 0, 100)
     victim.setHealth(1)
     p.setHealth(p.maxHealth * 0.5)
     var h = p.health
     arpgStHit(victim, arpgStHitSource(ctx, 'melee'), 5)
-    if (victim.isAlive()) return ['FAIL', 'test husk did not die']
+    if (victim.isAlive()) return ['FAIL', 'test mob did not die']
     if (type === 'kill_heal') { var r = p.health > h; p.setHealth(p.maxHealth); return r ? ['PASS', 'healed on kill'] : ['FAIL', 'no heal on kill'] }
     if (type === 'kill_effect') return arpgStEffectOn(p, e[1]) ? ['PASS', e[1]] : ['FAIL', `you did not get ${e[1]} on kill`]
     if (type === 'kill_spread') return arpgStEffectOn(other, e[1]) ? ['PASS', e[1]] : ['FAIL', `nearby monster did not get ${e[1]}`]
     return (done) => s.scheduleInTicks(3, () => done(other.health < other.maxHealth ? ['PASS', 'burst hit a nearby monster'] : ['FAIL', 'no burst damage on a nearby monster']))
   }
 
-  // ---- victim side: a husk hits you
+  // ---- victim side: a test mob hits you
   if (['taken', 'hurt_effect', 'retaliate', 'thorns'].indexOf(type) >= 0) {
     if (ctx.fake) return realOnly('damage taken')
     if (p.isCreative() || p.isSpectator()) return ['SKIP', 'switch to survival to test damage taken']
-    var husk = arpgStSpawn(ctx, 'minecraft:husk', 0, 0, 100)
+    var husk = arpgStSpawn(ctx, ARPG_ST_MOB, 0, 0, 100)
     var prev = p.health
     var undo = arpgStPrepare(ctx, cond, husk)
     try {
