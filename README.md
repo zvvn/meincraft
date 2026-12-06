@@ -42,6 +42,25 @@ The folders mirror the pack instance. Copy `kubejs/` into the root of both the s
 - **Ascendancies.** The FTB Quests trial quest rewards a command, `/arpg ascend @p 1` (or `2`). The script checks level and gate, then unlocks the player's `asc_<class>` tree with 5 points (trial 1) or 8 total (trial 2). A Tome of Rebirth resets the ascendancy, and the earned trials carry over to the next class.
 
 
+## Auto-update in Prism (recommended)
+
+Prism checks the pack on every launch and downloads only the files that changed, so fixes arrive in seconds instead of a full re-import. It uses [packwiz-installer](https://packwiz.infra.link/tutorials/installing/packwiz-installer/) and reads `pack.toml` straight from this repo, so the repo must be public.
+
+One-time setup per player:
+
+1. Import the latest `.mrpack` once (see below), or use the instance you already have. Add the CurseForge-only mods as usual. The updater leaves files it does not manage alone, so they stay.
+2. Download `packwiz-installer-bootstrap.jar` from https://github.com/packwiz/packwiz-installer-bootstrap/releases (the newest release, file `packwiz-installer-bootstrap.jar`).
+3. In Prism, right-click the instance > **Folder**, open the `minecraft` folder (called `.minecraft` on some setups), and put the jar there, next to `mods/`.
+4. Right-click the instance > **Edit** > **Settings** > **Custom commands**, tick **Custom commands**, and set **Pre-launch command** to:
+
+   ```
+   "$INST_JAVA" -jar packwiz-installer-bootstrap.jar https://raw.githubusercontent.com/zvvn/meincraft/main/pack.toml
+   ```
+
+5. Launch. A small window shows the sync; the first run checks every file, later runs only fetch changes.
+
+If a build bumps NeoForge (the release notes and `AUDIT.md` say which version), change it once in Prism: **Edit** > **Version** > select NeoForge > **Change version**. The updater cannot change the loader itself.
+
 ## Install in Prism Launcher (one-file import)
 
 Every push to `main` runs the **Build .mrpack** GitHub Action. It pins every Modrinth mod in `tools/modlist.txt` (with its download URL and sha1/sha512 hashes) into `mods/*.pw.toml`, commits those pins back, and publishes `Meincraft-<version>.mrpack` on the repo's [`latest` release](../../releases/tag/latest). The `kubejs/` folder ships inside it as overrides.
