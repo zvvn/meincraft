@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/epicfight-client.toml"
+hash = "27de375aa2deba355498a4bdd4b98084eba7c73566198922a6d7d1065d8dabe5"
+
+[[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/asc_necromancer/category.json"
 hash = "2dac13d2320abe9d917e3ee0bfc72ce0983827ce9bac1eb0a0fec62b7d9d94c1"
 
@@ -122,31 +126,31 @@ hash = "7b9893fd873b8444f855ddbb865434e39f9f77feadc2005445573955448dca61"
 
 [[files]]
 file = "kubejs/server_scripts/00_arpg_config.js"
-hash = "47df0d3a76f3845230e66bf69c7f8b552e0f5f76b0be00b95e4c735057a59c60"
+hash = "e046cbcaf41239546b59495bf12eeb2194d47a1fde8d5f2af28e7dfcb9e92378"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_bosses.js"
-hash = "03ae4a2efd48767b727f74f194afd1e1f9ce724ec0b15c9555571389d9781954"
+hash = "db923790ab123d1ec36634e473e97567d4ca5d7b0e59846520802909007425b3"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_classes.js"
-hash = "abff87059e2647cccfc231196a7ff1805ba8f20187f810d0e3563a6c3ce10d28"
+hash = "4a1273e47d8305ec6cc31a53d41da38e89d1a2be513464215d62287f42a53fe7"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_commands.js"
-hash = "b7eb9885867b9ade5198345a2ed5b2a3dd796471d4317e90c26be45e825e021a"
+hash = "56928085e9731e8a6525a02c09af86549cf9c50f811bdd6189bbbedb93af233a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_death.js"
-hash = "6425052ab1b64ae5c055704b955f1b2a34d82bf29da052db1223d812371e22f3"
+hash = "9cb723852368f2594abe9242265e1277091ae84937ef16f5f72d05686241ed3a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_hardcore.js"
-hash = "d9456392064cb1a99860ce45ed8eed9f23bea8c02ba7d019bbb30b6787e8d249"
+hash = "10f6d47d7a11f38e5d099c0e93d7cfb7c92c51fb9a237086d7ad8920c0c7f16a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_xp.js"
-hash = "636043a79dec1876ff34ef0165dc56d74629aca376a7f72e5d34c1fec7a585c9"
+hash = "9af5e62f68560c8537e3e57bf9b03e86dc08c1e3ee64bc3e6eb45b5d24d72bfc"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_items.js"
