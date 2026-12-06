@@ -11,4 +11,14 @@ StartupEvents.registry('item', event => {
     .displayName('Tome of Rebirth')
     .maxStackSize(1)
     .rarity('epic')
+
+  // Ascendancy trial keys: earned from the class challenge, used to enter the trial arena.
+  event.create('trial_key_1')
+    .displayName('Trial Key: First Ascension')
+    .maxStackSize(1)
+    .rarity('rare')
+  event.create('trial_key_2')
+    .displayName('Trial Key: Second Ascension')
+    .maxStackSize(1)
+    .rarity('epic')
 })

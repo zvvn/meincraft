@@ -207,7 +207,8 @@ def boss_adv(entity):
 
 def write_advancements():
     impossible = '{\n  "criteria": {\n    "done": { "trigger": "minecraft:impossible" }\n  }\n}\n'
-    paths = [f"boss/{b.replace(':', '_')}" for b in QUEST_BOSSES] + [f"gate/{g}" for g in GATES] + ["elites_3"]
+    paths = [f"boss/{b.replace(':', '_')}" for b in QUEST_BOSSES] + [f"gate/{g}" for g in GATES] + ["elites_3"] \
+        + [f"trial/{s}_{l}" for s in ("challenge", "ascended") for l in (1, 2)]
     for pth in paths:
         f = os.path.join(ADV_DIR, pth + ".json")
         os.makedirs(os.path.dirname(f), exist_ok=True)
@@ -391,6 +392,49 @@ def chapter_skyward():
     return chapter(k, 4, "5. Skyward", "minecraft:feather", quests)
 
 
+CHALLENGE_TEXT = [
+    "Warrior: kill {w} elites while wearing no armor.",
+    "Paladin: kill {p} monsters with holy spells.",
+    "Rogue: kill {r} elites without being hit by a mob in the 20 seconds before each kill.",
+    "Ranger: kill {ra} monsters with arrows from 30 or more blocks away.",
+    "Sorcerer: kill {s} monsters each with fire, ice and lightning spells.",
+    "Necromancer: get {n} kills with your summons.",
+]
+
+
+def chapter_trials():
+    k = "trials"
+    quests = []
+    for layer, (gate, lvl, unlock, title, boss) in enumerate([
+            ("mid", 30, "twilight/urghast", "First Ascension", "the Trial Champion and its two guards"),
+            ("late", 60, "otherside/boss", "Second Ascension", "Ignis, the flaming knight")], start=1):
+        y = (layer - 1) * 3
+        m = layer
+        ch = [t.format(w=3 * m, p=20 * m, r=5 * m, ra=15 * m, s=10 * m, n=25 * m) for t in CHALLENGE_TEXT]
+        quests += [
+            quest(f"{k}/{layer}/ready", 0, y, title,
+                  [f"Reach level {lvl}. Your class challenge starts counting once you are level {lvl} and this tier's boss is down.",
+                   "Progress shows above your hotbar."],
+                  [adv_done(f"{k}/{layer}/ready/t", f"arpg:gate/{gate}")],
+                  [quest_xp(f"{k}/{layer}/ready", XP)],
+                  deps=[unlock]),
+            quest(f"{k}/{layer}/challenge", 2, y, "Class Challenge",
+                  ["Complete your class's challenge to earn a Trial Key:", ""] + ch,
+                  [adv_done(f"{k}/{layer}/challenge/t", f"arpg:trial/challenge_{layer}")],
+                  [quest_xp(f"{k}/{layer}/challenge", XP)],
+                  deps=[f"{k}/{layer}/ready"]),
+            quest(f"{k}/{layer}/arena", 4, y, "The Arena",
+                  ["Right-click the Trial Key in the overworld. You are taken to a sealed arena in the sky.",
+                   f"Defeat {boss} to ascend. If you die or log out, the key comes back and you can try again.",
+                   "Then press K: your Ascendancy tree has new points."],
+                  [adv_done(f"{k}/{layer}/arena/t", f"arpg:trial/ascended_{layer}")],
+                  [item_reward(f"{k}/{layer}/arena/gapple", "minecraft:enchanted_golden_apple", layer),
+                   quest_xp(f"{k}/{layer}/arena", FINALE_XP)],
+                  deps=[f"{k}/{layer}/challenge"], shape="hexagon", size=1.5),
+        ]
+    return chapter(k, 10, "Ascendancy Trials", "minecraft:totem_of_undying", quests)
+
+
 def write(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
@@ -412,7 +456,7 @@ def main():
         "drop_loot_crates": False,
     })
     write(os.path.join(OUT, "chapter_groups.snbt"), {"chapter_groups": []})
-    chapters = [chapter_awakening(), chapter_wilds(), chapter_twilight(), chapter_otherside(), chapter_skyward()]
+    chapters = [chapter_awakening(), chapter_wilds(), chapter_twilight(), chapter_otherside(), chapter_skyward(), chapter_trials()]
     n_adv = write_advancements()
     for ch in chapters:
         write(os.path.join(OUT, "chapters", ch["filename"] + ".snbt"), ch)
