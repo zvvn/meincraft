@@ -83,7 +83,7 @@ jobs:
           MinMemAlloc=2048
           MaxMemAlloc=6144
           OverrideCommands=true
-          PreLaunchCommand=$INST_JAVA -jar packwiz-installer-bootstrap.jar https://raw.githubusercontent.com/zvvn/meincraft/main/pack.toml
+          PreLaunchCommand=$INST_JAVA -jar $INST_MC_DIR/packwiz-installer-bootstrap.jar https://raw.githubusercontent.com/zvvn/meincraft/main/pack.toml
           EOF
           sed -i 's/^          //' "$inst/mmc-pack.json" "$inst/instance.cfg"
           (cd "$inst" && zip -r ../../Meincraft-Prism.zip .)

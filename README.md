@@ -54,7 +54,7 @@ One-time setup per player:
 4. Right-click the instance > **Edit** > **Settings** > **Custom commands**, tick **Custom commands**, and set **Pre-launch command** to:
 
    ```
-   "$INST_JAVA" -jar packwiz-installer-bootstrap.jar https://raw.githubusercontent.com/zvvn/meincraft/main/pack.toml
+   "$INST_JAVA" -jar "$INST_MC_DIR/packwiz-installer-bootstrap.jar" https://raw.githubusercontent.com/zvvn/meincraft/main/pack.toml
    ```
 
 5. Launch. A small window shows the sync; the first run checks every file, later runs only fetch changes.
