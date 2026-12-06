@@ -8,6 +8,7 @@ irons-spells-n-spellbooks
 apotheosis
 skills                       # Pufferfish's Skills
 kubejs
+architectury-api             # needed by the FTB mods added by hand
 curios                       9.4.0+1.21.1
 
 # World content
@@ -24,5 +25,5 @@ modernfix                    RU9sGOmD
 ferrite-core
 spark
 chunky
-sodium
+sodium                       mc1.21.1-0.8.12-neoforge   # stable release, not beta
 entityculling
