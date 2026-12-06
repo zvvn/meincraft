@@ -114,7 +114,7 @@ EntityEvents.death(event => {
   if (!isBoss && !isElite) return
   event.server.players.forEach(p => {
     const range = isBoss ? ARPG.BOSS_RANGE : ARPG.PARTY_RANGE
-    if (arpgDim(p) !== arpgDim(entity) || p.distanceTo(entity) > range) return
+    if (arpgDim(p) !== arpgDim(entity) || p.distanceToEntity(entity) > range) return
     if (isBoss) {
       arpgRun(event.server, `advancement grant ${p.username} only arpg:boss/${id.replace(':', '_')}`)
       return

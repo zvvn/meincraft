@@ -1,6 +1,13 @@
 // Kill XP, party sharing and the hardcore XP bonus.
 // Pufferfish's Skills turns XP into levels, and every level is one talent point.
 
+// Loaded once: a const inside the handler throws "redeclaration of var" on the second kill in Rhino.
+let ARPG_FTB_TEAMS = null
+const arpgFtbTeams = () => {
+  if (!ARPG_FTB_TEAMS) ARPG_FTB_TEAMS = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI')
+  return ARPG_FTB_TEAMS
+}
+
 EntityEvents.death(event => {
   const entity = event.entity
   if (entity.isPlayer()) return
@@ -21,15 +28,14 @@ EntityEvents.death(event => {
   // Party: killer plus FTB Teams party members within range
   const receivers = [killer]
   try {
-    const FTBTeamsAPI = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI')  // VERIFY: FTB Teams API
-    const teamOpt = FTBTeamsAPI.api().getManager().getTeamForPlayer(killer)
+    const teamOpt = arpgFtbTeams().api().getManager().getTeamForPlayer(killer)
     if (teamOpt.isPresent() && teamOpt.get().isPartyTeam()) {
       const members = teamOpt.get().getMembers()
       event.server.players.forEach(p => {
         if (p.uuid.equals(killer.uuid)) return
         if (!members.contains(p.uuid)) return
         if (arpgDim(p) !== arpgDim(killer)) return
-        if (p.distanceTo(killer) > cfg.PARTY_RANGE) return
+        if (p.distanceToEntity(killer) > cfg.PARTY_RANGE) return
         receivers.push(p)
       })
     }

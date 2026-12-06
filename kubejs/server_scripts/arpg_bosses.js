@@ -9,7 +9,7 @@ EntityEvents.spawned(event => {
   entity.persistentData.putBoolean('arpg_scaled', true)
   let near = 0
   event.server.players.forEach(p => {
-    if (arpgDim(p) === arpgDim(entity) && p.distanceTo(entity) <= ARPG.PARTY_RANGE) near++
+    if (arpgDim(p) === arpgDim(entity) && p.distanceToEntity(entity) <= ARPG.PARTY_RANGE) near++
   })
   if (near <= 1) return
   const bonus = ARPG.BOSS_HP_PER_PLAYER * (near - 1)
@@ -30,7 +30,7 @@ EntityEvents.death(event => {
 
   event.server.players.forEach(p => {
     if (arpgDim(p) !== arpgDim(entity)) return
-    if (p.distanceTo(entity) > cfg.BOSS_RANGE) return
+    if (p.distanceToEntity(entity) > cfg.BOSS_RANGE) return
     if (gate && !p.tags.contains('arpg_gate_' + gate)) {
       p.tags.add('arpg_gate_' + gate)
       p.tell(Text.gold(`Tier boss defeated: ${{ early: 'the Twilight Forest is', mid: 'the Otherside is', late: 'the Aether is', endgame: 'the End is' }[gate]} open to you.`))

@@ -5,6 +5,8 @@
 // boosted again, so effects can't chain into each other.
 // Damage type ids (irons_spellbooks:<school>_magic) and Iron's summon owner (getSummoner) checked against
 // Iron's Spellbooks 1.21 source; EntityEvents.beforeHurt / setDamage against KubeJS 2101 source.
+// KubeJS renames some vanilla methods for scripts (core/mixin/*Mixin.java @RemapForJS): DamageSource
+// getDirectEntity -> getImmediate, getEntity -> getActual; Entity distanceTo(Entity) -> distanceToEntity.
 
 const arpgFx = (entity) => {
   const out = []
@@ -45,8 +47,9 @@ const ARPG_CURSES = ['minecraft:poison', 'minecraft:wither', 'minecraft:slowness
 // Monsters within radius of an entity, not counting the entity itself.
 const arpgNearbyMonsters = (center, radius) => {
   const out = []
-  center.level.getEntities(center, center.getBoundingBox().inflate(radius)).forEach(e => {
-    if (e.isLiving() && !e.isPlayer() && e.isMonster() && e.isAlive()) out.push(e)
+  const self = String(center.uuid)
+  center.level.getEntitiesWithin(center.getBoundingBox().inflate(radius)).forEach(e => {
+    if (String(e.uuid) !== self && e.isLiving() && !e.isPlayer() && e.isMonster() && e.isAlive()) out.push(e)
   })
   return out
 }
@@ -69,7 +72,7 @@ const arpgDealCond = (cond, player, victim, typeId, direct, viaSummon) => {
     case 'sprinting': return !viaSummon && player.isSprinting()
     case 'full_hp': return player.health >= player.maxHealth - 0.01
     case 'airborne': return !player.onGround()
-    case 'far': return player.distanceTo(victim) >= 15
+    case 'far': return player.distanceToEntity(victim) >= 15
     case 'burning': return victim.isOnFire()
     case 'slowed': return arpgHasEffect(victim, ['minecraft:slowness'])
     case 'cursed': return arpgHasEffect(victim, ARPG_CURSES)
@@ -104,9 +107,9 @@ EntityEvents.beforeHurt(event => {
   const victim = event.entity
   const src = event.source
   const server = event.server
-  const direct = src.getDirectEntity()
+  const direct = src.getImmediate()
   const typeId = String(src.typeHolder().getRegisteredName())
-  const attacker = src.getEntity()
+  const attacker = src.getActual()
   let dmg = event.damage
   const keystoneDamage = typeId === 'minecraft:thorns'
   const [player, viaSummon] = keystoneDamage ? [null, false] : arpgAttacker(attacker)
@@ -178,7 +181,7 @@ EntityEvents.beforeHurt(event => {
 // On kill: heals and buffs for the killer (or the owner of the summon that got the kill).
 EntityEvents.death(event => {
   const victim = event.entity
-  const [player] = arpgAttacker(event.source.getEntity())
+  const [player] = arpgAttacker(event.source.getActual())
   if (!player || player === victim) return
   arpgFx(player).forEach(e => {
     if (e[0] === 'kill_heal') player.heal(player.maxHealth * e[1])
@@ -199,7 +202,7 @@ PlayerEvents.tick(event => {
     if (e[0] === 'self_effect') arpgEffect(server, player, e[1], 3, e[2])
     else if (e[0] === 'aura') {
       server.players.forEach(p => {
-        if (arpgDim(p) === arpgDim(player) && p.distanceTo(player) <= e[3]) arpgEffect(server, p, e[1], 3, e[2])
+        if (arpgDim(p) === arpgDim(player) && p.distanceToEntity(player) <= e[3]) arpgEffect(server, p, e[1], 3, e[2])
       })
     }
   })
