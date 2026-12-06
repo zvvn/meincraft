@@ -50,11 +50,39 @@ hash = "89d0f4bae53350fb27563262ef9e857a23d868b5534c551c1eddb089de52f885"
 
 [[files]]
 file = "docs/PLAYER_GUIDE.md"
-hash = "412c68d9243cf3a286c35e3e60e09bf34702a1c6dd600990432b468ec9f5da12"
+hash = "5739e063c18db90c63f90704f15ebd47599422dd884d1739e6bfbf41d7a3d899"
+
+[[files]]
+file = "kubejs/assets/apotheosis/lang/en_us.json"
+hash = "82169992bd0f25a4c13a8ce94a99769d29fa8273745fccf6d69508732cd2fc9f"
+
+[[files]]
+file = "kubejs/assets/arpg/lang/en_us.json"
+hash = "ea66ecd0e4106da01951dce680ce2fdcf4754ae1502ff5c8a17412f81ff9a76c"
 
 [[files]]
 file = "kubejs/client_scripts/arpg_keybinds.js"
 hash = "9bdfa9f5dd0753f2c0db60018f3ed4771a18c46a57e38f222a4136a58fb0be6b"
+
+[[files]]
+file = "kubejs/data/apotheosis/rarities/common.json"
+hash = "7c35ccb68af94d0025085282507ac013189cd183b02e20b04f39f51755359ba3"
+
+[[files]]
+file = "kubejs/data/apotheosis/rarities/epic.json"
+hash = "e61ce0cbb90e5106d07ae126d805006848ce03aee194d66cd9689bbd1be5b010"
+
+[[files]]
+file = "kubejs/data/apotheosis/rarities/mythic.json"
+hash = "f1b0b47cc672b184ecb573e169e41914e70e6dba238de8c365580bfa100a6491"
+
+[[files]]
+file = "kubejs/data/apotheosis/rarities/rare.json"
+hash = "5908b6388f60ce45f0afd95ff0c36b274b76cc1c85883a51b83a3ddcf2f3696a"
+
+[[files]]
+file = "kubejs/data/apotheosis/rarities/uncommon.json"
+hash = "853037b3203e0ebd0ae98781c2359bee8bd5d9360060be62320ae97f9a56d1d7"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/boss/aether_slider.json"
@@ -191,6 +219,74 @@ hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 [[files]]
 file = "kubejs/data/arpg/advancement/trial/challenge_2.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/affixes/armor/attribute/arrow_damage.json"
+hash = "88312fde2d377f864ab3eb1fea328c81be9f6b3c336f4d0f3d34171968c4f410"
+
+[[files]]
+file = "kubejs/data/arpg/affixes/armor/attribute/blood_power.json"
+hash = "3ac65f4dffb0760c34a1823314be48fb31ff77df97319fdb7fe316cc1a813bf3"
+
+[[files]]
+file = "kubejs/data/arpg/affixes/armor/attribute/cast_time.json"
+hash = "b19624c940cc8d7ee86d53f50e18614fd7a34ab5116ee88d2c07f2f85dec8058"
+
+[[files]]
+file = "kubejs/data/arpg/affixes/armor/attribute/cooldown.json"
+hash = "6e11c5e1a37ffe321d1fca3ad27f225da8dea0876a3200d453097d19c4a99ac4"
+
+[[files]]
+file = "kubejs/data/arpg/affixes/armor/attribute/draw_speed.json"
+hash = "4074f082ca1e6dbc38cb3e99e1eb1f5416cf79b6805c2b33a107dcdcdce03b10"
+
+[[files]]
+file = "kubejs/data/arpg/affixes/armor/attribute/eldritch_power.json"
+hash = "ab8532179dcd42e046f880f1e63cfff76ad968ff26b09152164e7cffe46f850a"
+
+[[files]]
+file = "kubejs/data/arpg/affixes/armor/attribute/fire_power.json"
+hash = "897d956d64d4f7f94e5acdf397fced12af7da93474b4ba1e2e71faa592af3fd0"
+
+[[files]]
+file = "kubejs/data/arpg/affixes/armor/attribute/holy_power.json"
+hash = "448cc68603eb66e7a3e62038daa44718d5b40d8f684e5ab981ca43e76c6d8f4b"
+
+[[files]]
+file = "kubejs/data/arpg/affixes/armor/attribute/ice_power.json"
+hash = "89ae127eb7ee8a0e2dc8e5c6140b3b6512a88e55ca3bc780ee4714bfe22720a0"
+
+[[files]]
+file = "kubejs/data/arpg/affixes/armor/attribute/lightning_power.json"
+hash = "c26c3b67f36568af496badbd290f295c90b7f490470d0f28bf844244f211dff9"
+
+[[files]]
+file = "kubejs/data/arpg/affixes/armor/attribute/mana_regen.json"
+hash = "11684f9f3ac90aa2a21c91082efe0a4ffdb1e972f4b36230f92ef3c87aa05088"
+
+[[files]]
+file = "kubejs/data/arpg/affixes/armor/attribute/max_mana.json"
+hash = "78c6c33ef9ced1741b91ff8393d6cd815ba56941348f705901361d986c3b35a2"
+
+[[files]]
+file = "kubejs/data/arpg/affixes/armor/attribute/melee_damage.json"
+hash = "a8c3eeb14ebb0da6f284a6320518655050faea06b4cbba0496af93d6818f6843"
+
+[[files]]
+file = "kubejs/data/arpg/affixes/armor/attribute/nature_power.json"
+hash = "1cfa367f4257162c015ee51a69402d15029d2b96767acafc3da92d25307a049f"
+
+[[files]]
+file = "kubejs/data/arpg/affixes/armor/attribute/spell_power.json"
+hash = "4ae0d87806fa6d3960769d724836afe5aae4119e2145995a823c62914edc5705"
+
+[[files]]
+file = "kubejs/data/arpg/affixes/armor/attribute/spell_resist.json"
+hash = "087df28f159209bafd41c7693824ccfbfe6b6812276813ed4d36e7911b25d0ec"
+
+[[files]]
+file = "kubejs/data/arpg/affixes/armor/attribute/summon_damage.json"
+hash = "0577dc131672f29b1141e4d1d3b90dde8a4357d67ce8d472139a451f0dec76a7"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/asc_necromancer/category.json"
