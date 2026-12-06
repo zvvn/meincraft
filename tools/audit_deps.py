@@ -223,6 +223,10 @@ def main():
         print(f"== {meta['filename']}")
         try:
             with zipfile.ZipFile(io.BytesIO(fetch(url))) as zf:
+                if "META-INF/neoforge.mods.toml" not in zf.namelist():
+                    # Wrong loader (Forge/Fabric build) or not a NeoForge 1.21 jar at all.
+                    errors.append(f"{meta['filename']}: no META-INF/neoforge.mods.toml, "
+                                  "so it is not a NeoForge 1.21.1 build")
                 read_mods_toml(zf, meta["filename"], found, deps)
         except Exception as e:  # noqa: BLE001
             errors.append(f"{meta['filename']}: {e}")
@@ -264,7 +268,7 @@ def main():
                          f"{have[0] + ' (' + have[1] + ')' if have else 'not in pack'} |")
         lines.append("")
     if errors:
-        lines += ["## Jars that could not be read", ""] + [f"- {e}" for e in errors] + [""]
+        lines += ["## Jars that could not be read or are the wrong build", ""] + [f"- {e}" for e in errors] + [""]
     if notes:
         lines += ["## Hand-installed dependencies (not checked)", "",
                   "These come from CurseForge and are added in Prism by hand, so their versions "
