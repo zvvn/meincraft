@@ -6,11 +6,11 @@ const ARPG_SKILLS = 'puffish_skills'
 // Scroll of Unlearning: refund all talent points, keep class and level.
 ItemEvents.rightClicked('kubejs:respec_scroll', event => {
   const player = event.player
-  const cls = global.arpgClassOf(player)
+  const cls = arpgClassOf(player)
   if (!cls) { player.tell(Text.yellow('Choose a class first.')); return }
-  const s = event.server, n = player.username, cat = global.ARPG.CATEGORY
-  global.arpgRun(s, `${ARPG_SKILLS} skills reset ${n} ${cat}`)
-  global.arpgRun(s, `${ARPG_SKILLS} skills unlock ${n} ${cat} ${cls}_root`)
+  const s = event.server, n = player.username, cat = ARPG.CATEGORY
+  arpgRun(s, `${ARPG_SKILLS} skills reset ${n} ${cat}`)
+  arpgRun(s, `${ARPG_SKILLS} skills unlock ${n} ${cat} ${cls}_root`)
   event.item.count--
   player.tell(Text.green('Your talents are reset. Spend your points again.'))
 })
@@ -18,23 +18,23 @@ ItemEvents.rightClicked('kubejs:respec_scroll', event => {
 // Tome of Rebirth: drop your class and ascendancy, keep your level. Then pick a new class in the tree.
 ItemEvents.rightClicked('kubejs:tome_of_rebirth', event => {
   const player = event.player
-  const cls = global.arpgClassOf(player)
+  const cls = arpgClassOf(player)
   if (!cls) { player.tell(Text.yellow('You have no class to give up.')); return }
   const s = event.server, n = player.username
-  global.arpgRun(s, `${ARPG_SKILLS} category erase ${n} arpg:asc_${cls}`)
-  global.arpgRun(s, `${ARPG_SKILLS} category lock ${n} arpg:asc_${cls}`)
-  global.arpgRun(s, `${ARPG_SKILLS} skills reset ${n} ${global.ARPG.CATEGORY}`)
+  arpgRun(s, `${ARPG_SKILLS} category erase ${n} arpg:asc_${cls}`)
+  arpgRun(s, `${ARPG_SKILLS} category lock ${n} arpg:asc_${cls}`)
+  arpgRun(s, `${ARPG_SKILLS} skills reset ${n} ${ARPG.CATEGORY}`)
   player.persistentData.remove('arpg_asc_class')   // the next class gets the trials already earned
   event.item.count--
   player.tell(Text.gold('You are reborn. Open the Character tree and choose a new class.'))
 })
 
 // /arpg ascend <player> <layer>   (run by FTB Quests trial rewards, needs op level 2)
-global.arpgAscend = (player, layer) => {
-  const cfg = global.ARPG.ASCENDANCY[layer]
+const arpgAscend = (player, layer) => {
+  const cfg = ARPG.ASCENDANCY[layer]
   if (!cfg) return 0
-  if (!global.arpgClassOf(player)) { player.tell(Text.red('Choose a class first.')); return 0 }
-  if (global.arpgLevel(player) < cfg.level) { player.tell(Text.red(`Ascendancy trial ${layer} needs level ${cfg.level}.`)); return 0 }
+  if (!arpgClassOf(player)) { player.tell(Text.red('Choose a class first.')); return 0 }
+  if (arpgLevel(player) < cfg.level) { player.tell(Text.red(`Ascendancy trial ${layer} needs level ${cfg.level}.`)); return 0 }
   if (!player.tags.contains('arpg_gate_' + cfg.gate)) { player.tell(Text.red('Defeat the tier boss first.')); return 0 }
   const have = player.persistentData.getInt('arpg_asc_layers')
   if (have >= layer) return 0
@@ -50,13 +50,13 @@ PlayerEvents.tick(event => {
   if (player.age % 40 !== 0) return
   const layers = player.persistentData.getInt('arpg_asc_layers')
   if (layers <= 0) return
-  const cls = global.arpgClassOf(player)
+  const cls = arpgClassOf(player)
   if (!cls) return
   if (player.persistentData.getString('arpg_asc_class') === cls + ':' + layers) return
   const s = player.server, n = player.username, cat = `arpg:asc_${cls}`
-  global.arpgRun(s, `${ARPG_SKILLS} category unlock ${n} ${cat}`)
+  arpgRun(s, `${ARPG_SKILLS} category unlock ${n} ${cat}`)
   let points = 0
-  for (let l = 1; l <= layers; l++) points += global.ARPG.ASCENDANCY[l].points
-  global.arpgRun(s, `${ARPG_SKILLS} points set ${n} ${cat} ${points}`)
+  for (let l = 1; l <= layers; l++) points += ARPG.ASCENDANCY[l].points
+  arpgRun(s, `${ARPG_SKILLS} points set ${n} ${cat} ${points}`)
   player.persistentData.putString('arpg_asc_class', cls + ':' + layers)
 })

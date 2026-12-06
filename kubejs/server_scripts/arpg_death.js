@@ -3,7 +3,7 @@
 // Hardcore: lose equipped and carried items and the hardcore bonuses, keep your level, become a normal character.
 
 ServerEvents.loaded(event => {
-  global.arpgRun(event.server, 'gamerule keepInventory true')
+  arpgRun(event.server, 'gamerule keepInventory true')
 })
 
 EntityEvents.death(event => {
@@ -13,21 +13,21 @@ EntityEvents.death(event => {
   const name = player.username
 
   if (player.tags.contains('arpg_hardcore')) {
-    global.arpgRun(server, `clear ${name}`)
-    global.arpgRun(server, `curios clear ${name}`)   // VERIFY: Curios clear command syntax
-    global.arpgRun(server, `attribute ${name} minecraft:generic.luck modifier remove arpg:hardcore_luck`)
+    arpgRun(server, `clear ${name}`)
+    arpgRun(server, `curios clear ${name}`)   // VERIFY: Curios clear command syntax
+    arpgRun(server, `attribute ${name} minecraft:generic.luck modifier remove arpg:hardcore_luck`)
     player.tags.remove('arpg_hardcore')
     player.tags.add('arpg_hardcore_fallen')
-    global.arpgRun(server, `tellraw @a {"text":"${name} has fallen in hardcore. Their gear is lost, but their legend lives on.","color":"dark_red"}`)
+    arpgRun(server, `tellraw @a {"text":"${name} has fallen in hardcore. Their gear is lost, but their legend lives on.","color":"dark_red"}`)
     return
   }
 
   // Normal mode XP loss
   try {
-    const cfg = global.ARPG
-    const api = global.arpgSkills()
-    const cat = global.arpgCat(cfg.CATEGORY)
-    const level = global.arpgLevel(player)
+    const cfg = ARPG
+    const api = arpgSkills()
+    const cat = arpgCat(cfg.CATEGORY)
+    const level = arpgLevel(player)
     if (level >= 100) return
     const reqOpt = api.getRequiredExperience(cat, level)        // XP needed to finish the current level
     const curOpt = api.getCurrentExperience(player, cat)        // XP earned inside the current level

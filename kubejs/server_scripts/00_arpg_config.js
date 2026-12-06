@@ -2,7 +2,7 @@
 // Shared settings and helpers for every ARPG script. Loaded first because of the priority line above.
 // Everything marked VERIFY should be checked in game once (see README, "Verify on first boot").
 
-global.ARPG = {
+const ARPG = {
   CATEGORY: 'arpg:character',          // Pufferfish's Skills category that holds level, class and talents
   CLASSES: ['warrior', 'paladin', 'rogue', 'ranger', 'sorcerer', 'necromancer'],
 
@@ -82,21 +82,21 @@ global.ARPG = {
 const ArpgRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
 const ArpgSkills = Java.loadClass('net.puffish.skillsmod.SkillsMod')   // VERIFY: Pufferfish's Skills public API
 
-global.arpgCat = (id) => ArpgRL.parse(id)
-global.arpgSkills = () => ArpgSkills.getInstance()
+const arpgCat = (id) => ArpgRL.parse(id)
+const arpgSkills = () => ArpgSkills.getInstance()
 
-global.arpgLevel = (player) => {
-  const opt = global.arpgSkills().getExperienceLevel(player, global.arpgCat(global.ARPG.CATEGORY))
+const arpgLevel = (player) => {
+  const opt = arpgSkills().getExperienceLevel(player, arpgCat(ARPG.CATEGORY))
   return opt.isPresent() ? opt.get() : 0
 }
 
-global.arpgClassOf = (player) => {
-  for (const c of global.ARPG.CLASSES) {
+const arpgClassOf = (player) => {
+  for (const c of ARPG.CLASSES) {
     if (player.tags.contains('arpg_class_' + c)) return c
   }
   return null
 }
 
-global.arpgRun = (server, cmd) => server.runCommandSilent(cmd)
+const arpgRun = (server, cmd) => server.runCommandSilent(cmd)
 
-global.arpgDim = (entity) => String(entity.level.dimension)
+const arpgDim = (entity) => String(entity.level.dimension)

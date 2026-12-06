@@ -7,12 +7,12 @@ EntityEvents.death(event => {
   const killer = event.source.player
   if (!killer) return
 
-  const cfg = global.ARPG
+  const cfg = ARPG
   const typeId = String(entity.type)
   const isBoss = Object.prototype.hasOwnProperty.call(cfg.BOSSES, typeId)
   if (!isBoss && !entity.isMonster()) return
 
-  const dimMult = cfg.DIMENSION_XP[global.arpgDim(entity)] || 1.0
+  const dimMult = cfg.DIMENSION_XP[arpgDim(entity)] || 1.0
   let rank = 1.0
   if (isBoss) rank = cfg.BOSS_XP
   else if (entity.hasCustomName()) rank = cfg.ELITE_XP
@@ -28,7 +28,7 @@ EntityEvents.death(event => {
       event.server.players.forEach(p => {
         if (p.uuid.equals(killer.uuid)) return
         if (!members.contains(p.uuid)) return
-        if (global.arpgDim(p) !== global.arpgDim(killer)) return
+        if (arpgDim(p) !== arpgDim(killer)) return
         if (p.distanceTo(killer) > cfg.PARTY_RANGE) return
         receivers.push(p)
       })
@@ -39,11 +39,11 @@ EntityEvents.death(event => {
 
   const n = receivers.length
   const share = base * (1 + cfg.PARTY_BONUS * (n - 1)) / n
-  const cat = global.arpgCat(cfg.CATEGORY)
+  const cat = arpgCat(cfg.CATEGORY)
   receivers.forEach(p => {
     let xp = share
     if (p.tags.contains('arpg_hardcore')) xp *= cfg.HARDCORE_XP
     xp = Math.max(1, Math.floor(xp))
-    global.arpgSkills().addExperience(p, cat, xp)
+    arpgSkills().addExperience(p, cat, xp)
   })
 })
