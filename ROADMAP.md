@@ -17,6 +17,7 @@ Once the main build is fleshed out and Phase 5 testing is done, look at writing 
 | --- | --- | --- |
 | Hardcore mode | Reliable gear wipe (Curios slots, backpacks), hardcore status stored on the player, a visible marker, edge cases like dying while logging out | The `arpg_death.js` script handles every death case in testing |
 | Shared stat bridge | One place where talents, Apotheosis affixes and Iron's Spells power read the same stats, if the compat mods leave gaps | The existing attributes and compat add-ons already line up |
+| Party mod (requested) | Friends invite and join a party; features to be defined later. Would replace FTB Teams parties and the distance-based sharing in KubeJS (XP within 64 blocks, boss kills within 100) | FTB Teams parties cover what the group needs |
 | Class, level and ascendancy HUD | An on-screen panel for class, level, XP bar, ascendancy and hardcore status; KubeJS can't draw client UI well | Pufferfish's Skills screen plus `/arpg info` is enough |
 
 **Trade-off:** a custom mod is ours to maintain. Every Minecraft or NeoForge update, and any change in a mod it hooks into, means rebuilding and retesting it. Prefer the fewest, smallest mods, keep them in this repo, and drop them if an existing mod later covers the need.

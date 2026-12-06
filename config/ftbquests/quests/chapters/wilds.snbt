@@ -17,7 +17,7 @@
 			title: "Elites"
 			description: [
 				"Some monsters are stronger than the rest: Apotheosis elites and its named bosses, which drop affixed gear."
-				"Kill 3 of either. Kills by anyone in your party nearby count."
+				"Kill 3 of either. Kills by anyone within 64 blocks of you count."
 			]
 			dependencies: [
 				"706E5EA7A54E222A"

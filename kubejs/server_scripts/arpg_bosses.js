@@ -30,7 +30,7 @@ EntityEvents.death(event => {
 
   event.server.players.forEach(p => {
     if (arpgDim(p) !== arpgDim(entity)) return
-    if (p.distanceTo(entity) > cfg.PARTY_RANGE) return
+    if (p.distanceTo(entity) > cfg.BOSS_RANGE) return
     if (gate && !p.tags.contains('arpg_gate_' + gate)) {
       p.tags.add('arpg_gate_' + gate)
       p.tell(Text.gold(`Tier boss defeated: the ${gate === 'early' ? 'Twilight Forest' : gate === 'mid' ? 'Otherside' : 'Aether and the End'} is open to you.`))

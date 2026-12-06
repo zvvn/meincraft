@@ -242,7 +242,7 @@ def chapter_wilds():
     quests = [
         quest(f"{k}/elites", 0, 0, "Elites",
               ["Some monsters are stronger than the rest: Apotheosis elites and its named bosses, which drop affixed gear.",
-               "Kill 3 of either. Kills by anyone in your party nearby count."],
+               "Kill 3 of either. Kills by anyone within 64 blocks of you count."],
               [adv_done(f"{k}/elites/t", "arpg:elites_3")],
               [item_reward(f"{k}/elites/sigil", "apotheosis:sigil_of_socketing"),
                item_reward(f"{k}/elites/dust", "apotheosis:gem_dust", 8),
