@@ -22,8 +22,9 @@ How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge
 12. [Death and hardcore](#12-death-and-hardcore)
 13. [Travel, maps and claims](#13-travel-maps-and-claims)
 14. [Coming soon](#14-coming-soon)
-15. [Quick reference](#quick-reference)
-16. [Guide changelog](#guide-changelog)
+15. [Admin and testing](#15-admin-and-testing)
+16. [Quick reference](#quick-reference)
+17. [Guide changelog](#guide-changelog)
 
 ---
 
@@ -342,6 +343,99 @@ These are planned or undecided. They are **not** in the game yet.
 | Class, level and ascendancy HUD | 💭 | Today: skill screen (K) and `/arpg info` |
 | Hunger and food | 💭 | Vanilla hunger for now. After playtesting: keep it, turn it off, or turn food into timed buffs |
 
+## 15. Admin and testing
+
+Everything here needs operator permission (op level 2), except where it says otherwise. Replace `<player>` with a name or `@s` for yourself. Run `/reload` after changing anything in `kubejs/server_scripts/` or `kubejs/data/`. Changes to `kubejs/startup_scripts/` need a full restart.
+
+### Pack commands (`/arpg`)
+
+| Command | Who | What it does |
+| --- | --- | --- |
+| `/arpg info` | Anyone | Prints your level, class, hardcore status and opened gates |
+| `/arpg hardcore accept` | Anyone | Turns on hardcore (up to level 5) |
+| `/arpg ascend <player> <1\|2>` | Op | Grants ascendancy trial 1 or 2 with no challenge or arena. Still checks class, level (30 / 60) and gate (mid / late). Granting 2 directly also gives trial 1's points. |
+| `/arpg questxp <player> <percent>` | Op | Gives XP equal to that percent of the player's current level |
+| `/arpg questreward <player> <reward>` | Op | Gives a class reward. `<reward>` is one of `learn` (chapter 1), `book` (chapter 4), `sky1`, `sky2`, `sky3` (chapter 5 bosses). The player needs a class. |
+
+### Levels, XP and talent points (Pufferfish's Skills)
+
+The character category is `arpg:character`. Each class's ascendancy is `arpg:asc_<class>`, for example `arpg:asc_warrior`.
+
+| Command | What it does |
+| --- | --- |
+| `/puffish_skills experience add <player> arpg:character <amount>` | Adds XP |
+| `/puffish_skills experience set <player> arpg:character <amount>` | Sets total XP (this sets the level, see the table below) |
+| `/puffish_skills points add <player> <category> <count>` | Adds skill points to a tree |
+| `/puffish_skills points set <player> <category> <count>` | Sets skill points |
+| `/puffish_skills skills reset <player> <category>` | Refunds all points in a tree. In `arpg:character` this also removes the class, like a Tome of Rebirth without the ascendancy reset |
+| `/puffish_skills skills unlock <player> <category> <skill>` | Unlocks one node, for example `arpg:character warrior_root` |
+| `/puffish_skills category unlock \| lock \| erase <player> <category>` | Opens, hides, or fully wipes a tree (erase clears its points, XP and nodes) |
+
+**Total XP to reach a level** (from `experience.json`). Set a little over the number, then check with `/arpg info`.
+
+| Level | 1 | 5 | 10 | 20 | 30 | 45 | 60 | 70 | 90 | 100 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Total XP | 60 | 430 | 2,290 | 17,290 | 68,150 | 343,330 | 1,421,210 | 3,392,280 | 16,844,720 | 35,622,030 |
+
+### Gates, tags and progress flags
+
+| Command | What it does |
+| --- | --- |
+| `/tag <player> add arpg_gate_early` | Opens the Twilight Forest without killing an early boss |
+| `/tag <player> add arpg_gate_mid` | Opens the Otherside and the level-30 trial |
+| `/tag <player> add arpg_gate_late` | Opens the Aether and the End, and the level-60 trial |
+| `/tag <player> remove arpg_gate_<early\|mid\|late>` | Closes a gate again. The matching quest stays complete. |
+| `/tag <player> list` | Shows every pack tag on a player |
+
+Other tags the pack uses:
+
+| Tag | Meaning | Useful edits |
+| --- | --- | --- |
+| `arpg_class_<class>` | The player's class. Set by the skill tree; don't add it by hand | Use `skills reset` or a Tome of Rebirth instead |
+| `arpg_asc_<ascendancy>` | The chosen ascendancy, for example `arpg_asc_berserker` | Set by the ascendancy tree |
+| `arpg_kit_<class>` | That class's starter kit was given | Remove it to give the kit again (arrives within 2 seconds) |
+| `arpg_hardcore` | Hardcore is on | |
+| `arpg_hardcore_fallen` | Died in hardcore, can't take it again | Remove it to allow hardcore again |
+| `arpg_adv_gate_<gate>`, `arpg_adv_class` | The quest advancement for that gate or class was already granted | Leave alone |
+
+**Can't be changed by command:** trial progress (completed trials, class challenge counters, arena state) and elite kill counts are stored in KubeJS player data, which vanilla `/data` can't edit. A Tome of Rebirth resets the ascendancy tree but keeps completed trials.
+
+### Items
+
+| Command | Gives |
+| --- | --- |
+| `/give <player> kubejs:trial_key_1` | Trial Key: First Ascension. Works only once the player is level 30 with the mid gate and hasn't done trial 1 |
+| `/give <player> kubejs:trial_key_2` | Trial Key: Second Ascension. Needs level 60, the late gate and trial 1 done |
+| `/give <player> kubejs:respec_scroll` | Scroll of Unlearning |
+| `/give <player> kubejs:tome_of_rebirth` | Tome of Rebirth |
+| `/give <player> irons_spellbooks:inscription_table` | Inscription Table |
+| `/execute as <player> run createScroll irons_spellbooks:<spell> <level>` | A spell scroll, for example `irons_spellbooks:fireball 3` (Iron's Spells command, used by the quest rewards) |
+
+### Recipe: test an ascension quickly
+
+1. Pick a class with K.
+2. `/puffish_skills experience set @s arpg:character 68200` (level 30), then `/arpg info` to check.
+3. `/tag @s add arpg_gate_mid`
+4. Either `/give @s kubejs:trial_key_1` and right-click it in the overworld to test the arena, or `/arpg ascend @s 1` to skip straight to the reward.
+5. Press K and open the ascendancy tab: it should have 5 points.
+6. For trial 2: `/puffish_skills experience set @s arpg:character 1421300` (level 60), `/tag @s add arpg_gate_late`, then `/give @s kubejs:trial_key_2` or `/arpg ascend @s 2`. The tab should have 8 points in total.
+
+To test the class challenge instead of skipping it, do steps 1 to 3 and then kill monsters the way your class's challenge asks. Progress shows above the hotbar.
+
+### Other server commands
+
+| Command | What it does |
+| --- | --- |
+| `/epicfight mode <vanilla\|epicfight> <player>` | Forces a combat mode. The pack sets the class's mode again at the player's next login or class change |
+| `/gamerule canSwitchPlayerMode false` | Set by the pack at every server start; it turns off the Epic Fight mode key |
+| `/gamerule keepInventory true` | Set by the pack at every server start |
+| `/ftbquests editing_mode` | Lets an op edit the quest book in game. Edits are overwritten the next time `tools/gen_quests.py` runs, so make real changes there |
+| `/chunky radius 5000` then `/chunky start` | Pre-generates the world around the current Chunky centre |
+| `/spark profiler start` / `stop` | Lag profiler. `/spark tps` shows server ticks per second |
+| `/reload` | Reloads server scripts, quest data files and datapacks |
+
+FTB Quests, FTB Teams and FTB Chunks have more admin commands. Type `/ftbquests `, `/ftbteams ` or `/ftbchunks ` and use tab-complete to see them.
+
 ---
 
 ## Quick reference
@@ -369,7 +463,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 | --- | --- |
 | `/arpg info` | Shows your level, class, hardcore status and the gates you've opened |
 | `/arpg hardcore accept` | Become hardcore (up to level 5 only) |
-| `/arpg ascend <player> <1\|2>` | Admin only. Grants an ascendancy trial without the challenge and arena, if the player meets the level and gate |
+| `/arpg ascend <player> <1\|2>` | Admin only. Grants an ascendancy trial without the challenge and arena, if the player meets the level and gate. All admin commands: [Admin and testing](#15-admin-and-testing) |
 | `/ftbteams party create <name>` | Make a party |
 | `/ftbteams party invite <player>` | Invite someone to your party |
 
@@ -401,6 +495,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-06:** Added [Admin and testing](#15-admin-and-testing): every admin command, gate tags, trial keys, XP-per-level table and a quick ascension test recipe.
+
 - **2026-12-06:** Quest chapters 4 (The Otherside) and 5 (Skyward) and the Ascendancy Trials chapter are live: class challenges, Trial Keys and the sky arena. Later class rewards, including the gold spellbook. The quest book opens with **`**.
 
 - **2026-12-06 (0.3.4):** First version of the guide. Covers classes and combat modes, Iron's Spells, skill tree with keystones at level 30, ascendancies, quest chapters 1 to 3, 100-block boss/XP/elite sharing, gates and dimensions.
@@ -412,6 +508,7 @@ MAINTAINERS: keep this guide in step with the pack.
 - New quest chapter: add a row to section 9 and the gate/dimension rows in section 10.
 - Talent or ascendancy changes: section 6 and 7 tables come from tools/gen_skill_trees.py (CLASSES, EXTRA_KEYSTONES, ASC, ASC_NODE_NAMES).
 - Numbers (XP multipliers, ranges, drop chances, death loss): kubejs/server_scripts/00_arpg_config.js.
+- Admin commands (section 15): kubejs/server_scripts/arpg_commands.js, tags in the other server scripts.
 - Kits: kubejs/server_scripts/arpg_kits.js. Quest class rewards: kubejs/server_scripts/arpg_quests.js.
 - Bump "Pack version" and "Guide last updated" at the top and add a changelog line.
 -->
