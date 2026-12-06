@@ -4,6 +4,7 @@ name: Test pack
 # /arpg selftest. See docs/PLAYER_GUIDE.md (Admin: testing) for what each step covers.
 on:
   push:
+    branches: [main]
     paths-ignore: ['docs/**', '**.md']
   pull_request:
     paths-ignore: ['docs/**', '**.md']
