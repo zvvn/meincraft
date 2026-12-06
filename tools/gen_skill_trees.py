@@ -218,7 +218,7 @@ def character_category():
     write(os.path.join(base, "connections.json"), conns)
     write(os.path.join(base, "experience.json"), {
         "level_limit": 100,
-        "experience_per_level": {"type": "values", "data": xp_curve()},
+        "experience_per_level": {"type": "values", "data": {"values": xp_curve()}},
         # all XP is granted by kubejs/server_scripts/arpg_xp.js so party sharing, tiers and hardcore bonuses live in one place
         "sources": []})
     return len(skills)
