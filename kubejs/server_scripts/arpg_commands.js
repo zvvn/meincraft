@@ -5,6 +5,7 @@
 // /arpg respec [confirm]     - pay gold to reset your talents
 // /arpg gold <player> <n>    - op: add or take gold
 // /arpg jewel <player> <t>   - op: give a random jewel rolled at World Tier t
+// /arpg unique <player> <id> - op: give a unique item (ids in arpg_uniques_data.js)
 
 ServerEvents.commandRegistry(event => {
   const { commands: Commands, arguments: Arguments } = event
@@ -71,6 +72,11 @@ ServerEvents.commandRegistry(event => {
               arpgGiveJewel(Arguments.PLAYER.getResult(ctx, 'target'), Arguments.INTEGER.getResult(ctx, 'tier'))
               return 1
             }))))
+      .then(Commands.literal('unique')
+        .requires(src => src.hasPermission(2))
+        .then(Commands.argument('target', Arguments.PLAYER.create(event))
+          .then(Commands.argument('id', Arguments.STRING.create(event))
+            .executes(ctx => arpgGiveUnique(Arguments.PLAYER.getResult(ctx, 'target'), Arguments.STRING.getResult(ctx, 'id')) ? 1 : 0))))
       // Shows which keystone and ascendancy mechanics fire on each hit, above the hotbar. Run again to turn off.
       .then(Commands.literal('fxdebug')
         .executes(ctx => {

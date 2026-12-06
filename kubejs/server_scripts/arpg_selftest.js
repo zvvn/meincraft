@@ -1,4 +1,4 @@
-// /arpg selftest [all|data|fx|fire]   (op level 2; also runs from the server console, which is how CI uses it)
+// /arpg selftest [all|data|fx|fire|uniques]   (op level 2; also runs from the server console, which is how CI uses it)
 //
 //   data  Checks that every id the pack refers to exists in the running game: bosses, dimensions, items and
 //         spells in kits and quest rewards, keystone effect ids, and everything listed in arpg_selftest_ids.js
@@ -15,6 +15,8 @@
 // need a real player (effects given by command, ticking auras, damage taken) are then reported as SKIP.
 // Test mobs are vindicators (no AI) and cows tagged arpg_selftest, spawned 4 blocks east of you and removed afterwards.
 // Results: one line per check, then "ARPG SELFTEST RESULT: passed=X failed=Y skipped=Z" (CI greps this).
+// Unique items: their mechanics (arpg_un_ tags) are tested the same way; 'uniques' gives each item and checks
+// that wearing or holding it adds its tag.
 // Not covered here (manual checklist in docs/PLAYER_GUIDE.md): undying, trials, bounties, quest flow, class kits.
 
 const ArpgStBuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
@@ -27,7 +29,7 @@ const ARPG_ST_TAG = 'arpg_selftest'
 // Test target: a monster that is not undead (undead ignore poison and wither) and doesn't burn in daylight.
 const ARPG_ST_MOB = 'minecraft:vindicator'
 const arpgStType = (e) => arpgTypeId(e)
-const arpgStFxTag = (t) => t.startsWith('arpg_ks_') || t.startsWith('arpg_ax_')
+const arpgStFxTag = (t) => t.startsWith('arpg_ks_') || t.startsWith('arpg_ax_') || t.startsWith('arpg_un_')
 
 // ---------------------------------------------------------------- reporting
 const arpgStNew = (server, source) => ({ server: server, source: source, pass: 0, fail: 0, skip: 0, failed: [] })
@@ -155,6 +157,8 @@ const arpgStPrepare = (ctx, cond, victim) => {
     case 'sprinting': p.setSprinting(true); return () => p.setSprinting(false)
     case 'airborne': p.setOnGround(false); return () => p.setOnGround(true)
     case 'far': { victim.setPos(victim.x + 16, victim.y, victim.z); return () => {} }
+    case 'still': { var k = String(p.uuid); ARPG_STILL[k] = true; return () => { delete ARPG_STILL[k] } }
+    case 'ice': return () => {}
   }
   if (cond.startsWith('spell:')) return () => {}
   return `no automatic setup for condition '${cond}'`
@@ -276,23 +280,25 @@ const arpgStFxCheck = (ctx, tag, e) => {
   }
 
   // ---- kill effects: kill a 1 HP test mob with a melee hit
-  if (['kill_heal', 'kill_effect', 'kill_burst', 'kill_spread'].indexOf(type) >= 0) {
+  if (['kill_heal', 'kill_effect', 'kill_burst', 'kill_spread', 'kill_ignite'].indexOf(type) >= 0) {
     if ((type === 'kill_effect' || type === 'kill_burst') && ctx.fake) return realOnly('an on-kill command')
     var victim = arpgStSpawn(ctx, ARPG_ST_MOB, 0, 0, 20)
     var other = arpgStSpawn(ctx, ARPG_ST_MOB, 1.5, 0, 100)
     victim.setHealth(1)
+    if (type === 'kill_ignite') victim.setRemainingFireTicks(200)
     p.setHealth(p.maxHealth * 0.5)
     var h = p.health
     arpgStHit(victim, arpgStHitSource(ctx, 'melee'), 5)
     if (victim.isAlive()) return ['FAIL', 'test mob did not die']
     if (type === 'kill_heal') { var r = p.health > h; p.setHealth(p.maxHealth); return r ? ['PASS', 'healed on kill'] : ['FAIL', 'no heal on kill'] }
     if (type === 'kill_effect') return arpgStEffectOn(p, e[1]) ? ['PASS', e[1]] : ['FAIL', `you did not get ${e[1]} on kill`]
+    if (type === 'kill_ignite') return other.isOnFire() ? ['PASS', 'fire spread to a nearby monster'] : ['FAIL', 'nearby monster was not set on fire']
     if (type === 'kill_spread') return arpgStEffectOn(other, e[1]) ? ['PASS', e[1]] : ['FAIL', `nearby monster did not get ${e[1]}`]
     return (done) => s.scheduleInTicks(3, () => done(other.health < other.maxHealth ? ['PASS', 'burst hit a nearby monster'] : ['FAIL', 'no burst damage on a nearby monster']))
   }
 
   // ---- victim side: a test mob hits you
-  if (['taken', 'hurt_effect', 'retaliate', 'thorns'].indexOf(type) >= 0) {
+  if (['taken', 'hurt_effect', 'retaliate', 'thorns', 'hurt_burst'].indexOf(type) >= 0) {
     if (ctx.fake) return realOnly('damage taken')
     if (p.isCreative() || p.isSpectator()) return ['SKIP', 'switch to survival to test damage taken']
     var husk = arpgStSpawn(ctx, ARPG_ST_MOB, 0, 0, 100)
@@ -302,6 +308,7 @@ const arpgStFxCheck = (ctx, tag, e) => {
       var src
       if (cond === 'arrow') { var a = ctx.level.createEntity('minecraft:arrow'); a.setOwner(husk); src = arpgStDamageSource(s, 'minecraft:arrow', a, husk) }
       else if (cond === 'magic') src = arpgStDamageSource(s, 'minecraft:magic', husk, husk)
+      else if (cond === 'ice') src = arpgStDamageSource(s, 'irons_spellbooks:ice_magic', husk, husk)
       else src = arpgStDamageSource(s, 'minecraft:mob_attack', husk, husk)
       p.setAbsorptionAmount(0)
       if (type === 'taken') {
@@ -331,6 +338,10 @@ const arpgStFxCheck = (ctx, tag, e) => {
         for (var i = 0; i < 40; i++) { arpgStHit(p, src, 0.5); p.setHealth(p.maxHealth); if (arpgStEffectOn(p, e[1])) return ['PASS', e[1]] }
         return ['FAIL', `you never got ${e[1]} when hit`]
       }
+      if (type === 'hurt_burst') {
+        for (var i = 0; i < 40 && husk.health >= husk.maxHealth; i++) { arpgStHit(p, src, 0.5); p.setHealth(p.maxHealth) }
+        return (done) => s.scheduleInTicks(3, () => done(husk.health < husk.maxHealth ? ['PASS', `burst hit the attacker for ${(husk.maxHealth - husk.health).toFixed(1)}`] : ['FAIL', 'no burst damage on the attacker after 40 hits']))
+      }
       if (type === 'retaliate') { arpgStHit(p, src, 1); return arpgStEffectOn(husk, e[1]) ? ['PASS', e[1]] : ['FAIL', `attacker did not get ${e[1]}`] }
       arpgStHit(p, src, 4)
       return (done) => s.scheduleInTicks(3, () => done(husk.health < husk.maxHealth ? ['PASS', 'thorns hit the attacker'] : ['FAIL', 'attacker took no thorns damage']))
@@ -341,6 +352,10 @@ const arpgStFxCheck = (ctx, tag, e) => {
   if (type === 'self_effect' || type === 'aura') {
     if (ctx.fake) return realOnly('a ticking effect')
     return (done) => s.scheduleInTicks(45, () => done(arpgStEffectOn(p, e[1]) ? ['PASS', e[1]] : ['FAIL', `you did not get ${e[1]} within 2 s`]))
+  }
+  if (type === 'self_burn') {
+    if (ctx.fake) return realOnly('a ticking effect')
+    return (done) => s.scheduleInTicks(45, () => { var r = p.isOnFire(); p.setRemainingFireTicks(0); done(r ? ['PASS', 'you are on fire'] : ['FAIL', 'you were not set on fire within 2 s']) })
   }
   if (type === 'undying') return ['SKIP', 'undying is a manual test (it needs a lethal hit)']
   return ['FAIL', `no test for effect type '${type}'`]
@@ -374,6 +389,29 @@ const arpgStFireArrow = (ctx, withTag, done) => {
   })
 }
 
+// ---------------------------------------------------------------- unique items
+// Puts the unique on a test armor stand with /item replace (this also checks that the generated item string
+// parses), then checks the item kept its id and that wearing or holding it adds the mechanic tag.
+const ARPG_ST_SLOTS = { head: 'armor.head', chest: 'armor.chest', legs: 'armor.legs', feet: 'armor.feet', mainhand: 'weapon.mainhand' }
+const ARPG_ST_ITEM_PROP = { head: 'headArmorItem', chest: 'chestArmorItem', legs: 'legsArmorItem', feet: 'feetArmorItem', mainhand: 'mainHandItem' }
+const arpgStUnique = (ctx, id) => {
+  var u = ARPG_UNIQUES[id]
+  var stand = arpgStSpawn(ctx, 'minecraft:armor_stand', 0, 0)
+  // runCommandSilent's return value is not the command result on 1.21, so check the slot itself
+  ctx.server.runCommandSilent(`item replace entity ${stand.uuid} ${ARPG_ST_SLOTS[u.slot]} with ${u.give}`)
+  var st = stand[ARPG_ST_ITEM_PROP[u.slot]]
+  if (!st || st.isEmpty()) return ['FAIL', `/item replace left ${u.slot} empty (item string rejected?)`]
+  if (String(st.id) !== u.give.split('[')[0]) return ['FAIL', `${u.slot} holds ${st.id}, expected ${u.give.split('[')[0]}`]
+  if (arpgUniqueOf(st) !== id) return ['FAIL', `item in ${u.slot} has unique id '${arpgUniqueOf(st)}'`]
+  arpgSyncUniques(stand)
+  if (!stand.tags.contains('arpg_un_' + id)) return ['FAIL', 'equipping it did not add its mechanic tag']
+  ctx.server.runCommandSilent(`item replace entity ${stand.uuid} ${ARPG_ST_SLOTS[u.slot]} with minecraft:air`)
+  arpgSyncUniques(stand)
+  if (stand.tags.contains('arpg_un_' + id)) return ['FAIL', 'taking it off did not remove its mechanic tag']
+  if (!ARPG_ASC_FX['arpg_un_' + id]) return ['FAIL', 'no mechanics in ARPG_ASC_FX']
+  return ['PASS', u.name]
+}
+
 // ---------------------------------------------------------------- runner
 const arpgStSaveTags = (p) => {
   var mine = []
@@ -390,6 +428,7 @@ const arpgStRestoreTags = (p) => {
   p.persistentData.remove('arpg_selftest_saved')
 }
 PlayerEvents.loggedIn(event => {
+  event.player.removeTag('arpg_selftest_running')
   if (event.player.persistentData.contains('arpg_selftest_saved')) arpgStRestoreTags(event.player)
 })
 
@@ -418,7 +457,7 @@ const arpgStRun = (st, what) => {
   var ctx
   try {
     ctx = arpgStContext(st)
-    if (!ctx.fake) arpgStSaveTags(ctx.player)
+    if (!ctx.fake) { arpgStSaveTags(ctx.player); ctx.player.addTag('arpg_selftest_running') }
     arpgStSay(st, ctx.fake ? 'live tests: fake player at world spawn' : 'live tests: next to you (your keystone tags are back when it ends)', 'gold')
   } catch (e) {
     arpgStResult(st, 'FAIL', 'live.setup', `crashed: ${e}`)
@@ -433,6 +472,9 @@ const arpgStRun = (st, what) => {
   if (what === 'all' || what === 'fire') {
     queue.push(['fire.control', (done) => arpgStFireArrow(ctx, false, done)])
     queue.push(['fire.rapid_fire', (done) => arpgStFireArrow(ctx, true, done)])
+  }
+  if (what === 'all' || what === 'uniques') {
+    Object.keys(ARPG_UNIQUES).forEach(id => queue.push([`unique.${id}`, (done) => done(arpgStUnique(ctx, id))]))
   }
   if (what === 'all' || what === 'fx') {
     Object.keys(ARPG_ASC_FX).forEach(tag => ARPG_ASC_FX[tag].forEach((e, i) => {
@@ -463,7 +505,7 @@ const arpgStRun = (st, what) => {
 }
 
 const arpgStFinish = (st, ctx) => {
-  if (ctx && !ctx.fake) { arpgStRestoreTags(ctx.player); ctx.player.setHealth(ctx.player.maxHealth) }
+  if (ctx && !ctx.fake) { ctx.player.removeTag('arpg_selftest_running'); arpgStRestoreTags(ctx.player); ctx.player.setHealth(ctx.player.maxHealth) }
   arpgStSay(st, `ARPG SELFTEST RESULT: passed=${st.pass} failed=${st.fail} skipped=${st.skip}`, st.fail ? 'red' : 'green')
   if (st.fail) arpgStSay(st, `failed: ${st.failed.slice(0, 15).join(', ')}${st.failed.length > 15 ? ', ...' : ''}`, 'red')
 }
@@ -483,6 +525,7 @@ ServerEvents.commandRegistry(event => {
         .then(Commands.literal('data').executes(run('data')))
         .then(Commands.literal('fire').executes(run('fire')))
         .then(Commands.literal('fx').executes(run('fx')))
+        .then(Commands.literal('uniques').executes(run('uniques')))
         .then(Commands.literal('all').executes(run('all'))))
   )
 })

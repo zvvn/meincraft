@@ -364,6 +364,18 @@ The ranges go from Common (low end) to Legendary (high end).
 - **Elites.** Some monsters spawn stronger, with a name above their head. They are worth 3× XP and drop affixed gear.
 - **Gems and sockets.** Gems drop from elites, bosses and dungeon chests. Put a socketed item and a gem in a **smithing table** to socket it. A **Sigil of Socketing** adds a socket to an item. Chapter 2 gives you sigils and gem dust.
 - **Jewels.** Jewel Socket nodes in the skill tree each open a jewel slot in your Curios inventory (the button next to your armor). Jewels drop from every boss (one for each player in range) and 15% of elites (for the killer). A jewel rolls 1 to 3 stats from a pool of 24 (health, armor, crit, life steal, dodge, arrow damage, spell power per school, mana, cooldowns, summon damage and more); higher World Tiers roll more and bigger stats. Jewels stay in their slots when you die.
+- **Uniques.** Hand-made items with fixed stats and a mechanic that changes your build, in Unique orange. Each boss below has a 25% chance per player in range to drop its unique. Armor works while worn, weapons while held in your main hand.
+
+| Unique | Slot | Drops from | Stats | Mechanic |
+| --- | --- | --- | --- | --- |
+| **Crown of the Twilight Lich** | Helmet (diamond helmet) | Twilight Lich | +3 Armor, +20% Summon Damage, +50 Max Mana | Every summon hit applies Wither 2 for 3 s. Heal 2% of max health on kill. |
+| **Naga Scale Girdle** | Leggings (diamond leggings) | Naga | +6 Armor, +2 Armor Toughness, +100% Knockback Resistance, -10% Movement Speed | 20% less damage taken while standing still. |
+| **Ghastflame Crown** | Helmet (diamond helmet) | Ur-Ghast | +3 Armor, +30% Fire Spell Power, +40 Max Mana | Killing a burning enemy sets enemies within 4 blocks on fire for 5 s. 25% more damage taken from ice and freezing. |
+| **Heartforge Plate** | Chestplate (netherite chestplate) | Netherite Monstrosity | +12 Armor, +4 Armor Toughness, +20% Knockback Resistance, +6 Max Health, -10% Movement Speed | 25% chance when hit to erupt, dealing 15% of your max health to enemies within 4 blocks. |
+| **Penance of Ignis** | Weapon (netherite sword) | Ignis | +9 Melee Damage, -2.4 Attack Speed | Every melee hit sets the target on fire for 4 s. 40% more damage against burning enemies. You are always on fire. |
+| **Harbinger Overclock** | Boots (netherite boots) | The Harbinger | +3 Armor, +3 Armor Toughness, +20% Movement Speed | Hits while sprinting also deal 40% of their damage to other enemies within 3 blocks. |
+| **Maw of the Leviathan** | Weapon (bow) | The Leviathan | +25% Arrow Damage, +10% Draw Speed | Every arrow applies Slowness 3 for 3 s. Every arrow applies Glowing 1 for 5 s. 30% more damage against slowed enemies. |
+
 - **Epic Fight weapons** (greatswords, longswords, daggers, tachis and more) give melee classes their movesets. Craft or loot better materials as you progress.
 - **Look things up.** JEI (the item list on the right of your inventory) shows every recipe. Jade shows what you are looking at.
 
@@ -498,6 +510,7 @@ Everything here needs operator permission (op level 2), except where it says oth
 | `/arpg respec` | Anyone | Shows the gold price of a talent reset; `/arpg respec confirm` pays it |
 | `/arpg gold <player> <amount>` | Op | Adds gold (a negative amount takes it away) |
 | `/arpg jewel <player> <tier>` | Op | Gives a random jewel rolled at that World Tier |
+| `/arpg unique <player> <id>` | Op | Gives a unique item: lich_crown, naga_girdle, ghastflame_crown, heartforge_plate, ignis_penance, harbinger_overclock, leviathan_maw |
 | `/arpg fxdebug` | Anyone | Toggles a readout above the hotbar on every hit: the damage type, what hit, and which keystone or ascendancy mechanics fired |
 | `/arpg hardcore accept` | Anyone | Turns on hardcore (up to level 5) |
 | `/arpg ascend <player> <1\|2>` | Op | Grants ascendancy trial 1 or 2 with no challenge or arena. Still checks class, level (30 / 60) and gate (mid / late). Granting 2 directly also gives trial 1's points. |
@@ -692,6 +705,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-06:** Seven hand-made uniques drop from the Twilight Lich, Naga, Ur-Ghast, Netherite Monstrosity, Ignis, The Harbinger and The Leviathan (25% per player in range). See [Gear](#8-gear-loot-and-gems).
+
 - **2026-12-06:** Jewel sockets: the middle of every link between regions is now a Jewel Socket node (54 in all) that opens a jewel slot; jewels drop from bosses and elites. Gold drops from every kill and pays for respecs (`/arpg respec`); the Scroll of Unlearning recipe is gone. World Tiers 1 to 7 now follow the zone you are in. Talent points were refunded once.
 
 - **2026-12-06:** Gear rarities are now Common (white), Uncommon (green), Rare (gold), Unique (orange) and Legendary (cosmic violet). Armor can roll 17 new playstyle affixes: spell power per school, mana, cooldowns, summon damage, arrow damage, draw speed and melee damage.
@@ -721,7 +736,7 @@ MAINTAINERS: keep this guide in step with the pack.
 - Each numbered section has a stable anchor; add to the section, don't renumber.
 - When a 🚧 item ships, change it to ✅, move its text into the right section, and remove it from "Coming soon".
 - New quest chapter: add a row to section 9 and the gate/dimension rows in section 10.
-- Gear rarities and playstyle affixes: section 8 tables come from tools/gen_gear.py (RARITIES, AFFIXES).
+- Gear rarities and playstyle affixes: section 8 tables come from tools/gen_gear.py (RARITIES, AFFIXES); uniques from tools/gen_uniques.py (UNIQUES).
 - Talent or ascendancy changes: section 6 and 7 tables come from tools/gen_skill_trees.py (CLASSES, EXTRA_KEYSTONES, KS_FX, ASC, ASC_FX); mechanics run in kubejs/server_scripts/arpg_ascendancy_fx.js.
 - Numbers (XP multipliers, ranges, drop chances, death loss): kubejs/server_scripts/00_arpg_config.js.
 - Admin commands (section 15): kubejs/server_scripts/arpg_commands.js, tags in the other server scripts.

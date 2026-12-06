@@ -295,6 +295,7 @@ FX_ARITY = {
     "leech": (2, 2), "execute": (1, 1), "taken": (2, 2), "undying": (1, 1), "hurt_effect": (4, 4),
     "retaliate": (3, 3), "thorns": (1, 1), "kill_heal": (1, 1), "kill_effect": (3, 3),
     "kill_burst": (2, 2), "kill_spread": (4, 4), "self_effect": (2, 2), "aura": (3, 3),
+    "kill_ignite": (2, 2), "hurt_burst": (3, 3), "self_burn": (0, 0),
 }
 # Index of the condition field for each type, and which condition function reads it.
 FX_COND = {"dmg": (2, "deal"), "hit_effect": (5, "deal"), "ignite": (3, "deal"), "hit_buff": (5, "deal"),
@@ -319,6 +320,8 @@ def check_fx(tags: dict[str, list[str]]) -> None:
     for t in sorted(set(tags) - set(fx)):
         err(f"{', '.join(tags[t])}: adds tag {t} but ARPG_ASC_FX has no mechanics for it (the node does nothing)")
     for t in sorted(set(fx) - set(tags)):
+        if t.startswith("arpg_un_"):  # unique items: added by arpg_uniques.js while equipped, not by a skill node
+            continue
         warnings.append(f"ARPG_ASC_FX: '{t}' is not added by any skill node")
     for t, effects in fx.items():
         for e in effects:

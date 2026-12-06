@@ -1210,5 +1210,93 @@ const ARPG_ASC_FX = {
    1.3,
    "cursed"
   ]
+ ],
+ "arpg_un_lich_crown": [
+  [
+   "hit_effect",
+   "minecraft:wither",
+   3,
+   1,
+   1.0,
+   "summon"
+  ],
+  [
+   "kill_heal",
+   0.02
+  ]
+ ],
+ "arpg_un_naga_girdle": [
+  [
+   "taken",
+   0.8,
+   "still"
+  ]
+ ],
+ "arpg_un_ghastflame_crown": [
+  [
+   "kill_ignite",
+   5,
+   4
+  ],
+  [
+   "taken",
+   1.25,
+   "ice"
+  ]
+ ],
+ "arpg_un_heartforge_plate": [
+  [
+   "hurt_burst",
+   0.25,
+   0.15,
+   4
+  ]
+ ],
+ "arpg_un_ignis_penance": [
+  [
+   "ignite",
+   4,
+   1.0,
+   "melee"
+  ],
+  [
+   "dmg",
+   1.4,
+   "burning"
+  ],
+  [
+   "self_burn"
+  ]
+ ],
+ "arpg_un_harbinger_overclock": [
+  [
+   "splash",
+   0.4,
+   3,
+   "sprinting"
+  ]
+ ],
+ "arpg_un_leviathan_maw": [
+  [
+   "hit_effect",
+   "minecraft:slowness",
+   3,
+   2,
+   1.0,
+   "arrow"
+  ],
+  [
+   "hit_effect",
+   "minecraft:glowing",
+   5,
+   0,
+   1.0,
+   "arrow"
+  ],
+  [
+   "dmg",
+   1.3,
+   "slowed"
+  ]
  ]
 }
