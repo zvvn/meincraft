@@ -18,7 +18,7 @@ const ARPG = {
   },
   ELITE_XP: 3.0,        // named mobs (Apotheosis elites and invaders carry custom names)
   BOSS_XP: 20.0,
-  PARTY_RANGE: 64,      // blocks, XP sharing
+  PARTY_RANGE: 100,     // blocks: XP sharing, elite kills, boss health scaling
   BOSS_RANGE: 100,      // blocks: everyone this close to a boss when it dies gets the kill (gate, loot, quest)
   PARTY_BONUS: 0.10,    // +10% total XP per extra party member in range
   HARDCORE_XP: 1.25,    // +25% XP while hardcore
