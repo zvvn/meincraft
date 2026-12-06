@@ -256,7 +256,7 @@ An admin can also grant a trial with `/arpg ascend <player> <1|2>`. It runs the 
 | Sorcerer | Pyromancer | Kindle: +8% Fire Spell Power | Inferno: +15% Fire Spell Power |
 | | Cryomancer | Chill: +8% Ice Spell Power | Permafrost: +10% Ice Spell Power, +6% Spell Resistance |
 | | Stormcaller | Static: +8% Lightning Spell Power | Thunderhead: +10% Cooldown Reduction, +15% Mana Regen |
-| Necromancer | Bonelord | Grave Call: +8% Summon Damage | Bone Legion: +18% Summon Damage |
+| Necromancer | Bonelord | Raise the Fallen: +8% Summon Damage | Bone Legion: +18% Summon Damage |
 | | Lich | Soul Pool: +8% Eldritch Spell Power, +40 Max Mana | Phylactery: +10% Spell Power, +4 Max Health |
 | | Blood Witch | Blood Rite: +8% Blood Spell Power, +2% Life Steal | Crimson Feast: +12% Blood Spell Power, +3% Life Steal |
 
