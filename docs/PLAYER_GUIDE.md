@@ -9,7 +9,7 @@ How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge
 ## Contents
 
 1. [Before you start](#1-before-you-start)
-2. [Your first hour](#2-your-first-hour)
+2. [Walkthrough: start to finish](#2-walkthrough-start-to-finish)
 3. [Classes](#3-classes)
 4. [Combat](#4-combat)
 5. [Magic (Iron's Spells)](#5-magic-irons-spells)
@@ -35,16 +35,101 @@ How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge
 - **The pack decides your combat mode.** You never switch it yourself (see [Combat](#4-combat)).
 - **You keep your inventory when you die.** Dying costs XP instead (see [Death and hardcore](#12-death-and-hardcore)).
 
-## 2. Your first hour
+## 2. Walkthrough: start to finish
 
-0. **You wake up in Lanternfall,** the walled town at world spawn, on the plaza below the great bell. Right-click **Harrow**, the Bellwright, by the bell tower door. See [Lanternfall](#lanternfall) for who else lives there.
-1. **Open the quest book.** Press **`** (the grave accent key, left of 1), or click the book icon at the top left of your inventory screen. Chapter 1, *Awakening*, walks you through everything below.
-2. **Decide on hardcore now, if you want it.** Hardcore is optional and can only be chosen up to level 5: type `/arpg hardcore accept`. Read [Death and hardcore](#12-death-and-hardcore) first.
-3. **Pick a class.** Press **K** to open the skill tree. You start with 1 point. Spend it on one of the six large class nodes around the centre of the *Character* tree. The other five lock.
-4. **Collect your starter kit.** It arrives a couple of seconds after you pick a class: a class weapon or spellbook plus bread. Casters also get an **Inscription Table**.
-5. **Casters: equip your spellbook.** It goes in the spellbook slot in your inventory, not your hand.
-6. **Kill monsters.** All XP comes from killing hostile mobs and from quest rewards. Every level gives one talent point.
-7. **Follow chapter 1:** kill 10 monsters, craft an iron pickaxe and a shield, try your class's fighting style, then find your first dungeon.
+This is the whole game in the order you play it. Each stage matches a quest book chapter, so the book (**`**) always tells you what's next. The sections after this one explain each system in detail.
+
+| Stage | Chapter | World Tier | What ends it | What it unlocks |
+| --- | --- | --- | --- | --- |
+| 1 | 1. Awakening | 1 (Overworld) | Find your first dungeon | Marrow's map, chapter 2 |
+| 2 | 2. The Wilds | 1 to 2 (Overworld, Nether) | Kill a Sealkeeper: Ferrous Wroughtnaut, Frostmaw or Umvuthi | Twilight Forest, bounties |
+| 3 | 3. Twilight | 3 | Kill the Ur-Ghast | Otherside, First Ascension at level 30 |
+| 4 | 4. The Otherside | 4 | Kill the Netherite Monstrosity or The Harbinger | Aether, Second Ascension at level 60 |
+| 5 | 5. Skyward | 5 | Kill the Sun Spirit | |
+| 6 | 6. The Forsaken Wastes | 6 | Kill the Leviathan | The End |
+| 7 | 7. The End of All Things | 7 | Kill the Wither | Your class's final reward |
+
+Ascendancy trials (level 30 and 60) and bounties run alongside the chapters.
+
+### Stage 1: Awakening (your first hour)
+
+1. **You wake up in Lanternfall**, the walled town at world spawn, on the plaza below the great bell. Monsters don't spawn inside the walls, and you can't lose items there. See [Lanternfall](#lanternfall) for who lives where.
+2. **Open the quest book** with **`** (the key left of 1). If that key does nothing, click the book icon at the top left of your inventory.
+3. **Decide on hardcore now, if you want it.** Type `/arpg hardcore accept` before level 5 for +25% XP. If you die, you lose all your gear. Read [Death and hardcore](#12-death-and-hardcore) first.
+4. ***The Ninth Bell:*** right-click **Harrow**, the Bellwright, by the bell tower door.
+5. ***Choose Your Path:*** talk to **Sabeline** in the Wake Yard (north), then press **K** and spend your first point on one of the six class nodes in the middle of the tree. See [Classes](#3-classes) to choose. Your starter kit arrives a moment later.
+6. **Casters: equip your spellbook.** It goes in the spellbook slot in your inventory, not in your hand. Hold **R** for the spell wheel, press **V** to cast.
+7. ***Night Watch:*** talk to Sabeline again, then stand in the arch of the south gate and hold it against three waves until the bell rings. If you walk away, the fight is called off. Talk to her to try again.
+8. ***First Blood:*** kill 10 hostile monsters outside the walls.
+9. ***Tools of the Trade:*** talk to **Tamsin Kell** at the forge (south-east), then craft an iron pickaxe and a shield. Reward: a full chainmail set.
+10. ***Learn Your Craft:*** talk to **Brother Fen** in the Choir's tower (west). Land a combo (Warrior, Paladin, Rogue), hit something with an arrow (Ranger) or cast a spell (casters), tick the box, and claim your class reward.
+11. ***Delve:*** find a dungeon: a YUNG's Better Dungeons crypt, a mineshaft or trial chambers. You get **Marrow's map**, a lore book. Read it and show it around town: the townsfolk have new things to say.
+
+**Along the way:** every level and every first-time quest gives a skill point, so press **K** often. Rewards that don't fit in your bags wait in your Lost & Found (`/arpg stash`).
+
+### Stage 2: The Wilds
+
+1. ***The Ledger's Offer:*** talk to **Odile Venn** at the counting house on Ledger Row (east). The Ledger wants a Sealkeeper broken.
+2. ***The Choir's Warning:*** talk to Brother Fen, who would rather you didn't.
+3. ***Storm-Touched:*** kill 3 elites (monsters with a name over their head). Kills by anyone within 100 blocks count.
+4. ***Gem Cutter:*** find an Apotheosis gem and socket it in a smithing table. See [Gear, loot and gems](#8-gear-loot-and-gems).
+5. ***The Old Roads:*** activate 3 waystones.
+6. ***Break a Seal:*** kill one Sealkeeper: the **Ferrous Wroughtnaut** (deep underground, in a stone hall), **Frostmaw** (snowy biomes) or **Umvuthi** (savanna, sun temple). This is the **early gate**. It opens the Twilight Forest for everyone within 100 blocks.
+
+**Now open:** the **Bounty Board** chapter (daily and weekly bounties). The Sealkeeper also dropped your first **jewel**: every boss drops one for the killer and each party member within 100 blocks. Spend 1 point on a green **Jewel Socket** node in the tree to socket one, and press **G** to see your jewel slots. Your gold pays for respecs (`/arpg respec`).
+
+### Stage 3: Twilight
+
+1. Build a 2×2 pool of water ringed with flowers and throw in a diamond to open the Twilight Forest portal.
+2. Kill its bosses in order, because each one unlocks the next region: the **Naga**, the **Lich**, the **Minoshroom**, the **Hydra** and the **Knight Phantoms**.
+3. Climb the Dark Tower in the Dark Forest and kill the **Ur-Ghast**. This is the **mid gate**. It opens the Otherside and the First Ascension.
+
+**Uniques to hunt here:** Naga Scale Girdle (Naga), Crown of the Twilight Lich (Lich), Ghastflame Crown (Ur-Ghast). Each has a 25% chance per player.
+
+### First Ascension (level 30)
+
+Once you're level 30 with the mid gate, open the **Ascendancy Trials** chapter. Complete your class challenge to get a Trial Key, then right-click the key in the overworld and win the arena fight. Press **K** and spend your 5 ascendancy points. See [Ascendancies](#7-ascendancies) for the challenges and nodes.
+
+### Stage 4: The Otherside
+
+1. Find an **Ancient City** in the Deep Dark. Move quietly, because sculk shriekers call the Warden.
+2. Kill the **Warden**. Its Heart of the Deep lights the portal in the city's reinforced deepslate frame.
+3. ***Beyond the Veil:*** step into the **Otherside**. Class reward: a gold spellbook with your spells (Paladin, Sorcerer, Necromancer), a diamond chestplate (Warrior, Rogue) or an Inscription Table (Ranger).
+4. ***Into the Fire:*** enter the Nether.
+5. ***Forged in Ruin:*** kill the **Netherite Monstrosity** (Nether, Soul Black Smith) or **The Harbinger** (overworld, Ancient Factory). This is the **late gate**. It opens the Aether and the Second Ascension. Reward: a Tome of Rebirth, if you want to change class.
+
+**Uniques:** Heartforge Plate (Netherite Monstrosity), Harbinger Overclock (The Harbinger).
+
+### Stage 5: Skyward
+
+1. Build a glowstone portal frame and light it with a bucket of water to reach the **Aether**.
+2. Kill the **Slider** (Bronze Dungeon), the **Valkyrie Queen** (Silver Dungeon) and the **Sun Spirit** (Gold Dungeon). Each gives a class reward: a level 3 spell scroll or a better weapon.
+
+### Second Ascension (level 60)
+
+At level 60 with the late gate, the Ascendancy Trials chapter opens trial 2. The challenge is doubled, and the arena boss is **Ignis**. Spend the 3 new points on one of your two capstones.
+
+### Stage 6: The Forsaken Wastes
+
+1. Kill an **Elder Guardian** in an ocean monument. Bring water breathing and an Efficiency pickaxe.
+2. Kill the **Ancient Remnant** in the Cursed Pyramid (desert).
+3. Kill **Ignis** in the Burning Arena (Nether).
+4. Kill the **Leviathan** in the Sunken City (deep ocean). This is the **endgame gate**. It opens the End.
+
+**Uniques:** Penance of Ignis (Ignis), Maw of the Leviathan (Leviathan).
+
+### Stage 7: The End of All Things
+
+1. Find a stronghold with Eyes of Ender and enter the End.
+2. Kill the **Ender Dragon**, then the **Ender Guardian** in the Ruined Citadel (outer islands).
+3. ***The Last Storm:*** summon and kill the **Wither**. Your class's final reward arrives (netherite gear or a 12-slot netherite spellbook plus a level 5 scroll), and the whole server hears about it.
+
+### After the story
+
+- **Bounties** keep giving XP, gems, sigils, scrolls and Scrolls of Unlearning (see [The quest book](#9-the-quest-book)).
+- **World Tier 7** (the End) drops the best rarities and the biggest jewels and gives the most gold. Farm it for Legendary gear.
+- Fill out your tree: about 150 points by level 100, and keystones cost 20 each.
+- 🚧 The story only runs through chapter 2 so far. Chapters 3 to 7 have quests but no story yet (see [Coming soon](#14-coming-soon)).
 
 ### Lanternfall
 
@@ -384,9 +469,17 @@ Stat affixes are flat or % stats. Effect and ability affixes add special effects
 
 The ranges go from Common (low end) to Legendary (high end).
 - **Elites.** Some monsters spawn stronger, with a name above their head. They are worth 3× XP and drop affixed gear.
-- **Gems and sockets.** Gems drop from elites, bosses and dungeon chests. Put a socketed item and a gem in a **smithing table** to socket it. A **Sigil of Socketing** adds a socket to an item. Chapter 2 gives you sigils and gem dust.
-- **Normal monster drops.** Besides vanilla loot and gold, monsters you kill can drop potions and Iron's Spells elixirs, warp scrolls, arcane essence and inks (higher tiers drop rarer inks, so you can craft rarer spells), spell scrolls, Apotheosis crafting materials for your tier (for reforging and gems), and the zone's own materials: quartz and blaze powder in the Nether, ironwood, steeleaf and armor shards in the Twilight Forest, soul dust, sculk bone and resonarium in the Otherside, zanite and ambrosium in the Aether, shulker shells and ender pearls in the End. A few very rare finds (sigils of socketing, vials of extraction, Scrolls of Unlearning) drop too. Mobs from spawners and mob farms only give vanilla loot, gold and XP.
-- **Jewels.** Jewel Socket nodes in the skill tree each open a jewel slot. **To socket a jewel, right-click it** and it goes into your first empty slot. Your jewel slots are in the Curios inventory: press **G** (or click the small button next to your character in the inventory) to see them, take jewels out or swap them. The jewel slots only show up there once you have at least one socket. Jewels drop from every boss (one for each player in range), 15% of elites (for the killer) and, rarely, normal monsters (0.4% in Tier 1 up to 1.5% in Tier 7, with one tier weaker stats). A jewel rolls 1 to 3 stats from a pool of 24 (health, armor, crit, life steal, dodge, arrow damage, spell power per school, mana, cooldowns, summon damage and more); higher World Tiers roll more and bigger stats. Jewels stay in their slots when you die.
+- **Gems and sockets.** Gems drop from elites, bosses, dungeon chests and about 1 in 20 monsters you kill. Put a socketed item and a gem in a **smithing table** to socket it. A **Sigil of Socketing** adds a socket to an item. Chapter 2 gives you sigils and gem dust.
+- **Normal monster drops.** Besides vanilla loot and gold, monsters you kill can drop:
+  - Potions and Iron's Spells elixirs, and Waystones warp scrolls.
+  - Arcane essence and inks. Higher tiers drop rarer inks, so you can craft rarer spells.
+  - Spell scrolls, which get better in higher tiers.
+  - Apotheosis crafting materials for your tier, for reforging and gems.
+  - The zone's own materials: quartz and blaze powder in the Nether; ironwood, steeleaf and armor shards in the Twilight Forest; soul dust, sculk bone and resonarium in the Otherside; zanite and ambrosium in the Aether; shulker shells and ender pearls in the End.
+  - A few very rare finds: Sigils of Socketing, Vials of Extraction and Scrolls of Unlearning.
+
+  The better the zone's World Tier, the more often these drop (about 5 to 10% of kills for each kind). Only your own kills count. Mobs from spawners and mob farms give only vanilla loot, gold and XP. Bosses keep their own loot.
+- **Jewels.** Jewel Socket nodes in the skill tree each open a jewel slot. **To socket a jewel, right-click it** and it goes into your first empty slot. Your jewel slots are in the Curios inventory: press **G** (or click the small button next to your character in the inventory) to see them, take jewels out or swap them. The jewel slots only show up there once you have at least one socket. Jewels drop from every boss (one for the killer and each party member within 100 blocks) 15% of elites (for the killer) and, rarely, normal monsters (0.4% in Tier 1 up to 1.5% in Tier 7, with one tier weaker stats). A jewel rolls 1 to 3 stats from a pool of 24 (health, armor, crit, life steal, dodge, arrow damage, spell power per school, mana, cooldowns, summon damage and more); higher World Tiers roll more and bigger stats. Jewels stay in their slots when you die, unless you are hardcore.
 - **Uniques.** Hand-made items with fixed stats and a mechanic that changes your build, in Unique orange. Each boss below has a 25% chance per player in range to drop its unique. Armor works while worn, weapons while held in your main hand.
 
 | Unique | Slot | Drops from | Stats | Mechanic |
@@ -408,8 +501,8 @@ The quest book follows your whole journey and hands out XP, gear, gems and respe
 
 | Chapter | Status | What it covers |
 | --- | --- | --- |
-| 1. Awakening | ✅ | Welcome, choose your class, first kills, tools, learn your class (class reward), find your first dungeon |
-| 2. The Wilds | ✅ | Kill 3 elites, find a gem, activate 3 waystones, beat an overworld guardian boss (early gate) |
+| 1. Awakening | ✅ | *The Ninth Bell* (meet Harrow), *Choose Your Path* (Sabeline, pick a class), *Night Watch* (hold the south gate), first kills, tools (Tamsin), *Learn Your Craft* (Fen, class reward), *Delve* (first dungeon, Marrow's map) |
+| 2. The Wilds | ✅ | *The Ledger's Offer* (Odile), *The Choir's Warning* (Fen), kill 3 elites, find a gem, activate 3 waystones, *Break a Seal* (a Sealkeeper boss, early gate, lore book) |
 | 3. Twilight | ✅ | Enter the Twilight Forest and beat its bosses in order: Naga, Lich, Minoshroom, Hydra, Knight Phantoms, then the Ur-Ghast (mid gate) |
 | 4. The Otherside | ✅ | Find an Ancient City, kill the Warden, enter the Otherside (class reward), enter the Nether, then beat the Netherite Monstrosity or The Harbinger (late gate) |
 | 5. Skyward | ✅ | Enter the Aether and beat the Slider, the Valkyrie Queen and the Sun Spirit, each with a class reward |
@@ -424,7 +517,7 @@ The quest book follows your whole journey and hands out XP, gear, gems and respe
 | Bounty | Opens | Task | Reward | Repeats |
 | --- | --- | --- | --- | --- |
 | Restless Dead | After choosing a class | Kill 20 undead | 16 cooked beef, 4 gem dust, 10% XP | Daily |
-| Elite Hunt | Early gate | Kill 3 elites or named bosses (vanilla monster types) | Sigil of Socketing, 8 gem dust, 15% XP | Daily |
+| Elite Hunt | Early gate | Kill 3 elites or named bosses yourself | Sigil of Socketing, 8 gem dust, 15% XP | Daily |
 | Giant Slayer | Mid gate | Kill any gate boss again | Random level 3 class scroll (fighters: sigils and gem dust), 25% Scroll of Unlearning | Daily |
 | Warlord's Contract | Mid gate | Kill a gate boss and 50 elites | Random level 3 class scroll (fighters: sigils and gem dust), a Scroll of Unlearning | Weekly |
 
@@ -500,7 +593,7 @@ Two different rules decide who shares what:
 ### Hardcore (optional)
 - Accept with `/arpg hardcore accept`, **only up to level 5**. Everyone on the server sees that you did.
 - Bonus while hardcore: **+25% XP and +2 Luck**.
-- **On death:** everything in your inventory, your worn armor and your Curios slots (charms, spellbook) is cleared, and the server announces it. You **keep your level and talents**, lose the bonus, and become a normal character. A fallen character can't take hardcore again.
+- **On death:** everything in your inventory, your worn armor and your Curios slots (charms, spellbook, socketed jewels) is cleared, and the server announces it. You **keep your level and talents**, lose the bonus, and become a normal character. A fallen character can't take hardcore again.
 
 ## 13. Travel, maps and claims
 
@@ -696,6 +789,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 | **Left Alt** | Dodge (Epic Fight) | Warrior, Paladin, Rogue |
 | **Right click** (hold) | Guard (Epic Fight) | Warrior, Paladin, Rogue |
 | **M** | Full map | Everyone |
+| **G** | Curios inventory: jewel slots and charms | Everyone |
+| **Right click** an NPC | Talk; click a reply in chat to ask about it | Everyone |
 | **`** (grave accent) | Quest book | Everyone |
 | *(unbound)* | Epic Fight switch mode: disabled, the pack sets it | — |
 
@@ -703,7 +798,9 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 | Command | What it does |
 | --- | --- |
-| `/arpg info` | Shows your level, class, hardcore status, the gates you've opened and your active keystone and ascendancy mechanics |
+| `/arpg info` | Shows your level, class, hardcore status, opened gates, active keystone and ascendancy mechanics, World Tier, gold and respec cost |
+| `/arpg stash` | Lost & Found: shows and claims items that didn't fit in your inventory |
+| `/arpg respec` | Shows the gold price of a talent reset; `/arpg respec confirm` pays it |
 | `/arpg fxdebug` | Toggles a per-hit readout of which keystone and ascendancy mechanics fired. Handy if one seems not to work |
 | `/arpg hardcore accept` | Become hardcore (up to level 5 only) |
 | `/arpg ascend <player> <1\|2>` | Admin only. Grants an ascendancy trial without the challenge and arena, if the player meets the level and gate. All admin commands: [Admin and testing](#15-admin-and-testing) |
@@ -726,7 +823,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 | | |
 | --- | --- |
 | Level cap | 100 |
-| Talent points | 1 per level, +1 at start for your class |
+| Talent points | 1 per level, +1 at start for your class, +1 per first-time quest (+2 for a chapter finale) |
 | Keystones | Need 22 points spent, cost 20 (first one around level 30) |
 | Party / boss range | 100 blocks, same dimension |
 | Respec | 50 gold × your level, or a Scroll of Unlearning |
@@ -740,6 +837,9 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 ## Guide changelog
 
 Newest first. One line per pack update that changes how the game plays.
+
+- **2026-12-07:** Normal monsters now drop loot that scales with the zone's World Tier: affixed gear (up to Epic), potions and elixirs, Iron's Spells essence, inks and scrolls, Apotheosis materials, zone materials, and rarely jewels and Scrolls of Unlearning. Mobs from spawners don't.
+- **2026-12-07:** New [Walkthrough](#2-walkthrough-start-to-finish) replaces *Your first hour*: every chapter in order, from Lanternfall to the Wither. Chapter 1 and 2 entries now follow the story quests. Quick reference adds G, NPC talk, `/arpg stash` and `/arpg respec`. Hardcore deaths also clear socketed jewels.
 
 - **2026-12-07:** Lanternfall has its first hand-built look (new worlds only; existing worlds keep their town). Items dropped in town go back to your inventory instead of vanishing, and rewards or kits that don't fit go to a Lost & Found (`/arpg stash`) instead of the ground.
 - **2026-12-06:** Lanternfall, the starter town, is built at world spawn with six townsfolk to talk to. Chapters 1 and 2 now tell the story of *The Ninth Bell*, with new quests (*Night Watch*, *The Ledger's Offer*, *The Choir's Warning*) and two lore books. Existing worlds: an op can run `/arpg town build` where the town should go.
