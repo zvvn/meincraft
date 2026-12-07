@@ -519,6 +519,7 @@ const arpgStRun = (st, what) => {
     queue.push(['safety.place_table_in_town', (done) => arpgSafetyPlaceTest(ctx, 'irons_spellbooks:inscription_table', done)])
     queue.push(['safety.place_block_in_town', (done) => arpgSafetyPlaceTest(ctx, 'minecraft:oak_planks', done)])
   }
+  if (what === 'all' || what === 'guards') queue.push(['town.gate_guard_fights', (done) => arpgGuardSelftest(ctx, done)])
   if (what === 'all' || what === 'safety') queue.push(['safety.loose_item_stays', (done) => arpgSafetyLooseItemTest(ctx, done)])
   if (what === 'all' || what === 'hideout') queue.push(['hideout.guest_cannot_break', (done) => arpgHideoutBreakTest(ctx, done)])
   if (what === 'all' || what === 'jewels') queue.push(['jewel.sockets', (done) => done(arpgStJewels(ctx))])
@@ -574,6 +575,7 @@ ServerEvents.commandRegistry(event => {
         .then(Commands.literal('data').executes(run('data')))
         .then(Commands.literal('fire').executes(run('fire')))
         .then(Commands.literal('safety').executes(run('safety')))
+        .then(Commands.literal('guards').executes(run('guards')))
         .then(Commands.literal('hideout').executes(run('hideout')))
         .then(Commands.literal('fx').executes(run('fx')))
         .then(Commands.literal('uniques').executes(run('uniques')))

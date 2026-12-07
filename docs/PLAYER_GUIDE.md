@@ -2,7 +2,7 @@
 
 How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge). Read it top to bottom on your first day, then use the [Quick reference](#quick-reference) as a cheat sheet.
 
-> **Pack version:** 0.4.2 · **Guide last updated:** 2026-12-07
+> **Pack version:** 0.4.3 · **Guide last updated:** 2026-12-07
 >
 > **Status markers:** ✅ in the pack now · 🚧 being built, not playable yet · 💭 idea under discussion, may change
 
@@ -133,7 +133,7 @@ At level 60 with the late gate, the Ascendancy Trials chapter opens trial 2. The
 
 ### Lanternfall
 
-Lanternfall is the starter town and your respawn point. It is built at world spawn the first time the server starts, on the flattest dry ground nearby. Inside its walls you can't break or place blocks, explosions do no damage and monsters don't spawn. Items can't be dropped there: anything you toss goes straight back into your inventory, and loot lying in town never despawns.
+Lanternfall is the starter town and your respawn point. It is built at world spawn the first time the server starts, on the flattest dry ground nearby. Inside its walls you can't break or place blocks, explosions do no damage and monsters don't spawn. The two **gate guards** fight any monster that comes within 6 blocks of their posts by the south gate, hunt down any that get inside the walls, then walk back to their posts. They can't be killed, and they leave the Night Watch waves to you. Items can't be dropped there: anything you toss goes straight back into your inventory, and loot lying in town never despawns.
 
 **Lost & Found.** When a reward, kit or drop doesn't fit in your inventory, it isn't dropped on the ground: it waits in your Lost & Found and comes back by itself as soon as you have a free slot (checked every few seconds). `/arpg stash` shows what is waiting and claims what fits.
 
@@ -755,6 +755,7 @@ Three layers, from cheapest to most thorough. The first two run on GitHub by the
 | `/arpg selftest data` | Every id the pack uses exists: bosses, dimensions, kit and reward items and spells, keystone effects, skill tree attributes, quest items, entities and advancements |
 | `/arpg selftest hideout` | Hideouts: a fake player can't break a block or hurt a cow in a plot that isn't theirs, and can break the block in their own. (`data` also checks the hideout dimension exists, the plot edges, that an island builds, and that the attack and spell hooks are live) |
 | `/arpg selftest safety` | An item lying in town stays there; on a server console (fake player) also that an item dropped in town goes back to the inventory and that a refused block placement in town keeps the item |
+| `/arpg selftest guards` | A zombie appears 4 blocks from the west gate guard's post: the guard must hurt it, then walk back to its post |
 | `/arpg selftest fire` | Rapid Fire end to end: a real arrow from you kills a 1 HP cow. With the keystone the cow must drop cooked beef; a control cow without it drops raw beef |
 | `/arpg selftest fx` | Every keystone and ascendancy mechanic, one at a time: it gives you that node's tag, makes the hit it needs (arrow, melee, spell, summon, kill, getting hit) on a test mob (a vindicator with no AI), and checks the result: damage ratio, effect applied, fire, heal, splash, thorns, aura |
 | `/arpg selftest uniques` | Each unique item is put on a test armor stand; wearing or holding it must add its mechanic, taking it off must remove it |
@@ -865,6 +866,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-07:** Lanternfall's gate guards now fight: monsters near the gate or inside the walls are hunted down, and the guards return to their posts afterwards. Monsters are no longer teleported out of town.
 - **2026-12-07:** Fix: trying to place a block inside Lanternfall (such as the Inscription Table from a caster kit) no longer uses up the item.
 - **2026-12-07:** Player hideouts: `/hideout` takes you to your own private 64×64 island in a void realm. Invite friends with `/hideout invite <player>`; only you can build, open chests or use things there. See [Hideouts](#hideouts-).
 - **2026-12-07:** Normal monsters now drop loot that scales with the zone's World Tier: affixed gear (up to Epic), potions and elixirs, Iron's Spells essence, inks and scrolls, Apotheosis materials, zone materials, and rarely jewels and Scrolls of Unlearning. Mobs from spawners don't.
