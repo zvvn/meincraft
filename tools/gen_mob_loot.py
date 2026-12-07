@@ -85,7 +85,7 @@ APOTH_MATS = [
 # Very rare finds: (item, chance per kill, tiers)
 RARE_FINDS = [
     ("apotheosis:sigil_of_socketing", 0.0025, [3, 4, 5, 6, 7]),
-    ("apotheosis:vial_of_extraction", 0.002, [4, 5, 6, 7]),
+    ("apotheosis:sigil_of_withdrawal", 0.002, [4, 5, 6, 7]),  # takes gems out of an item intact
     ("minecraft:netherite_scrap", 0.003, [2]),
     ("minecraft:echo_shard", 0.005, [7]),
 ]

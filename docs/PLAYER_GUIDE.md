@@ -476,7 +476,7 @@ The ranges go from Common (low end) to Legendary (high end).
   - Spell scrolls, which get better in higher tiers.
   - Apotheosis crafting materials for your tier, for reforging and gems.
   - The zone's own materials: quartz and blaze powder in the Nether; ironwood, steeleaf and armor shards in the Twilight Forest; soul dust, sculk bone and resonarium in the Otherside; zanite and ambrosium in the Aether; shulker shells and ender pearls in the End.
-  - A few very rare finds: Sigils of Socketing, Vials of Extraction and Scrolls of Unlearning.
+  - A few very rare finds: Sigils of Socketing, Sigils of Withdrawal and Scrolls of Unlearning.
 
   The better the zone's World Tier, the more often these drop (about 5 to 10% of kills for each kind). Only your own kills count. Mobs from spawners and mob farms give only vanilla loot, gold and XP. Bosses keep their own loot.
 - **Jewels.** Jewel Socket nodes in the skill tree each open a jewel slot. **To socket a jewel, right-click it** and it goes into your first empty slot. Your jewel slots are in the Curios inventory: press **G** (or click the small button next to your character in the inventory) to see them, take jewels out or swap them. The jewel slots only show up there once you have at least one socket. Jewels drop from every boss (one for the killer and each party member within 100 blocks) 15% of elites (for the killer) and, rarely, normal monsters (0.4% in Tier 1 up to 1.5% in Tier 7, with one tier weaker stats). A jewel rolls 1 to 3 stats from a pool of 24 (health, armor, crit, life steal, dodge, arrow damage, spell power per school, mana, cooldowns, summon damage and more); higher World Tiers roll more and bigger stats. Jewels stay in their slots when you die, unless you are hardcore.
