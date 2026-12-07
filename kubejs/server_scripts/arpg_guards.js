@@ -179,12 +179,25 @@ const arpgGuardSelftest = (ctx, done) => {
   z.addTag('arpg_guard_test')
   z.spawn()
   const hp0 = z.health
+  var diag = ''
+  server.scheduleInTicks(20, () => {
+    try {
+      var t = arpgTownState(server)
+      var S = ARPG_TOWN.size, L = ARPG_GUARD.LEASH + ARPG_GUARD.RADIUS
+      var all = level.getEntitiesWithin(new ArpgTownAABB(t.x - L, t.y - 8, t.z - L, t.x + S + L, t.y + ARPG_TOWN.height + 16, t.z + S + L))
+      var seen = false
+      all.forEach(e => { if (e === z || String(e.uuid) === String(z.uuid)) seen = true })
+      var w = ARPG_GUARD_GOAL[String(pair.guard.uuid)]
+      diag = `zombie seen ${seen}, monster ${z.isMonster()}, ignored ${arpgGuardIgnores(z)}, near post ${arpgGuardNear(z, p.x + 0.5, p.y, p.z + 0.5, ARPG_GUARD.RADIUS)}, ` +
+        `hp ${z.health}/${hp0}, guard at ${pair.guard.x.toFixed(1)} ${pair.guard.y.toFixed(1)} ${pair.guard.z.toFixed(1)}, goal ${w ? w.x.toFixed(1) + ' ' + w.z.toFixed(1) : 'none'}, ` +
+        `motion ${pair.guard.motionX.toFixed(2)} ${pair.guard.motionZ.toFixed(2)}, last hit ${pair.guard.persistentData.getLong('arpg_guard_hit')}, now ${server.tickCount}`
+    } catch (e) { diag = 'diag failed: ' + e }
+  })
   server.scheduleInTicks(40, () => {
     var hurt = !z.isAlive() || z.health < hp0
     var g = pair.guard
-    var moved = Math.hypot(g.x - (p.x + 0.5), g.z - (p.z + 0.5))
     z.discard()
-    if (!hurt) { done(['FAIL', `the guard did not hurt a zombie 4 blocks from its post (guard ${moved.toFixed(1)} blocks from post; zombie in world: ${z.isAddedToWorld()}, removed: ${z.isRemoved()})`]); return }
+    if (!hurt) { done(['FAIL', `the guard did not hurt a zombie 4 blocks from its post (${diag})`]); return }
     server.scheduleInTicks(30, () => {
       var back = Math.hypot(g.x - (p.x + 0.5), g.z - (p.z + 0.5))
       done(back <= 1 ? ['PASS', 'guard fought the zombie and went back to its post'] : ['FAIL', `guard hurt the zombie but is ${back.toFixed(1)} blocks from its post`])
