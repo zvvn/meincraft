@@ -38,7 +38,7 @@ const arpgNpcSummonNbt = (key, npc, face) => {
   const items = (a, b) => '[' + stack(a) + ',' + stack(b) + ']'
   const name = npc.title ? `${npc.name}, ${npc.title}` : npc.name
   let nbt = `Tags:["arpg_npc","arpg_npc_${key}"],CustomName:'${JSON.stringify(name).replace(/'/g, "\\'")}',CustomNameVisible:1b,` +
-    `Invulnerable:1b,PersistenceRequired:1b,Silent:1b,Rotation:[${arpgYaw(face)}f,0f]`
+    `Invulnerable:1b,PersistenceRequired:1b,CanPickUpLoot:0b,Silent:1b,Rotation:[${arpgYaw(face)}f,0f]`
   if (npc.hand) nbt += `,HandItems:${items(npc.hand, npc.offhand)}`
   if (npc.armor) nbt += ',ArmorItems:[' + npc.armor.map(stack).join(',') + ']'
   return nbt
@@ -218,13 +218,17 @@ PlayerEvents.loggedOut(event => {
 // ---------------------------------------------------------------- lore books
 const arpgSnbtStr = (s) => "'" + s.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"
 
-const arpgGiveLore = (player, id) => {
+const arpgLoreSpec = (id) => {
   const book = ARPG_LORE[id]
-  if (!book) return 0
+  if (!book) return null
   const pages = book.pages.map(p => arpgSnbtStr(JSON.stringify(p))).join(',')
-  const comp = `written_book_content={title:${JSON.stringify(book.title)},author:${JSON.stringify(book.author)},pages:[${pages}]}`
-  arpgRun(player.server, `give ${player.username} minecraft:written_book[${comp}] 1`)
-  return 1
+  return `minecraft:written_book[written_book_content={title:${JSON.stringify(book.title)},author:${JSON.stringify(book.author)},pages:[${pages}]}]`
+}
+
+const arpgGiveLore = (player, id) => {
+  const spec = arpgLoreSpec(id)
+  if (!spec) return 0
+  return arpgGive(player, spec) ? 1 : 0
 }
 
 // ---------------------------------------------------------------- commands

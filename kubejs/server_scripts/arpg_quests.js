@@ -80,15 +80,15 @@ const arpgQuestReward = (player, reward) => {
   const cls = arpgClassOf(player)
   const set = ARPG_QUEST_REWARDS[reward]
   if (!set || !cls || !set[cls]) { player.tell(Text.red('Pick a class first, then claim this reward again.')); return 0 }
-  set[cls].items.forEach(i => player.give(i))
+  set[cls].items.forEach(i => arpgGive(player, i))
   if (set[cls].book) {
-    arpgRun(player.server, arpgBookCommand(player.username, set[cls].book, 'gold_spell_book', 8))
+    arpgGive(player, arpgBookSpec(set[cls].book, 'gold_spell_book', 8))
     player.tell(Text.aqua('A gold spellbook (8 slots) with your spells already inscribed. Swap it into your spellbook slot.'))
   }
   set[cls].scrolls.forEach(([s, lvl]) => arpgRun(player.server, `execute as ${player.username} run createScroll irons_spellbooks:${s} ${lvl}`))
   const pick = set[cls].pool
   if (pick) arpgRun(player.server, `execute as ${player.username} run createScroll irons_spellbooks:${pick[Math.floor(Math.random() * pick.length)]} 3`)
-  ;(set[cls].chance || []).forEach(([item, c]) => { if (Math.random() < c) player.give(item) })
+  ;(set[cls].chance || []).forEach(([item, c]) => { if (Math.random() < c) arpgGive(player, item) })
   if (set[cls].scrolls.length || pick) player.tell(Text.aqua('Inscribe these scrolls into your spellbook at the Inscription Table. Summons like Raise Dead only cast from a book.'))
   return 1
 }

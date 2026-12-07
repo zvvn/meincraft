@@ -54,7 +54,7 @@ const arpgTrialProgress = (player, suffix) => {
   player.setStatusMessage(Text.gold(`Trial ${layer}: ${label}`))
   if (counts.every(c => c >= need)) {
     pd.putBoolean(arpgTrialKey(player, layer, '_done'), true)
-    player.give(`kubejs:trial_key_${layer}`)
+    arpgGive(player, `kubejs:trial_key_${layer}`)
     arpgRun(player.server, `advancement grant ${player.username} only arpg:trial/challenge_${layer}`)
     player.tell(Text.gold(`Challenge complete! Use the Trial Key to enter the arena.`))
   }
@@ -182,7 +182,7 @@ const arpgArenaLose = (player) => {
   const pd = player.persistentData
   if (!pd.contains('arpg_arena_slot')) return
   if (pd.getBoolean('arpg_arena_won')) { arpgArenaExit(player, true); return }
-  player.give(`kubejs:trial_key_${pd.getInt('arpg_arena_layer')}`)
+  arpgGive(player, `kubejs:trial_key_${pd.getInt('arpg_arena_layer')}`)
   player.tell(Text.red('The trial is lost. Your key returns to you: try again when ready.'))
   arpgArenaExit(player, true)
 }

@@ -2,7 +2,7 @@
 
 How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge). Read it top to bottom on your first day, then use the [Quick reference](#quick-reference) as a cheat sheet.
 
-> **Pack version:** 0.4.0 · **Guide last updated:** 2026-12-06
+> **Pack version:** 0.4.1 · **Guide last updated:** 2026-12-07
 >
 > **Status markers:** ✅ in the pack now · 🚧 being built, not playable yet · 💭 idea under discussion, may change
 
@@ -48,7 +48,9 @@ How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge
 
 ### Lanternfall
 
-Lanternfall is the starter town and your respawn point. It is built at world spawn the first time the server starts, on the flattest dry ground nearby. Inside its walls you can't break or place blocks, explosions do no damage and monsters don't spawn.
+Lanternfall is the starter town and your respawn point. It is built at world spawn the first time the server starts, on the flattest dry ground nearby. Inside its walls you can't break or place blocks, explosions do no damage and monsters don't spawn. Items can't be dropped there: anything you toss goes straight back into your inventory, and loot lying in town never despawns.
+
+**Lost & Found.** When a reward, kit or drop doesn't fit in your inventory, it isn't dropped on the ground: it waits in your Lost & Found and comes back by itself as soon as you have a free slot (checked every few seconds). `/arpg stash` shows what is waiting and claims what fits.
 
 **Talk to people** by right-clicking them. What they say changes as the story moves on. Click a reply in chat to ask about it (you need to stay within 8 blocks).
 
@@ -514,7 +516,7 @@ These are planned or undecided. They are **not** in the game yet.
 | --- | --- | --- |
 | Exploration quests | 🚧 | One quest per structure mod |
 | Story for chapters 3 to 7 | 🚧 | Chapters 1 and 2 are written. The rest, outposts in each realm, and the siege of Lanternfall come one chapter at a time |
-| Lanternfall's look | 🚧 | The town is a generated first version; a hand-built beauty pass is planned. NPCs still use the default Easy NPC skin |
+| Lanternfall's look | 🚧 | The first hand-built pass is in. NPCs still use the default Easy NPC skin |
 | Custom party mod | 💭 | Would replace FTB Teams parties and the 100-block sharing |
 | Class, level and ascendancy HUD | 💭 | Today: skill screen (K) and `/arpg info` |
 | Hunger and food | 💭 | Vanilla hunger for now. After playtesting: keep it, turn it off, or turn food into timed buffs |
@@ -528,6 +530,7 @@ Everything here needs operator permission (op level 2), except where it says oth
 | Command | Who | What it does |
 | --- | --- | --- |
 | `/arpg info` | Anyone | Prints your level, class, hardcore status, opened gates your active keystone and ascendancy mechanics, World Tier, gold and respec cost |
+| `/arpg stash` | Anyone | Your Lost & Found: claims items that didn't fit in your inventory |
 | `/arpg respec` | Anyone | Shows the gold price of a talent reset; `/arpg respec confirm` pays it |
 | `/arpg gold <player> <amount>` | Op | Adds gold (a negative amount takes it away) |
 | `/arpg jewel <player> <tier>` | Op | Gives a random jewel rolled at that World Tier |
@@ -631,6 +634,7 @@ Three layers, from cheapest to most thorough. The first two run on GitHub by the
 | --- | --- |
 | `/arpg selftest` | Everything below |
 | `/arpg selftest data` | Every id the pack uses exists: bosses, dimensions, kit and reward items and spells, keystone effects, skill tree attributes, quest items, entities and advancements |
+| `/arpg selftest safety` | An item lying in town stays there; on a server console (fake player) also that an item dropped in town goes back to the inventory |
 | `/arpg selftest fire` | Rapid Fire end to end: a real arrow from you kills a 1 HP cow. With the keystone the cow must drop cooked beef; a control cow without it drops raw beef |
 | `/arpg selftest fx` | Every keystone and ascendancy mechanic, one at a time: it gives you that node's tag, makes the hit it needs (arrow, melee, spell, summon, kill, getting hit) on a test mob (a vindicator with no AI), and checks the result: damage ratio, effect applied, fire, heal, splash, thorns, aura |
 | `/arpg selftest uniques` | Each unique item is put on a test armor stand; wearing or holding it must add its mechanic, taking it off must remove it |
@@ -736,6 +740,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-07:** Lanternfall has its first hand-built look (new worlds only; existing worlds keep their town). Items dropped in town go back to your inventory instead of vanishing, and rewards or kits that don't fit go to a Lost & Found (`/arpg stash`) instead of the ground.
 - **2026-12-06:** Lanternfall, the starter town, is built at world spawn with six townsfolk to talk to. Chapters 1 and 2 now tell the story of *The Ninth Bell*, with new quests (*Night Watch*, *The Ledger's Offer*, *The Choir's Warning*) and two lore books. Existing worlds: an op can run `/arpg town build` where the town should go.
 
 - **2026-12-06:** Seven hand-made uniques drop from the Twilight Lich, Naga, Ur-Ghast, Netherite Monstrosity, Ignis, The Harbinger and The Leviathan (25% per player in range). See [Gear](#8-gear-loot-and-gems).

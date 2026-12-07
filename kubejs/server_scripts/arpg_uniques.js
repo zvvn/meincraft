@@ -43,8 +43,7 @@ PlayerEvents.tick(event => {
 const arpgGiveUnique = (player, id) => {
   var u = ARPG_UNIQUES[id]
   if (!u) return false
-  arpgRun(player.server, `give ${player.username} ${u.give}`)
-  return true
+  return arpgGive(player, u.give)
 }
 
 // Boss drops: each player in range has a chance at the boss's unique.

@@ -37,8 +37,8 @@ EntityEvents.death(event => {
       var adv = cfg.APOTH_TIER_ADVANCEMENTS[gate]
       if (adv) arpgRun(event.server, `advancement grant ${p.username} only ${adv}`)
     }
-    if (gate && Math.random() < cfg.RESPEC_DROP_CHANCE) p.give('kubejs:respec_scroll')
-    if ((gate === 'late' || gate === 'endgame' || inEnd) && Math.random() < cfg.REBIRTH_DROP_CHANCE) p.give('kubejs:tome_of_rebirth')
+    if (gate && Math.random() < cfg.RESPEC_DROP_CHANCE) arpgGive(p, 'kubejs:respec_scroll')
+    if ((gate === 'late' || gate === 'endgame' || inEnd) && Math.random() < cfg.REBIRTH_DROP_CHANCE) arpgGive(p, 'kubejs:tome_of_rebirth')
   })
 })
 
