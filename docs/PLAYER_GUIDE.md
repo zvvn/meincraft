@@ -634,7 +634,7 @@ Three layers, from cheapest to most thorough. The first two run on GitHub by the
 | --- | --- |
 | `/arpg selftest` | Everything below |
 | `/arpg selftest data` | Every id the pack uses exists: bosses, dimensions, kit and reward items and spells, keystone effects, skill tree attributes, quest items, entities and advancements |
-| `/arpg selftest safety` | On a server console only (it uses a fake player): an item dropped in town goes back to the inventory |
+| `/arpg selftest safety` | An item lying in town stays there; on a server console (fake player) also that an item dropped in town goes back to the inventory |
 | `/arpg selftest fire` | Rapid Fire end to end: a real arrow from you kills a 1 HP cow. With the keystone the cow must drop cooked beef; a control cow without it drops raw beef |
 | `/arpg selftest fx` | Every keystone and ascendancy mechanic, one at a time: it gives you that node's tag, makes the hit it needs (arrow, melee, spell, summon, kill, getting hit) on a test mob (a vindicator with no AI), and checks the result: damage ratio, effect applied, fire, heal, splash, thorns, aura |
 | `/arpg selftest uniques` | Each unique item is put on a test armor stand; wearing or holding it must add its mechanic, taking it off must remove it |

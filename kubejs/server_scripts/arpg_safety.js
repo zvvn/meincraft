@@ -249,3 +249,21 @@ const arpgSafetyDropTest = (ctx, done) => {
     else done(['FAIL', `emeralds in inventory: ${n}, item entity still on the ground: ${left ? 'yes' : 'no'}`])
   })
 }
+
+// Live test: a loose item (not dropped by a player) lying in town is still there 3 seconds later.
+// Before 0.4.1 items in town vanished as they landed; this catches whatever removed them.
+const arpgSafetyLooseItemTest = (ctx, done) => {
+  var p = ctx.player
+  if (!arpgProtectedAt(p.level, p.x, p.z, 0)) { done(['SKIP', 'the test player is not inside a protected region']); return }
+  var ie = ctx.level.createEntity('minecraft:item')
+  ie.setItem(Item.of('minecraft:emerald'))
+  ie.setPos(ctx.x, ctx.y + 2, ctx.z)
+  ie.spawn()
+  ctx.server.scheduleInTicks(60, () => {
+    var alive = !ie.isRemoved()
+    var onGround = ie.onGround()
+    ie.discard()
+    if (alive) done(['PASS', 'the item is still there' + (onGround ? ', on the ground' : ' (it has not landed)')])
+    else done(['FAIL', 'a loose item in town was removed within 3 seconds'])
+  })
+}

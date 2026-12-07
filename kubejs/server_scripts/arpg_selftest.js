@@ -514,6 +514,7 @@ const arpgStRun = (st, what) => {
     queue.push(['fire.rapid_fire', (done) => arpgStFireArrow(ctx, true, done)])
   }
   if ((what === 'all' || what === 'safety') && ctx.fake) queue.push(['safety.drop_in_town', (done) => arpgSafetyDropTest(ctx, done)])
+  if (what === 'all' || what === 'safety') queue.push(['safety.loose_item_stays', (done) => arpgSafetyLooseItemTest(ctx, done)])
   if (what === 'all' || what === 'jewels') queue.push(['jewel.sockets', (done) => done(arpgStJewels(ctx))])
   if (what === 'all' || what === 'uniques') {
     Object.keys(ARPG_UNIQUES).forEach(id => queue.push([`unique.${id}`, (done) => done(arpgStUnique(ctx, id))]))
