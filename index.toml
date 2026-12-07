@@ -518,7 +518,7 @@ hash = "858acc01c7bb020ae121376f157b18af4ecfb1a4251a97cc4a3e6f6d579f6c38"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/asc_necromancer/definitions.json"
-hash = "d5648eb4ed0d586cc517c9577ef18b7f57c37aac29d7aa6fd2055965076f4859"
+hash = "62603816e3d5f41f44710c8e9224b398d7a043cf766a1288b546b02d445d1cb0"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/asc_necromancer/skills.json"
@@ -534,7 +534,7 @@ hash = "3d6540cffc9ee07fd2b3e0aa52fb48ab79fe22f9cc2bfb32f84f818908005b74"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/asc_paladin/definitions.json"
-hash = "03bd31572ae221c26fea277aa219f5fa470e899097f9d39a74c8a9aa11c63678"
+hash = "3d72c38f1b224f94a2ce751bfc38fd5817e698fdc348d79adcdfd323c4246509"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/asc_paladin/skills.json"
@@ -550,7 +550,7 @@ hash = "0b17f0c9313ee8aa634f9be45487eb4fd811307077cfbfb6d43f090423ab2e4c"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/asc_ranger/definitions.json"
-hash = "29935779e871a6a8f088e47d0b11343c61bb5f1668255f94f8c47a9d65c73c75"
+hash = "084e551d45b6665736f9e8aa244aeb8f8eee3223fb1869dedfd203dbad3cf70f"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/asc_ranger/skills.json"
@@ -566,7 +566,7 @@ hash = "e95c45ad785655f16a7d238fa1397878fd4a43b02f5104f14d5205416c9d174e"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/asc_rogue/definitions.json"
-hash = "0cd5a6a9dbb3987f7f1bb0686eebbb6a7f48cbb2caef66e1401e7dc8b50d10f7"
+hash = "8cef6436b51bce81a0689531017f2118c5a44c8137d8f2e532ca1a3342966ffe"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/asc_rogue/skills.json"
@@ -582,7 +582,7 @@ hash = "0a556a4e1a2505165efc9131f0f3edacb5319d6f5c8f66d30e57f9da4b0a4bc4"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/asc_sorcerer/definitions.json"
-hash = "b235146b7639417a0e027e04c1cec604a6d7abc8107a56b86db7bed8acd8da01"
+hash = "cacaa2076b4f786308c81c8d1b262183d02c212089c84c9005b238f547d0bc9c"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/asc_sorcerer/skills.json"
@@ -610,11 +610,11 @@ hash = "f195ac3f22b1f1f5a59f19686649328c35779a587ebf06545ffced644422bddf"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/connections.json"
-hash = "fe0a16433af57395028870b23b0102f33e7af74c4354005f6896106604ac7c36"
+hash = "5e6fd51a913abc70fe67fa6a6cebfdb7638b844e2c8c85a606fcb4ca88112170"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/definitions.json"
-hash = "cc34e972806b64796375d9bbdb3366a15fe6a3b58b015339f308720cb74770ea"
+hash = "182da6e34965539a6073ff995dc77575494f7deff808b3534fb58a18a6d6079e"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/experience.json"
@@ -622,7 +622,7 @@ hash = "643fd7a45c7a84b4a599f6de9c2615f963c84dcd3f06818bf30aaf54aac4435f"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/skills.json"
-hash = "d01552e1db477db65972eb77907dd8c49c2471970fd9f5e2c2c5b5c7dc7d087a"
+hash = "32113ad31b2dabf669ef959a1a0864f78c24a3ff7fafec99b3fac646e3421292"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/config.json"
@@ -786,11 +786,11 @@ hash = "d134aae5e54137beebade3988829da33384b2b60b4f68f669525d5594d15e83a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_ascendancy_data.js"
-hash = "d95f5ba27a5b9458dfcc137e083bf9f86cb891c656dfd61ac89ab1c470f95c31"
+hash = "2db876e10adc07d249e963f6f7ba604c20be25d52d1b932e022a6940005448fe"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_ascendancy_fx.js"
-hash = "0fee93136ff8f01840655ac0d70837db15e3e0d3a629ccce7593331f90f16d74"
+hash = "d525bcdcd145ac07afa31946e7d6b8fc9c208afed989c1930f3deeaa08b27506"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_bosses.js"
@@ -802,7 +802,7 @@ hash = "56fa5181ab4337f05d46e0ed1a91a9cc1f7d9cb7aa9be18c93e6f06c662b33fd"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_classes.js"
-hash = "d208d7a593e0a7aa0a0ef9f7ded0243cb5090ab1d38ee94a0dd02578e45136e5"
+hash = "bbba0b9dd29aa4fbbb74f18995834944abee86760242ff3fcc9f53d69e29506e"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_combat_mode.js"
@@ -810,7 +810,7 @@ hash = "e127588c3663f02adbb3e1e1f295d565a75a2550e197a119519a2e97d9af2259"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_commands.js"
-hash = "20658819817a4e751d97a0de95b1a3953d948c2e33837d6adf9368a4ed0dc46f"
+hash = "c04257b8d13b3a5c8db26a66d0871a2eabeb66ddc5e1d89a0ec14f9d52b4e4c7"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_death.js"
@@ -845,6 +845,10 @@ file = "kubejs/server_scripts/arpg_kits.js"
 hash = "1e9069a349d9768213f3fb0d8ab2fbebea4342ff635e2241cebce27cf9ee7ff4"
 
 [[files]]
+file = "kubejs/server_scripts/arpg_level_health.js"
+hash = "79ab7b49c812587eeac836d510568da809d6c140fe55c9095010946594fef2b3"
+
+[[files]]
 file = "kubejs/server_scripts/arpg_npc_ai.js"
 hash = "2ee39edc5a9a5777783e50dc27657dce28907d0032d6ae908aaca2fd847416df"
 
@@ -858,11 +862,11 @@ hash = "c43b95d96279c6d25ecf2d735c0fd1543a8f04d03ccdf236729c605ac897e28b"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "5a36622b23a73b2455c156264361042a278ccde0c6013ac364bd079f56b21928"
+hash = "f94ada5fb2ed74731da9dadaf2a6ca615dd7d0ecaf82288f5af961091281edf9"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
-hash = "0b135c04d094599a548054d63604eca514a27493e4d6bdb42c76efcc8baf308b"
+hash = "e55cd6d0ec6ae6ffbd94a243c5606a2aeafc7611994e128b1acbed8704023def"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story.js"
