@@ -9,7 +9,7 @@
 // getDirectEntity -> getImmediate, getEntity -> getActual; Entity distanceTo(Entity) -> distanceToEntity.
 
 // Players who have not moved since the last check (arpg_uniques.js fills this every half second).
-const ARPG_STILL = {}
+const ARPG_STILL = arpgShared('still', {})
 
 const arpgFx = (entity) => {
   const out = []
@@ -84,7 +84,7 @@ const arpgNearbyMonsters = (center, radius) => {
 // Keystone damage, one tick later and attributed to the player.
 // `also` (optional) is hit too even if it is not a monster or stands outside the radius, e.g. the mob that hit you.
 // Counts of proc-based effects that fired, read by the self-test to tell "never fired" from "fired but missed".
-const ARPG_FX_COUNT = {}
+const ARPG_FX_COUNT = arpgShared('fx_count', {})
 
 const arpgAreaDamage = (server, player, center, radius, amount, also) => {
   if (amount <= 0) return

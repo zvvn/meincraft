@@ -10,7 +10,6 @@ const ARPG_HP_ID = ArpgRL.parse('arpg:level_health')
 
 const arpgLevelHealth = (player) => Math.floor(arpgLevel(player) / ARPG_HP_LEVELS)
 
-// Sets the level health modifier to `want` (0 removes it). Returns true if it changed anything.
 // Sets the level health modifier to `want`. Returns true if it changed anything. A bonus of 0 stays as a
 // 0 modifier: Rhino can't choose between the two removeModifier overloads, and addOrReplace needs none.
 const arpgApplyLevelHealth = (player, want) => {
@@ -24,7 +23,10 @@ const arpgApplyLevelHealth = (player, want) => {
 const arpgSyncLevelHealth = (player) => arpgApplyLevelHealth(player, arpgLevelHealth(player))
 
 // Self-test: +3 health is added and taken away again on the given player.
+// The base is measured with the modifier at 0, so a player whose real level already gives bonus health
+// (in game, level 5 and up) doesn't skew it.
 const arpgLevelHealthSelftest = (p) => {
+  arpgApplyLevelHealth(p, 0)
   const base = p.maxHealth
   arpgApplyLevelHealth(p, 3)
   const up = p.maxHealth

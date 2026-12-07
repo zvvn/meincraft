@@ -118,7 +118,7 @@ PlayerEvents.tick(event => {
 })
 
 // Damage dealt while holding a locked weapon, staff or tool in either hand.
-const ARPG_GL_WARNED = {}
+const ARPG_GL_WARNED = arpgShared('gear_lock_warned', {})
 EntityEvents.beforeHurt(event => {
   const src = event.source
   const attacker = src.getActual()

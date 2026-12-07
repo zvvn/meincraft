@@ -28,7 +28,7 @@ const ARPG_GUARD = {
 }
 
 // uuid -> { g, target, skip: { mobUuid: untilTick } }
-const ARPG_GUARD_MEM = {}
+const ARPG_GUARD_MEM = arpgShared('guard_mem', {})
 
 const arpgGuardMem = (g) => {
   const k = String(g.uuid)
