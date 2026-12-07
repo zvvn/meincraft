@@ -11,14 +11,14 @@ const ARPG_HP_ID = ArpgRL.parse('arpg:level_health')
 const arpgLevelHealth = (player) => Math.floor(arpgLevel(player) / ARPG_HP_LEVELS)
 
 // Sets the level health modifier to `want` (0 removes it). Returns true if it changed anything.
+// Sets the level health modifier to `want`. Returns true if it changed anything. A bonus of 0 stays as a
+// 0 modifier: Rhino can't choose between the two removeModifier overloads, and addOrReplace needs none.
 const arpgApplyLevelHealth = (player, want) => {
   const inst = player.getAttribute(ArpgTrAttributes.MAX_HEALTH)
   if (!inst) return false
   const have = inst.getModifier(ARPG_HP_ID)
-  if (have && have.amount() === want) return false
-  // Rhino can't choose between the two removeModifier overloads, so the vanilla command removes it.
-  if (have) arpgRun(player.server, `attribute ${player.uuid} minecraft:generic.max_health modifier remove arpg:level_health`)
-  if (want > 0) inst.addPermanentModifier(new ArpgTrModifier(ARPG_HP_ID, want, ArpgTrOperation.ADD_VALUE))
+  if ((have ? have.amount() : 0) === want) return false
+  inst.addOrReplacePermanentModifier(new ArpgTrModifier(ARPG_HP_ID, want, ArpgTrOperation.ADD_VALUE))
   return true
 }
 const arpgSyncLevelHealth = (player) => arpgApplyLevelHealth(player, arpgLevelHealth(player))
