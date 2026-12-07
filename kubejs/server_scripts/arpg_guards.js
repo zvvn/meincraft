@@ -18,7 +18,7 @@ const ARPG_GUARD = {
   DAMAGE: 8,          // an iron sword hit is 6; guards are a bit better than a fresh player
   COOLDOWN: 16,       // ticks between hits
   REACH: 2.6,
-  SPEED: 1.1,
+  STEP: 0.24,         // blocks per tick while walking (a player walks 0.22)
   LEASH: 8,
   POSTS: ['guard_w', 'guard_e'],
   IGNORE_TAGS: ['arpg_surge', 'arpg_selftest', 'arpg_npc']
@@ -59,22 +59,43 @@ const arpgGuardHit = (g, target) => {
   if (target.setTarget) target.setTarget(g)
 }
 
+// Where each guard is walking this half-second: uuid -> { g, x, z }. Applied every tick by steering the
+// guard's motion (Easy NPC's own pathfinding doesn't move it), with a hop when it bumps into a step.
+const ARPG_GUARD_GOAL = {}
+
+const arpgGuardWalk = (g, x, z) => { ARPG_GUARD_GOAL[String(g.uuid)] = { g: g, x: x, z: z } }
+const arpgGuardStop = (g) => { delete ARPG_GUARD_GOAL[String(g.uuid)] }
+
+ServerEvents.tick(event => {
+  Object.keys(ARPG_GUARD_GOAL).forEach(k => {
+    var w = ARPG_GUARD_GOAL[k], g = w.g
+    if (!g.isAlive() || g.isRemoved()) { delete ARPG_GUARD_GOAL[k]; return }
+    var dx = w.x - g.x, dz = w.z - g.z, d = Math.hypot(dx, dz)
+    if (d < 0.3) return
+    var v = Math.min(ARPG_GUARD.STEP, d)
+    var vy = g.motionY
+    if (g.horizontalCollision && g.onGround()) vy = 0.42
+    g.setMotion(dx / d * v, vy, dz / d * v)
+    g.getLookControl().setLookAt(w.x, g.y + 1.6, w.z)
+  })
+})
+
 const arpgGuardHome = (g, p) => {
   const x = p.x + 0.5, z = p.z + 0.5
   const d = Math.hypot(g.x - x, g.z - z)
-  if (d > 0.8 || Math.abs(g.y - p.y) > 1) {
-    g.getNavigation().moveTo(x, p.y, z, ARPG_GUARD.SPEED)
-    if (d < 1.6) g.teleportTo(x, p.y, z)   // last step: stand exactly on the spawn block
+  if (d > 0.6 || Math.abs(g.y - p.y) > 1) {
+    g.persistentData.putBoolean('arpg_guard_home', false)
+    if (d < 1.2 && Math.abs(g.y - p.y) <= 1) { arpgGuardStop(g); arpgGuardSettle(g, p) } else arpgGuardWalk(g, x, z)
     return
   }
-  g.getNavigation().stop()
-  if (!g.persistentData.getBoolean('arpg_guard_home')) {
-    g.teleportTo(x, p.y, z)
-    g.setYRot(arpgYaw(p.face))
-    g.setYHeadRot(arpgYaw(p.face))
-    g.setYBodyRot(arpgYaw(p.face))
-    g.persistentData.putBoolean('arpg_guard_home', true)
-  }
+  arpgGuardStop(g)
+  if (!g.persistentData.getBoolean('arpg_guard_home')) arpgGuardSettle(g, p)
+}
+
+// Stand exactly on the spawn block, facing the way the post faces.
+const arpgGuardSettle = (g, p) => {
+  arpgRun(g.server, `execute in minecraft:overworld run tp ${g.uuid} ${p.x + 0.5} ${p.y} ${p.z + 0.5} ${arpgYaw(p.face)} 0`)
+  g.persistentData.putBoolean('arpg_guard_home', true)
 }
 
 // One guard's turn. Returns the target or null.
@@ -95,10 +116,10 @@ const arpgGuardTick = (level, t, pair, mobs, claimed) => {
   g.persistentData.putBoolean('arpg_guard_home', false)
   claimed.push(best)
   if (bd <= ARPG_GUARD.REACH) {
-    g.getNavigation().stop()
+    arpgGuardStop(g)
     arpgGuardHit(g, best)
   } else {
-    g.getNavigation().moveTo(best, ARPG_GUARD.SPEED)
+    arpgGuardWalk(g, best.x, best.z)
   }
   return best
 }
@@ -163,7 +184,7 @@ const arpgGuardSelftest = (ctx, done) => {
     var g = pair.guard
     var moved = Math.hypot(g.x - (p.x + 0.5), g.z - (p.z + 0.5))
     z.discard()
-    if (!hurt) { done(['FAIL', `the guard did not hurt a zombie 4 blocks from its post (guard ${moved.toFixed(1)} blocks from post)`]); return }
+    if (!hurt) { done(['FAIL', `the guard did not hurt a zombie 4 blocks from its post (guard ${moved.toFixed(1)} blocks from post; zombie in world: ${z.isAddedToWorld()}, removed: ${z.isRemoved()})`]); return }
     server.scheduleInTicks(30, () => {
       var back = Math.hypot(g.x - (p.x + 0.5), g.z - (p.z + 0.5))
       done(back <= 1 ? ['PASS', 'guard fought the zombie and went back to its post'] : ['FAIL', `guard hurt the zombie but is ${back.toFixed(1)} blocks from its post`])
