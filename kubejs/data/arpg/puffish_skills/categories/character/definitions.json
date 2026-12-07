@@ -32,7 +32,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:string"
+        "item": "minecraft:leather_boots"
       }
     },
     "frame": {
@@ -94,7 +94,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:glowstone_dust"
+        "item": "minecraft:shield"
       }
     },
     "frame": {
@@ -156,7 +156,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:lapis_lazuli"
+        "item": "minecraft:shield"
       }
     },
     "frame": {
@@ -518,7 +518,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:glowstone_dust"
+        "item": "minecraft:iron_sword"
       }
     },
     "frame": {
@@ -545,7 +545,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:redstone"
+        "item": "minecraft:sugar"
       }
     },
     "frame": {
@@ -623,7 +623,7 @@
   },
   "warrior_twohanded_notable_2": {
     "title": "Cleaver",
-    "description": "+15% Armor Pierce",
+    "description": "+1.5 Armor Pierce",
     "icon": {
       "type": "item",
       "data": {
@@ -824,7 +824,7 @@
   },
   "warrior_twohanded_keystone_2": {
     "title": "Keystone: Reaver",
-    "description": "Enemies left below 15% health are executed (not bosses). +30% Crit Damage, +5% Crit Chance, -5% Armor.",
+    "description": "Enemies left below 15% health are executed (not bosses, elites or monsters over 150 max health). +30% Crit Damage, +5% Crit Chance, -5% Armor.",
     "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
@@ -877,7 +877,7 @@
   },
   "warrior_twohanded_keystone_3": {
     "title": "Keystone: Sunder",
-    "description": "50% chance on melee hit: Weakness 1 for 5 s. Kills explode, dealing 25% of the victim's max health to enemies within 4 blocks. +6 Armor Pierce, +10% Melee Damage, -2.5% Movement Speed.",
+    "description": "50% chance on melee hit: Weakness 1 for 5 s. Kills explode, dealing 25% of the victim's max health (up to 50) to enemies within 4 blocks. +6 Armor Pierce, +10% Melee Damage, -2.5% Movement Speed.",
     "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
@@ -934,7 +934,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:glowstone_dust"
+        "item": "minecraft:shield"
       }
     },
     "frame": {
@@ -969,7 +969,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:redstone"
+        "item": "minecraft:leather_boots"
       }
     },
     "frame": {
@@ -996,7 +996,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:lapis_lazuli"
+        "item": "minecraft:sugar"
       }
     },
     "frame": {
@@ -1760,7 +1760,7 @@
   },
   "paladin_holy_keystone_3": {
     "title": "Keystone: Lightbringer",
-    "description": "Kills explode, dealing 30% of the victim's max health to enemies within 5 blocks. +15% Cooldown Reduction, +10% Holy Spell Power, -5% Max Health.",
+    "description": "Kills explode, dealing 30% of the victim's max health (up to 50) to enemies within 5 blocks. +15% Cooldown Reduction, +10% Holy Spell Power, -5% Max Health.",
     "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
@@ -1817,7 +1817,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:glowstone_dust"
+        "item": "minecraft:shield"
       }
     },
     "frame": {
@@ -2233,7 +2233,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:glowstone_dust"
+        "item": "minecraft:iron_sword"
       }
     },
     "frame": {
@@ -2260,7 +2260,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:redstone"
+        "item": "minecraft:sugar"
       }
     },
     "frame": {
@@ -3100,7 +3100,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:glowstone_dust"
+        "item": "minecraft:sugar"
       }
     },
     "frame": {
@@ -3127,7 +3127,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:redstone"
+        "item": "minecraft:leather_boots"
       }
     },
     "frame": {
@@ -3154,7 +3154,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:lapis_lazuli"
+        "item": "minecraft:iron_sword"
       }
     },
     "frame": {
@@ -3959,7 +3959,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:glowstone_dust"
+        "item": "minecraft:arrow"
       }
     },
     "frame": {
@@ -4220,7 +4220,7 @@
   },
   "ranger_marksman_keystone": {
     "title": "Keystone: Sniper",
-    "description": "35% more damage against enemies 15 or more blocks away. +25% Arrow Damage, -5% Draw Speed.",
+    "description": "35% more damage with your own hits (not summons) against enemies 15 or more blocks away. +25% Arrow Damage, -5% Draw Speed.",
     "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
@@ -4265,7 +4265,7 @@
   },
   "ranger_marksman_keystone_2": {
     "title": "Keystone: Bullseye",
-    "description": "30% more damage while you are in the air. +10% Crit Chance, +25% Crit Damage, -5% Movement Speed.",
+    "description": "30% more damage with your own hits (not summons) while you are in the air. +10% Crit Chance, +25% Crit Damage, -5% Movement Speed.",
     "extra_description": "Costs 20 points. Needs 22 points spent in your tree.",
     "icon": {
       "type": "item",
@@ -4375,7 +4375,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:glowstone_dust"
+        "item": "minecraft:sugar"
       }
     },
     "frame": {
@@ -4402,7 +4402,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:redstone"
+        "item": "minecraft:leather_boots"
       }
     },
     "frame": {
@@ -4429,7 +4429,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:lapis_lazuli"
+        "item": "minecraft:arrow"
       }
     },
     "frame": {
@@ -5234,7 +5234,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:glowstone_dust"
+        "item": "minecraft:blaze_powder"
       }
     },
     "frame": {
@@ -5650,7 +5650,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:glowstone_dust"
+        "item": "minecraft:snowball"
       }
     },
     "frame": {
@@ -6066,7 +6066,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:glowstone_dust"
+        "item": "minecraft:tipped_arrow[potion_contents={potion:\"minecraft:swiftness\"}]"
       }
     },
     "frame": {
@@ -6120,7 +6120,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:lapis_lazuli"
+        "item": "minecraft:leather_boots"
       }
     },
     "frame": {
@@ -6501,7 +6501,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:glowstone_dust"
+        "item": "minecraft:zombie_spawn_egg"
       }
     },
     "frame": {
@@ -6528,7 +6528,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:redstone"
+        "item": "minecraft:shield"
       }
     },
     "frame": {
@@ -6917,7 +6917,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:glowstone_dust"
+        "item": "minecraft:potion[potion_contents={potion:\"minecraft:healing\"}]"
       }
     },
     "frame": {

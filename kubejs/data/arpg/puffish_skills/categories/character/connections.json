@@ -3037,6 +3037,10 @@
   ],
   [
     "bridge_paladin_holy_2_1",
+    "bridge_paladin_holy_2_2"
+  ],
+  [
+    "bridge_paladin_holy_2_2",
     "paladin_bulwark_w2_2"
   ],
   [
@@ -3069,6 +3073,10 @@
   ],
   [
     "bridge_paladin_bulwark_2_1",
+    "bridge_paladin_bulwark_2_2"
+  ],
+  [
+    "bridge_paladin_bulwark_2_2",
     "paladin_zeal_w2_2"
   ],
   [
@@ -3101,6 +3109,10 @@
   ],
   [
     "bridge_paladin_zeal_2_1",
+    "bridge_paladin_zeal_2_2"
+  ],
+  [
+    "bridge_paladin_zeal_2_2",
     "warrior_defense_w2_2"
   ],
   [
@@ -3133,6 +3145,10 @@
   ],
   [
     "bridge_warrior_defense_2_1",
+    "bridge_warrior_defense_2_2"
+  ],
+  [
+    "bridge_warrior_defense_2_2",
     "warrior_twohanded_w2_2"
   ],
   [
@@ -3165,6 +3181,10 @@
   ],
   [
     "bridge_warrior_twohanded_2_1",
+    "bridge_warrior_twohanded_2_2"
+  ],
+  [
+    "bridge_warrior_twohanded_2_2",
     "warrior_command_w2_2"
   ],
   [
@@ -3197,6 +3217,10 @@
   ],
   [
     "bridge_warrior_command_2_1",
+    "bridge_warrior_command_2_2"
+  ],
+  [
+    "bridge_warrior_command_2_2",
     "necromancer_bone_w2_2"
   ],
   [
@@ -3229,6 +3253,10 @@
   ],
   [
     "bridge_necromancer_bone_2_1",
+    "bridge_necromancer_bone_2_2"
+  ],
+  [
+    "bridge_necromancer_bone_2_2",
     "necromancer_blood_w2_2"
   ],
   [
@@ -3261,6 +3289,10 @@
   ],
   [
     "bridge_necromancer_blood_2_1",
+    "bridge_necromancer_blood_2_2"
+  ],
+  [
+    "bridge_necromancer_blood_2_2",
     "necromancer_curse_w2_2"
   ],
   [
@@ -3293,6 +3325,10 @@
   ],
   [
     "bridge_necromancer_curse_2_1",
+    "bridge_necromancer_curse_2_2"
+  ],
+  [
+    "bridge_necromancer_curse_2_2",
     "sorcerer_fire_w2_2"
   ],
   [
@@ -3325,6 +3361,10 @@
   ],
   [
     "bridge_sorcerer_fire_2_1",
+    "bridge_sorcerer_fire_2_2"
+  ],
+  [
+    "bridge_sorcerer_fire_2_2",
     "sorcerer_ice_w2_2"
   ],
   [
@@ -3357,6 +3397,10 @@
   ],
   [
     "bridge_sorcerer_ice_2_1",
+    "bridge_sorcerer_ice_2_2"
+  ],
+  [
+    "bridge_sorcerer_ice_2_2",
     "sorcerer_storm_w2_2"
   ],
   [
@@ -3389,6 +3433,10 @@
   ],
   [
     "bridge_sorcerer_storm_2_1",
+    "bridge_sorcerer_storm_2_2"
+  ],
+  [
+    "bridge_sorcerer_storm_2_2",
     "ranger_marksman_w2_2"
   ],
   [
@@ -3421,6 +3469,10 @@
   ],
   [
     "bridge_ranger_marksman_2_1",
+    "bridge_ranger_marksman_2_2"
+  ],
+  [
+    "bridge_ranger_marksman_2_2",
     "ranger_hunter_w2_2"
   ],
   [
@@ -3453,6 +3505,10 @@
   ],
   [
     "bridge_ranger_hunter_2_1",
+    "bridge_ranger_hunter_2_2"
+  ],
+  [
+    "bridge_ranger_hunter_2_2",
     "ranger_survival_w2_2"
   ],
   [
@@ -3485,6 +3541,10 @@
   ],
   [
     "bridge_ranger_survival_2_1",
+    "bridge_ranger_survival_2_2"
+  ],
+  [
+    "bridge_ranger_survival_2_2",
     "rogue_shadow_w2_2"
   ],
   [
@@ -3517,6 +3577,10 @@
   ],
   [
     "bridge_rogue_shadow_2_1",
+    "bridge_rogue_shadow_2_2"
+  ],
+  [
+    "bridge_rogue_shadow_2_2",
     "rogue_blades_w2_2"
   ],
   [
@@ -3549,6 +3613,10 @@
   ],
   [
     "bridge_rogue_blades_2_1",
+    "bridge_rogue_blades_2_2"
+  ],
+  [
+    "bridge_rogue_blades_2_2",
     "rogue_venom_w2_2"
   ],
   [
@@ -3581,6 +3649,10 @@
   ],
   [
     "bridge_rogue_venom_2_1",
+    "bridge_rogue_venom_2_2"
+  ],
+  [
+    "bridge_rogue_venom_2_2",
     "paladin_holy_w2_2"
   ],
   [

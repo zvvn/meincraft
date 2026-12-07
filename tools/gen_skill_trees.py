@@ -38,7 +38,7 @@ CLASSES = {
      ("Unbreakable", "+30% Max Health, -10% Movement Speed", [attr(MC+"max_health", 0.30, "multiply_base"), attr(MC+"movement_speed", -0.10, "multiply_base")])),
    ("twohanded", "Two-Handed", "Strength: +2% Melee Damage", [attr(MC+"attack_damage", 0.02, "multiply_base")], [
      ("Heavy Blows", "+8% Melee Damage", [attr(MC+"attack_damage", 0.08, "multiply_base")]),
-     ("Cleaver", "+15% Armor Pierce", [attr(AA+"armor_pierce", 1.5)]),
+     ("Cleaver", "+1.5 Armor Pierce", [attr(AA+"armor_pierce", 1.5)]),
      ("Brutality", "+15% Crit Damage", [attr(AA+"crit_damage", 0.15)]),
      ("Executioner", "+10% Melee Damage", [attr(MC+"attack_damage", 0.10, "multiply_base")])],
      ("Titan's Grip", "+25% Melee Damage, -10% Attack Speed", [attr(MC+"attack_damage", 0.25, "multiply_base"), attr(MC+"attack_speed", -0.10, "multiply_base")])),
@@ -287,13 +287,35 @@ REGION_EXTRA = {
 # in 3 keystones. Neighbouring regions are linked ring-to-ring, so builds can cross into other themes.
 KEYSTONE_SPENT = 22             # about the cheapest path, so the first keystone lands near level 30
 MINOR_COST, NOTABLE_COST, KEYSTONE_COST = 1, 2, 20
-ROOT_R = 120
+ROOT_R = 150
+START_R = 236                      # first node of each region; one path node before the first ring
 REGION_SPREAD = 20                 # degrees between neighbouring regions (18 regions = 360)
-WHEELS = [(270, 34, 8), (440, 44, 10), (630, 54, 12)]   # (centre radius, ring radius, nodes)
+# Rings sit 60 further out than they used to so the first ring of neighbouring regions has room for its
+# bridge; the gaps along each region's path are unchanged, so point costs stay the same.
+WHEELS = [(330, 34, 8), (500, 44, 10), (690, 54, 12)]   # (centre radius, ring radius, nodes)
 STEP = 32                          # target spacing for path and bridge nodes
-SCALE = 1.3                        # spreads the whole web out on screen
+SCALE = 1.6                        # spreads the whole web out on screen
 KEYSTONE_GAP = 50                  # keystones sit this far past the last ring
 KEYSTONE_FAN = 6                   # degrees between the 3 keystones
+# Small-node icons by stat: the first reward whose stat is listed here picks the icon.
+# Notables (amethyst shard), keystones (nether star), class roots and jewel sockets keep their own icons.
+SWIFT_ARROW = 'minecraft:tipped_arrow[potion_contents={potion:"minecraft:swiftness"}]'
+HEAL_POTION = 'minecraft:potion[potion_contents={potion:"minecraft:healing"}]'
+MINOR_ICONS = {
+ "fire_spell_power": "minecraft:blaze_powder", "movement_speed": "minecraft:leather_boots",
+ "ice_spell_power": "minecraft:snowball", "lightning_spell_power": SWIFT_ARROW,
+ "summon_damage": "minecraft:zombie_spawn_egg", "blood_spell_power": HEAL_POTION,
+ "attack_damage": "minecraft:iron_sword", "knockback_resistance": "minecraft:shield", "armor": "minecraft:shield",
+ "attack_speed": "minecraft:sugar", "draw_speed": "minecraft:sugar", "arrow_damage": "minecraft:arrow",
+}
+
+def minor_icon(rewards, fallback):
+    for r in rewards:
+        key = r["data"]["attribute"].split(":")[1].replace("generic.", "")
+        if key in MINOR_ICONS:
+            return MINOR_ICONS[key]
+    return fallback
+
 BRIDGE = ("Pathfinder: +2 Health, +1% Movement Speed", [attr(MC+"max_health", 2), attr(MC+"movement_speed", 0.01, "multiply_base")])
 
 def frame(kind):
@@ -340,7 +362,7 @@ def character_category():
                             "rewards": [{"type": "puffish_skills:command", "data": {
                                 "unlock_command": "function arpg:jewel_socket_open", "lock_command": "function arpg:jewel_socket_close"}}]}
     defs["bridge"] = {"title": BRIDGE[0], "description": "Links two regions of the tree.",
-                      "icon": {"type": "item", "data": {"item": "minecraft:string"}},
+                      "icon": {"type": "item", "data": {"item": minor_icon(BRIDGE[1], "minecraft:string")}},
                       "frame": frame("task"), "cost": MINOR_COST, "rewards": BRIDGE[1]}
     regions = []   # (angle, cid, bid, rings) for bridges
     path_cost = 0
@@ -363,13 +385,13 @@ def character_category():
             for mi, (mt, mr) in enumerate([(mtitle, mrew)] + ex["minors"]):
                 md = f"{cid}_{bid}_minor" if mi == 0 else f"{cid}_{bid}_minor_{mi + 1}"
                 defs[md] = {"title": mt, "description": f"{c['name']} - {bname}",
-                            "icon": {"type": "item", "data": {"item": ("minecraft:glowstone_dust", "minecraft:redstone", "minecraft:lapis_lazuli")[mi]}},
+                            "icon": {"type": "item", "data": {"item": minor_icon(mr, ("minecraft:glowstone_dust", "minecraft:redstone", "minecraft:lapis_lazuli")[mi])}},
                             "frame": frame("task"), "cost": MINOR_COST, "rewards": mr}
                 minor_defs.append(md)
             all_notables = list(notables) + ex["notables"]
             # notable order per cluster: 2 from CLASSES, 2 from CLASSES, then the 2 extra
             # first node of the region fans out from the class root
-            fx, fy = pt(ROOT_R + 55, ang)
+            fx, fy = pt(START_R, ang)
             first = f"{cid}_{bid}_start"
             add(first, fx, fy, minor_defs[0])
             conns.append([root, first])
@@ -568,8 +590,8 @@ FX_TEXT = {
  "always": "", "low_hp": " while you are below 50% health", "target_full": " against enemies at full health",
  "target_low": " against enemies below 35% health", "melee": " with melee attacks", "arrow": " with arrows",
  "spell": " with spells", "summon": " from your summons", "magic": " from magic",
- "sprinting": " while sprinting", "full_hp": " while you are at full health", "airborne": " while you are in the air",
- "far": " against enemies 15 or more blocks away", "burning": " against burning enemies", "slowed": " against slowed enemies",
+ "sprinting": " while sprinting", "full_hp": " while you are at full health", "airborne": " with your own hits (not summons) while you are in the air",
+ "far": " with your own hits (not summons) against enemies 15 or more blocks away", "burning": " against burning enemies", "slowed": " against slowed enemies",
  "cursed": " against poisoned, withered, slowed or weakened enemies",
 }
 TAKEN_TEXT = {"always": "", "low_hp": " while below 50% health", "arrow": " from arrows", "magic": " from magic",
@@ -625,9 +647,9 @@ def fx_text(fx):
         elif t == "splash":
             out.append(f"Hits{cond_where(e[3])} also deal {round(e[1] * 100)}% of their damage to other enemies within {e[2]} blocks")
         elif t == "execute":
-            out.append(f"Enemies left below {round(e[1] * 100)}% health are executed (not bosses)")
+            out.append(f"Enemies left below {round(e[1] * 100)}% health are executed (not bosses, elites or monsters over 150 max health)")
         elif t == "kill_burst":
-            out.append(f"Kills explode, dealing {round(e[1] * 100)}% of the victim's max health to enemies within {e[2]} blocks")
+            out.append(f"Kills explode, dealing {round(e[1] * 100)}% of the victim's max health (up to 50) to enemies within {e[2]} blocks")
         elif t == "kill_spread":
             out.append(f"Kills spread {eff_name(e[1])} {e[3] + 1} ({e[2]} s) to enemies within {e[4]} blocks")
         elif t == "leech":
