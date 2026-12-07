@@ -23,6 +23,7 @@
 
 const ArpgHoCompound = Java.loadClass('net.minecraft.nbt.CompoundTag')
 const ArpgHoBlockPos = Java.loadClass('net.minecraft.core.BlockPos')
+const ArpgHoBlocks = Java.loadClass('net.minecraft.world.level.block.Blocks')
 
 const ARPG_HO = {
   DIM: 'arpg:hideouts',
@@ -96,30 +97,28 @@ const arpgHoOnline = (server, uuid) => {
 }
 
 // Places the starter island of a plot centred on (cx, cz). Returns true when its centre block is grass.
+// Blocks are set directly (flag 2: no neighbour updates) rather than with /fill, which refuses positions in
+// chunks that are still loading; Level.setBlock loads the chunk itself.
 const arpgHoBuildAt = (server, level, cx, cz) => {
   const h = ARPG_HO.SIZE / 2, y = ARPG_HO.FLOOR_Y
   const x0 = cx - h, z0 = cz - h, x1 = cx + h - 1, z1 = cz + h - 1
-  const chunks = []
-  for (let a = x0 >> 4; a <= x1 >> 4; a++) for (let b = z0 >> 4; b <= z1 >> 4; b++) {
-    level.setChunkForced(a, b, true)
-    level.getChunk(a, b)
-    chunks.push([a, b])
-  }
-  const o = `execute in ${ARPG_HO.DIM} run `
-  arpgRun(server, `${o}fill ${x0} ${y - 3} ${z0} ${x1} ${y - 3} ${z1} minecraft:stone`)
-  arpgRun(server, `${o}fill ${x0} ${y - 2} ${z0} ${x1} ${y - 1} ${z1} minecraft:dirt`)
-  arpgRun(server, `${o}fill ${x0} ${y} ${z0} ${x1} ${y} ${z1} minecraft:grass_block`)
+  const layers = [[y - 3, ArpgHoBlocks.STONE], [y - 2, ArpgHoBlocks.DIRT], [y - 1, ArpgHoBlocks.DIRT], [y, ArpgHoBlocks.GRASS_BLOCK]]
+  layers.forEach(([ly, block]) => {
+    var state = block.defaultBlockState()
+    for (var x = x0; x <= x1; x++) for (var z = z0; z <= z1; z++) level.setBlock(new ArpgHoBlockPos(x, ly, z), state, 2)
+  })
   // lanterns on posts at the four corners mark the edge
   ;[[x0 + 1, z0 + 1], [x1 - 1, z0 + 1], [x0 + 1, z1 - 1], [x1 - 1, z1 - 1]].forEach(([x, z]) => {
-    arpgRun(server, `${o}setblock ${x} ${y + 1} ${z} minecraft:spruce_fence`)
-    arpgRun(server, `${o}setblock ${x} ${y + 2} ${z} minecraft:lantern`)
+    level.setBlock(new ArpgHoBlockPos(x, y + 1, z), ArpgHoBlocks.SPRUCE_FENCE.defaultBlockState(), 3)
+    level.setBlock(new ArpgHoBlockPos(x, y + 2, z), ArpgHoBlocks.LANTERN.defaultBlockState(), 3)
   })
-  const ok = String(level.getBlock(cx, y, cz).id) === 'minecraft:grass_block'
-  chunks.forEach(([a, b]) => level.setChunkForced(a, b, false))
-  return ok
+  const got = String(level.getBlock(cx, y, cz).id)
+  if (got !== 'minecraft:grass_block') console.error(`[hideout] island at ${cx} ${cz}: centre block is ${got}`)
+  return got === 'minecraft:grass_block'
 }
 
-// The player's plot slot, assigning and building one if needed. -1 if the dimension is missing.
+// The player's plot slot, assigning and building one if needed. -1 if the dimension is missing, -2 if the
+// island could not be placed (nobody is sent into the void).
 const arpgHoEnsure = (server, uuid, name) => {
   const level = arpgHoLevel(server)
   if (!level) return -1
@@ -139,8 +138,8 @@ const arpgHoEnsure = (server, uuid, name) => {
   const built = arpgHoBuilt(server)
   if (!built.getBoolean(String(slot))) {
     var c = arpgHoCentre(slot)
-    if (arpgHoBuildAt(server, level, c.x, c.z)) built.putBoolean(String(slot), true)
-    else console.error(`[hideout] plot ${slot} at ${c.x} ${c.z}: the island was not placed`)
+    if (!arpgHoBuildAt(server, level, c.x, c.z)) { console.error(`[hideout] plot ${slot} at ${c.x} ${c.z}: the island was not placed`); return -2 }
+    built.putBoolean(String(slot), true)
   }
   return slot
 }
@@ -208,7 +207,8 @@ const arpgHoBlocked = (player) => {
 }
 
 // ---------------------------------------------------------------- commands
-const arpgHoNoDim = (player) => {
+const arpgHoNoDim = (player, slot) => {
+  if (slot === -2) { player.tell(Text.red('Your hideout could not be built. Try again, and tell an admin if it keeps failing.')); return 0 }
   player.tell(Text.red('The hideout realm is not loaded on this server. Tell an admin (see the server log).'))
   console.error(`[hideout] dimension ${ARPG_HO.DIM} is missing: is kubejs/data/arpg/dimension/hideouts.json on the server?`)
   return 0
@@ -220,7 +220,7 @@ const arpgHoGo = (player) => {
   if (why) { player.tell(Text.red(why)); return 0 }
   const me = String(player.uuid)
   const slot = arpgHoEnsure(server, me, player.username)
-  if (slot < 0) return arpgHoNoDim(player)
+  if (slot < 0) return arpgHoNoDim(player, slot)
   arpgHoSaveReturn(player)
   delete ARPG_HO_VISIT[me]
   const level = arpgHoLevel(server)
@@ -262,7 +262,7 @@ const arpgHoAccept = (player) => {
   if (why) { player.tell(Text.red(why)); return 0 }   // the invite stays: accept again when clear
   delete ARPG_HO_INVITES[me]
   const slot = arpgHoEnsure(server, inv.host, host.username)
-  if (slot < 0) return arpgHoNoDim(player)
+  if (slot < 0) return arpgHoNoDim(player, slot)
   arpgHoSaveReturn(player)
   ARPG_HO_VISIT[me] = inv.host
   const level = arpgHoLevel(server)
@@ -344,10 +344,10 @@ ServerEvents.tick(event => {
   const level = arpgHoLevel(server)
   if (!level) return
   const here = {}
-  level.players().forEach(p => { here[String(p.uuid)] = true })
+  level.players.forEach(p => { here[String(p.uuid)] = true })
   Object.keys(ARPG_HO_VISIT).forEach(u => { if (!here[u]) delete ARPG_HO_VISIT[u] })   // left (or logged out)
   Object.keys(ARPG_HO_INVITES).forEach(u => { if (ARPG_HO_INVITES[u].until < server.tickCount) delete ARPG_HO_INVITES[u] })
-  level.players().forEach(p => {
+  level.players.forEach(p => {
     if (arpgHoExempt(p)) return
     var me = String(p.uuid)
     var slot = arpgHoSlotAt(Math.floor(p.x), Math.floor(p.z))
