@@ -1,4 +1,4 @@
-// /arpg selftest [all|data|fx|fire|uniques|safety|hideout|jewels]   (op level 2; also runs from the server console, which is how CI uses it)
+// /arpg selftest [all|data|fx|cross|fire|uniques|safety|hideout|jewels]   (op level 2; also runs from the server console, which is how CI uses it)
 //
 //   data  Checks that every id the pack refers to exists in the running game: bosses, dimensions, items and
 //         spells in kits and quest rewards, keystone effect ids, and everything listed in arpg_selftest_ids.js
@@ -8,6 +8,9 @@
 //   fx    Every keystone and ascendancy node (each arpg_ks_/arpg_ax_ tag in ARPG_ASC_FX): the test gives you
 //         that one tag, makes the hit its effect needs (arrow, melee, spell, summon, kill, ...) on a test mob
 //         next to you, and checks the result (damage ratio, effect applied, fire, heal, splash, ...).
+//   cross Every keystone's damage, fire, on-hit effect and leech mechanic, tried with each kind of hit (melee,
+//         arrow, fire spell, holy spell, Iron's magic arrow spell, summon) while you belong to another class.
+//         It must fire exactly for the hits the node's text covers.
 //
 // Run it as a player (op, in survival for the damage-taken tests) for full coverage. Your own keystone and
 // ascendancy tags are taken off during the run and put back at the end (also on your next login if the
@@ -428,6 +431,104 @@ const arpgStFireArrow = (ctx, withTag, done) => {
   })
 }
 
+// ---------------------------------------------------------------- cross-class keystone scope
+// Every keystone is reachable by every class, so each conditional keystone mechanic is tried with each kind of
+// hit while the test player belongs to a different class than the keystone's (e.g. a Sorcerer with Sniper hitting
+// with a fire spell). The expected result comes from what the node's text promises (arpgStPromised), written
+// separately from arpgDealCond, so a condition that fires on the wrong kind of hit fails here.
+const ARPG_ST_KINDS = ['melee', 'arrow', 'spell:fire', 'spell:holy', 'magic_arrow', 'summon']
+const arpgStPromised = (cond, kind) => {
+  var spell = kind.startsWith('spell:') || kind === 'magic_arrow'
+  switch (cond) {
+    case 'melee': return kind === 'melee'
+    case 'arrow': return kind === 'arrow'          // Iron's spell arrows are spells, not arrows
+    case 'spell': return spell
+    case 'summon': return kind === 'summon'
+    case 'direct': case 'sprinting': case 'far': case 'airborne': return kind !== 'summon'
+  }
+  if (cond.startsWith('spell:')) return kind === cond || (kind === 'magic_arrow' && cond === 'spell:ender')
+  return true   // conditions on your or the target's state hold for any hit
+}
+const arpgStKindSource = (ctx, kind) => {
+  if (kind === 'magic_arrow') {
+    var proj = null
+    try { proj = ctx.level.createEntity('irons_spellbooks:magic_arrow') } catch (e) { proj = null }
+    if (!proj) return null
+    try { proj.setOwner(ctx.player) } catch (e) { /* owner only matters for the causing entity below */ }
+    return arpgStDamageSource(ctx.server, 'irons_spellbooks:ender_magic', proj, ctx.player)
+  }
+  return arpgStHitSource(ctx, kind)
+}
+// Mechanics whose result can be read right after one hit.
+const arpgStCrossTypes = ['dmg', 'ignite', 'hit_effect', 'leech']
+const arpgStCrossCases = () => {
+  var out = []
+  Object.keys(ARPG_ASC_FX).forEach(tag => {
+    if (!tag.startsWith('arpg_ks_')) return
+    ARPG_ASC_FX[tag].forEach(e => {
+      if (arpgStCrossTypes.indexOf(e[0]) < 0) return
+      if ((e[0] === 'ignite' && e[2] < 1) || (e[0] === 'hit_effect' && e[4] < 1)) return   // chance-based: covered by fx
+      ARPG_ST_KINDS.forEach(kind => out.push([tag, e, kind]))
+    })
+  })
+  return out
+}
+const arpgStCross = (ctx, tag, e, kind) => {
+  var p = ctx.player
+  if (kind === 'summon' && ctx.fake) return ['SKIP', 'a pet hit needs a real player']
+  var owner = tag.split('_')[2]
+  var other = ARPG.CLASSES[(ARPG.CLASSES.indexOf(owner) + 1) % ARPG.CLASSES.length]
+  var cond = arpgStCondOf(e)
+  var promised = arpgStPromised(cond, kind)
+  var src = arpgStKindSource(ctx, kind)
+  if (!src) return ['SKIP', `${kind} projectile is not in this game`]
+  var classes = []
+  ARPG.CLASSES.forEach(c => { if (p.tags.contains('arpg_class_' + c)) { classes.push(c); p.removeTag('arpg_class_' + c) } })
+  p.addTag('arpg_class_' + other)
+  var victim = arpgStSpawn(ctx, ARPG_ST_MOB, 0, 0, 100)
+  var undo = arpgStPrepare(ctx, cond, victim)
+  if (typeof undo === 'string') undo = () => {}
+  try {
+    var as = `as ${other} with ${kind}: `
+    if (e[0] === 'dmg') {
+      var minHit = (mob) => {
+        var h0 = mob.health, best = 1e9
+        for (var n = 0; n < 3; n++) { mob.setHealth(h0); best = Math.min(best, arpgStHit(mob, src, 4)) }
+        return best
+      }
+      p.removeTag(tag)
+      var twin = arpgStSpawn(ctx, ARPG_ST_MOB, 0, 2, 100)
+      arpgStPrepare(ctx, cond, twin)
+      if (cond === 'target_low') twin.setHealth(victim.health)
+      var base = minHit(twin)
+      p.addTag(tag)
+      var got = minHit(victim)
+      if (base <= 0) return ['FAIL', as + 'baseline hit did no damage']
+      var want = promised ? e[1] : 1
+      return arpgStNear(got / base, want) ? ['PASS', as + `x${(got / base).toFixed(2)}`]
+        : ['FAIL', as + `damage x${(got / base).toFixed(2)}, the text promises x${want}`]
+    }
+    if (e[0] === 'leech') {
+      p.setHealth(p.maxHealth * 0.5)
+      var h = p.health
+      arpgStHit(victim, src, 4)
+      var healed = p.health - h > 0.01
+      p.setHealth(p.maxHealth)
+      return healed === promised ? ['PASS', as + (healed ? 'healed' : 'no heal')] : ['FAIL', as + (healed ? 'healed, but the text does not cover this hit' : 'no heal')]
+    }
+    victim.setRemainingFireTicks(0)
+    arpgStHit(victim, src, 1)
+    var fired = e[0] === 'ignite' ? victim.isOnFire() : arpgStEffectOn(victim, e[1])
+    var what = e[0] === 'ignite' ? 'set on fire' : e[1]
+    return fired === promised ? ['PASS', as + (fired ? what : 'not ' + what)]
+      : ['FAIL', as + (fired ? `${what}, but the text does not cover this hit` : `not ${what}`)]
+  } finally {
+    undo()
+    p.removeTag('arpg_class_' + other)
+    classes.forEach(c => p.addTag('arpg_class_' + c))
+  }
+}
+
 // ---------------------------------------------------------------- unique items
 // Puts the unique on a test armor stand with /item replace (this also checks that the generated item string
 // parses), then checks the item kept its id and that wearing or holding it adds the mechanic tag.
@@ -549,6 +650,15 @@ const arpgStRun = (st, what) => {
   if (what === 'all' || what === 'safety') queue.push(['safety.loose_item_stays', (done) => arpgSafetyLooseItemTest(ctx, done)])
   if (what === 'all' || what === 'hideout') queue.push(['hideout.guest_cannot_break', (done) => arpgHideoutBreakTest(ctx, done)])
   if (what === 'all' || what === 'jewels') queue.push(['jewel.sockets', (done) => done(arpgStJewels(ctx))])
+  if (what === 'all' || what === 'cross') {
+    arpgStCrossCases().forEach(c => queue.push([`cross.${c[0].substring(8)}.${c[1][0]}.${c[2]}`, (done) => {
+      var tag = c[0], e = c[1], kind = c[2]
+      ctx.player.addTag(tag)
+      var r
+      try { r = arpgStCross(ctx, tag, e, kind) } finally { ctx.player.removeTag(tag) }
+      done(r)
+    }]))
+  }
   if (what === 'all' || what === 'uniques') {
     Object.keys(ARPG_UNIQUES).forEach(id => queue.push([`unique.${id}`, (done) => done(arpgStUnique(ctx, id))]))
   }
@@ -604,6 +714,7 @@ ServerEvents.commandRegistry(event => {
         .then(Commands.literal('guards').executes(run('guards')))
         .then(Commands.literal('hideout').executes(run('hideout')))
         .then(Commands.literal('fx').executes(run('fx')))
+        .then(Commands.literal('cross').executes(run('cross')))
         .then(Commands.literal('uniques').executes(run('uniques')))
         .then(Commands.literal('jewels').executes(run('jewels')))
         .then(Commands.literal('all').executes(run('all'))))

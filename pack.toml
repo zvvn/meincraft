@@ -1,12 +1,12 @@
 name = "Meincraft"
 author = "zvvn"
-version = "0.4.3"
+version = "0.4.4"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "3166181f3569640af67a4e6269b5dbc53ccb3d30e79368c8d0506bbeb375666a"
+hash = "076c21b54ea970c18810d2da0ab44cf12319c0a1c932c84d8037f0d363bee65a"
 
 [versions]
 minecraft = "1.21.1"

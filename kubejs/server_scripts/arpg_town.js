@@ -18,6 +18,7 @@ const ArpgTownHm = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$
 const ArpgTownBuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 const ArpgTownBlockPos = Java.loadClass('net.minecraft.core.BlockPos')
 const ArpgTownAABB = Java.loadClass('net.minecraft.world.phys.AABB')
+const ArpgTownSetSlot = Java.loadClass('net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket')
 
 const ARPG_TOWN_CFG = {
   SEARCH_RADIUS: 768,   // blocks from world spawn to look for a site
@@ -233,8 +234,23 @@ const arpgRestorePlaced = (p, snap) => {
       console.info(`[town] gave back ${missing}x ${snap.stack.id} to ${p.username} after a refused placement`)
     }
   }
-  p.inventoryMenu.sendAllDataToRemote()
-  p.containerMenu.sendAllDataToRemote()
+  arpgResyncHand(p, snap ? snap.hand : null)
+  p.server.scheduleInTicks(5, () => arpgResyncHand(p, snap ? snap.hand : null))
+}
+
+// The client already took the item out of the slot when it predicted the placement, and a menu resync
+// alone didn't put it back on screen (the slot looked empty until clicked). Send the hand slot itself,
+// the way the game does for inventory changes outside a menu (container id -2), then the whole menu.
+const arpgResyncHand = (p, hand) => {
+  if (!p.isAlive() || p.isRemoved()) return
+  try {
+    var slot = hand != null && String(hand) === 'OFF_HAND' ? 40 : p.inventory.selected
+    p.connection.send(new ArpgTownSetSlot(-2, 0, slot, p.inventory.getItem(slot).copy()))
+  } catch (e) { console.error(`[town] hand resync failed: ${e}`) }
+  try {
+    p.inventoryMenu.sendAllDataToRemote()
+    p.containerMenu.sendAllDataToRemote()
+  } catch (e) { console.error(`[town] menu resync failed: ${e}`) }
 }
 
 BlockEvents.placed(event => {

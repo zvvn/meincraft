@@ -58,7 +58,14 @@ for i, l in enumerate(log):
     if "/ERROR]" in l or "/FATAL]" in l:
         if allowed(l) or TRACE.search(l) or "[KubeJS " in l:  # KubeJS errors are read from its own logs above
             continue
-        ctx = " | ".join(x.strip() for x in log[i + 1:i + 3] if x.startswith(("\t", " ", "java.", "Caused")))
+        # Continuation lines: stack traces, and multi-line messages such as Pufferfish's Skills config errors.
+        follow = []
+        for x in log[i + 1:i + 6]:
+            if x.startswith("["):   # the next log line (any timestamp format)
+                break
+            if x.strip():
+                follow.append(x.strip())
+        ctx = " | ".join(follow[:4])
         msg = l.strip() + (f"  {ctx}" if ctx else "")
         (errors if OURS.search(l + ctx) else warnings).append(msg[:600])
 

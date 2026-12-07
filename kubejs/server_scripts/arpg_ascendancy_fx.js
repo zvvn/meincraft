@@ -33,8 +33,11 @@ const arpgAttacker = (att) => {
 }
 
 // Arrows: vanilla arrows deal minecraft:arrow damage; modded arrows are caught by their entity id.
-const arpgIsArrow = (direct, typeId) => typeId === 'minecraft:arrow' || (!!direct && arpgTypeId(direct).indexOf('arrow') >= 0)
+// Spell projectiles named like arrows (Iron's magic_arrow, fire_arrow, poison_arrow, ...) deal spell damage
+// and count as spells only, so arrow keystones don't boost them.
 const arpgIsSpell = (typeId) => typeId.startsWith('irons_spellbooks:') && typeId.endsWith('_magic')
+const arpgIsArrow = (direct, typeId) => !arpgIsSpell(typeId) &&
+  (typeId === 'minecraft:arrow' || (!!direct && arpgTypeId(direct).indexOf('arrow') >= 0 && !arpgTypeId(direct).startsWith('irons_spellbooks:')))
 
 const arpgHasEffect = (entity, ids) => {
   let found = false
@@ -79,8 +82,8 @@ const arpgDealCond = (cond, player, victim, typeId, direct, viaSummon) => {
     case 'direct': return !viaSummon
     case 'sprinting': return !viaSummon && player.isSprinting()
     case 'full_hp': return player.health >= player.maxHealth - 0.01
-    case 'airborne': return !player.onGround()
-    case 'far': return player.distanceToEntity(victim) >= 15
+    case 'airborne': return !viaSummon && !player.onGround()
+    case 'far': return !viaSummon && player.distanceToEntity(victim) >= 15
     case 'burning': return victim.isOnFire()
     case 'slowed': return arpgHasEffect(victim, ['minecraft:slowness'])
     case 'cursed': return arpgHasEffect(victim, ARPG_CURSES)

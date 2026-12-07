@@ -594,11 +594,11 @@ hash = "f195ac3f22b1f1f5a59f19686649328c35779a587ebf06545ffced644422bddf"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/connections.json"
-hash = "5863b64eaf455ee602a1983652bb0aa9e8943bde8a3541ab54b6cbf055227a9d"
+hash = "fe0a16433af57395028870b23b0102f33e7af74c4354005f6896106604ac7c36"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/definitions.json"
-hash = "854dcb355b4294d546c16d247463db823bfc837ec98be594f7a7fad1fec5aed7"
+hash = "cc34e972806b64796375d9bbdb3366a15fe6a3b58b015339f308720cb74770ea"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/experience.json"
@@ -606,7 +606,7 @@ hash = "643fd7a45c7a84b4a599f6de9c2615f963c84dcd3f06818bf30aaf54aac4435f"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/skills.json"
-hash = "e2d79bf7bf07582543b65e215e49b136a4d2c78ac6543395213cb49464e5fc19"
+hash = "d01552e1db477db65972eb77907dd8c49c2471970fd9f5e2c2c5b5c7dc7d087a"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/config.json"
@@ -774,7 +774,7 @@ hash = "d95f5ba27a5b9458dfcc137e083bf9f86cb891c656dfd61ac89ab1c470f95c31"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_ascendancy_fx.js"
-hash = "2503f4a4cf07c3e2c029c86739c58082b8f6c3358d8f57ff45da15c531d615da"
+hash = "0fee93136ff8f01840655ac0d70837db15e3e0d3a629ccce7593331f90f16d74"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_bosses.js"
@@ -830,11 +830,11 @@ hash = "c43b95d96279c6d25ecf2d735c0fd1543a8f04d03ccdf236729c605ac897e28b"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "95dee9dad9ae836248d30e4103e6f84e4c8d79b6e152737d6ac1a5b94f72417a"
+hash = "0ce66d83e993307427c49bd534c9dbb6c9495ab47193796bd259acd3ebe628fc"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
-hash = "d5ebc4678217735230e1f24474141f15b706c7548c1b18aaa8cb189af47e98e8"
+hash = "7d6bfee5888d9c6ba088f4808af55a31902ddbd01d6e5198e0f77e674c3d5fa6"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story.js"
@@ -846,7 +846,7 @@ hash = "cdd84fe6e7cc13209782ea0fe264b20240695b468180d30f9ffc6d08cf1bec58"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town.js"
-hash = "b927ceec89307a99b2063f9e501e235d97c856e68c7d325b996c221e96d534d1"
+hash = "50b683f32f1cc95ae8d3c78b6ffb0c591845a87bd38cbd9efdd870e33abf4ba7"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town_data.js"

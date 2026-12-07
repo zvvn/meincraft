@@ -1,3998 +1,4088 @@
 {
   "warrior_root": {
     "x": 0,
-    "y": -156,
+    "y": -240,
     "definition": "warrior_root",
     "root": true
   },
   "warrior_defense_start": {
-    "x": 78,
-    "y": -214,
+    "x": 129,
+    "y": -355,
     "definition": "warrior_defense_minor"
   },
   "warrior_defense_w1_0": {
-    "x": 105,
-    "y": -288,
+    "x": 162,
+    "y": -445,
     "definition": "warrior_defense_minor"
   },
   "warrior_defense_w1_1": {
-    "x": 139,
-    "y": -290,
+    "x": 204,
+    "y": -447,
     "definition": "warrior_defense_minor_2"
   },
   "warrior_defense_w1_2": {
-    "x": 162,
-    "y": -315,
+    "x": 232,
+    "y": -478,
     "definition": "warrior_defense_minor_3"
   },
   "warrior_defense_w1_3": {
-    "x": 160,
-    "y": -349,
+    "x": 230,
+    "y": -519,
     "definition": "warrior_defense_notable_1"
   },
   "warrior_defense_w1_4": {
-    "x": 135,
-    "y": -371,
+    "x": 199,
+    "y": -547,
     "definition": "warrior_defense_minor_2"
   },
   "warrior_defense_w1_5": {
-    "x": 101,
-    "y": -370,
+    "x": 158,
+    "y": -545,
     "definition": "warrior_defense_notable_2"
   },
   "warrior_defense_w1_6": {
-    "x": 79,
-    "y": -345,
+    "x": 129,
+    "y": -515,
     "definition": "warrior_defense_minor"
   },
   "warrior_defense_w1_7": {
-    "x": 80,
-    "y": -311,
+    "x": 131,
+    "y": -473,
     "definition": "warrior_defense_minor_2"
   },
   "warrior_defense_p1_1": {
-    "x": 91,
-    "y": -251,
+    "x": 146,
+    "y": -400,
     "definition": "warrior_defense_minor"
   },
   "warrior_defense_w2_0": {
-    "x": 176,
-    "y": -484,
+    "x": 250,
+    "y": -686,
     "definition": "warrior_defense_minor"
   },
   "warrior_defense_w2_1": {
-    "x": 211,
-    "y": -483,
+    "x": 293,
+    "y": -684,
     "definition": "warrior_defense_minor_2"
   },
   "warrior_defense_w2_2": {
-    "x": 241,
-    "y": -502,
+    "x": 329,
+    "y": -708,
     "definition": "warrior_defense_minor_3"
   },
   "warrior_defense_w2_3": {
-    "x": 253,
-    "y": -536,
+    "x": 344,
+    "y": -749,
     "definition": "warrior_defense_minor"
   },
   "warrior_defense_w2_4": {
-    "x": 243,
-    "y": -569,
+    "x": 332,
+    "y": -791,
     "definition": "warrior_defense_notable_3"
   },
   "warrior_defense_w2_5": {
-    "x": 215,
-    "y": -591,
+    "x": 298,
+    "y": -818,
     "definition": "warrior_defense_minor_3"
   },
   "warrior_defense_w2_6": {
-    "x": 180,
-    "y": -592,
+    "x": 254,
+    "y": -819,
     "definition": "warrior_defense_notable_4"
   },
   "warrior_defense_w2_7": {
-    "x": 151,
-    "y": -573,
+    "x": 218,
+    "y": -795,
     "definition": "warrior_defense_minor_2"
   },
   "warrior_defense_w2_8": {
-    "x": 138,
-    "y": -540,
+    "x": 203,
+    "y": -754,
     "definition": "warrior_defense_minor_3"
   },
   "warrior_defense_w2_9": {
-    "x": 148,
-    "y": -506,
+    "x": 215,
+    "y": -712,
     "definition": "warrior_defense_minor"
   },
   "warrior_defense_p2_1": {
-    "x": 149,
-    "y": -409,
+    "x": 216,
+    "y": -593,
     "definition": "warrior_defense_minor"
   },
   "warrior_defense_p2_2": {
-    "x": 162,
-    "y": -446,
+    "x": 233,
+    "y": -639,
     "definition": "warrior_defense_minor"
   },
   "warrior_defense_w3_0": {
-    "x": 256,
-    "y": -704,
+    "x": 348,
+    "y": -956,
     "definition": "warrior_defense_minor"
   },
   "warrior_defense_w3_1": {
-    "x": 292,
-    "y": -700,
+    "x": 393,
+    "y": -952,
     "definition": "warrior_defense_minor_2"
   },
   "warrior_defense_w3_2": {
-    "x": 325,
-    "y": -716,
+    "x": 433,
+    "y": -971,
     "definition": "warrior_defense_minor_3"
   },
   "warrior_defense_w3_3": {
-    "x": 346,
-    "y": -746,
+    "x": 459,
+    "y": -1008,
     "definition": "warrior_defense_minor"
   },
   "warrior_defense_w3_4": {
-    "x": 349,
-    "y": -782,
+    "x": 463,
+    "y": -1052,
     "definition": "warrior_defense_notable_5"
   },
   "warrior_defense_w3_5": {
-    "x": 334,
-    "y": -815,
+    "x": 444,
+    "y": -1093,
     "definition": "warrior_defense_minor_3"
   },
   "warrior_defense_w3_6": {
-    "x": 304,
-    "y": -836,
+    "x": 407,
+    "y": -1119,
     "definition": "warrior_defense_minor"
   },
   "warrior_defense_w3_7": {
-    "x": 268,
-    "y": -839,
+    "x": 363,
+    "y": -1123,
     "definition": "warrior_defense_minor_2"
   },
   "warrior_defense_w3_8": {
-    "x": 235,
-    "y": -823,
+    "x": 322,
+    "y": -1104,
     "definition": "warrior_defense_notable_6"
   },
   "warrior_defense_w3_9": {
-    "x": 214,
-    "y": -794,
+    "x": 296,
+    "y": -1067,
     "definition": "warrior_defense_minor"
   },
   "warrior_defense_w3_10": {
-    "x": 211,
-    "y": -757,
+    "x": 293,
+    "y": -1022,
     "definition": "warrior_defense_minor_2"
   },
   "warrior_defense_w3_11": {
-    "x": 226,
-    "y": -724,
+    "x": 311,
+    "y": -982,
     "definition": "warrior_defense_minor_3"
   },
   "warrior_defense_p3_1": {
-    "x": 229,
-    "y": -629,
+    "x": 314,
+    "y": -864,
     "definition": "warrior_defense_minor"
   },
   "warrior_defense_p3_2": {
-    "x": 242,
-    "y": -666,
+    "x": 331,
+    "y": -910,
     "definition": "warrior_defense_minor"
   },
   "warrior_defense_keystone": {
-    "x": 326,
-    "y": -897,
+    "x": 435,
+    "y": -1194,
     "definition": "warrior_defense_keystone"
   },
   "warrior_defense_keystone_2": {
-    "x": 231,
-    "y": -926,
+    "x": 307,
+    "y": -1233,
     "definition": "warrior_defense_keystone_2"
   },
   "warrior_defense_keystone_3": {
-    "x": 418,
-    "y": -858,
+    "x": 557,
+    "y": -1142,
     "definition": "warrior_defense_keystone_3"
   },
   "warrior_twohanded_start": {
     "x": 0,
-    "y": -228,
+    "y": -378,
     "definition": "warrior_twohanded_minor"
   },
   "warrior_twohanded_w1_0": {
     "x": 0,
-    "y": -307,
+    "y": -474,
     "definition": "warrior_twohanded_minor"
   },
   "warrior_twohanded_w1_1": {
-    "x": 31,
-    "y": -320,
+    "x": 38,
+    "y": -490,
     "definition": "warrior_twohanded_minor_2"
   },
   "warrior_twohanded_w1_2": {
-    "x": 44,
-    "y": -351,
+    "x": 54,
+    "y": -528,
     "definition": "warrior_twohanded_minor_3"
   },
   "warrior_twohanded_w1_3": {
-    "x": 31,
-    "y": -382,
+    "x": 38,
+    "y": -566,
     "definition": "warrior_twohanded_notable_1"
   },
   "warrior_twohanded_w1_4": {
     "x": 0,
-    "y": -395,
+    "y": -582,
     "definition": "warrior_twohanded_minor_2"
   },
   "warrior_twohanded_w1_5": {
-    "x": -31,
-    "y": -382,
+    "x": -38,
+    "y": -566,
     "definition": "warrior_twohanded_notable_2"
   },
   "warrior_twohanded_w1_6": {
-    "x": -44,
-    "y": -351,
+    "x": -54,
+    "y": -528,
     "definition": "warrior_twohanded_minor"
   },
   "warrior_twohanded_w1_7": {
-    "x": -31,
-    "y": -320,
+    "x": -38,
+    "y": -490,
     "definition": "warrior_twohanded_minor_2"
   },
   "warrior_twohanded_p1_1": {
     "x": 0,
-    "y": -267,
+    "y": -426,
     "definition": "warrior_twohanded_minor"
   },
   "warrior_twohanded_w2_0": {
     "x": 0,
-    "y": -515,
+    "y": -730,
     "definition": "warrior_twohanded_minor"
   },
   "warrior_twohanded_w2_1": {
-    "x": 34,
-    "y": -526,
+    "x": 41,
+    "y": -743,
     "definition": "warrior_twohanded_minor_2"
   },
   "warrior_twohanded_w2_2": {
-    "x": 54,
-    "y": -554,
+    "x": 67,
+    "y": -778,
     "definition": "warrior_twohanded_minor_3"
   },
   "warrior_twohanded_w2_3": {
-    "x": 54,
-    "y": -590,
+    "x": 67,
+    "y": -822,
     "definition": "warrior_twohanded_minor"
   },
   "warrior_twohanded_w2_4": {
-    "x": 34,
-    "y": -618,
+    "x": 41,
+    "y": -857,
     "definition": "warrior_twohanded_notable_3"
   },
   "warrior_twohanded_w2_5": {
     "x": 0,
-    "y": -629,
+    "y": -870,
     "definition": "warrior_twohanded_minor_3"
   },
   "warrior_twohanded_w2_6": {
-    "x": -34,
-    "y": -618,
+    "x": -41,
+    "y": -857,
     "definition": "warrior_twohanded_notable_4"
   },
   "warrior_twohanded_w2_7": {
-    "x": -54,
-    "y": -590,
+    "x": -67,
+    "y": -822,
     "definition": "warrior_twohanded_minor_2"
   },
   "warrior_twohanded_w2_8": {
-    "x": -54,
-    "y": -554,
+    "x": -67,
+    "y": -778,
     "definition": "warrior_twohanded_minor_3"
   },
   "warrior_twohanded_w2_9": {
-    "x": -34,
-    "y": -526,
+    "x": -41,
+    "y": -743,
     "definition": "warrior_twohanded_minor"
   },
   "warrior_twohanded_p2_1": {
     "x": 0,
-    "y": -435,
+    "y": -631,
     "definition": "warrior_twohanded_minor"
   },
   "warrior_twohanded_p2_2": {
     "x": 0,
-    "y": -475,
+    "y": -681,
     "definition": "warrior_twohanded_minor"
   },
   "warrior_twohanded_w3_0": {
     "x": 0,
-    "y": -749,
+    "y": -1018,
     "definition": "warrior_twohanded_minor"
   },
   "warrior_twohanded_w3_1": {
-    "x": 35,
-    "y": -758,
+    "x": 43,
+    "y": -1029,
     "definition": "warrior_twohanded_minor_2"
   },
   "warrior_twohanded_w3_2": {
-    "x": 61,
-    "y": -784,
+    "x": 75,
+    "y": -1061,
     "definition": "warrior_twohanded_minor_3"
   },
   "warrior_twohanded_w3_3": {
-    "x": 70,
-    "y": -819,
+    "x": 86,
+    "y": -1104,
     "definition": "warrior_twohanded_minor"
   },
   "warrior_twohanded_w3_4": {
-    "x": 61,
-    "y": -854,
+    "x": 75,
+    "y": -1147,
     "definition": "warrior_twohanded_notable_5"
   },
   "warrior_twohanded_w3_5": {
-    "x": 35,
-    "y": -880,
+    "x": 43,
+    "y": -1179,
     "definition": "warrior_twohanded_minor_3"
   },
   "warrior_twohanded_w3_6": {
     "x": 0,
-    "y": -889,
+    "y": -1190,
     "definition": "warrior_twohanded_minor"
   },
   "warrior_twohanded_w3_7": {
-    "x": -35,
-    "y": -880,
+    "x": -43,
+    "y": -1179,
     "definition": "warrior_twohanded_minor_2"
   },
   "warrior_twohanded_w3_8": {
-    "x": -61,
-    "y": -854,
+    "x": -75,
+    "y": -1147,
     "definition": "warrior_twohanded_notable_6"
   },
   "warrior_twohanded_w3_9": {
-    "x": -70,
-    "y": -819,
+    "x": -86,
+    "y": -1104,
     "definition": "warrior_twohanded_minor"
   },
   "warrior_twohanded_w3_10": {
-    "x": -61,
-    "y": -784,
+    "x": -75,
+    "y": -1061,
     "definition": "warrior_twohanded_minor_2"
   },
   "warrior_twohanded_w3_11": {
-    "x": -35,
-    "y": -758,
+    "x": -43,
+    "y": -1029,
     "definition": "warrior_twohanded_minor_3"
   },
   "warrior_twohanded_p3_1": {
     "x": 0,
-    "y": -669,
+    "y": -919,
     "definition": "warrior_twohanded_minor"
   },
   "warrior_twohanded_p3_2": {
     "x": 0,
-    "y": -709,
+    "y": -969,
     "definition": "warrior_twohanded_minor"
   },
   "warrior_twohanded_keystone": {
     "x": 0,
-    "y": -954,
+    "y": -1270,
     "definition": "warrior_twohanded_keystone"
   },
   "warrior_twohanded_keystone_2": {
-    "x": -100,
-    "y": -949,
+    "x": -133,
+    "y": -1263,
     "definition": "warrior_twohanded_keystone_2"
   },
   "warrior_twohanded_keystone_3": {
-    "x": 100,
-    "y": -949,
+    "x": 133,
+    "y": -1263,
     "definition": "warrior_twohanded_keystone_3"
   },
   "warrior_command_start": {
-    "x": -78,
-    "y": -214,
+    "x": -129,
+    "y": -355,
     "definition": "warrior_command_minor"
   },
   "warrior_command_w1_0": {
-    "x": -105,
-    "y": -288,
+    "x": -162,
+    "y": -445,
     "definition": "warrior_command_minor"
   },
   "warrior_command_w1_1": {
-    "x": -80,
-    "y": -311,
+    "x": -131,
+    "y": -473,
     "definition": "warrior_command_minor_2"
   },
   "warrior_command_w1_2": {
-    "x": -79,
-    "y": -345,
+    "x": -129,
+    "y": -515,
     "definition": "warrior_command_minor_3"
   },
   "warrior_command_w1_3": {
-    "x": -101,
-    "y": -370,
+    "x": -158,
+    "y": -545,
     "definition": "warrior_command_notable_1"
   },
   "warrior_command_w1_4": {
-    "x": -135,
-    "y": -371,
+    "x": -199,
+    "y": -547,
     "definition": "warrior_command_minor_2"
   },
   "warrior_command_w1_5": {
-    "x": -160,
-    "y": -349,
+    "x": -230,
+    "y": -519,
     "definition": "warrior_command_notable_2"
   },
   "warrior_command_w1_6": {
-    "x": -162,
-    "y": -315,
+    "x": -232,
+    "y": -478,
     "definition": "warrior_command_minor"
   },
   "warrior_command_w1_7": {
-    "x": -139,
-    "y": -290,
+    "x": -204,
+    "y": -447,
     "definition": "warrior_command_minor_2"
   },
   "warrior_command_p1_1": {
-    "x": -91,
-    "y": -251,
+    "x": -146,
+    "y": -400,
     "definition": "warrior_command_minor"
   },
   "warrior_command_w2_0": {
-    "x": -176,
-    "y": -484,
+    "x": -250,
+    "y": -686,
     "definition": "warrior_command_minor"
   },
   "warrior_command_w2_1": {
-    "x": -148,
-    "y": -506,
+    "x": -215,
+    "y": -712,
     "definition": "warrior_command_minor_2"
   },
   "warrior_command_w2_2": {
-    "x": -138,
-    "y": -540,
+    "x": -203,
+    "y": -754,
     "definition": "warrior_command_minor_3"
   },
   "warrior_command_w2_3": {
-    "x": -151,
-    "y": -573,
+    "x": -218,
+    "y": -795,
     "definition": "warrior_command_minor"
   },
   "warrior_command_w2_4": {
-    "x": -180,
-    "y": -592,
+    "x": -254,
+    "y": -819,
     "definition": "warrior_command_notable_3"
   },
   "warrior_command_w2_5": {
-    "x": -215,
-    "y": -591,
+    "x": -298,
+    "y": -818,
     "definition": "warrior_command_minor_3"
   },
   "warrior_command_w2_6": {
-    "x": -243,
-    "y": -569,
+    "x": -332,
+    "y": -791,
     "definition": "warrior_command_notable_4"
   },
   "warrior_command_w2_7": {
-    "x": -253,
-    "y": -536,
+    "x": -344,
+    "y": -749,
     "definition": "warrior_command_minor_2"
   },
   "warrior_command_w2_8": {
-    "x": -241,
-    "y": -502,
+    "x": -329,
+    "y": -708,
     "definition": "warrior_command_minor_3"
   },
   "warrior_command_w2_9": {
-    "x": -211,
-    "y": -483,
+    "x": -293,
+    "y": -684,
     "definition": "warrior_command_minor"
   },
   "warrior_command_p2_1": {
-    "x": -149,
-    "y": -409,
+    "x": -216,
+    "y": -593,
     "definition": "warrior_command_minor"
   },
   "warrior_command_p2_2": {
-    "x": -162,
-    "y": -446,
+    "x": -233,
+    "y": -639,
     "definition": "warrior_command_minor"
   },
   "warrior_command_w3_0": {
-    "x": -256,
-    "y": -704,
+    "x": -348,
+    "y": -956,
     "definition": "warrior_command_minor"
   },
   "warrior_command_w3_1": {
-    "x": -226,
-    "y": -724,
+    "x": -311,
+    "y": -982,
     "definition": "warrior_command_minor_2"
   },
   "warrior_command_w3_2": {
-    "x": -211,
-    "y": -757,
+    "x": -293,
+    "y": -1022,
     "definition": "warrior_command_minor_3"
   },
   "warrior_command_w3_3": {
-    "x": -214,
-    "y": -794,
+    "x": -296,
+    "y": -1067,
     "definition": "warrior_command_minor"
   },
   "warrior_command_w3_4": {
-    "x": -235,
-    "y": -823,
+    "x": -322,
+    "y": -1104,
     "definition": "warrior_command_notable_5"
   },
   "warrior_command_w3_5": {
-    "x": -268,
-    "y": -839,
+    "x": -363,
+    "y": -1123,
     "definition": "warrior_command_minor_3"
   },
   "warrior_command_w3_6": {
-    "x": -304,
-    "y": -836,
+    "x": -407,
+    "y": -1119,
     "definition": "warrior_command_minor"
   },
   "warrior_command_w3_7": {
-    "x": -334,
-    "y": -815,
+    "x": -444,
+    "y": -1093,
     "definition": "warrior_command_minor_2"
   },
   "warrior_command_w3_8": {
-    "x": -349,
-    "y": -782,
+    "x": -463,
+    "y": -1052,
     "definition": "warrior_command_notable_6"
   },
   "warrior_command_w3_9": {
-    "x": -346,
-    "y": -746,
+    "x": -459,
+    "y": -1008,
     "definition": "warrior_command_minor"
   },
   "warrior_command_w3_10": {
-    "x": -325,
-    "y": -716,
+    "x": -433,
+    "y": -971,
     "definition": "warrior_command_minor_2"
   },
   "warrior_command_w3_11": {
-    "x": -292,
-    "y": -700,
+    "x": -393,
+    "y": -952,
     "definition": "warrior_command_minor_3"
   },
   "warrior_command_p3_1": {
-    "x": -229,
-    "y": -629,
+    "x": -314,
+    "y": -864,
     "definition": "warrior_command_minor"
   },
   "warrior_command_p3_2": {
-    "x": -242,
-    "y": -666,
+    "x": -331,
+    "y": -910,
     "definition": "warrior_command_minor"
   },
   "warrior_command_keystone": {
-    "x": -326,
-    "y": -897,
+    "x": -435,
+    "y": -1194,
     "definition": "warrior_command_keystone"
   },
   "warrior_command_keystone_2": {
-    "x": -418,
-    "y": -858,
+    "x": -557,
+    "y": -1142,
     "definition": "warrior_command_keystone_2"
   },
   "warrior_command_keystone_3": {
-    "x": -231,
-    "y": -926,
+    "x": -307,
+    "y": -1233,
     "definition": "warrior_command_keystone_3"
   },
   "paladin_root": {
-    "x": 135,
-    "y": -78,
+    "x": 208,
+    "y": -120,
     "definition": "paladin_root",
     "root": true
   },
   "paladin_holy_start": {
-    "x": 224,
-    "y": -40,
+    "x": 372,
+    "y": -66,
     "definition": "paladin_holy_minor"
   },
   "paladin_holy_w1_0": {
-    "x": 302,
-    "y": -53,
-    "definition": "paladin_holy_minor"
-  },
-  "paladin_holy_w1_1": {
-    "x": 320,
-    "y": -25,
-    "definition": "paladin_holy_minor_2"
-  },
-  "paladin_holy_w1_2": {
-    "x": 353,
-    "y": -17,
-    "definition": "paladin_holy_minor_3"
-  },
-  "paladin_holy_w1_3": {
-    "x": 382,
-    "y": -36,
-    "definition": "paladin_holy_notable_1"
-  },
-  "paladin_holy_w1_4": {
-    "x": 389,
-    "y": -69,
-    "definition": "paladin_holy_minor_2"
-  },
-  "paladin_holy_w1_5": {
-    "x": 371,
-    "y": -97,
-    "definition": "paladin_holy_notable_2"
-  },
-  "paladin_holy_w1_6": {
-    "x": 338,
-    "y": -104,
-    "definition": "paladin_holy_minor"
-  },
-  "paladin_holy_w1_7": {
-    "x": 309,
-    "y": -86,
-    "definition": "paladin_holy_minor_2"
-  },
-  "paladin_holy_p1_1": {
-    "x": 263,
-    "y": -46,
-    "definition": "paladin_holy_minor"
-  },
-  "paladin_holy_w2_0": {
-    "x": 507,
-    "y": -89,
-    "definition": "paladin_holy_minor"
-  },
-  "paladin_holy_w2_1": {
-    "x": 524,
-    "y": -58,
-    "definition": "paladin_holy_minor_2"
-  },
-  "paladin_holy_w2_2": {
-    "x": 555,
-    "y": -43,
-    "definition": "paladin_holy_minor_3"
-  },
-  "paladin_holy_w2_3": {
-    "x": 590,
-    "y": -49,
-    "definition": "paladin_holy_minor"
-  },
-  "paladin_holy_w2_4": {
-    "x": 615,
-    "y": -74,
-    "definition": "paladin_holy_notable_3"
-  },
-  "paladin_holy_w2_5": {
-    "x": 620,
-    "y": -109,
-    "definition": "paladin_holy_minor_3"
-  },
-  "paladin_holy_w2_6": {
-    "x": 603,
-    "y": -140,
-    "definition": "paladin_holy_notable_4"
-  },
-  "paladin_holy_w2_7": {
-    "x": 571,
-    "y": -156,
-    "definition": "paladin_holy_minor_2"
-  },
-  "paladin_holy_w2_8": {
-    "x": 536,
-    "y": -150,
-    "definition": "paladin_holy_minor_3"
-  },
-  "paladin_holy_w2_9": {
-    "x": 512,
-    "y": -124,
-    "definition": "paladin_holy_minor"
-  },
-  "paladin_holy_p2_1": {
-    "x": 428,
-    "y": -76,
-    "definition": "paladin_holy_minor"
-  },
-  "paladin_holy_p2_2": {
-    "x": 468,
+    "x": 466,
     "y": -82,
     "definition": "paladin_holy_minor"
   },
+  "paladin_holy_w1_1": {
+    "x": 489,
+    "y": -47,
+    "definition": "paladin_holy_minor_2"
+  },
+  "paladin_holy_w1_2": {
+    "x": 529,
+    "y": -38,
+    "definition": "paladin_holy_minor_3"
+  },
+  "paladin_holy_w1_3": {
+    "x": 565,
+    "y": -60,
+    "definition": "paladin_holy_notable_1"
+  },
+  "paladin_holy_w1_4": {
+    "x": 574,
+    "y": -101,
+    "definition": "paladin_holy_minor_2"
+  },
+  "paladin_holy_w1_5": {
+    "x": 551,
+    "y": -136,
+    "definition": "paladin_holy_notable_2"
+  },
+  "paladin_holy_w1_6": {
+    "x": 511,
+    "y": -145,
+    "definition": "paladin_holy_minor"
+  },
+  "paladin_holy_w1_7": {
+    "x": 475,
+    "y": -123,
+    "definition": "paladin_holy_minor_2"
+  },
+  "paladin_holy_p1_1": {
+    "x": 419,
+    "y": -74,
+    "definition": "paladin_holy_minor"
+  },
+  "paladin_holy_w2_0": {
+    "x": 719,
+    "y": -127,
+    "definition": "paladin_holy_minor"
+  },
+  "paladin_holy_w2_1": {
+    "x": 739,
+    "y": -88,
+    "definition": "paladin_holy_minor_2"
+  },
+  "paladin_holy_w2_2": {
+    "x": 778,
+    "y": -69,
+    "definition": "paladin_holy_minor_3"
+  },
+  "paladin_holy_w2_3": {
+    "x": 821,
+    "y": -77,
+    "definition": "paladin_holy_minor"
+  },
+  "paladin_holy_w2_4": {
+    "x": 851,
+    "y": -108,
+    "definition": "paladin_holy_notable_3"
+  },
+  "paladin_holy_w2_5": {
+    "x": 857,
+    "y": -151,
+    "definition": "paladin_holy_minor_3"
+  },
+  "paladin_holy_w2_6": {
+    "x": 837,
+    "y": -190,
+    "definition": "paladin_holy_notable_4"
+  },
+  "paladin_holy_w2_7": {
+    "x": 798,
+    "y": -209,
+    "definition": "paladin_holy_minor_2"
+  },
+  "paladin_holy_w2_8": {
+    "x": 755,
+    "y": -201,
+    "definition": "paladin_holy_minor_3"
+  },
+  "paladin_holy_w2_9": {
+    "x": 725,
+    "y": -170,
+    "definition": "paladin_holy_minor"
+  },
+  "paladin_holy_p2_1": {
+    "x": 622,
+    "y": -110,
+    "definition": "paladin_holy_minor"
+  },
+  "paladin_holy_p2_2": {
+    "x": 670,
+    "y": -118,
+    "definition": "paladin_holy_minor"
+  },
   "paladin_holy_w3_0": {
-    "x": 737,
-    "y": -130,
+    "x": 1002,
+    "y": -177,
     "definition": "paladin_holy_minor"
   },
   "paladin_holy_w3_1": {
-    "x": 753,
-    "y": -97,
+    "x": 1021,
+    "y": -136,
     "definition": "paladin_holy_minor_2"
   },
   "paladin_holy_w3_2": {
-    "x": 783,
-    "y": -76,
+    "x": 1058,
+    "y": -111,
     "definition": "paladin_holy_minor_3"
   },
   "paladin_holy_w3_3": {
-    "x": 819,
-    "y": -73,
+    "x": 1102,
+    "y": -107,
     "definition": "paladin_holy_minor"
   },
   "paladin_holy_w3_4": {
-    "x": 852,
-    "y": -88,
+    "x": 1143,
+    "y": -126,
     "definition": "paladin_holy_notable_5"
   },
   "paladin_holy_w3_5": {
-    "x": 873,
-    "y": -118,
+    "x": 1168,
+    "y": -162,
     "definition": "paladin_holy_minor_3"
   },
   "paladin_holy_w3_6": {
-    "x": 876,
-    "y": -154,
+    "x": 1172,
+    "y": -207,
     "definition": "paladin_holy_minor"
   },
   "paladin_holy_w3_7": {
-    "x": 860,
-    "y": -187,
+    "x": 1153,
+    "y": -247,
     "definition": "paladin_holy_minor_2"
   },
   "paladin_holy_w3_8": {
-    "x": 831,
-    "y": -208,
+    "x": 1117,
+    "y": -273,
     "definition": "paladin_holy_notable_6"
   },
   "paladin_holy_w3_9": {
-    "x": 794,
-    "y": -211,
+    "x": 1072,
+    "y": -277,
     "definition": "paladin_holy_minor"
   },
   "paladin_holy_w3_10": {
-    "x": 761,
-    "y": -196,
+    "x": 1032,
+    "y": -258,
     "definition": "paladin_holy_minor_2"
   },
   "paladin_holy_w3_11": {
-    "x": 741,
-    "y": -166,
+    "x": 1006,
+    "y": -221,
     "definition": "paladin_holy_minor_3"
   },
   "paladin_holy_p3_1": {
-    "x": 659,
-    "y": -116,
+    "x": 905,
+    "y": -160,
     "definition": "paladin_holy_minor"
   },
   "paladin_holy_p3_2": {
-    "x": 698,
-    "y": -123,
+    "x": 954,
+    "y": -168,
     "definition": "paladin_holy_minor"
   },
   "paladin_holy_keystone": {
-    "x": 940,
-    "y": -166,
+    "x": 1251,
+    "y": -221,
     "definition": "paladin_holy_keystone"
   },
   "paladin_holy_keystone_2": {
-    "x": 917,
-    "y": -263,
+    "x": 1221,
+    "y": -350,
     "definition": "paladin_holy_keystone_2"
   },
   "paladin_holy_keystone_3": {
-    "x": 952,
-    "y": -67,
+    "x": 1267,
+    "y": -89,
     "definition": "paladin_holy_keystone_3"
   },
   "paladin_bulwark_start": {
-    "x": 197,
-    "y": -114,
+    "x": 327,
+    "y": -189,
     "definition": "paladin_bulwark_minor"
   },
   "paladin_bulwark_w1_0": {
-    "x": 266,
-    "y": -153,
-    "definition": "paladin_bulwark_minor"
-  },
-  "paladin_bulwark_w1_1": {
-    "x": 293,
-    "y": -133,
-    "definition": "paladin_bulwark_minor_2"
-  },
-  "paladin_bulwark_w1_2": {
-    "x": 326,
-    "y": -137,
-    "definition": "paladin_bulwark_minor_3"
-  },
-  "paladin_bulwark_w1_3": {
-    "x": 347,
-    "y": -164,
-    "definition": "paladin_bulwark_notable_1"
-  },
-  "paladin_bulwark_w1_4": {
-    "x": 342,
-    "y": -198,
-    "definition": "paladin_bulwark_minor_2"
-  },
-  "paladin_bulwark_w1_5": {
-    "x": 315,
-    "y": -218,
-    "definition": "paladin_bulwark_notable_2"
-  },
-  "paladin_bulwark_w1_6": {
-    "x": 282,
-    "y": -214,
-    "definition": "paladin_bulwark_minor"
-  },
-  "paladin_bulwark_w1_7": {
-    "x": 261,
-    "y": -187,
-    "definition": "paladin_bulwark_minor_2"
-  },
-  "paladin_bulwark_p1_1": {
-    "x": 231,
-    "y": -134,
-    "definition": "paladin_bulwark_minor"
-  },
-  "paladin_bulwark_w2_0": {
-    "x": 446,
-    "y": -257,
-    "definition": "paladin_bulwark_minor"
-  },
-  "paladin_bulwark_w2_1": {
-    "x": 472,
-    "y": -234,
-    "definition": "paladin_bulwark_minor_2"
-  },
-  "paladin_bulwark_w2_2": {
-    "x": 507,
-    "y": -230,
-    "definition": "paladin_bulwark_minor_3"
-  },
-  "paladin_bulwark_w2_3": {
-    "x": 538,
-    "y": -248,
-    "definition": "paladin_bulwark_minor"
-  },
-  "paladin_bulwark_w2_4": {
-    "x": 552,
-    "y": -280,
-    "definition": "paladin_bulwark_notable_3"
-  },
-  "paladin_bulwark_w2_5": {
-    "x": 545,
-    "y": -315,
-    "definition": "paladin_bulwark_minor_3"
-  },
-  "paladin_bulwark_w2_6": {
-    "x": 519,
-    "y": -338,
-    "definition": "paladin_bulwark_notable_4"
-  },
-  "paladin_bulwark_w2_7": {
-    "x": 483,
-    "y": -342,
-    "definition": "paladin_bulwark_minor_2"
-  },
-  "paladin_bulwark_w2_8": {
-    "x": 453,
-    "y": -324,
-    "definition": "paladin_bulwark_minor_3"
-  },
-  "paladin_bulwark_w2_9": {
-    "x": 438,
-    "y": -292,
-    "definition": "paladin_bulwark_minor"
-  },
-  "paladin_bulwark_p2_1": {
-    "x": 377,
-    "y": -218,
-    "definition": "paladin_bulwark_minor"
-  },
-  "paladin_bulwark_p2_2": {
-    "x": 411,
+    "x": 410,
     "y": -237,
     "definition": "paladin_bulwark_minor"
   },
+  "paladin_bulwark_w1_1": {
+    "x": 443,
+    "y": -211,
+    "definition": "paladin_bulwark_minor_2"
+  },
+  "paladin_bulwark_w1_2": {
+    "x": 484,
+    "y": -217,
+    "definition": "paladin_bulwark_minor_3"
+  },
+  "paladin_bulwark_w1_3": {
+    "x": 510,
+    "y": -250,
+    "definition": "paladin_bulwark_notable_1"
+  },
+  "paladin_bulwark_w1_4": {
+    "x": 504,
+    "y": -291,
+    "definition": "paladin_bulwark_minor_2"
+  },
+  "paladin_bulwark_w1_5": {
+    "x": 471,
+    "y": -317,
+    "definition": "paladin_bulwark_notable_2"
+  },
+  "paladin_bulwark_w1_6": {
+    "x": 430,
+    "y": -311,
+    "definition": "paladin_bulwark_minor"
+  },
+  "paladin_bulwark_w1_7": {
+    "x": 405,
+    "y": -278,
+    "definition": "paladin_bulwark_minor_2"
+  },
+  "paladin_bulwark_p1_1": {
+    "x": 369,
+    "y": -213,
+    "definition": "paladin_bulwark_minor"
+  },
+  "paladin_bulwark_w2_0": {
+    "x": 632,
+    "y": -365,
+    "definition": "paladin_bulwark_minor"
+  },
+  "paladin_bulwark_w2_1": {
+    "x": 664,
+    "y": -336,
+    "definition": "paladin_bulwark_minor_2"
+  },
+  "paladin_bulwark_w2_2": {
+    "x": 707,
+    "y": -331,
+    "definition": "paladin_bulwark_minor_3"
+  },
+  "paladin_bulwark_w2_3": {
+    "x": 745,
+    "y": -353,
+    "definition": "paladin_bulwark_minor"
+  },
+  "paladin_bulwark_w2_4": {
+    "x": 763,
+    "y": -393,
+    "definition": "paladin_bulwark_notable_3"
+  },
+  "paladin_bulwark_w2_5": {
+    "x": 754,
+    "y": -435,
+    "definition": "paladin_bulwark_minor_3"
+  },
+  "paladin_bulwark_w2_6": {
+    "x": 721,
+    "y": -464,
+    "definition": "paladin_bulwark_notable_4"
+  },
+  "paladin_bulwark_w2_7": {
+    "x": 678,
+    "y": -469,
+    "definition": "paladin_bulwark_minor_2"
+  },
+  "paladin_bulwark_w2_8": {
+    "x": 641,
+    "y": -447,
+    "definition": "paladin_bulwark_minor_3"
+  },
+  "paladin_bulwark_w2_9": {
+    "x": 623,
+    "y": -407,
+    "definition": "paladin_bulwark_minor"
+  },
+  "paladin_bulwark_p2_1": {
+    "x": 547,
+    "y": -316,
+    "definition": "paladin_bulwark_minor"
+  },
+  "paladin_bulwark_p2_2": {
+    "x": 589,
+    "y": -340,
+    "definition": "paladin_bulwark_minor"
+  },
   "paladin_bulwark_w3_0": {
-    "x": 648,
-    "y": -374,
+    "x": 881,
+    "y": -509,
     "definition": "paladin_bulwark_minor"
   },
   "paladin_bulwark_w3_1": {
-    "x": 674,
-    "y": -349,
+    "x": 913,
+    "y": -477,
     "definition": "paladin_bulwark_minor_2"
   },
   "paladin_bulwark_w3_2": {
-    "x": 709,
-    "y": -339,
+    "x": 956,
+    "y": -466,
     "definition": "paladin_bulwark_minor_3"
   },
   "paladin_bulwark_w3_3": {
-    "x": 744,
-    "y": -349,
+    "x": 999,
+    "y": -477,
     "definition": "paladin_bulwark_minor"
   },
   "paladin_bulwark_w3_4": {
-    "x": 770,
-    "y": -374,
+    "x": 1031,
+    "y": -509,
     "definition": "paladin_bulwark_notable_5"
   },
   "paladin_bulwark_w3_5": {
-    "x": 779,
-    "y": -409,
+    "x": 1042,
+    "y": -552,
     "definition": "paladin_bulwark_minor_3"
   },
   "paladin_bulwark_w3_6": {
-    "x": 770,
-    "y": -445,
+    "x": 1031,
+    "y": -595,
     "definition": "paladin_bulwark_minor"
   },
   "paladin_bulwark_w3_7": {
-    "x": 744,
-    "y": -470,
+    "x": 999,
+    "y": -627,
     "definition": "paladin_bulwark_minor_2"
   },
   "paladin_bulwark_w3_8": {
-    "x": 709,
-    "y": -480,
+    "x": 956,
+    "y": -638,
     "definition": "paladin_bulwark_notable_6"
   },
   "paladin_bulwark_w3_9": {
-    "x": 674,
-    "y": -470,
+    "x": 913,
+    "y": -627,
     "definition": "paladin_bulwark_minor"
   },
   "paladin_bulwark_w3_10": {
-    "x": 648,
-    "y": -445,
+    "x": 881,
+    "y": -595,
     "definition": "paladin_bulwark_minor_2"
   },
   "paladin_bulwark_w3_11": {
-    "x": 639,
-    "y": -409,
+    "x": 870,
+    "y": -552,
     "definition": "paladin_bulwark_minor_3"
   },
   "paladin_bulwark_p3_1": {
-    "x": 579,
-    "y": -335,
+    "x": 796,
+    "y": -460,
     "definition": "paladin_bulwark_minor"
   },
   "paladin_bulwark_p3_2": {
-    "x": 614,
-    "y": -354,
+    "x": 839,
+    "y": -484,
     "definition": "paladin_bulwark_minor"
   },
   "paladin_bulwark_keystone": {
-    "x": 826,
-    "y": -477,
+    "x": 1100,
+    "y": -635,
     "definition": "paladin_bulwark_keystone"
   },
   "paladin_bulwark_keystone_2": {
-    "x": 772,
-    "y": -561,
+    "x": 1028,
+    "y": -747,
     "definition": "paladin_bulwark_keystone_2"
   },
   "paladin_bulwark_keystone_3": {
-    "x": 872,
-    "y": -388,
+    "x": 1161,
+    "y": -517,
     "definition": "paladin_bulwark_keystone_3"
   },
   "paladin_zeal_start": {
-    "x": 146,
-    "y": -174,
+    "x": 243,
+    "y": -289,
     "definition": "paladin_zeal_minor"
   },
   "paladin_zeal_w1_0": {
-    "x": 197,
-    "y": -235,
+    "x": 304,
+    "y": -363,
     "definition": "paladin_zeal_minor"
   },
   "paladin_zeal_w1_1": {
-    "x": 229,
-    "y": -225,
+    "x": 344,
+    "y": -350,
     "definition": "paladin_zeal_minor_2"
   },
   "paladin_zeal_w1_2": {
-    "x": 259,
-    "y": -240,
+    "x": 381,
+    "y": -370,
     "definition": "paladin_zeal_minor_3"
   },
   "paladin_zeal_w1_3": {
-    "x": 270,
-    "y": -273,
+    "x": 394,
+    "y": -409,
     "definition": "paladin_zeal_notable_1"
   },
   "paladin_zeal_w1_4": {
-    "x": 254,
-    "y": -303,
+    "x": 374,
+    "y": -446,
     "definition": "paladin_zeal_minor_2"
   },
   "paladin_zeal_w1_5": {
-    "x": 222,
-    "y": -313,
+    "x": 335,
+    "y": -459,
     "definition": "paladin_zeal_notable_2"
   },
   "paladin_zeal_w1_6": {
-    "x": 192,
-    "y": -297,
+    "x": 298,
+    "y": -439,
     "definition": "paladin_zeal_minor"
   },
   "paladin_zeal_w1_7": {
-    "x": 182,
-    "y": -265,
+    "x": 285,
+    "y": -400,
     "definition": "paladin_zeal_minor_2"
   },
   "paladin_zeal_p1_1": {
-    "x": 172,
-    "y": -205,
+    "x": 274,
+    "y": -326,
     "definition": "paladin_zeal_minor"
   },
   "paladin_zeal_w2_0": {
-    "x": 331,
-    "y": -394,
+    "x": 469,
+    "y": -559,
     "definition": "paladin_zeal_minor"
   },
   "paladin_zeal_w2_1": {
-    "x": 364,
-    "y": -381,
+    "x": 509,
+    "y": -543,
     "definition": "paladin_zeal_minor_2"
   },
   "paladin_zeal_w2_2": {
-    "x": 398,
-    "y": -390,
+    "x": 552,
+    "y": -553,
     "definition": "paladin_zeal_minor_3"
   },
   "paladin_zeal_w2_3": {
-    "x": 421,
-    "y": -417,
+    "x": 580,
+    "y": -586,
     "definition": "paladin_zeal_minor"
   },
   "paladin_zeal_w2_4": {
-    "x": 423,
-    "y": -452,
+    "x": 583,
+    "y": -630,
     "definition": "paladin_zeal_notable_3"
   },
   "paladin_zeal_w2_5": {
-    "x": 404,
-    "y": -482,
+    "x": 559,
+    "y": -667,
     "definition": "paladin_zeal_minor_3"
   },
   "paladin_zeal_w2_6": {
-    "x": 372,
-    "y": -495,
+    "x": 519,
+    "y": -683,
     "definition": "paladin_zeal_notable_4"
   },
   "paladin_zeal_w2_7": {
-    "x": 337,
-    "y": -487,
+    "x": 477,
+    "y": -673,
     "definition": "paladin_zeal_minor_2"
   },
   "paladin_zeal_w2_8": {
-    "x": 315,
-    "y": -460,
+    "x": 449,
+    "y": -639,
     "definition": "paladin_zeal_minor_3"
   },
   "paladin_zeal_w2_9": {
-    "x": 312,
-    "y": -424,
+    "x": 446,
+    "y": -596,
     "definition": "paladin_zeal_minor"
   },
   "paladin_zeal_p2_1": {
-    "x": 280,
-    "y": -333,
+    "x": 406,
+    "y": -484,
     "definition": "paladin_zeal_minor"
   },
   "paladin_zeal_p2_2": {
-    "x": 305,
-    "y": -364,
+    "x": 437,
+    "y": -521,
     "definition": "paladin_zeal_minor"
   },
   "paladin_zeal_w3_0": {
-    "x": 481,
-    "y": -574,
+    "x": 654,
+    "y": -780,
     "definition": "paladin_zeal_minor"
   },
   "paladin_zeal_w3_1": {
-    "x": 514,
-    "y": -558,
+    "x": 695,
+    "y": -761,
     "definition": "paladin_zeal_minor_2"
   },
   "paladin_zeal_w3_2": {
-    "x": 550,
-    "y": -561,
+    "x": 739,
+    "y": -765,
     "definition": "paladin_zeal_minor_3"
   },
   "paladin_zeal_w3_3": {
-    "x": 580,
-    "y": -582,
+    "x": 776,
+    "y": -790,
     "definition": "paladin_zeal_minor"
   },
   "paladin_zeal_w3_4": {
-    "x": 596,
-    "y": -615,
+    "x": 795,
+    "y": -831,
     "definition": "paladin_zeal_notable_5"
   },
   "paladin_zeal_w3_5": {
-    "x": 592,
-    "y": -651,
+    "x": 791,
+    "y": -875,
     "definition": "paladin_zeal_minor_3"
   },
   "paladin_zeal_w3_6": {
-    "x": 572,
-    "y": -681,
+    "x": 765,
+    "y": -912,
     "definition": "paladin_zeal_minor"
   },
   "paladin_zeal_w3_7": {
-    "x": 539,
-    "y": -697,
+    "x": 725,
+    "y": -931,
     "definition": "paladin_zeal_minor_2"
   },
   "paladin_zeal_w3_8": {
-    "x": 502,
-    "y": -693,
+    "x": 680,
+    "y": -927,
     "definition": "paladin_zeal_notable_6"
   },
   "paladin_zeal_w3_9": {
-    "x": 473,
-    "y": -673,
+    "x": 643,
+    "y": -901,
     "definition": "paladin_zeal_minor"
   },
   "paladin_zeal_w3_10": {
-    "x": 457,
-    "y": -640,
+    "x": 625,
+    "y": -861,
     "definition": "paladin_zeal_minor_2"
   },
   "paladin_zeal_w3_11": {
-    "x": 460,
-    "y": -603,
+    "x": 628,
+    "y": -816,
     "definition": "paladin_zeal_minor_3"
   },
   "paladin_zeal_p3_1": {
-    "x": 430,
-    "y": -513,
+    "x": 591,
+    "y": -704,
     "definition": "paladin_zeal_minor"
   },
   "paladin_zeal_p3_2": {
-    "x": 456,
-    "y": -543,
+    "x": 623,
+    "y": -742,
     "definition": "paladin_zeal_minor"
   },
   "paladin_zeal_keystone": {
-    "x": 613,
-    "y": -731,
+    "x": 817,
+    "y": -973,
     "definition": "paladin_zeal_keystone"
   },
   "paladin_zeal_keystone_2": {
-    "x": 534,
-    "y": -791,
+    "x": 710,
+    "y": -1053,
     "definition": "paladin_zeal_keystone_2"
   },
   "paladin_zeal_keystone_3": {
-    "x": 686,
-    "y": -663,
+    "x": 914,
+    "y": -882,
     "definition": "paladin_zeal_keystone_3"
   },
   "rogue_root": {
-    "x": 135,
-    "y": 78,
+    "x": 208,
+    "y": 120,
     "definition": "rogue_root",
     "root": true
   },
   "rogue_shadow_start": {
-    "x": 146,
-    "y": 174,
+    "x": 243,
+    "y": 289,
     "definition": "rogue_shadow_minor"
   },
   "rogue_shadow_w1_0": {
-    "x": 197,
-    "y": 235,
+    "x": 304,
+    "y": 363,
     "definition": "rogue_shadow_minor"
   },
   "rogue_shadow_w1_1": {
-    "x": 182,
-    "y": 265,
+    "x": 285,
+    "y": 400,
     "definition": "rogue_shadow_minor_2"
   },
   "rogue_shadow_w1_2": {
-    "x": 192,
-    "y": 297,
+    "x": 298,
+    "y": 439,
     "definition": "rogue_shadow_minor_3"
   },
   "rogue_shadow_w1_3": {
-    "x": 222,
-    "y": 313,
+    "x": 335,
+    "y": 459,
     "definition": "rogue_shadow_notable_1"
   },
   "rogue_shadow_w1_4": {
-    "x": 254,
-    "y": 303,
+    "x": 374,
+    "y": 446,
     "definition": "rogue_shadow_minor_2"
   },
   "rogue_shadow_w1_5": {
-    "x": 270,
-    "y": 273,
+    "x": 394,
+    "y": 409,
     "definition": "rogue_shadow_notable_2"
   },
   "rogue_shadow_w1_6": {
-    "x": 259,
-    "y": 240,
+    "x": 381,
+    "y": 370,
     "definition": "rogue_shadow_minor"
   },
   "rogue_shadow_w1_7": {
-    "x": 229,
-    "y": 225,
+    "x": 344,
+    "y": 350,
     "definition": "rogue_shadow_minor_2"
   },
   "rogue_shadow_p1_1": {
-    "x": 172,
-    "y": 205,
+    "x": 274,
+    "y": 326,
     "definition": "rogue_shadow_minor"
   },
   "rogue_shadow_w2_0": {
-    "x": 331,
-    "y": 394,
+    "x": 469,
+    "y": 559,
     "definition": "rogue_shadow_minor"
   },
   "rogue_shadow_w2_1": {
-    "x": 312,
-    "y": 424,
+    "x": 446,
+    "y": 596,
     "definition": "rogue_shadow_minor_2"
   },
   "rogue_shadow_w2_2": {
-    "x": 315,
-    "y": 460,
+    "x": 449,
+    "y": 639,
     "definition": "rogue_shadow_minor_3"
   },
   "rogue_shadow_w2_3": {
-    "x": 337,
-    "y": 487,
-    "definition": "rogue_shadow_minor"
-  },
-  "rogue_shadow_w2_4": {
-    "x": 372,
-    "y": 495,
-    "definition": "rogue_shadow_notable_3"
-  },
-  "rogue_shadow_w2_5": {
-    "x": 404,
-    "y": 482,
-    "definition": "rogue_shadow_minor_3"
-  },
-  "rogue_shadow_w2_6": {
-    "x": 423,
-    "y": 452,
-    "definition": "rogue_shadow_notable_4"
-  },
-  "rogue_shadow_w2_7": {
-    "x": 421,
-    "y": 417,
-    "definition": "rogue_shadow_minor_2"
-  },
-  "rogue_shadow_w2_8": {
-    "x": 398,
-    "y": 390,
-    "definition": "rogue_shadow_minor_3"
-  },
-  "rogue_shadow_w2_9": {
-    "x": 364,
-    "y": 381,
-    "definition": "rogue_shadow_minor"
-  },
-  "rogue_shadow_p2_1": {
-    "x": 280,
-    "y": 333,
-    "definition": "rogue_shadow_minor"
-  },
-  "rogue_shadow_p2_2": {
-    "x": 305,
-    "y": 364,
-    "definition": "rogue_shadow_minor"
-  },
-  "rogue_shadow_w3_0": {
-    "x": 481,
-    "y": 574,
-    "definition": "rogue_shadow_minor"
-  },
-  "rogue_shadow_w3_1": {
-    "x": 460,
-    "y": 603,
-    "definition": "rogue_shadow_minor_2"
-  },
-  "rogue_shadow_w3_2": {
-    "x": 457,
-    "y": 640,
-    "definition": "rogue_shadow_minor_3"
-  },
-  "rogue_shadow_w3_3": {
-    "x": 473,
+    "x": 477,
     "y": 673,
     "definition": "rogue_shadow_minor"
   },
-  "rogue_shadow_w3_4": {
-    "x": 502,
-    "y": 693,
-    "definition": "rogue_shadow_notable_5"
+  "rogue_shadow_w2_4": {
+    "x": 519,
+    "y": 683,
+    "definition": "rogue_shadow_notable_3"
   },
-  "rogue_shadow_w3_5": {
-    "x": 539,
-    "y": 697,
+  "rogue_shadow_w2_5": {
+    "x": 559,
+    "y": 667,
     "definition": "rogue_shadow_minor_3"
   },
-  "rogue_shadow_w3_6": {
-    "x": 572,
-    "y": 681,
-    "definition": "rogue_shadow_minor"
+  "rogue_shadow_w2_6": {
+    "x": 583,
+    "y": 630,
+    "definition": "rogue_shadow_notable_4"
   },
-  "rogue_shadow_w3_7": {
-    "x": 592,
-    "y": 651,
-    "definition": "rogue_shadow_minor_2"
-  },
-  "rogue_shadow_w3_8": {
-    "x": 596,
-    "y": 615,
-    "definition": "rogue_shadow_notable_6"
-  },
-  "rogue_shadow_w3_9": {
+  "rogue_shadow_w2_7": {
     "x": 580,
-    "y": 582,
-    "definition": "rogue_shadow_minor"
-  },
-  "rogue_shadow_w3_10": {
-    "x": 550,
-    "y": 561,
+    "y": 586,
     "definition": "rogue_shadow_minor_2"
   },
-  "rogue_shadow_w3_11": {
-    "x": 514,
-    "y": 558,
+  "rogue_shadow_w2_8": {
+    "x": 552,
+    "y": 553,
     "definition": "rogue_shadow_minor_3"
   },
-  "rogue_shadow_p3_1": {
-    "x": 430,
-    "y": 513,
-    "definition": "rogue_shadow_minor"
-  },
-  "rogue_shadow_p3_2": {
-    "x": 456,
+  "rogue_shadow_w2_9": {
+    "x": 509,
     "y": 543,
     "definition": "rogue_shadow_minor"
   },
+  "rogue_shadow_p2_1": {
+    "x": 406,
+    "y": 484,
+    "definition": "rogue_shadow_minor"
+  },
+  "rogue_shadow_p2_2": {
+    "x": 437,
+    "y": 521,
+    "definition": "rogue_shadow_minor"
+  },
+  "rogue_shadow_w3_0": {
+    "x": 654,
+    "y": 780,
+    "definition": "rogue_shadow_minor"
+  },
+  "rogue_shadow_w3_1": {
+    "x": 628,
+    "y": 816,
+    "definition": "rogue_shadow_minor_2"
+  },
+  "rogue_shadow_w3_2": {
+    "x": 625,
+    "y": 861,
+    "definition": "rogue_shadow_minor_3"
+  },
+  "rogue_shadow_w3_3": {
+    "x": 643,
+    "y": 901,
+    "definition": "rogue_shadow_minor"
+  },
+  "rogue_shadow_w3_4": {
+    "x": 680,
+    "y": 927,
+    "definition": "rogue_shadow_notable_5"
+  },
+  "rogue_shadow_w3_5": {
+    "x": 725,
+    "y": 931,
+    "definition": "rogue_shadow_minor_3"
+  },
+  "rogue_shadow_w3_6": {
+    "x": 765,
+    "y": 912,
+    "definition": "rogue_shadow_minor"
+  },
+  "rogue_shadow_w3_7": {
+    "x": 791,
+    "y": 875,
+    "definition": "rogue_shadow_minor_2"
+  },
+  "rogue_shadow_w3_8": {
+    "x": 795,
+    "y": 831,
+    "definition": "rogue_shadow_notable_6"
+  },
+  "rogue_shadow_w3_9": {
+    "x": 776,
+    "y": 790,
+    "definition": "rogue_shadow_minor"
+  },
+  "rogue_shadow_w3_10": {
+    "x": 739,
+    "y": 765,
+    "definition": "rogue_shadow_minor_2"
+  },
+  "rogue_shadow_w3_11": {
+    "x": 695,
+    "y": 761,
+    "definition": "rogue_shadow_minor_3"
+  },
+  "rogue_shadow_p3_1": {
+    "x": 591,
+    "y": 704,
+    "definition": "rogue_shadow_minor"
+  },
+  "rogue_shadow_p3_2": {
+    "x": 623,
+    "y": 742,
+    "definition": "rogue_shadow_minor"
+  },
   "rogue_shadow_keystone": {
-    "x": 613,
-    "y": 731,
+    "x": 817,
+    "y": 973,
     "definition": "rogue_shadow_keystone"
   },
   "rogue_shadow_keystone_2": {
-    "x": 686,
-    "y": 663,
+    "x": 914,
+    "y": 882,
     "definition": "rogue_shadow_keystone_2"
   },
   "rogue_shadow_keystone_3": {
-    "x": 534,
-    "y": 791,
+    "x": 710,
+    "y": 1053,
     "definition": "rogue_shadow_keystone_3"
   },
   "rogue_blades_start": {
-    "x": 197,
-    "y": 114,
+    "x": 327,
+    "y": 189,
     "definition": "rogue_blades_minor"
   },
   "rogue_blades_w1_0": {
-    "x": 266,
-    "y": 153,
-    "definition": "rogue_blades_minor"
-  },
-  "rogue_blades_w1_1": {
-    "x": 261,
-    "y": 187,
-    "definition": "rogue_blades_minor_2"
-  },
-  "rogue_blades_w1_2": {
-    "x": 282,
-    "y": 214,
-    "definition": "rogue_blades_minor_3"
-  },
-  "rogue_blades_w1_3": {
-    "x": 315,
-    "y": 218,
-    "definition": "rogue_blades_notable_1"
-  },
-  "rogue_blades_w1_4": {
-    "x": 342,
-    "y": 198,
-    "definition": "rogue_blades_minor_2"
-  },
-  "rogue_blades_w1_5": {
-    "x": 347,
-    "y": 164,
-    "definition": "rogue_blades_notable_2"
-  },
-  "rogue_blades_w1_6": {
-    "x": 326,
-    "y": 137,
-    "definition": "rogue_blades_minor"
-  },
-  "rogue_blades_w1_7": {
-    "x": 293,
-    "y": 133,
-    "definition": "rogue_blades_minor_2"
-  },
-  "rogue_blades_p1_1": {
-    "x": 231,
-    "y": 134,
-    "definition": "rogue_blades_minor"
-  },
-  "rogue_blades_w2_0": {
-    "x": 446,
-    "y": 257,
-    "definition": "rogue_blades_minor"
-  },
-  "rogue_blades_w2_1": {
-    "x": 438,
-    "y": 292,
-    "definition": "rogue_blades_minor_2"
-  },
-  "rogue_blades_w2_2": {
-    "x": 453,
-    "y": 324,
-    "definition": "rogue_blades_minor_3"
-  },
-  "rogue_blades_w2_3": {
-    "x": 483,
-    "y": 342,
-    "definition": "rogue_blades_minor"
-  },
-  "rogue_blades_w2_4": {
-    "x": 519,
-    "y": 338,
-    "definition": "rogue_blades_notable_3"
-  },
-  "rogue_blades_w2_5": {
-    "x": 545,
-    "y": 315,
-    "definition": "rogue_blades_minor_3"
-  },
-  "rogue_blades_w2_6": {
-    "x": 552,
-    "y": 280,
-    "definition": "rogue_blades_notable_4"
-  },
-  "rogue_blades_w2_7": {
-    "x": 538,
-    "y": 248,
-    "definition": "rogue_blades_minor_2"
-  },
-  "rogue_blades_w2_8": {
-    "x": 507,
-    "y": 230,
-    "definition": "rogue_blades_minor_3"
-  },
-  "rogue_blades_w2_9": {
-    "x": 472,
-    "y": 234,
-    "definition": "rogue_blades_minor"
-  },
-  "rogue_blades_p2_1": {
-    "x": 377,
-    "y": 218,
-    "definition": "rogue_blades_minor"
-  },
-  "rogue_blades_p2_2": {
-    "x": 411,
+    "x": 410,
     "y": 237,
     "definition": "rogue_blades_minor"
   },
+  "rogue_blades_w1_1": {
+    "x": 405,
+    "y": 278,
+    "definition": "rogue_blades_minor_2"
+  },
+  "rogue_blades_w1_2": {
+    "x": 430,
+    "y": 311,
+    "definition": "rogue_blades_minor_3"
+  },
+  "rogue_blades_w1_3": {
+    "x": 471,
+    "y": 317,
+    "definition": "rogue_blades_notable_1"
+  },
+  "rogue_blades_w1_4": {
+    "x": 504,
+    "y": 291,
+    "definition": "rogue_blades_minor_2"
+  },
+  "rogue_blades_w1_5": {
+    "x": 510,
+    "y": 250,
+    "definition": "rogue_blades_notable_2"
+  },
+  "rogue_blades_w1_6": {
+    "x": 484,
+    "y": 217,
+    "definition": "rogue_blades_minor"
+  },
+  "rogue_blades_w1_7": {
+    "x": 443,
+    "y": 211,
+    "definition": "rogue_blades_minor_2"
+  },
+  "rogue_blades_p1_1": {
+    "x": 369,
+    "y": 213,
+    "definition": "rogue_blades_minor"
+  },
+  "rogue_blades_w2_0": {
+    "x": 632,
+    "y": 365,
+    "definition": "rogue_blades_minor"
+  },
+  "rogue_blades_w2_1": {
+    "x": 623,
+    "y": 407,
+    "definition": "rogue_blades_minor_2"
+  },
+  "rogue_blades_w2_2": {
+    "x": 641,
+    "y": 447,
+    "definition": "rogue_blades_minor_3"
+  },
+  "rogue_blades_w2_3": {
+    "x": 678,
+    "y": 469,
+    "definition": "rogue_blades_minor"
+  },
+  "rogue_blades_w2_4": {
+    "x": 721,
+    "y": 464,
+    "definition": "rogue_blades_notable_3"
+  },
+  "rogue_blades_w2_5": {
+    "x": 754,
+    "y": 435,
+    "definition": "rogue_blades_minor_3"
+  },
+  "rogue_blades_w2_6": {
+    "x": 763,
+    "y": 393,
+    "definition": "rogue_blades_notable_4"
+  },
+  "rogue_blades_w2_7": {
+    "x": 745,
+    "y": 353,
+    "definition": "rogue_blades_minor_2"
+  },
+  "rogue_blades_w2_8": {
+    "x": 707,
+    "y": 331,
+    "definition": "rogue_blades_minor_3"
+  },
+  "rogue_blades_w2_9": {
+    "x": 664,
+    "y": 336,
+    "definition": "rogue_blades_minor"
+  },
+  "rogue_blades_p2_1": {
+    "x": 547,
+    "y": 316,
+    "definition": "rogue_blades_minor"
+  },
+  "rogue_blades_p2_2": {
+    "x": 589,
+    "y": 340,
+    "definition": "rogue_blades_minor"
+  },
   "rogue_blades_w3_0": {
-    "x": 648,
-    "y": 374,
+    "x": 881,
+    "y": 509,
     "definition": "rogue_blades_minor"
   },
   "rogue_blades_w3_1": {
-    "x": 639,
-    "y": 409,
+    "x": 870,
+    "y": 552,
     "definition": "rogue_blades_minor_2"
   },
   "rogue_blades_w3_2": {
-    "x": 648,
-    "y": 445,
+    "x": 881,
+    "y": 595,
     "definition": "rogue_blades_minor_3"
   },
   "rogue_blades_w3_3": {
-    "x": 674,
-    "y": 470,
+    "x": 913,
+    "y": 627,
     "definition": "rogue_blades_minor"
   },
   "rogue_blades_w3_4": {
-    "x": 709,
-    "y": 480,
+    "x": 956,
+    "y": 638,
     "definition": "rogue_blades_notable_5"
   },
   "rogue_blades_w3_5": {
-    "x": 744,
-    "y": 470,
+    "x": 999,
+    "y": 627,
     "definition": "rogue_blades_minor_3"
   },
   "rogue_blades_w3_6": {
-    "x": 770,
-    "y": 445,
+    "x": 1031,
+    "y": 595,
     "definition": "rogue_blades_minor"
   },
   "rogue_blades_w3_7": {
-    "x": 779,
-    "y": 409,
+    "x": 1042,
+    "y": 552,
     "definition": "rogue_blades_minor_2"
   },
   "rogue_blades_w3_8": {
-    "x": 770,
-    "y": 374,
+    "x": 1031,
+    "y": 509,
     "definition": "rogue_blades_notable_6"
   },
   "rogue_blades_w3_9": {
-    "x": 744,
-    "y": 349,
+    "x": 999,
+    "y": 477,
     "definition": "rogue_blades_minor"
   },
   "rogue_blades_w3_10": {
-    "x": 709,
-    "y": 339,
+    "x": 956,
+    "y": 466,
     "definition": "rogue_blades_minor_2"
   },
   "rogue_blades_w3_11": {
-    "x": 674,
-    "y": 349,
+    "x": 913,
+    "y": 477,
     "definition": "rogue_blades_minor_3"
   },
   "rogue_blades_p3_1": {
-    "x": 579,
-    "y": 335,
+    "x": 796,
+    "y": 460,
     "definition": "rogue_blades_minor"
   },
   "rogue_blades_p3_2": {
-    "x": 614,
-    "y": 354,
+    "x": 839,
+    "y": 484,
     "definition": "rogue_blades_minor"
   },
   "rogue_blades_keystone": {
-    "x": 826,
-    "y": 477,
+    "x": 1100,
+    "y": 635,
     "definition": "rogue_blades_keystone"
   },
   "rogue_blades_keystone_2": {
-    "x": 872,
-    "y": 388,
+    "x": 1161,
+    "y": 517,
     "definition": "rogue_blades_keystone_2"
   },
   "rogue_blades_keystone_3": {
-    "x": 772,
-    "y": 561,
+    "x": 1028,
+    "y": 747,
     "definition": "rogue_blades_keystone_3"
   },
   "rogue_venom_start": {
-    "x": 224,
-    "y": 40,
+    "x": 372,
+    "y": 66,
     "definition": "rogue_venom_minor"
   },
   "rogue_venom_w1_0": {
-    "x": 302,
-    "y": 53,
-    "definition": "rogue_venom_minor"
-  },
-  "rogue_venom_w1_1": {
-    "x": 309,
-    "y": 86,
-    "definition": "rogue_venom_minor_2"
-  },
-  "rogue_venom_w1_2": {
-    "x": 338,
-    "y": 104,
-    "definition": "rogue_venom_minor_3"
-  },
-  "rogue_venom_w1_3": {
-    "x": 371,
-    "y": 97,
-    "definition": "rogue_venom_notable_1"
-  },
-  "rogue_venom_w1_4": {
-    "x": 389,
-    "y": 69,
-    "definition": "rogue_venom_minor_2"
-  },
-  "rogue_venom_w1_5": {
-    "x": 382,
-    "y": 36,
-    "definition": "rogue_venom_notable_2"
-  },
-  "rogue_venom_w1_6": {
-    "x": 353,
-    "y": 17,
-    "definition": "rogue_venom_minor"
-  },
-  "rogue_venom_w1_7": {
-    "x": 320,
-    "y": 25,
-    "definition": "rogue_venom_minor_2"
-  },
-  "rogue_venom_p1_1": {
-    "x": 263,
-    "y": 46,
-    "definition": "rogue_venom_minor"
-  },
-  "rogue_venom_w2_0": {
-    "x": 507,
-    "y": 89,
-    "definition": "rogue_venom_minor"
-  },
-  "rogue_venom_w2_1": {
-    "x": 512,
-    "y": 124,
-    "definition": "rogue_venom_minor_2"
-  },
-  "rogue_venom_w2_2": {
-    "x": 536,
-    "y": 150,
-    "definition": "rogue_venom_minor_3"
-  },
-  "rogue_venom_w2_3": {
-    "x": 571,
-    "y": 156,
-    "definition": "rogue_venom_minor"
-  },
-  "rogue_venom_w2_4": {
-    "x": 603,
-    "y": 140,
-    "definition": "rogue_venom_notable_3"
-  },
-  "rogue_venom_w2_5": {
-    "x": 620,
-    "y": 109,
-    "definition": "rogue_venom_minor_3"
-  },
-  "rogue_venom_w2_6": {
-    "x": 615,
-    "y": 74,
-    "definition": "rogue_venom_notable_4"
-  },
-  "rogue_venom_w2_7": {
-    "x": 590,
-    "y": 49,
-    "definition": "rogue_venom_minor_2"
-  },
-  "rogue_venom_w2_8": {
-    "x": 555,
-    "y": 43,
-    "definition": "rogue_venom_minor_3"
-  },
-  "rogue_venom_w2_9": {
-    "x": 524,
-    "y": 58,
-    "definition": "rogue_venom_minor"
-  },
-  "rogue_venom_p2_1": {
-    "x": 428,
-    "y": 76,
-    "definition": "rogue_venom_minor"
-  },
-  "rogue_venom_p2_2": {
-    "x": 468,
+    "x": 466,
     "y": 82,
     "definition": "rogue_venom_minor"
   },
+  "rogue_venom_w1_1": {
+    "x": 475,
+    "y": 123,
+    "definition": "rogue_venom_minor_2"
+  },
+  "rogue_venom_w1_2": {
+    "x": 511,
+    "y": 145,
+    "definition": "rogue_venom_minor_3"
+  },
+  "rogue_venom_w1_3": {
+    "x": 551,
+    "y": 136,
+    "definition": "rogue_venom_notable_1"
+  },
+  "rogue_venom_w1_4": {
+    "x": 574,
+    "y": 101,
+    "definition": "rogue_venom_minor_2"
+  },
+  "rogue_venom_w1_5": {
+    "x": 565,
+    "y": 60,
+    "definition": "rogue_venom_notable_2"
+  },
+  "rogue_venom_w1_6": {
+    "x": 529,
+    "y": 38,
+    "definition": "rogue_venom_minor"
+  },
+  "rogue_venom_w1_7": {
+    "x": 489,
+    "y": 47,
+    "definition": "rogue_venom_minor_2"
+  },
+  "rogue_venom_p1_1": {
+    "x": 419,
+    "y": 74,
+    "definition": "rogue_venom_minor"
+  },
+  "rogue_venom_w2_0": {
+    "x": 719,
+    "y": 127,
+    "definition": "rogue_venom_minor"
+  },
+  "rogue_venom_w2_1": {
+    "x": 725,
+    "y": 170,
+    "definition": "rogue_venom_minor_2"
+  },
+  "rogue_venom_w2_2": {
+    "x": 755,
+    "y": 201,
+    "definition": "rogue_venom_minor_3"
+  },
+  "rogue_venom_w2_3": {
+    "x": 798,
+    "y": 209,
+    "definition": "rogue_venom_minor"
+  },
+  "rogue_venom_w2_4": {
+    "x": 837,
+    "y": 190,
+    "definition": "rogue_venom_notable_3"
+  },
+  "rogue_venom_w2_5": {
+    "x": 857,
+    "y": 151,
+    "definition": "rogue_venom_minor_3"
+  },
+  "rogue_venom_w2_6": {
+    "x": 851,
+    "y": 108,
+    "definition": "rogue_venom_notable_4"
+  },
+  "rogue_venom_w2_7": {
+    "x": 821,
+    "y": 77,
+    "definition": "rogue_venom_minor_2"
+  },
+  "rogue_venom_w2_8": {
+    "x": 778,
+    "y": 69,
+    "definition": "rogue_venom_minor_3"
+  },
+  "rogue_venom_w2_9": {
+    "x": 739,
+    "y": 88,
+    "definition": "rogue_venom_minor"
+  },
+  "rogue_venom_p2_1": {
+    "x": 622,
+    "y": 110,
+    "definition": "rogue_venom_minor"
+  },
+  "rogue_venom_p2_2": {
+    "x": 670,
+    "y": 118,
+    "definition": "rogue_venom_minor"
+  },
   "rogue_venom_w3_0": {
-    "x": 737,
-    "y": 130,
+    "x": 1002,
+    "y": 177,
     "definition": "rogue_venom_minor"
   },
   "rogue_venom_w3_1": {
-    "x": 741,
-    "y": 166,
+    "x": 1006,
+    "y": 221,
     "definition": "rogue_venom_minor_2"
   },
   "rogue_venom_w3_2": {
-    "x": 761,
-    "y": 196,
+    "x": 1032,
+    "y": 258,
     "definition": "rogue_venom_minor_3"
   },
   "rogue_venom_w3_3": {
-    "x": 794,
-    "y": 211,
+    "x": 1072,
+    "y": 277,
     "definition": "rogue_venom_minor"
   },
   "rogue_venom_w3_4": {
-    "x": 831,
-    "y": 208,
+    "x": 1117,
+    "y": 273,
     "definition": "rogue_venom_notable_5"
   },
   "rogue_venom_w3_5": {
-    "x": 860,
-    "y": 187,
+    "x": 1153,
+    "y": 247,
     "definition": "rogue_venom_minor_3"
   },
   "rogue_venom_w3_6": {
-    "x": 876,
-    "y": 154,
+    "x": 1172,
+    "y": 207,
     "definition": "rogue_venom_minor"
   },
   "rogue_venom_w3_7": {
-    "x": 873,
-    "y": 118,
+    "x": 1168,
+    "y": 162,
     "definition": "rogue_venom_minor_2"
   },
   "rogue_venom_w3_8": {
-    "x": 852,
-    "y": 88,
+    "x": 1143,
+    "y": 126,
     "definition": "rogue_venom_notable_6"
   },
   "rogue_venom_w3_9": {
-    "x": 819,
-    "y": 73,
+    "x": 1102,
+    "y": 107,
     "definition": "rogue_venom_minor"
   },
   "rogue_venom_w3_10": {
-    "x": 783,
-    "y": 76,
+    "x": 1058,
+    "y": 111,
     "definition": "rogue_venom_minor_2"
   },
   "rogue_venom_w3_11": {
-    "x": 753,
-    "y": 97,
+    "x": 1021,
+    "y": 136,
     "definition": "rogue_venom_minor_3"
   },
   "rogue_venom_p3_1": {
-    "x": 659,
-    "y": 116,
+    "x": 905,
+    "y": 160,
     "definition": "rogue_venom_minor"
   },
   "rogue_venom_p3_2": {
-    "x": 698,
-    "y": 123,
+    "x": 954,
+    "y": 168,
     "definition": "rogue_venom_minor"
   },
   "rogue_venom_keystone": {
-    "x": 940,
-    "y": 166,
+    "x": 1251,
+    "y": 221,
     "definition": "rogue_venom_keystone"
   },
   "rogue_venom_keystone_2": {
-    "x": 952,
-    "y": 67,
+    "x": 1267,
+    "y": 89,
     "definition": "rogue_venom_keystone_2"
   },
   "rogue_venom_keystone_3": {
-    "x": 917,
-    "y": 263,
+    "x": 1221,
+    "y": 350,
     "definition": "rogue_venom_keystone_3"
   },
   "ranger_root": {
     "x": 0,
-    "y": 156,
+    "y": 240,
     "definition": "ranger_root",
     "root": true
   },
   "ranger_marksman_start": {
-    "x": -78,
-    "y": 214,
+    "x": -129,
+    "y": 355,
     "definition": "ranger_marksman_minor"
   },
   "ranger_marksman_w1_0": {
-    "x": -105,
-    "y": 288,
+    "x": -162,
+    "y": 445,
     "definition": "ranger_marksman_minor"
   },
   "ranger_marksman_w1_1": {
-    "x": -139,
-    "y": 290,
+    "x": -204,
+    "y": 447,
     "definition": "ranger_marksman_minor_2"
   },
   "ranger_marksman_w1_2": {
-    "x": -162,
-    "y": 315,
+    "x": -232,
+    "y": 478,
     "definition": "ranger_marksman_minor_3"
   },
   "ranger_marksman_w1_3": {
-    "x": -160,
-    "y": 349,
+    "x": -230,
+    "y": 519,
     "definition": "ranger_marksman_notable_1"
   },
   "ranger_marksman_w1_4": {
-    "x": -135,
-    "y": 371,
+    "x": -199,
+    "y": 547,
     "definition": "ranger_marksman_minor_2"
   },
   "ranger_marksman_w1_5": {
-    "x": -101,
-    "y": 370,
+    "x": -158,
+    "y": 545,
     "definition": "ranger_marksman_notable_2"
   },
   "ranger_marksman_w1_6": {
-    "x": -79,
-    "y": 345,
+    "x": -129,
+    "y": 515,
     "definition": "ranger_marksman_minor"
   },
   "ranger_marksman_w1_7": {
-    "x": -80,
-    "y": 311,
+    "x": -131,
+    "y": 473,
     "definition": "ranger_marksman_minor_2"
   },
   "ranger_marksman_p1_1": {
-    "x": -91,
-    "y": 251,
+    "x": -146,
+    "y": 400,
     "definition": "ranger_marksman_minor"
   },
   "ranger_marksman_w2_0": {
-    "x": -176,
-    "y": 484,
+    "x": -250,
+    "y": 686,
     "definition": "ranger_marksman_minor"
   },
   "ranger_marksman_w2_1": {
-    "x": -211,
-    "y": 483,
+    "x": -293,
+    "y": 684,
     "definition": "ranger_marksman_minor_2"
   },
   "ranger_marksman_w2_2": {
-    "x": -241,
-    "y": 502,
+    "x": -329,
+    "y": 708,
     "definition": "ranger_marksman_minor_3"
   },
   "ranger_marksman_w2_3": {
-    "x": -253,
-    "y": 536,
+    "x": -344,
+    "y": 749,
     "definition": "ranger_marksman_minor"
   },
   "ranger_marksman_w2_4": {
-    "x": -243,
-    "y": 569,
+    "x": -332,
+    "y": 791,
     "definition": "ranger_marksman_notable_3"
   },
   "ranger_marksman_w2_5": {
-    "x": -215,
-    "y": 591,
+    "x": -298,
+    "y": 818,
     "definition": "ranger_marksman_minor_3"
   },
   "ranger_marksman_w2_6": {
-    "x": -180,
-    "y": 592,
+    "x": -254,
+    "y": 819,
     "definition": "ranger_marksman_notable_4"
   },
   "ranger_marksman_w2_7": {
-    "x": -151,
-    "y": 573,
+    "x": -218,
+    "y": 795,
     "definition": "ranger_marksman_minor_2"
   },
   "ranger_marksman_w2_8": {
-    "x": -138,
-    "y": 540,
+    "x": -203,
+    "y": 754,
     "definition": "ranger_marksman_minor_3"
   },
   "ranger_marksman_w2_9": {
-    "x": -148,
-    "y": 506,
+    "x": -215,
+    "y": 712,
     "definition": "ranger_marksman_minor"
   },
   "ranger_marksman_p2_1": {
-    "x": -149,
-    "y": 409,
+    "x": -216,
+    "y": 593,
     "definition": "ranger_marksman_minor"
   },
   "ranger_marksman_p2_2": {
-    "x": -162,
-    "y": 446,
+    "x": -233,
+    "y": 639,
     "definition": "ranger_marksman_minor"
   },
   "ranger_marksman_w3_0": {
-    "x": -256,
-    "y": 704,
+    "x": -348,
+    "y": 956,
     "definition": "ranger_marksman_minor"
   },
   "ranger_marksman_w3_1": {
-    "x": -292,
-    "y": 700,
+    "x": -393,
+    "y": 952,
     "definition": "ranger_marksman_minor_2"
   },
   "ranger_marksman_w3_2": {
-    "x": -325,
-    "y": 716,
+    "x": -433,
+    "y": 971,
     "definition": "ranger_marksman_minor_3"
   },
   "ranger_marksman_w3_3": {
-    "x": -346,
-    "y": 746,
+    "x": -459,
+    "y": 1008,
     "definition": "ranger_marksman_minor"
   },
   "ranger_marksman_w3_4": {
-    "x": -349,
-    "y": 782,
+    "x": -463,
+    "y": 1052,
     "definition": "ranger_marksman_notable_5"
   },
   "ranger_marksman_w3_5": {
-    "x": -334,
-    "y": 815,
+    "x": -444,
+    "y": 1093,
     "definition": "ranger_marksman_minor_3"
   },
   "ranger_marksman_w3_6": {
-    "x": -304,
-    "y": 836,
+    "x": -407,
+    "y": 1119,
     "definition": "ranger_marksman_minor"
   },
   "ranger_marksman_w3_7": {
-    "x": -268,
-    "y": 839,
+    "x": -363,
+    "y": 1123,
     "definition": "ranger_marksman_minor_2"
   },
   "ranger_marksman_w3_8": {
-    "x": -235,
-    "y": 823,
+    "x": -322,
+    "y": 1104,
     "definition": "ranger_marksman_notable_6"
   },
   "ranger_marksman_w3_9": {
-    "x": -214,
-    "y": 794,
+    "x": -296,
+    "y": 1067,
     "definition": "ranger_marksman_minor"
   },
   "ranger_marksman_w3_10": {
-    "x": -211,
-    "y": 757,
+    "x": -293,
+    "y": 1022,
     "definition": "ranger_marksman_minor_2"
   },
   "ranger_marksman_w3_11": {
-    "x": -226,
-    "y": 724,
+    "x": -311,
+    "y": 982,
     "definition": "ranger_marksman_minor_3"
   },
   "ranger_marksman_p3_1": {
-    "x": -229,
-    "y": 629,
+    "x": -314,
+    "y": 864,
     "definition": "ranger_marksman_minor"
   },
   "ranger_marksman_p3_2": {
-    "x": -242,
-    "y": 666,
+    "x": -331,
+    "y": 910,
     "definition": "ranger_marksman_minor"
   },
   "ranger_marksman_keystone": {
-    "x": -326,
-    "y": 897,
+    "x": -435,
+    "y": 1194,
     "definition": "ranger_marksman_keystone"
   },
   "ranger_marksman_keystone_2": {
-    "x": -231,
-    "y": 926,
+    "x": -307,
+    "y": 1233,
     "definition": "ranger_marksman_keystone_2"
   },
   "ranger_marksman_keystone_3": {
-    "x": -418,
-    "y": 858,
+    "x": -557,
+    "y": 1142,
     "definition": "ranger_marksman_keystone_3"
   },
   "ranger_hunter_start": {
     "x": 0,
-    "y": 228,
+    "y": 378,
     "definition": "ranger_hunter_minor"
   },
   "ranger_hunter_w1_0": {
     "x": 0,
-    "y": 307,
+    "y": 474,
     "definition": "ranger_hunter_minor"
   },
   "ranger_hunter_w1_1": {
-    "x": -31,
-    "y": 320,
+    "x": -38,
+    "y": 490,
     "definition": "ranger_hunter_minor_2"
   },
   "ranger_hunter_w1_2": {
-    "x": -44,
-    "y": 351,
+    "x": -54,
+    "y": 528,
     "definition": "ranger_hunter_minor_3"
   },
   "ranger_hunter_w1_3": {
-    "x": -31,
-    "y": 382,
+    "x": -38,
+    "y": 566,
     "definition": "ranger_hunter_notable_1"
   },
   "ranger_hunter_w1_4": {
     "x": 0,
-    "y": 395,
+    "y": 582,
     "definition": "ranger_hunter_minor_2"
   },
   "ranger_hunter_w1_5": {
-    "x": 31,
-    "y": 382,
+    "x": 38,
+    "y": 566,
     "definition": "ranger_hunter_notable_2"
   },
   "ranger_hunter_w1_6": {
-    "x": 44,
-    "y": 351,
+    "x": 54,
+    "y": 528,
     "definition": "ranger_hunter_minor"
   },
   "ranger_hunter_w1_7": {
-    "x": 31,
-    "y": 320,
+    "x": 38,
+    "y": 490,
     "definition": "ranger_hunter_minor_2"
   },
   "ranger_hunter_p1_1": {
     "x": 0,
-    "y": 267,
+    "y": 426,
     "definition": "ranger_hunter_minor"
   },
   "ranger_hunter_w2_0": {
     "x": 0,
-    "y": 515,
+    "y": 730,
     "definition": "ranger_hunter_minor"
   },
   "ranger_hunter_w2_1": {
-    "x": -34,
-    "y": 526,
+    "x": -41,
+    "y": 743,
     "definition": "ranger_hunter_minor_2"
   },
   "ranger_hunter_w2_2": {
-    "x": -54,
-    "y": 554,
+    "x": -67,
+    "y": 778,
     "definition": "ranger_hunter_minor_3"
   },
   "ranger_hunter_w2_3": {
-    "x": -54,
-    "y": 590,
+    "x": -67,
+    "y": 822,
     "definition": "ranger_hunter_minor"
   },
   "ranger_hunter_w2_4": {
-    "x": -34,
-    "y": 618,
+    "x": -41,
+    "y": 857,
     "definition": "ranger_hunter_notable_3"
   },
   "ranger_hunter_w2_5": {
     "x": 0,
-    "y": 629,
+    "y": 870,
     "definition": "ranger_hunter_minor_3"
   },
   "ranger_hunter_w2_6": {
-    "x": 34,
-    "y": 618,
+    "x": 41,
+    "y": 857,
     "definition": "ranger_hunter_notable_4"
   },
   "ranger_hunter_w2_7": {
-    "x": 54,
-    "y": 590,
+    "x": 67,
+    "y": 822,
     "definition": "ranger_hunter_minor_2"
   },
   "ranger_hunter_w2_8": {
-    "x": 54,
-    "y": 554,
+    "x": 67,
+    "y": 778,
     "definition": "ranger_hunter_minor_3"
   },
   "ranger_hunter_w2_9": {
-    "x": 34,
-    "y": 526,
+    "x": 41,
+    "y": 743,
     "definition": "ranger_hunter_minor"
   },
   "ranger_hunter_p2_1": {
     "x": 0,
-    "y": 435,
+    "y": 631,
     "definition": "ranger_hunter_minor"
   },
   "ranger_hunter_p2_2": {
     "x": 0,
-    "y": 475,
+    "y": 681,
     "definition": "ranger_hunter_minor"
   },
   "ranger_hunter_w3_0": {
     "x": 0,
-    "y": 749,
+    "y": 1018,
     "definition": "ranger_hunter_minor"
   },
   "ranger_hunter_w3_1": {
-    "x": -35,
-    "y": 758,
+    "x": -43,
+    "y": 1029,
     "definition": "ranger_hunter_minor_2"
   },
   "ranger_hunter_w3_2": {
-    "x": -61,
-    "y": 784,
+    "x": -75,
+    "y": 1061,
     "definition": "ranger_hunter_minor_3"
   },
   "ranger_hunter_w3_3": {
-    "x": -70,
-    "y": 819,
+    "x": -86,
+    "y": 1104,
     "definition": "ranger_hunter_minor"
   },
   "ranger_hunter_w3_4": {
-    "x": -61,
-    "y": 854,
+    "x": -75,
+    "y": 1147,
     "definition": "ranger_hunter_notable_5"
   },
   "ranger_hunter_w3_5": {
-    "x": -35,
-    "y": 880,
+    "x": -43,
+    "y": 1179,
     "definition": "ranger_hunter_minor_3"
   },
   "ranger_hunter_w3_6": {
     "x": 0,
-    "y": 889,
+    "y": 1190,
     "definition": "ranger_hunter_minor"
   },
   "ranger_hunter_w3_7": {
-    "x": 35,
-    "y": 880,
+    "x": 43,
+    "y": 1179,
     "definition": "ranger_hunter_minor_2"
   },
   "ranger_hunter_w3_8": {
-    "x": 61,
-    "y": 854,
+    "x": 75,
+    "y": 1147,
     "definition": "ranger_hunter_notable_6"
   },
   "ranger_hunter_w3_9": {
-    "x": 70,
-    "y": 819,
+    "x": 86,
+    "y": 1104,
     "definition": "ranger_hunter_minor"
   },
   "ranger_hunter_w3_10": {
-    "x": 61,
-    "y": 784,
+    "x": 75,
+    "y": 1061,
     "definition": "ranger_hunter_minor_2"
   },
   "ranger_hunter_w3_11": {
-    "x": 35,
-    "y": 758,
+    "x": 43,
+    "y": 1029,
     "definition": "ranger_hunter_minor_3"
   },
   "ranger_hunter_p3_1": {
     "x": 0,
-    "y": 669,
+    "y": 919,
     "definition": "ranger_hunter_minor"
   },
   "ranger_hunter_p3_2": {
     "x": 0,
-    "y": 709,
+    "y": 969,
     "definition": "ranger_hunter_minor"
   },
   "ranger_hunter_keystone": {
     "x": 0,
-    "y": 954,
+    "y": 1270,
     "definition": "ranger_hunter_keystone"
   },
   "ranger_hunter_keystone_2": {
-    "x": 100,
-    "y": 949,
+    "x": 133,
+    "y": 1263,
     "definition": "ranger_hunter_keystone_2"
   },
   "ranger_hunter_keystone_3": {
-    "x": -100,
-    "y": 949,
+    "x": -133,
+    "y": 1263,
     "definition": "ranger_hunter_keystone_3"
   },
   "ranger_survival_start": {
-    "x": 78,
-    "y": 214,
+    "x": 129,
+    "y": 355,
     "definition": "ranger_survival_minor"
   },
   "ranger_survival_w1_0": {
-    "x": 105,
-    "y": 288,
+    "x": 162,
+    "y": 445,
     "definition": "ranger_survival_minor"
   },
   "ranger_survival_w1_1": {
-    "x": 80,
-    "y": 311,
+    "x": 131,
+    "y": 473,
     "definition": "ranger_survival_minor_2"
   },
   "ranger_survival_w1_2": {
-    "x": 79,
-    "y": 345,
+    "x": 129,
+    "y": 515,
     "definition": "ranger_survival_minor_3"
   },
   "ranger_survival_w1_3": {
-    "x": 101,
-    "y": 370,
+    "x": 158,
+    "y": 545,
     "definition": "ranger_survival_notable_1"
   },
   "ranger_survival_w1_4": {
-    "x": 135,
-    "y": 371,
+    "x": 199,
+    "y": 547,
     "definition": "ranger_survival_minor_2"
   },
   "ranger_survival_w1_5": {
-    "x": 160,
-    "y": 349,
+    "x": 230,
+    "y": 519,
     "definition": "ranger_survival_notable_2"
   },
   "ranger_survival_w1_6": {
-    "x": 162,
-    "y": 315,
+    "x": 232,
+    "y": 478,
     "definition": "ranger_survival_minor"
   },
   "ranger_survival_w1_7": {
-    "x": 139,
-    "y": 290,
+    "x": 204,
+    "y": 447,
     "definition": "ranger_survival_minor_2"
   },
   "ranger_survival_p1_1": {
-    "x": 91,
-    "y": 251,
+    "x": 146,
+    "y": 400,
     "definition": "ranger_survival_minor"
   },
   "ranger_survival_w2_0": {
-    "x": 176,
-    "y": 484,
+    "x": 250,
+    "y": 686,
     "definition": "ranger_survival_minor"
   },
   "ranger_survival_w2_1": {
-    "x": 148,
-    "y": 506,
+    "x": 215,
+    "y": 712,
     "definition": "ranger_survival_minor_2"
   },
   "ranger_survival_w2_2": {
-    "x": 138,
-    "y": 540,
+    "x": 203,
+    "y": 754,
     "definition": "ranger_survival_minor_3"
   },
   "ranger_survival_w2_3": {
-    "x": 151,
-    "y": 573,
+    "x": 218,
+    "y": 795,
     "definition": "ranger_survival_minor"
   },
   "ranger_survival_w2_4": {
-    "x": 180,
-    "y": 592,
+    "x": 254,
+    "y": 819,
     "definition": "ranger_survival_notable_3"
   },
   "ranger_survival_w2_5": {
-    "x": 215,
-    "y": 591,
+    "x": 298,
+    "y": 818,
     "definition": "ranger_survival_minor_3"
   },
   "ranger_survival_w2_6": {
-    "x": 243,
-    "y": 569,
+    "x": 332,
+    "y": 791,
     "definition": "ranger_survival_notable_4"
   },
   "ranger_survival_w2_7": {
-    "x": 253,
-    "y": 536,
+    "x": 344,
+    "y": 749,
     "definition": "ranger_survival_minor_2"
   },
   "ranger_survival_w2_8": {
-    "x": 241,
-    "y": 502,
+    "x": 329,
+    "y": 708,
     "definition": "ranger_survival_minor_3"
   },
   "ranger_survival_w2_9": {
-    "x": 211,
-    "y": 483,
+    "x": 293,
+    "y": 684,
     "definition": "ranger_survival_minor"
   },
   "ranger_survival_p2_1": {
-    "x": 149,
-    "y": 409,
+    "x": 216,
+    "y": 593,
     "definition": "ranger_survival_minor"
   },
   "ranger_survival_p2_2": {
-    "x": 162,
-    "y": 446,
+    "x": 233,
+    "y": 639,
     "definition": "ranger_survival_minor"
   },
   "ranger_survival_w3_0": {
-    "x": 256,
-    "y": 704,
+    "x": 348,
+    "y": 956,
     "definition": "ranger_survival_minor"
   },
   "ranger_survival_w3_1": {
-    "x": 226,
-    "y": 724,
+    "x": 311,
+    "y": 982,
     "definition": "ranger_survival_minor_2"
   },
   "ranger_survival_w3_2": {
-    "x": 211,
-    "y": 757,
+    "x": 293,
+    "y": 1022,
     "definition": "ranger_survival_minor_3"
   },
   "ranger_survival_w3_3": {
-    "x": 214,
-    "y": 794,
+    "x": 296,
+    "y": 1067,
     "definition": "ranger_survival_minor"
   },
   "ranger_survival_w3_4": {
-    "x": 235,
-    "y": 823,
+    "x": 322,
+    "y": 1104,
     "definition": "ranger_survival_notable_5"
   },
   "ranger_survival_w3_5": {
-    "x": 268,
-    "y": 839,
+    "x": 363,
+    "y": 1123,
     "definition": "ranger_survival_minor_3"
   },
   "ranger_survival_w3_6": {
-    "x": 304,
-    "y": 836,
+    "x": 407,
+    "y": 1119,
     "definition": "ranger_survival_minor"
   },
   "ranger_survival_w3_7": {
-    "x": 334,
-    "y": 815,
+    "x": 444,
+    "y": 1093,
     "definition": "ranger_survival_minor_2"
   },
   "ranger_survival_w3_8": {
-    "x": 349,
-    "y": 782,
+    "x": 463,
+    "y": 1052,
     "definition": "ranger_survival_notable_6"
   },
   "ranger_survival_w3_9": {
-    "x": 346,
-    "y": 746,
+    "x": 459,
+    "y": 1008,
     "definition": "ranger_survival_minor"
   },
   "ranger_survival_w3_10": {
-    "x": 325,
-    "y": 716,
+    "x": 433,
+    "y": 971,
     "definition": "ranger_survival_minor_2"
   },
   "ranger_survival_w3_11": {
-    "x": 292,
-    "y": 700,
+    "x": 393,
+    "y": 952,
     "definition": "ranger_survival_minor_3"
   },
   "ranger_survival_p3_1": {
-    "x": 229,
-    "y": 629,
+    "x": 314,
+    "y": 864,
     "definition": "ranger_survival_minor"
   },
   "ranger_survival_p3_2": {
-    "x": 242,
-    "y": 666,
+    "x": 331,
+    "y": 910,
     "definition": "ranger_survival_minor"
   },
   "ranger_survival_keystone": {
-    "x": 326,
-    "y": 897,
+    "x": 435,
+    "y": 1194,
     "definition": "ranger_survival_keystone"
   },
   "ranger_survival_keystone_2": {
-    "x": 418,
-    "y": 858,
+    "x": 557,
+    "y": 1142,
     "definition": "ranger_survival_keystone_2"
   },
   "ranger_survival_keystone_3": {
-    "x": 231,
-    "y": 926,
+    "x": 307,
+    "y": 1233,
     "definition": "ranger_survival_keystone_3"
   },
   "sorcerer_root": {
-    "x": -135,
-    "y": 78,
+    "x": -208,
+    "y": 120,
     "definition": "sorcerer_root",
     "root": true
   },
   "sorcerer_fire_start": {
-    "x": -224,
-    "y": 40,
+    "x": -372,
+    "y": 66,
     "definition": "sorcerer_fire_minor"
   },
   "sorcerer_fire_w1_0": {
-    "x": -302,
-    "y": 53,
-    "definition": "sorcerer_fire_minor"
-  },
-  "sorcerer_fire_w1_1": {
-    "x": -320,
-    "y": 25,
-    "definition": "sorcerer_fire_minor_2"
-  },
-  "sorcerer_fire_w1_2": {
-    "x": -353,
-    "y": 17,
-    "definition": "sorcerer_fire_minor_3"
-  },
-  "sorcerer_fire_w1_3": {
-    "x": -382,
-    "y": 36,
-    "definition": "sorcerer_fire_notable_1"
-  },
-  "sorcerer_fire_w1_4": {
-    "x": -389,
-    "y": 69,
-    "definition": "sorcerer_fire_minor_2"
-  },
-  "sorcerer_fire_w1_5": {
-    "x": -371,
-    "y": 97,
-    "definition": "sorcerer_fire_notable_2"
-  },
-  "sorcerer_fire_w1_6": {
-    "x": -338,
-    "y": 104,
-    "definition": "sorcerer_fire_minor"
-  },
-  "sorcerer_fire_w1_7": {
-    "x": -309,
-    "y": 86,
-    "definition": "sorcerer_fire_minor_2"
-  },
-  "sorcerer_fire_p1_1": {
-    "x": -263,
-    "y": 46,
-    "definition": "sorcerer_fire_minor"
-  },
-  "sorcerer_fire_w2_0": {
-    "x": -507,
-    "y": 89,
-    "definition": "sorcerer_fire_minor"
-  },
-  "sorcerer_fire_w2_1": {
-    "x": -524,
-    "y": 58,
-    "definition": "sorcerer_fire_minor_2"
-  },
-  "sorcerer_fire_w2_2": {
-    "x": -555,
-    "y": 43,
-    "definition": "sorcerer_fire_minor_3"
-  },
-  "sorcerer_fire_w2_3": {
-    "x": -590,
-    "y": 49,
-    "definition": "sorcerer_fire_minor"
-  },
-  "sorcerer_fire_w2_4": {
-    "x": -615,
-    "y": 74,
-    "definition": "sorcerer_fire_notable_3"
-  },
-  "sorcerer_fire_w2_5": {
-    "x": -620,
-    "y": 109,
-    "definition": "sorcerer_fire_minor_3"
-  },
-  "sorcerer_fire_w2_6": {
-    "x": -603,
-    "y": 140,
-    "definition": "sorcerer_fire_notable_4"
-  },
-  "sorcerer_fire_w2_7": {
-    "x": -571,
-    "y": 156,
-    "definition": "sorcerer_fire_minor_2"
-  },
-  "sorcerer_fire_w2_8": {
-    "x": -536,
-    "y": 150,
-    "definition": "sorcerer_fire_minor_3"
-  },
-  "sorcerer_fire_w2_9": {
-    "x": -512,
-    "y": 124,
-    "definition": "sorcerer_fire_minor"
-  },
-  "sorcerer_fire_p2_1": {
-    "x": -428,
-    "y": 76,
-    "definition": "sorcerer_fire_minor"
-  },
-  "sorcerer_fire_p2_2": {
-    "x": -468,
+    "x": -466,
     "y": 82,
     "definition": "sorcerer_fire_minor"
   },
+  "sorcerer_fire_w1_1": {
+    "x": -489,
+    "y": 47,
+    "definition": "sorcerer_fire_minor_2"
+  },
+  "sorcerer_fire_w1_2": {
+    "x": -529,
+    "y": 38,
+    "definition": "sorcerer_fire_minor_3"
+  },
+  "sorcerer_fire_w1_3": {
+    "x": -565,
+    "y": 60,
+    "definition": "sorcerer_fire_notable_1"
+  },
+  "sorcerer_fire_w1_4": {
+    "x": -574,
+    "y": 101,
+    "definition": "sorcerer_fire_minor_2"
+  },
+  "sorcerer_fire_w1_5": {
+    "x": -551,
+    "y": 136,
+    "definition": "sorcerer_fire_notable_2"
+  },
+  "sorcerer_fire_w1_6": {
+    "x": -511,
+    "y": 145,
+    "definition": "sorcerer_fire_minor"
+  },
+  "sorcerer_fire_w1_7": {
+    "x": -475,
+    "y": 123,
+    "definition": "sorcerer_fire_minor_2"
+  },
+  "sorcerer_fire_p1_1": {
+    "x": -419,
+    "y": 74,
+    "definition": "sorcerer_fire_minor"
+  },
+  "sorcerer_fire_w2_0": {
+    "x": -719,
+    "y": 127,
+    "definition": "sorcerer_fire_minor"
+  },
+  "sorcerer_fire_w2_1": {
+    "x": -739,
+    "y": 88,
+    "definition": "sorcerer_fire_minor_2"
+  },
+  "sorcerer_fire_w2_2": {
+    "x": -778,
+    "y": 69,
+    "definition": "sorcerer_fire_minor_3"
+  },
+  "sorcerer_fire_w2_3": {
+    "x": -821,
+    "y": 77,
+    "definition": "sorcerer_fire_minor"
+  },
+  "sorcerer_fire_w2_4": {
+    "x": -851,
+    "y": 108,
+    "definition": "sorcerer_fire_notable_3"
+  },
+  "sorcerer_fire_w2_5": {
+    "x": -857,
+    "y": 151,
+    "definition": "sorcerer_fire_minor_3"
+  },
+  "sorcerer_fire_w2_6": {
+    "x": -837,
+    "y": 190,
+    "definition": "sorcerer_fire_notable_4"
+  },
+  "sorcerer_fire_w2_7": {
+    "x": -798,
+    "y": 209,
+    "definition": "sorcerer_fire_minor_2"
+  },
+  "sorcerer_fire_w2_8": {
+    "x": -755,
+    "y": 201,
+    "definition": "sorcerer_fire_minor_3"
+  },
+  "sorcerer_fire_w2_9": {
+    "x": -725,
+    "y": 170,
+    "definition": "sorcerer_fire_minor"
+  },
+  "sorcerer_fire_p2_1": {
+    "x": -622,
+    "y": 110,
+    "definition": "sorcerer_fire_minor"
+  },
+  "sorcerer_fire_p2_2": {
+    "x": -670,
+    "y": 118,
+    "definition": "sorcerer_fire_minor"
+  },
   "sorcerer_fire_w3_0": {
-    "x": -737,
-    "y": 130,
+    "x": -1002,
+    "y": 177,
     "definition": "sorcerer_fire_minor"
   },
   "sorcerer_fire_w3_1": {
-    "x": -753,
-    "y": 97,
+    "x": -1021,
+    "y": 136,
     "definition": "sorcerer_fire_minor_2"
   },
   "sorcerer_fire_w3_2": {
-    "x": -783,
-    "y": 76,
+    "x": -1058,
+    "y": 111,
     "definition": "sorcerer_fire_minor_3"
   },
   "sorcerer_fire_w3_3": {
-    "x": -819,
-    "y": 73,
+    "x": -1102,
+    "y": 107,
     "definition": "sorcerer_fire_minor"
   },
   "sorcerer_fire_w3_4": {
-    "x": -852,
-    "y": 88,
+    "x": -1143,
+    "y": 126,
     "definition": "sorcerer_fire_notable_5"
   },
   "sorcerer_fire_w3_5": {
-    "x": -873,
-    "y": 118,
+    "x": -1168,
+    "y": 162,
     "definition": "sorcerer_fire_minor_3"
   },
   "sorcerer_fire_w3_6": {
-    "x": -876,
-    "y": 154,
+    "x": -1172,
+    "y": 207,
     "definition": "sorcerer_fire_minor"
   },
   "sorcerer_fire_w3_7": {
-    "x": -860,
-    "y": 187,
+    "x": -1153,
+    "y": 247,
     "definition": "sorcerer_fire_minor_2"
   },
   "sorcerer_fire_w3_8": {
-    "x": -831,
-    "y": 208,
+    "x": -1117,
+    "y": 273,
     "definition": "sorcerer_fire_notable_6"
   },
   "sorcerer_fire_w3_9": {
-    "x": -794,
-    "y": 211,
+    "x": -1072,
+    "y": 277,
     "definition": "sorcerer_fire_minor"
   },
   "sorcerer_fire_w3_10": {
-    "x": -761,
-    "y": 196,
+    "x": -1032,
+    "y": 258,
     "definition": "sorcerer_fire_minor_2"
   },
   "sorcerer_fire_w3_11": {
-    "x": -741,
-    "y": 166,
+    "x": -1006,
+    "y": 221,
     "definition": "sorcerer_fire_minor_3"
   },
   "sorcerer_fire_p3_1": {
-    "x": -659,
-    "y": 116,
+    "x": -905,
+    "y": 160,
     "definition": "sorcerer_fire_minor"
   },
   "sorcerer_fire_p3_2": {
-    "x": -698,
-    "y": 123,
+    "x": -954,
+    "y": 168,
     "definition": "sorcerer_fire_minor"
   },
   "sorcerer_fire_keystone": {
-    "x": -940,
-    "y": 166,
+    "x": -1251,
+    "y": 221,
     "definition": "sorcerer_fire_keystone"
   },
   "sorcerer_fire_keystone_2": {
-    "x": -917,
-    "y": 263,
+    "x": -1221,
+    "y": 350,
     "definition": "sorcerer_fire_keystone_2"
   },
   "sorcerer_fire_keystone_3": {
-    "x": -952,
-    "y": 67,
+    "x": -1267,
+    "y": 89,
     "definition": "sorcerer_fire_keystone_3"
   },
   "sorcerer_ice_start": {
-    "x": -197,
-    "y": 114,
+    "x": -327,
+    "y": 189,
     "definition": "sorcerer_ice_minor"
   },
   "sorcerer_ice_w1_0": {
-    "x": -266,
-    "y": 153,
-    "definition": "sorcerer_ice_minor"
-  },
-  "sorcerer_ice_w1_1": {
-    "x": -293,
-    "y": 133,
-    "definition": "sorcerer_ice_minor_2"
-  },
-  "sorcerer_ice_w1_2": {
-    "x": -326,
-    "y": 137,
-    "definition": "sorcerer_ice_minor_3"
-  },
-  "sorcerer_ice_w1_3": {
-    "x": -347,
-    "y": 164,
-    "definition": "sorcerer_ice_notable_1"
-  },
-  "sorcerer_ice_w1_4": {
-    "x": -342,
-    "y": 198,
-    "definition": "sorcerer_ice_minor_2"
-  },
-  "sorcerer_ice_w1_5": {
-    "x": -315,
-    "y": 218,
-    "definition": "sorcerer_ice_notable_2"
-  },
-  "sorcerer_ice_w1_6": {
-    "x": -282,
-    "y": 214,
-    "definition": "sorcerer_ice_minor"
-  },
-  "sorcerer_ice_w1_7": {
-    "x": -261,
-    "y": 187,
-    "definition": "sorcerer_ice_minor_2"
-  },
-  "sorcerer_ice_p1_1": {
-    "x": -231,
-    "y": 134,
-    "definition": "sorcerer_ice_minor"
-  },
-  "sorcerer_ice_w2_0": {
-    "x": -446,
-    "y": 257,
-    "definition": "sorcerer_ice_minor"
-  },
-  "sorcerer_ice_w2_1": {
-    "x": -472,
-    "y": 234,
-    "definition": "sorcerer_ice_minor_2"
-  },
-  "sorcerer_ice_w2_2": {
-    "x": -507,
-    "y": 230,
-    "definition": "sorcerer_ice_minor_3"
-  },
-  "sorcerer_ice_w2_3": {
-    "x": -538,
-    "y": 248,
-    "definition": "sorcerer_ice_minor"
-  },
-  "sorcerer_ice_w2_4": {
-    "x": -552,
-    "y": 280,
-    "definition": "sorcerer_ice_notable_3"
-  },
-  "sorcerer_ice_w2_5": {
-    "x": -545,
-    "y": 315,
-    "definition": "sorcerer_ice_minor_3"
-  },
-  "sorcerer_ice_w2_6": {
-    "x": -519,
-    "y": 338,
-    "definition": "sorcerer_ice_notable_4"
-  },
-  "sorcerer_ice_w2_7": {
-    "x": -483,
-    "y": 342,
-    "definition": "sorcerer_ice_minor_2"
-  },
-  "sorcerer_ice_w2_8": {
-    "x": -453,
-    "y": 324,
-    "definition": "sorcerer_ice_minor_3"
-  },
-  "sorcerer_ice_w2_9": {
-    "x": -438,
-    "y": 292,
-    "definition": "sorcerer_ice_minor"
-  },
-  "sorcerer_ice_p2_1": {
-    "x": -377,
-    "y": 218,
-    "definition": "sorcerer_ice_minor"
-  },
-  "sorcerer_ice_p2_2": {
-    "x": -411,
+    "x": -410,
     "y": 237,
     "definition": "sorcerer_ice_minor"
   },
+  "sorcerer_ice_w1_1": {
+    "x": -443,
+    "y": 211,
+    "definition": "sorcerer_ice_minor_2"
+  },
+  "sorcerer_ice_w1_2": {
+    "x": -484,
+    "y": 217,
+    "definition": "sorcerer_ice_minor_3"
+  },
+  "sorcerer_ice_w1_3": {
+    "x": -510,
+    "y": 250,
+    "definition": "sorcerer_ice_notable_1"
+  },
+  "sorcerer_ice_w1_4": {
+    "x": -504,
+    "y": 291,
+    "definition": "sorcerer_ice_minor_2"
+  },
+  "sorcerer_ice_w1_5": {
+    "x": -471,
+    "y": 317,
+    "definition": "sorcerer_ice_notable_2"
+  },
+  "sorcerer_ice_w1_6": {
+    "x": -430,
+    "y": 311,
+    "definition": "sorcerer_ice_minor"
+  },
+  "sorcerer_ice_w1_7": {
+    "x": -405,
+    "y": 278,
+    "definition": "sorcerer_ice_minor_2"
+  },
+  "sorcerer_ice_p1_1": {
+    "x": -369,
+    "y": 213,
+    "definition": "sorcerer_ice_minor"
+  },
+  "sorcerer_ice_w2_0": {
+    "x": -632,
+    "y": 365,
+    "definition": "sorcerer_ice_minor"
+  },
+  "sorcerer_ice_w2_1": {
+    "x": -664,
+    "y": 336,
+    "definition": "sorcerer_ice_minor_2"
+  },
+  "sorcerer_ice_w2_2": {
+    "x": -707,
+    "y": 331,
+    "definition": "sorcerer_ice_minor_3"
+  },
+  "sorcerer_ice_w2_3": {
+    "x": -745,
+    "y": 353,
+    "definition": "sorcerer_ice_minor"
+  },
+  "sorcerer_ice_w2_4": {
+    "x": -763,
+    "y": 393,
+    "definition": "sorcerer_ice_notable_3"
+  },
+  "sorcerer_ice_w2_5": {
+    "x": -754,
+    "y": 435,
+    "definition": "sorcerer_ice_minor_3"
+  },
+  "sorcerer_ice_w2_6": {
+    "x": -721,
+    "y": 464,
+    "definition": "sorcerer_ice_notable_4"
+  },
+  "sorcerer_ice_w2_7": {
+    "x": -678,
+    "y": 469,
+    "definition": "sorcerer_ice_minor_2"
+  },
+  "sorcerer_ice_w2_8": {
+    "x": -641,
+    "y": 447,
+    "definition": "sorcerer_ice_minor_3"
+  },
+  "sorcerer_ice_w2_9": {
+    "x": -623,
+    "y": 407,
+    "definition": "sorcerer_ice_minor"
+  },
+  "sorcerer_ice_p2_1": {
+    "x": -547,
+    "y": 316,
+    "definition": "sorcerer_ice_minor"
+  },
+  "sorcerer_ice_p2_2": {
+    "x": -589,
+    "y": 340,
+    "definition": "sorcerer_ice_minor"
+  },
   "sorcerer_ice_w3_0": {
-    "x": -648,
-    "y": 374,
+    "x": -881,
+    "y": 509,
     "definition": "sorcerer_ice_minor"
   },
   "sorcerer_ice_w3_1": {
-    "x": -674,
-    "y": 349,
+    "x": -913,
+    "y": 477,
     "definition": "sorcerer_ice_minor_2"
   },
   "sorcerer_ice_w3_2": {
-    "x": -709,
-    "y": 339,
+    "x": -956,
+    "y": 466,
     "definition": "sorcerer_ice_minor_3"
   },
   "sorcerer_ice_w3_3": {
-    "x": -744,
-    "y": 349,
+    "x": -999,
+    "y": 477,
     "definition": "sorcerer_ice_minor"
   },
   "sorcerer_ice_w3_4": {
-    "x": -770,
-    "y": 374,
+    "x": -1031,
+    "y": 509,
     "definition": "sorcerer_ice_notable_5"
   },
   "sorcerer_ice_w3_5": {
-    "x": -779,
-    "y": 409,
+    "x": -1042,
+    "y": 552,
     "definition": "sorcerer_ice_minor_3"
   },
   "sorcerer_ice_w3_6": {
-    "x": -770,
-    "y": 445,
+    "x": -1031,
+    "y": 595,
     "definition": "sorcerer_ice_minor"
   },
   "sorcerer_ice_w3_7": {
-    "x": -744,
-    "y": 470,
+    "x": -999,
+    "y": 627,
     "definition": "sorcerer_ice_minor_2"
   },
   "sorcerer_ice_w3_8": {
-    "x": -709,
-    "y": 480,
+    "x": -956,
+    "y": 638,
     "definition": "sorcerer_ice_notable_6"
   },
   "sorcerer_ice_w3_9": {
-    "x": -674,
-    "y": 470,
+    "x": -913,
+    "y": 627,
     "definition": "sorcerer_ice_minor"
   },
   "sorcerer_ice_w3_10": {
-    "x": -648,
-    "y": 445,
+    "x": -881,
+    "y": 595,
     "definition": "sorcerer_ice_minor_2"
   },
   "sorcerer_ice_w3_11": {
-    "x": -639,
-    "y": 409,
+    "x": -870,
+    "y": 552,
     "definition": "sorcerer_ice_minor_3"
   },
   "sorcerer_ice_p3_1": {
-    "x": -579,
-    "y": 335,
+    "x": -796,
+    "y": 460,
     "definition": "sorcerer_ice_minor"
   },
   "sorcerer_ice_p3_2": {
-    "x": -614,
-    "y": 354,
+    "x": -839,
+    "y": 484,
     "definition": "sorcerer_ice_minor"
   },
   "sorcerer_ice_keystone": {
-    "x": -826,
-    "y": 477,
+    "x": -1100,
+    "y": 635,
     "definition": "sorcerer_ice_keystone"
   },
   "sorcerer_ice_keystone_2": {
-    "x": -772,
-    "y": 561,
+    "x": -1028,
+    "y": 747,
     "definition": "sorcerer_ice_keystone_2"
   },
   "sorcerer_ice_keystone_3": {
-    "x": -872,
-    "y": 388,
+    "x": -1161,
+    "y": 517,
     "definition": "sorcerer_ice_keystone_3"
   },
   "sorcerer_storm_start": {
-    "x": -146,
-    "y": 174,
+    "x": -243,
+    "y": 289,
     "definition": "sorcerer_storm_minor"
   },
   "sorcerer_storm_w1_0": {
-    "x": -197,
-    "y": 235,
+    "x": -304,
+    "y": 363,
     "definition": "sorcerer_storm_minor"
   },
   "sorcerer_storm_w1_1": {
-    "x": -229,
-    "y": 225,
+    "x": -344,
+    "y": 350,
     "definition": "sorcerer_storm_minor_2"
   },
   "sorcerer_storm_w1_2": {
-    "x": -259,
-    "y": 240,
+    "x": -381,
+    "y": 370,
     "definition": "sorcerer_storm_minor_3"
   },
   "sorcerer_storm_w1_3": {
-    "x": -270,
-    "y": 273,
+    "x": -394,
+    "y": 409,
     "definition": "sorcerer_storm_notable_1"
   },
   "sorcerer_storm_w1_4": {
-    "x": -254,
-    "y": 303,
+    "x": -374,
+    "y": 446,
     "definition": "sorcerer_storm_minor_2"
   },
   "sorcerer_storm_w1_5": {
-    "x": -222,
-    "y": 313,
+    "x": -335,
+    "y": 459,
     "definition": "sorcerer_storm_notable_2"
   },
   "sorcerer_storm_w1_6": {
-    "x": -192,
-    "y": 297,
+    "x": -298,
+    "y": 439,
     "definition": "sorcerer_storm_minor"
   },
   "sorcerer_storm_w1_7": {
-    "x": -182,
-    "y": 265,
+    "x": -285,
+    "y": 400,
     "definition": "sorcerer_storm_minor_2"
   },
   "sorcerer_storm_p1_1": {
-    "x": -172,
-    "y": 205,
+    "x": -274,
+    "y": 326,
     "definition": "sorcerer_storm_minor"
   },
   "sorcerer_storm_w2_0": {
-    "x": -331,
-    "y": 394,
+    "x": -469,
+    "y": 559,
     "definition": "sorcerer_storm_minor"
   },
   "sorcerer_storm_w2_1": {
-    "x": -364,
-    "y": 381,
+    "x": -509,
+    "y": 543,
     "definition": "sorcerer_storm_minor_2"
   },
   "sorcerer_storm_w2_2": {
-    "x": -398,
-    "y": 390,
+    "x": -552,
+    "y": 553,
     "definition": "sorcerer_storm_minor_3"
   },
   "sorcerer_storm_w2_3": {
-    "x": -421,
-    "y": 417,
+    "x": -580,
+    "y": 586,
     "definition": "sorcerer_storm_minor"
   },
   "sorcerer_storm_w2_4": {
-    "x": -423,
-    "y": 452,
+    "x": -583,
+    "y": 630,
     "definition": "sorcerer_storm_notable_3"
   },
   "sorcerer_storm_w2_5": {
-    "x": -404,
-    "y": 482,
+    "x": -559,
+    "y": 667,
     "definition": "sorcerer_storm_minor_3"
   },
   "sorcerer_storm_w2_6": {
-    "x": -372,
-    "y": 495,
+    "x": -519,
+    "y": 683,
     "definition": "sorcerer_storm_notable_4"
   },
   "sorcerer_storm_w2_7": {
-    "x": -337,
-    "y": 487,
+    "x": -477,
+    "y": 673,
     "definition": "sorcerer_storm_minor_2"
   },
   "sorcerer_storm_w2_8": {
-    "x": -315,
-    "y": 460,
+    "x": -449,
+    "y": 639,
     "definition": "sorcerer_storm_minor_3"
   },
   "sorcerer_storm_w2_9": {
-    "x": -312,
-    "y": 424,
+    "x": -446,
+    "y": 596,
     "definition": "sorcerer_storm_minor"
   },
   "sorcerer_storm_p2_1": {
-    "x": -280,
-    "y": 333,
+    "x": -406,
+    "y": 484,
     "definition": "sorcerer_storm_minor"
   },
   "sorcerer_storm_p2_2": {
-    "x": -305,
-    "y": 364,
+    "x": -437,
+    "y": 521,
     "definition": "sorcerer_storm_minor"
   },
   "sorcerer_storm_w3_0": {
-    "x": -481,
-    "y": 574,
+    "x": -654,
+    "y": 780,
     "definition": "sorcerer_storm_minor"
   },
   "sorcerer_storm_w3_1": {
-    "x": -514,
-    "y": 558,
+    "x": -695,
+    "y": 761,
     "definition": "sorcerer_storm_minor_2"
   },
   "sorcerer_storm_w3_2": {
-    "x": -550,
-    "y": 561,
+    "x": -739,
+    "y": 765,
     "definition": "sorcerer_storm_minor_3"
   },
   "sorcerer_storm_w3_3": {
-    "x": -580,
-    "y": 582,
+    "x": -776,
+    "y": 790,
     "definition": "sorcerer_storm_minor"
   },
   "sorcerer_storm_w3_4": {
-    "x": -596,
-    "y": 615,
+    "x": -795,
+    "y": 831,
     "definition": "sorcerer_storm_notable_5"
   },
   "sorcerer_storm_w3_5": {
-    "x": -592,
-    "y": 651,
+    "x": -791,
+    "y": 875,
     "definition": "sorcerer_storm_minor_3"
   },
   "sorcerer_storm_w3_6": {
-    "x": -572,
-    "y": 681,
+    "x": -765,
+    "y": 912,
     "definition": "sorcerer_storm_minor"
   },
   "sorcerer_storm_w3_7": {
-    "x": -539,
-    "y": 697,
+    "x": -725,
+    "y": 931,
     "definition": "sorcerer_storm_minor_2"
   },
   "sorcerer_storm_w3_8": {
-    "x": -502,
-    "y": 693,
+    "x": -680,
+    "y": 927,
     "definition": "sorcerer_storm_notable_6"
   },
   "sorcerer_storm_w3_9": {
-    "x": -473,
-    "y": 673,
+    "x": -643,
+    "y": 901,
     "definition": "sorcerer_storm_minor"
   },
   "sorcerer_storm_w3_10": {
-    "x": -457,
-    "y": 640,
+    "x": -625,
+    "y": 861,
     "definition": "sorcerer_storm_minor_2"
   },
   "sorcerer_storm_w3_11": {
-    "x": -460,
-    "y": 603,
+    "x": -628,
+    "y": 816,
     "definition": "sorcerer_storm_minor_3"
   },
   "sorcerer_storm_p3_1": {
-    "x": -430,
-    "y": 513,
+    "x": -591,
+    "y": 704,
     "definition": "sorcerer_storm_minor"
   },
   "sorcerer_storm_p3_2": {
-    "x": -456,
-    "y": 543,
+    "x": -623,
+    "y": 742,
     "definition": "sorcerer_storm_minor"
   },
   "sorcerer_storm_keystone": {
-    "x": -613,
-    "y": 731,
+    "x": -817,
+    "y": 973,
     "definition": "sorcerer_storm_keystone"
   },
   "sorcerer_storm_keystone_2": {
-    "x": -534,
-    "y": 791,
+    "x": -710,
+    "y": 1053,
     "definition": "sorcerer_storm_keystone_2"
   },
   "sorcerer_storm_keystone_3": {
-    "x": -686,
-    "y": 663,
+    "x": -914,
+    "y": 882,
     "definition": "sorcerer_storm_keystone_3"
   },
   "necromancer_root": {
-    "x": -135,
-    "y": -78,
+    "x": -208,
+    "y": -120,
     "definition": "necromancer_root",
     "root": true
   },
   "necromancer_bone_start": {
-    "x": -146,
-    "y": -174,
+    "x": -243,
+    "y": -289,
     "definition": "necromancer_bone_minor"
   },
   "necromancer_bone_w1_0": {
-    "x": -197,
-    "y": -235,
+    "x": -304,
+    "y": -363,
     "definition": "necromancer_bone_minor"
   },
   "necromancer_bone_w1_1": {
-    "x": -182,
-    "y": -265,
+    "x": -285,
+    "y": -400,
     "definition": "necromancer_bone_minor_2"
   },
   "necromancer_bone_w1_2": {
-    "x": -192,
-    "y": -297,
+    "x": -298,
+    "y": -439,
     "definition": "necromancer_bone_minor_3"
   },
   "necromancer_bone_w1_3": {
-    "x": -222,
-    "y": -313,
+    "x": -335,
+    "y": -459,
     "definition": "necromancer_bone_notable_1"
   },
   "necromancer_bone_w1_4": {
-    "x": -254,
-    "y": -303,
+    "x": -374,
+    "y": -446,
     "definition": "necromancer_bone_minor_2"
   },
   "necromancer_bone_w1_5": {
-    "x": -270,
-    "y": -273,
+    "x": -394,
+    "y": -409,
     "definition": "necromancer_bone_notable_2"
   },
   "necromancer_bone_w1_6": {
-    "x": -259,
-    "y": -240,
+    "x": -381,
+    "y": -370,
     "definition": "necromancer_bone_minor"
   },
   "necromancer_bone_w1_7": {
-    "x": -229,
-    "y": -225,
+    "x": -344,
+    "y": -350,
     "definition": "necromancer_bone_minor_2"
   },
   "necromancer_bone_p1_1": {
-    "x": -172,
-    "y": -205,
+    "x": -274,
+    "y": -326,
     "definition": "necromancer_bone_minor"
   },
   "necromancer_bone_w2_0": {
-    "x": -331,
-    "y": -394,
+    "x": -469,
+    "y": -559,
     "definition": "necromancer_bone_minor"
   },
   "necromancer_bone_w2_1": {
-    "x": -312,
-    "y": -424,
+    "x": -446,
+    "y": -596,
     "definition": "necromancer_bone_minor_2"
   },
   "necromancer_bone_w2_2": {
-    "x": -315,
-    "y": -460,
+    "x": -449,
+    "y": -639,
     "definition": "necromancer_bone_minor_3"
   },
   "necromancer_bone_w2_3": {
-    "x": -337,
-    "y": -487,
-    "definition": "necromancer_bone_minor"
-  },
-  "necromancer_bone_w2_4": {
-    "x": -372,
-    "y": -495,
-    "definition": "necromancer_bone_notable_3"
-  },
-  "necromancer_bone_w2_5": {
-    "x": -404,
-    "y": -482,
-    "definition": "necromancer_bone_minor_3"
-  },
-  "necromancer_bone_w2_6": {
-    "x": -423,
-    "y": -452,
-    "definition": "necromancer_bone_notable_4"
-  },
-  "necromancer_bone_w2_7": {
-    "x": -421,
-    "y": -417,
-    "definition": "necromancer_bone_minor_2"
-  },
-  "necromancer_bone_w2_8": {
-    "x": -398,
-    "y": -390,
-    "definition": "necromancer_bone_minor_3"
-  },
-  "necromancer_bone_w2_9": {
-    "x": -364,
-    "y": -381,
-    "definition": "necromancer_bone_minor"
-  },
-  "necromancer_bone_p2_1": {
-    "x": -280,
-    "y": -333,
-    "definition": "necromancer_bone_minor"
-  },
-  "necromancer_bone_p2_2": {
-    "x": -305,
-    "y": -364,
-    "definition": "necromancer_bone_minor"
-  },
-  "necromancer_bone_w3_0": {
-    "x": -481,
-    "y": -574,
-    "definition": "necromancer_bone_minor"
-  },
-  "necromancer_bone_w3_1": {
-    "x": -460,
-    "y": -603,
-    "definition": "necromancer_bone_minor_2"
-  },
-  "necromancer_bone_w3_2": {
-    "x": -457,
-    "y": -640,
-    "definition": "necromancer_bone_minor_3"
-  },
-  "necromancer_bone_w3_3": {
-    "x": -473,
+    "x": -477,
     "y": -673,
     "definition": "necromancer_bone_minor"
   },
-  "necromancer_bone_w3_4": {
-    "x": -502,
-    "y": -693,
-    "definition": "necromancer_bone_notable_5"
+  "necromancer_bone_w2_4": {
+    "x": -519,
+    "y": -683,
+    "definition": "necromancer_bone_notable_3"
   },
-  "necromancer_bone_w3_5": {
-    "x": -539,
-    "y": -697,
+  "necromancer_bone_w2_5": {
+    "x": -559,
+    "y": -667,
     "definition": "necromancer_bone_minor_3"
   },
-  "necromancer_bone_w3_6": {
-    "x": -572,
-    "y": -681,
-    "definition": "necromancer_bone_minor"
+  "necromancer_bone_w2_6": {
+    "x": -583,
+    "y": -630,
+    "definition": "necromancer_bone_notable_4"
   },
-  "necromancer_bone_w3_7": {
-    "x": -592,
-    "y": -651,
-    "definition": "necromancer_bone_minor_2"
-  },
-  "necromancer_bone_w3_8": {
-    "x": -596,
-    "y": -615,
-    "definition": "necromancer_bone_notable_6"
-  },
-  "necromancer_bone_w3_9": {
+  "necromancer_bone_w2_7": {
     "x": -580,
-    "y": -582,
-    "definition": "necromancer_bone_minor"
-  },
-  "necromancer_bone_w3_10": {
-    "x": -550,
-    "y": -561,
+    "y": -586,
     "definition": "necromancer_bone_minor_2"
   },
-  "necromancer_bone_w3_11": {
-    "x": -514,
-    "y": -558,
+  "necromancer_bone_w2_8": {
+    "x": -552,
+    "y": -553,
     "definition": "necromancer_bone_minor_3"
   },
-  "necromancer_bone_p3_1": {
-    "x": -430,
-    "y": -513,
-    "definition": "necromancer_bone_minor"
-  },
-  "necromancer_bone_p3_2": {
-    "x": -456,
+  "necromancer_bone_w2_9": {
+    "x": -509,
     "y": -543,
     "definition": "necromancer_bone_minor"
   },
+  "necromancer_bone_p2_1": {
+    "x": -406,
+    "y": -484,
+    "definition": "necromancer_bone_minor"
+  },
+  "necromancer_bone_p2_2": {
+    "x": -437,
+    "y": -521,
+    "definition": "necromancer_bone_minor"
+  },
+  "necromancer_bone_w3_0": {
+    "x": -654,
+    "y": -780,
+    "definition": "necromancer_bone_minor"
+  },
+  "necromancer_bone_w3_1": {
+    "x": -628,
+    "y": -816,
+    "definition": "necromancer_bone_minor_2"
+  },
+  "necromancer_bone_w3_2": {
+    "x": -625,
+    "y": -861,
+    "definition": "necromancer_bone_minor_3"
+  },
+  "necromancer_bone_w3_3": {
+    "x": -643,
+    "y": -901,
+    "definition": "necromancer_bone_minor"
+  },
+  "necromancer_bone_w3_4": {
+    "x": -680,
+    "y": -927,
+    "definition": "necromancer_bone_notable_5"
+  },
+  "necromancer_bone_w3_5": {
+    "x": -725,
+    "y": -931,
+    "definition": "necromancer_bone_minor_3"
+  },
+  "necromancer_bone_w3_6": {
+    "x": -765,
+    "y": -912,
+    "definition": "necromancer_bone_minor"
+  },
+  "necromancer_bone_w3_7": {
+    "x": -791,
+    "y": -875,
+    "definition": "necromancer_bone_minor_2"
+  },
+  "necromancer_bone_w3_8": {
+    "x": -795,
+    "y": -831,
+    "definition": "necromancer_bone_notable_6"
+  },
+  "necromancer_bone_w3_9": {
+    "x": -776,
+    "y": -790,
+    "definition": "necromancer_bone_minor"
+  },
+  "necromancer_bone_w3_10": {
+    "x": -739,
+    "y": -765,
+    "definition": "necromancer_bone_minor_2"
+  },
+  "necromancer_bone_w3_11": {
+    "x": -695,
+    "y": -761,
+    "definition": "necromancer_bone_minor_3"
+  },
+  "necromancer_bone_p3_1": {
+    "x": -591,
+    "y": -704,
+    "definition": "necromancer_bone_minor"
+  },
+  "necromancer_bone_p3_2": {
+    "x": -623,
+    "y": -742,
+    "definition": "necromancer_bone_minor"
+  },
   "necromancer_bone_keystone": {
-    "x": -613,
-    "y": -731,
+    "x": -817,
+    "y": -973,
     "definition": "necromancer_bone_keystone"
   },
   "necromancer_bone_keystone_2": {
-    "x": -686,
-    "y": -663,
+    "x": -914,
+    "y": -882,
     "definition": "necromancer_bone_keystone_2"
   },
   "necromancer_bone_keystone_3": {
-    "x": -534,
-    "y": -791,
+    "x": -710,
+    "y": -1053,
     "definition": "necromancer_bone_keystone_3"
   },
   "necromancer_blood_start": {
-    "x": -197,
-    "y": -114,
+    "x": -327,
+    "y": -189,
     "definition": "necromancer_blood_minor"
   },
   "necromancer_blood_w1_0": {
-    "x": -266,
-    "y": -153,
-    "definition": "necromancer_blood_minor"
-  },
-  "necromancer_blood_w1_1": {
-    "x": -261,
-    "y": -187,
-    "definition": "necromancer_blood_minor_2"
-  },
-  "necromancer_blood_w1_2": {
-    "x": -282,
-    "y": -214,
-    "definition": "necromancer_blood_minor_3"
-  },
-  "necromancer_blood_w1_3": {
-    "x": -315,
-    "y": -218,
-    "definition": "necromancer_blood_notable_1"
-  },
-  "necromancer_blood_w1_4": {
-    "x": -342,
-    "y": -198,
-    "definition": "necromancer_blood_minor_2"
-  },
-  "necromancer_blood_w1_5": {
-    "x": -347,
-    "y": -164,
-    "definition": "necromancer_blood_notable_2"
-  },
-  "necromancer_blood_w1_6": {
-    "x": -326,
-    "y": -137,
-    "definition": "necromancer_blood_minor"
-  },
-  "necromancer_blood_w1_7": {
-    "x": -293,
-    "y": -133,
-    "definition": "necromancer_blood_minor_2"
-  },
-  "necromancer_blood_p1_1": {
-    "x": -231,
-    "y": -134,
-    "definition": "necromancer_blood_minor"
-  },
-  "necromancer_blood_w2_0": {
-    "x": -446,
-    "y": -257,
-    "definition": "necromancer_blood_minor"
-  },
-  "necromancer_blood_w2_1": {
-    "x": -438,
-    "y": -292,
-    "definition": "necromancer_blood_minor_2"
-  },
-  "necromancer_blood_w2_2": {
-    "x": -453,
-    "y": -324,
-    "definition": "necromancer_blood_minor_3"
-  },
-  "necromancer_blood_w2_3": {
-    "x": -483,
-    "y": -342,
-    "definition": "necromancer_blood_minor"
-  },
-  "necromancer_blood_w2_4": {
-    "x": -519,
-    "y": -338,
-    "definition": "necromancer_blood_notable_3"
-  },
-  "necromancer_blood_w2_5": {
-    "x": -545,
-    "y": -315,
-    "definition": "necromancer_blood_minor_3"
-  },
-  "necromancer_blood_w2_6": {
-    "x": -552,
-    "y": -280,
-    "definition": "necromancer_blood_notable_4"
-  },
-  "necromancer_blood_w2_7": {
-    "x": -538,
-    "y": -248,
-    "definition": "necromancer_blood_minor_2"
-  },
-  "necromancer_blood_w2_8": {
-    "x": -507,
-    "y": -230,
-    "definition": "necromancer_blood_minor_3"
-  },
-  "necromancer_blood_w2_9": {
-    "x": -472,
-    "y": -234,
-    "definition": "necromancer_blood_minor"
-  },
-  "necromancer_blood_p2_1": {
-    "x": -377,
-    "y": -218,
-    "definition": "necromancer_blood_minor"
-  },
-  "necromancer_blood_p2_2": {
-    "x": -411,
+    "x": -410,
     "y": -237,
     "definition": "necromancer_blood_minor"
   },
+  "necromancer_blood_w1_1": {
+    "x": -405,
+    "y": -278,
+    "definition": "necromancer_blood_minor_2"
+  },
+  "necromancer_blood_w1_2": {
+    "x": -430,
+    "y": -311,
+    "definition": "necromancer_blood_minor_3"
+  },
+  "necromancer_blood_w1_3": {
+    "x": -471,
+    "y": -317,
+    "definition": "necromancer_blood_notable_1"
+  },
+  "necromancer_blood_w1_4": {
+    "x": -504,
+    "y": -291,
+    "definition": "necromancer_blood_minor_2"
+  },
+  "necromancer_blood_w1_5": {
+    "x": -510,
+    "y": -250,
+    "definition": "necromancer_blood_notable_2"
+  },
+  "necromancer_blood_w1_6": {
+    "x": -484,
+    "y": -217,
+    "definition": "necromancer_blood_minor"
+  },
+  "necromancer_blood_w1_7": {
+    "x": -443,
+    "y": -211,
+    "definition": "necromancer_blood_minor_2"
+  },
+  "necromancer_blood_p1_1": {
+    "x": -369,
+    "y": -213,
+    "definition": "necromancer_blood_minor"
+  },
+  "necromancer_blood_w2_0": {
+    "x": -632,
+    "y": -365,
+    "definition": "necromancer_blood_minor"
+  },
+  "necromancer_blood_w2_1": {
+    "x": -623,
+    "y": -407,
+    "definition": "necromancer_blood_minor_2"
+  },
+  "necromancer_blood_w2_2": {
+    "x": -641,
+    "y": -447,
+    "definition": "necromancer_blood_minor_3"
+  },
+  "necromancer_blood_w2_3": {
+    "x": -678,
+    "y": -469,
+    "definition": "necromancer_blood_minor"
+  },
+  "necromancer_blood_w2_4": {
+    "x": -721,
+    "y": -464,
+    "definition": "necromancer_blood_notable_3"
+  },
+  "necromancer_blood_w2_5": {
+    "x": -754,
+    "y": -435,
+    "definition": "necromancer_blood_minor_3"
+  },
+  "necromancer_blood_w2_6": {
+    "x": -763,
+    "y": -393,
+    "definition": "necromancer_blood_notable_4"
+  },
+  "necromancer_blood_w2_7": {
+    "x": -745,
+    "y": -353,
+    "definition": "necromancer_blood_minor_2"
+  },
+  "necromancer_blood_w2_8": {
+    "x": -707,
+    "y": -331,
+    "definition": "necromancer_blood_minor_3"
+  },
+  "necromancer_blood_w2_9": {
+    "x": -664,
+    "y": -336,
+    "definition": "necromancer_blood_minor"
+  },
+  "necromancer_blood_p2_1": {
+    "x": -547,
+    "y": -316,
+    "definition": "necromancer_blood_minor"
+  },
+  "necromancer_blood_p2_2": {
+    "x": -589,
+    "y": -340,
+    "definition": "necromancer_blood_minor"
+  },
   "necromancer_blood_w3_0": {
-    "x": -648,
-    "y": -374,
+    "x": -881,
+    "y": -509,
     "definition": "necromancer_blood_minor"
   },
   "necromancer_blood_w3_1": {
-    "x": -639,
-    "y": -409,
+    "x": -870,
+    "y": -552,
     "definition": "necromancer_blood_minor_2"
   },
   "necromancer_blood_w3_2": {
-    "x": -648,
-    "y": -445,
+    "x": -881,
+    "y": -595,
     "definition": "necromancer_blood_minor_3"
   },
   "necromancer_blood_w3_3": {
-    "x": -674,
-    "y": -470,
+    "x": -913,
+    "y": -627,
     "definition": "necromancer_blood_minor"
   },
   "necromancer_blood_w3_4": {
-    "x": -709,
-    "y": -480,
+    "x": -956,
+    "y": -638,
     "definition": "necromancer_blood_notable_5"
   },
   "necromancer_blood_w3_5": {
-    "x": -744,
-    "y": -470,
+    "x": -999,
+    "y": -627,
     "definition": "necromancer_blood_minor_3"
   },
   "necromancer_blood_w3_6": {
-    "x": -770,
-    "y": -445,
+    "x": -1031,
+    "y": -595,
     "definition": "necromancer_blood_minor"
   },
   "necromancer_blood_w3_7": {
-    "x": -779,
-    "y": -409,
+    "x": -1042,
+    "y": -552,
     "definition": "necromancer_blood_minor_2"
   },
   "necromancer_blood_w3_8": {
-    "x": -770,
-    "y": -374,
+    "x": -1031,
+    "y": -509,
     "definition": "necromancer_blood_notable_6"
   },
   "necromancer_blood_w3_9": {
-    "x": -744,
-    "y": -349,
+    "x": -999,
+    "y": -477,
     "definition": "necromancer_blood_minor"
   },
   "necromancer_blood_w3_10": {
-    "x": -709,
-    "y": -339,
+    "x": -956,
+    "y": -466,
     "definition": "necromancer_blood_minor_2"
   },
   "necromancer_blood_w3_11": {
-    "x": -674,
-    "y": -349,
+    "x": -913,
+    "y": -477,
     "definition": "necromancer_blood_minor_3"
   },
   "necromancer_blood_p3_1": {
-    "x": -579,
-    "y": -335,
+    "x": -796,
+    "y": -460,
     "definition": "necromancer_blood_minor"
   },
   "necromancer_blood_p3_2": {
-    "x": -614,
-    "y": -354,
+    "x": -839,
+    "y": -484,
     "definition": "necromancer_blood_minor"
   },
   "necromancer_blood_keystone": {
-    "x": -826,
-    "y": -477,
+    "x": -1100,
+    "y": -635,
     "definition": "necromancer_blood_keystone"
   },
   "necromancer_blood_keystone_2": {
-    "x": -872,
-    "y": -388,
+    "x": -1161,
+    "y": -517,
     "definition": "necromancer_blood_keystone_2"
   },
   "necromancer_blood_keystone_3": {
-    "x": -772,
-    "y": -561,
+    "x": -1028,
+    "y": -747,
     "definition": "necromancer_blood_keystone_3"
   },
   "necromancer_curse_start": {
-    "x": -224,
-    "y": -40,
+    "x": -372,
+    "y": -66,
     "definition": "necromancer_curse_minor"
   },
   "necromancer_curse_w1_0": {
-    "x": -302,
-    "y": -53,
-    "definition": "necromancer_curse_minor"
-  },
-  "necromancer_curse_w1_1": {
-    "x": -309,
-    "y": -86,
-    "definition": "necromancer_curse_minor_2"
-  },
-  "necromancer_curse_w1_2": {
-    "x": -338,
-    "y": -104,
-    "definition": "necromancer_curse_minor_3"
-  },
-  "necromancer_curse_w1_3": {
-    "x": -371,
-    "y": -97,
-    "definition": "necromancer_curse_notable_1"
-  },
-  "necromancer_curse_w1_4": {
-    "x": -389,
-    "y": -69,
-    "definition": "necromancer_curse_minor_2"
-  },
-  "necromancer_curse_w1_5": {
-    "x": -382,
-    "y": -36,
-    "definition": "necromancer_curse_notable_2"
-  },
-  "necromancer_curse_w1_6": {
-    "x": -353,
-    "y": -17,
-    "definition": "necromancer_curse_minor"
-  },
-  "necromancer_curse_w1_7": {
-    "x": -320,
-    "y": -25,
-    "definition": "necromancer_curse_minor_2"
-  },
-  "necromancer_curse_p1_1": {
-    "x": -263,
-    "y": -46,
-    "definition": "necromancer_curse_minor"
-  },
-  "necromancer_curse_w2_0": {
-    "x": -507,
-    "y": -89,
-    "definition": "necromancer_curse_minor"
-  },
-  "necromancer_curse_w2_1": {
-    "x": -512,
-    "y": -124,
-    "definition": "necromancer_curse_minor_2"
-  },
-  "necromancer_curse_w2_2": {
-    "x": -536,
-    "y": -150,
-    "definition": "necromancer_curse_minor_3"
-  },
-  "necromancer_curse_w2_3": {
-    "x": -571,
-    "y": -156,
-    "definition": "necromancer_curse_minor"
-  },
-  "necromancer_curse_w2_4": {
-    "x": -603,
-    "y": -140,
-    "definition": "necromancer_curse_notable_3"
-  },
-  "necromancer_curse_w2_5": {
-    "x": -620,
-    "y": -109,
-    "definition": "necromancer_curse_minor_3"
-  },
-  "necromancer_curse_w2_6": {
-    "x": -615,
-    "y": -74,
-    "definition": "necromancer_curse_notable_4"
-  },
-  "necromancer_curse_w2_7": {
-    "x": -590,
-    "y": -49,
-    "definition": "necromancer_curse_minor_2"
-  },
-  "necromancer_curse_w2_8": {
-    "x": -555,
-    "y": -43,
-    "definition": "necromancer_curse_minor_3"
-  },
-  "necromancer_curse_w2_9": {
-    "x": -524,
-    "y": -58,
-    "definition": "necromancer_curse_minor"
-  },
-  "necromancer_curse_p2_1": {
-    "x": -428,
-    "y": -76,
-    "definition": "necromancer_curse_minor"
-  },
-  "necromancer_curse_p2_2": {
-    "x": -468,
+    "x": -466,
     "y": -82,
     "definition": "necromancer_curse_minor"
   },
+  "necromancer_curse_w1_1": {
+    "x": -475,
+    "y": -123,
+    "definition": "necromancer_curse_minor_2"
+  },
+  "necromancer_curse_w1_2": {
+    "x": -511,
+    "y": -145,
+    "definition": "necromancer_curse_minor_3"
+  },
+  "necromancer_curse_w1_3": {
+    "x": -551,
+    "y": -136,
+    "definition": "necromancer_curse_notable_1"
+  },
+  "necromancer_curse_w1_4": {
+    "x": -574,
+    "y": -101,
+    "definition": "necromancer_curse_minor_2"
+  },
+  "necromancer_curse_w1_5": {
+    "x": -565,
+    "y": -60,
+    "definition": "necromancer_curse_notable_2"
+  },
+  "necromancer_curse_w1_6": {
+    "x": -529,
+    "y": -38,
+    "definition": "necromancer_curse_minor"
+  },
+  "necromancer_curse_w1_7": {
+    "x": -489,
+    "y": -47,
+    "definition": "necromancer_curse_minor_2"
+  },
+  "necromancer_curse_p1_1": {
+    "x": -419,
+    "y": -74,
+    "definition": "necromancer_curse_minor"
+  },
+  "necromancer_curse_w2_0": {
+    "x": -719,
+    "y": -127,
+    "definition": "necromancer_curse_minor"
+  },
+  "necromancer_curse_w2_1": {
+    "x": -725,
+    "y": -170,
+    "definition": "necromancer_curse_minor_2"
+  },
+  "necromancer_curse_w2_2": {
+    "x": -755,
+    "y": -201,
+    "definition": "necromancer_curse_minor_3"
+  },
+  "necromancer_curse_w2_3": {
+    "x": -798,
+    "y": -209,
+    "definition": "necromancer_curse_minor"
+  },
+  "necromancer_curse_w2_4": {
+    "x": -837,
+    "y": -190,
+    "definition": "necromancer_curse_notable_3"
+  },
+  "necromancer_curse_w2_5": {
+    "x": -857,
+    "y": -151,
+    "definition": "necromancer_curse_minor_3"
+  },
+  "necromancer_curse_w2_6": {
+    "x": -851,
+    "y": -108,
+    "definition": "necromancer_curse_notable_4"
+  },
+  "necromancer_curse_w2_7": {
+    "x": -821,
+    "y": -77,
+    "definition": "necromancer_curse_minor_2"
+  },
+  "necromancer_curse_w2_8": {
+    "x": -778,
+    "y": -69,
+    "definition": "necromancer_curse_minor_3"
+  },
+  "necromancer_curse_w2_9": {
+    "x": -739,
+    "y": -88,
+    "definition": "necromancer_curse_minor"
+  },
+  "necromancer_curse_p2_1": {
+    "x": -622,
+    "y": -110,
+    "definition": "necromancer_curse_minor"
+  },
+  "necromancer_curse_p2_2": {
+    "x": -670,
+    "y": -118,
+    "definition": "necromancer_curse_minor"
+  },
   "necromancer_curse_w3_0": {
-    "x": -737,
-    "y": -130,
+    "x": -1002,
+    "y": -177,
     "definition": "necromancer_curse_minor"
   },
   "necromancer_curse_w3_1": {
-    "x": -741,
-    "y": -166,
+    "x": -1006,
+    "y": -221,
     "definition": "necromancer_curse_minor_2"
   },
   "necromancer_curse_w3_2": {
-    "x": -761,
-    "y": -196,
+    "x": -1032,
+    "y": -258,
     "definition": "necromancer_curse_minor_3"
   },
   "necromancer_curse_w3_3": {
-    "x": -794,
-    "y": -211,
+    "x": -1072,
+    "y": -277,
     "definition": "necromancer_curse_minor"
   },
   "necromancer_curse_w3_4": {
-    "x": -831,
-    "y": -208,
+    "x": -1117,
+    "y": -273,
     "definition": "necromancer_curse_notable_5"
   },
   "necromancer_curse_w3_5": {
-    "x": -860,
-    "y": -187,
+    "x": -1153,
+    "y": -247,
     "definition": "necromancer_curse_minor_3"
   },
   "necromancer_curse_w3_6": {
-    "x": -876,
-    "y": -154,
+    "x": -1172,
+    "y": -207,
     "definition": "necromancer_curse_minor"
   },
   "necromancer_curse_w3_7": {
-    "x": -873,
-    "y": -118,
+    "x": -1168,
+    "y": -162,
     "definition": "necromancer_curse_minor_2"
   },
   "necromancer_curse_w3_8": {
-    "x": -852,
-    "y": -88,
+    "x": -1143,
+    "y": -126,
     "definition": "necromancer_curse_notable_6"
   },
   "necromancer_curse_w3_9": {
-    "x": -819,
-    "y": -73,
+    "x": -1102,
+    "y": -107,
     "definition": "necromancer_curse_minor"
   },
   "necromancer_curse_w3_10": {
-    "x": -783,
-    "y": -76,
+    "x": -1058,
+    "y": -111,
     "definition": "necromancer_curse_minor_2"
   },
   "necromancer_curse_w3_11": {
-    "x": -753,
-    "y": -97,
+    "x": -1021,
+    "y": -136,
     "definition": "necromancer_curse_minor_3"
   },
   "necromancer_curse_p3_1": {
-    "x": -659,
-    "y": -116,
+    "x": -905,
+    "y": -160,
     "definition": "necromancer_curse_minor"
   },
   "necromancer_curse_p3_2": {
-    "x": -698,
-    "y": -123,
+    "x": -954,
+    "y": -168,
     "definition": "necromancer_curse_minor"
   },
   "necromancer_curse_keystone": {
-    "x": -940,
-    "y": -166,
+    "x": -1251,
+    "y": -221,
     "definition": "necromancer_curse_keystone"
   },
   "necromancer_curse_keystone_2": {
-    "x": -952,
-    "y": -67,
+    "x": -1267,
+    "y": -89,
     "definition": "necromancer_curse_keystone_2"
   },
   "necromancer_curse_keystone_3": {
-    "x": -917,
-    "y": -263,
+    "x": -1221,
+    "y": -350,
     "definition": "necromancer_curse_keystone_3"
   },
   "bridge_paladin_holy_1_1": {
-    "x": 332,
-    "y": -121,
+    "x": 497,
+    "y": -181,
     "definition": "jewel_socket"
   },
   "bridge_paladin_holy_2_1": {
-    "x": 539,
-    "y": -193,
+    "x": 768,
+    "y": -249,
     "definition": "jewel_socket"
   },
+  "bridge_paladin_holy_2_2": {
+    "x": 738,
+    "y": -290,
+    "definition": "bridge"
+  },
   "bridge_paladin_holy_3_1": {
-    "x": 782,
-    "y": -246,
+    "x": 1054,
+    "y": -327,
     "definition": "bridge"
   },
   "bridge_paladin_holy_3_2": {
-    "x": 769,
-    "y": -280,
+    "x": 1036,
+    "y": -377,
     "definition": "jewel_socket"
   },
   "bridge_paladin_holy_3_3": {
-    "x": 757,
-    "y": -314,
+    "x": 1018,
+    "y": -427,
     "definition": "bridge"
   },
   "bridge_paladin_bulwark_1_1": {
-    "x": 271,
-    "y": -227,
+    "x": 406,
+    "y": -340,
     "definition": "jewel_socket"
   },
   "bridge_paladin_bulwark_2_1": {
-    "x": 441,
-    "y": -366,
+    "x": 636,
+    "y": -497,
     "definition": "jewel_socket"
   },
+  "bridge_paladin_bulwark_2_2": {
+    "x": 594,
+    "y": -525,
+    "definition": "bridge"
+  },
   "bridge_paladin_bulwark_3_1": {
-    "x": 651,
-    "y": -498,
+    "x": 879,
+    "y": -668,
     "definition": "bridge"
   },
   "bridge_paladin_bulwark_3_2": {
-    "x": 627,
-    "y": -526,
+    "x": 844,
+    "y": -709,
     "definition": "jewel_socket"
   },
   "bridge_paladin_bulwark_3_3": {
-    "x": 604,
-    "y": -554,
+    "x": 810,
+    "y": -749,
     "definition": "bridge"
   },
   "bridge_paladin_zeal_1_1": {
-    "x": 177,
-    "y": -306,
+    "x": 265,
+    "y": -458,
     "definition": "jewel_socket"
   },
   "bridge_paladin_zeal_2_1": {
-    "x": 289,
-    "y": -494,
+    "x": 428,
+    "y": -684,
     "definition": "jewel_socket"
   },
+  "bridge_paladin_zeal_2_2": {
+    "x": 378,
+    "y": -696,
+    "definition": "bridge"
+  },
   "bridge_paladin_zeal_3_1": {
-    "x": 441,
-    "y": -691,
+    "x": 597,
+    "y": -928,
     "definition": "bridge"
   },
   "bridge_paladin_zeal_3_2": {
-    "x": 409,
-    "y": -709,
+    "x": 551,
+    "y": -955,
     "definition": "jewel_socket"
   },
   "bridge_paladin_zeal_3_3": {
-    "x": 378,
-    "y": -727,
+    "x": 505,
+    "y": -981,
     "definition": "bridge"
   },
   "bridge_warrior_defense_1_1": {
-    "x": 61,
-    "y": -348,
+    "x": 92,
+    "y": -521,
     "definition": "jewel_socket"
   },
   "bridge_warrior_defense_2_1": {
-    "x": 102,
-    "y": -564,
+    "x": 168,
+    "y": -789,
     "definition": "jewel_socket"
   },
+  "bridge_warrior_defense_2_2": {
+    "x": 117,
+    "y": -784,
+    "definition": "bridge"
+  },
   "bridge_warrior_defense_3_1": {
-    "x": 178,
-    "y": -800,
+    "x": 244,
+    "y": -1076,
     "definition": "bridge"
   },
   "bridge_warrior_defense_3_2": {
-    "x": 142,
-    "y": -806,
+    "x": 191,
+    "y": -1085,
     "definition": "jewel_socket"
   },
   "bridge_warrior_defense_3_3": {
-    "x": 106,
-    "y": -813,
+    "x": 139,
+    "y": -1095,
     "definition": "bridge"
   },
   "bridge_warrior_twohanded_1_1": {
-    "x": -61,
-    "y": -348,
+    "x": -92,
+    "y": -521,
     "definition": "jewel_socket"
   },
   "bridge_warrior_twohanded_2_1": {
-    "x": -96,
-    "y": -565,
+    "x": -112,
+    "y": -799,
     "definition": "jewel_socket"
   },
+  "bridge_warrior_twohanded_2_2": {
+    "x": -158,
+    "y": -777,
+    "definition": "bridge"
+  },
   "bridge_warrior_twohanded_3_1": {
-    "x": -106,
-    "y": -813,
+    "x": -139,
+    "y": -1095,
     "definition": "bridge"
   },
   "bridge_warrior_twohanded_3_2": {
-    "x": -142,
-    "y": -806,
+    "x": -191,
+    "y": -1085,
     "definition": "jewel_socket"
   },
   "bridge_warrior_twohanded_3_3": {
-    "x": -178,
-    "y": -800,
+    "x": -244,
+    "y": -1076,
     "definition": "bridge"
   },
   "bridge_warrior_command_1_1": {
-    "x": -177,
-    "y": -306,
+    "x": -265,
+    "y": -458,
     "definition": "jewel_socket"
   },
   "bridge_warrior_command_2_1": {
-    "x": -284,
-    "y": -498,
+    "x": -379,
+    "y": -713,
     "definition": "jewel_socket"
   },
+  "bridge_warrior_command_2_2": {
+    "x": -414,
+    "y": -676,
+    "definition": "bridge"
+  },
   "bridge_warrior_command_3_1": {
-    "x": -378,
-    "y": -727,
+    "x": -505,
+    "y": -981,
     "definition": "bridge"
   },
   "bridge_warrior_command_3_2": {
-    "x": -409,
-    "y": -709,
+    "x": -551,
+    "y": -955,
     "definition": "jewel_socket"
   },
   "bridge_warrior_command_3_3": {
-    "x": -441,
-    "y": -691,
+    "x": -597,
+    "y": -928,
     "definition": "bridge"
   },
   "bridge_necromancer_bone_1_1": {
-    "x": -271,
-    "y": -227,
+    "x": -406,
+    "y": -340,
     "definition": "jewel_socket"
   },
   "bridge_necromancer_bone_2_1": {
-    "x": -437,
-    "y": -371,
+    "x": -600,
+    "y": -540,
     "definition": "jewel_socket"
   },
+  "bridge_necromancer_bone_2_2": {
+    "x": -620,
+    "y": -494,
+    "definition": "bridge"
+  },
   "bridge_necromancer_bone_3_1": {
-    "x": -604,
-    "y": -554,
+    "x": -810,
+    "y": -749,
     "definition": "bridge"
   },
   "bridge_necromancer_bone_3_2": {
-    "x": -627,
-    "y": -526,
+    "x": -844,
+    "y": -709,
     "definition": "jewel_socket"
   },
   "bridge_necromancer_bone_3_3": {
-    "x": -651,
-    "y": -498,
+    "x": -879,
+    "y": -668,
     "definition": "bridge"
   },
   "bridge_necromancer_blood_1_1": {
-    "x": -332,
-    "y": -121,
+    "x": -497,
+    "y": -181,
     "definition": "jewel_socket"
   },
   "bridge_necromancer_blood_2_1": {
-    "x": -537,
-    "y": -199,
+    "x": -748,
+    "y": -302,
     "definition": "jewel_socket"
   },
+  "bridge_necromancer_blood_2_2": {
+    "x": -752,
+    "y": -252,
+    "definition": "bridge"
+  },
   "bridge_necromancer_blood_3_1": {
-    "x": -757,
-    "y": -314,
+    "x": -1018,
+    "y": -427,
     "definition": "bridge"
   },
   "bridge_necromancer_blood_3_2": {
-    "x": -769,
-    "y": -280,
+    "x": -1036,
+    "y": -377,
     "definition": "jewel_socket"
   },
   "bridge_necromancer_blood_3_3": {
-    "x": -782,
-    "y": -246,
+    "x": -1054,
+    "y": -327,
     "definition": "bridge"
   },
   "bridge_necromancer_curse_1_1": {
-    "x": -353,
+    "x": -529,
     "y": 0,
     "definition": "jewel_socket"
   },
   "bridge_necromancer_curse_2_1": {
-    "x": -573,
-    "y": -3,
+    "x": -807,
+    "y": -28,
     "definition": "jewel_socket"
   },
+  "bridge_necromancer_curse_2_2": {
+    "x": -792,
+    "y": 21,
+    "definition": "bridge"
+  },
   "bridge_necromancer_curse_3_1": {
-    "x": -819,
-    "y": -37,
+    "x": -1102,
+    "y": -53,
     "definition": "bridge"
   },
   "bridge_necromancer_curse_3_2": {
-    "x": -819,
+    "x": -1102,
     "y": 0,
     "definition": "jewel_socket"
   },
   "bridge_necromancer_curse_3_3": {
-    "x": -819,
-    "y": 37,
+    "x": -1102,
+    "y": 53,
     "definition": "bridge"
   },
   "bridge_sorcerer_fire_1_1": {
-    "x": -332,
-    "y": 121,
+    "x": -497,
+    "y": 181,
     "definition": "jewel_socket"
   },
   "bridge_sorcerer_fire_2_1": {
-    "x": -539,
-    "y": 193,
+    "x": -768,
+    "y": 249,
     "definition": "jewel_socket"
   },
+  "bridge_sorcerer_fire_2_2": {
+    "x": -738,
+    "y": 290,
+    "definition": "bridge"
+  },
   "bridge_sorcerer_fire_3_1": {
-    "x": -782,
-    "y": 246,
+    "x": -1054,
+    "y": 327,
     "definition": "bridge"
   },
   "bridge_sorcerer_fire_3_2": {
-    "x": -769,
-    "y": 280,
+    "x": -1036,
+    "y": 377,
     "definition": "jewel_socket"
   },
   "bridge_sorcerer_fire_3_3": {
-    "x": -757,
-    "y": 314,
+    "x": -1018,
+    "y": 427,
     "definition": "bridge"
   },
   "bridge_sorcerer_ice_1_1": {
-    "x": -271,
-    "y": 227,
+    "x": -406,
+    "y": 340,
     "definition": "jewel_socket"
   },
   "bridge_sorcerer_ice_2_1": {
-    "x": -441,
-    "y": 366,
+    "x": -636,
+    "y": 497,
     "definition": "jewel_socket"
   },
+  "bridge_sorcerer_ice_2_2": {
+    "x": -594,
+    "y": 525,
+    "definition": "bridge"
+  },
   "bridge_sorcerer_ice_3_1": {
-    "x": -651,
-    "y": 498,
+    "x": -879,
+    "y": 668,
     "definition": "bridge"
   },
   "bridge_sorcerer_ice_3_2": {
-    "x": -627,
-    "y": 526,
+    "x": -844,
+    "y": 709,
     "definition": "jewel_socket"
   },
   "bridge_sorcerer_ice_3_3": {
-    "x": -604,
-    "y": 554,
+    "x": -810,
+    "y": 749,
     "definition": "bridge"
   },
   "bridge_sorcerer_storm_1_1": {
-    "x": -177,
-    "y": 306,
+    "x": -265,
+    "y": 458,
     "definition": "jewel_socket"
   },
   "bridge_sorcerer_storm_2_1": {
-    "x": -289,
-    "y": 494,
+    "x": -428,
+    "y": 684,
     "definition": "jewel_socket"
   },
+  "bridge_sorcerer_storm_2_2": {
+    "x": -378,
+    "y": 696,
+    "definition": "bridge"
+  },
   "bridge_sorcerer_storm_3_1": {
-    "x": -441,
-    "y": 691,
+    "x": -597,
+    "y": 928,
     "definition": "bridge"
   },
   "bridge_sorcerer_storm_3_2": {
-    "x": -409,
-    "y": 709,
+    "x": -551,
+    "y": 955,
     "definition": "jewel_socket"
   },
   "bridge_sorcerer_storm_3_3": {
-    "x": -378,
-    "y": 727,
+    "x": -505,
+    "y": 981,
     "definition": "bridge"
   },
   "bridge_ranger_marksman_1_1": {
-    "x": -61,
-    "y": 348,
+    "x": -92,
+    "y": 521,
     "definition": "jewel_socket"
   },
   "bridge_ranger_marksman_2_1": {
-    "x": -102,
-    "y": 564,
+    "x": -168,
+    "y": 789,
     "definition": "jewel_socket"
   },
+  "bridge_ranger_marksman_2_2": {
+    "x": -117,
+    "y": 784,
+    "definition": "bridge"
+  },
   "bridge_ranger_marksman_3_1": {
-    "x": -178,
-    "y": 800,
+    "x": -244,
+    "y": 1076,
     "definition": "bridge"
   },
   "bridge_ranger_marksman_3_2": {
-    "x": -142,
-    "y": 806,
+    "x": -191,
+    "y": 1085,
     "definition": "jewel_socket"
   },
   "bridge_ranger_marksman_3_3": {
-    "x": -106,
-    "y": 813,
+    "x": -139,
+    "y": 1095,
     "definition": "bridge"
   },
   "bridge_ranger_hunter_1_1": {
-    "x": 61,
-    "y": 348,
+    "x": 92,
+    "y": 521,
     "definition": "jewel_socket"
   },
   "bridge_ranger_hunter_2_1": {
-    "x": 96,
-    "y": 565,
+    "x": 112,
+    "y": 799,
     "definition": "jewel_socket"
   },
+  "bridge_ranger_hunter_2_2": {
+    "x": 158,
+    "y": 777,
+    "definition": "bridge"
+  },
   "bridge_ranger_hunter_3_1": {
-    "x": 106,
-    "y": 813,
+    "x": 139,
+    "y": 1095,
     "definition": "bridge"
   },
   "bridge_ranger_hunter_3_2": {
-    "x": 142,
-    "y": 806,
+    "x": 191,
+    "y": 1085,
     "definition": "jewel_socket"
   },
   "bridge_ranger_hunter_3_3": {
-    "x": 178,
-    "y": 800,
+    "x": 244,
+    "y": 1076,
     "definition": "bridge"
   },
   "bridge_ranger_survival_1_1": {
-    "x": 177,
-    "y": 306,
+    "x": 265,
+    "y": 458,
     "definition": "jewel_socket"
   },
   "bridge_ranger_survival_2_1": {
-    "x": 284,
-    "y": 498,
+    "x": 379,
+    "y": 713,
     "definition": "jewel_socket"
   },
+  "bridge_ranger_survival_2_2": {
+    "x": 414,
+    "y": 676,
+    "definition": "bridge"
+  },
   "bridge_ranger_survival_3_1": {
-    "x": 378,
-    "y": 727,
+    "x": 505,
+    "y": 981,
     "definition": "bridge"
   },
   "bridge_ranger_survival_3_2": {
-    "x": 409,
-    "y": 709,
+    "x": 551,
+    "y": 955,
     "definition": "jewel_socket"
   },
   "bridge_ranger_survival_3_3": {
-    "x": 441,
-    "y": 691,
+    "x": 597,
+    "y": 928,
     "definition": "bridge"
   },
   "bridge_rogue_shadow_1_1": {
-    "x": 271,
-    "y": 227,
+    "x": 406,
+    "y": 340,
     "definition": "jewel_socket"
   },
   "bridge_rogue_shadow_2_1": {
-    "x": 437,
-    "y": 371,
+    "x": 600,
+    "y": 540,
     "definition": "jewel_socket"
   },
+  "bridge_rogue_shadow_2_2": {
+    "x": 620,
+    "y": 494,
+    "definition": "bridge"
+  },
   "bridge_rogue_shadow_3_1": {
-    "x": 604,
-    "y": 554,
+    "x": 810,
+    "y": 749,
     "definition": "bridge"
   },
   "bridge_rogue_shadow_3_2": {
-    "x": 627,
-    "y": 526,
+    "x": 844,
+    "y": 709,
     "definition": "jewel_socket"
   },
   "bridge_rogue_shadow_3_3": {
-    "x": 651,
-    "y": 498,
+    "x": 879,
+    "y": 668,
     "definition": "bridge"
   },
   "bridge_rogue_blades_1_1": {
-    "x": 332,
-    "y": 121,
+    "x": 497,
+    "y": 181,
     "definition": "jewel_socket"
   },
   "bridge_rogue_blades_2_1": {
-    "x": 537,
-    "y": 199,
+    "x": 748,
+    "y": 302,
     "definition": "jewel_socket"
   },
+  "bridge_rogue_blades_2_2": {
+    "x": 752,
+    "y": 252,
+    "definition": "bridge"
+  },
   "bridge_rogue_blades_3_1": {
-    "x": 757,
-    "y": 314,
+    "x": 1018,
+    "y": 427,
     "definition": "bridge"
   },
   "bridge_rogue_blades_3_2": {
-    "x": 769,
-    "y": 280,
+    "x": 1036,
+    "y": 377,
     "definition": "jewel_socket"
   },
   "bridge_rogue_blades_3_3": {
-    "x": 782,
-    "y": 246,
+    "x": 1054,
+    "y": 327,
     "definition": "bridge"
   },
   "bridge_rogue_venom_1_1": {
-    "x": 353,
+    "x": 529,
     "y": 0,
     "definition": "jewel_socket"
   },
   "bridge_rogue_venom_2_1": {
-    "x": 573,
-    "y": 3,
+    "x": 807,
+    "y": 28,
     "definition": "jewel_socket"
   },
+  "bridge_rogue_venom_2_2": {
+    "x": 792,
+    "y": -21,
+    "definition": "bridge"
+  },
   "bridge_rogue_venom_3_1": {
-    "x": 819,
-    "y": 37,
+    "x": 1102,
+    "y": 53,
     "definition": "bridge"
   },
   "bridge_rogue_venom_3_2": {
-    "x": 819,
+    "x": 1102,
     "y": 0,
     "definition": "jewel_socket"
   },
   "bridge_rogue_venom_3_3": {
-    "x": 819,
-    "y": -37,
+    "x": 1102,
+    "y": -53,
     "definition": "bridge"
   }
 }
