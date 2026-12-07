@@ -299,8 +299,10 @@ KEYSTONE_GAP = 50                  # keystones sit this far past the last ring
 KEYSTONE_FAN = 6                   # degrees between the 3 keystones
 # Small-node icons by stat: the first reward whose stat is listed here picks the icon.
 # Notables (amethyst shard), keystones (nether star), class roots and jewel sockets keep their own icons.
-SWIFT_ARROW = 'minecraft:tipped_arrow[potion_contents={potion:"minecraft:swiftness"}]'
-HEAL_POTION = 'minecraft:potion[potion_contents={potion:"minecraft:healing"}]'
+# Pufferfish's Skills 0.19.2 rejects item components in icon ids (the whole data pack fails to load),
+# so these are the plain items: they show the default potion tint, not the Swiftness / Healing colour.
+SWIFT_ARROW = "minecraft:tipped_arrow"
+HEAL_POTION = "minecraft:potion"
 MINOR_ICONS = {
  "fire_spell_power": "minecraft:blaze_powder", "movement_speed": "minecraft:leather_boots",
  "ice_spell_power": "minecraft:snowball", "lightning_spell_power": SWIFT_ARROW,

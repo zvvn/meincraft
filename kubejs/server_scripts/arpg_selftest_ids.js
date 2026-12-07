@@ -83,6 +83,7 @@ const ARPG_SELFTEST_IDS = {
   "minecraft:sponge",
   "minecraft:spyglass",
   "minecraft:sugar",
+  "minecraft:tipped_arrow",
   "minecraft:totem_of_undying",
   "minecraft:trident",
   "minecraft:wither_skeleton_skull",
