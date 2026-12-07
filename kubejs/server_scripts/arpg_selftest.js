@@ -471,8 +471,8 @@ const arpgStFireArrow = (ctx, withTag, done) => {
 // Iron's spell projectiles (ender and fire school).
 const ARPG_ST_KINDS = ['melee', 'arrow', 'spell:fire', 'spell:holy', 'magic_arrow', 'firebolt', 'summon']
 const ARPG_ST_KIND_SCHOOL = { 'spell:fire': 'fire', 'spell:holy': 'holy', magic_arrow: 'ender', firebolt: 'fire' }
-const arpgStIsTagPart = (c) => ['melee', 'arrow', 'projectile', 'spell', 'area', 'summon', 'direct', 'sprinting', 'far', 'near',
-  'airborne', 'two_handed', 'dual_wield'].indexOf(c) >= 0 || c.startsWith('spell:')
+// Parts that name the kind of hit; every other part is a state, checked as the test set it up.
+const arpgStIsTagPart = (c) => ['melee', 'arrow', 'projectile', 'spell', 'area', 'summon', 'direct'].indexOf(c) >= 0 || c.startsWith('spell:')
 const arpgStPromised = (cond, kind) => {
   if (cond.indexOf('+') >= 0) return cond.split('+').every(c => arpgStPromised(c, kind))
   var school = ARPG_ST_KIND_SCHOOL[kind]
@@ -536,6 +536,13 @@ const arpgStCross = (ctx, tag, e, kind) => {
         for (var n = 0; n < 3; n++) { mob.setHealth(h0); best = Math.min(best, arpgStHit(mob, src, 4)) }
         return best
       }
+      // Worked out before any hit (hits change the target's health). Every damage tuple of the node counts: its tags from the text, its states as the test set them up.
+      var want = 1, viaSummon = kind === 'summon', typeId = String(src.typeHolder().getRegisteredName())
+      ARPG_ASC_FX[tag].forEach(x => {
+        if (x[0] !== 'dmg' || !arpgStPromised(x[2], kind)) return
+        var states = x[2].split('+').filter(c => !arpgStIsTagPart(c))
+        if (states.every(c => arpgDealCond(c, p, victim, typeId, src.getImmediate(), viaSummon))) want *= x[1]
+      })
       p.removeTag(tag)
       var twin = arpgStSpawn(ctx, ARPG_ST_MOB, 0, 2, 100)
       arpgStPrepare(ctx, cond, twin)
@@ -544,13 +551,6 @@ const arpgStCross = (ctx, tag, e, kind) => {
       p.addTag(tag)
       var got = minHit(victim)
       if (base <= 0) return ['FAIL', as + 'baseline hit did no damage']
-      // Every damage tuple of the node counts: its tags from the text, its states as the test set them up.
-      var want = 1, viaSummon = kind === 'summon', typeId = String(src.typeHolder().getRegisteredName())
-      ARPG_ASC_FX[tag].forEach(x => {
-        if (x[0] !== 'dmg' || !arpgStPromised(x[2], kind)) return
-        var states = x[2].split('+').filter(c => !arpgStIsTagPart(c))
-        if (states.every(c => arpgDealCond(c, p, victim, typeId, src.getImmediate(), viaSummon))) want *= x[1]
-      })
       return arpgStNear(got / base, want) ? ['PASS', as + `x${(got / base).toFixed(2)}`]
         : ['FAIL', as + `damage x${(got / base).toFixed(2)}, the text promises x${want}`]
     }

@@ -16,7 +16,7 @@ const arpgApplyLevelHealth = (player, want) => {
   if (!inst) return false
   const have = inst.getModifier(ARPG_HP_ID)
   if (have && have.amount() === want) return false
-  if (have) inst.removeModifier(ARPG_HP_ID)
+  if (have) inst.removeModifier(have)   // by object: removeModifier(ResourceLocation) is ambiguous to Rhino
   if (want > 0) inst.addPermanentModifier(new ArpgTrModifier(ARPG_HP_ID, want, ArpgTrOperation.ADD_VALUE))
   return true
 }
