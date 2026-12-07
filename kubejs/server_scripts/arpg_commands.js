@@ -43,7 +43,7 @@ ServerEvents.commandRegistry(event => {
           const gates = ['early', 'mid', 'late', 'endgame'].filter(g => p.tags.contains('arpg_gate_' + g)).join(', ') || 'none'
           p.tell(`Level ${arpgLevel(p)} | Class: ${arpgClassOf(p) || 'none'} | Hardcore: ${p.tags.contains('arpg_hardcore')} | Gates: ${gates}`)
           const fx = []
-          p.tags.forEach(t => { if (ARPG_ASC_FX[String(t)]) fx.push(String(t).replace(/^arpg_(ks|ax)_/, '')) })
+          p.tags.forEach(t => { if (ARPG_ASC_FX[String(t)]) fx.push(String(t).replace(/^arpg_(ks|ax|nt)_/, '')) })
           p.tell(`Active keystone and ascendancy mechanics: ${fx.join(', ') || 'none'}`)
           const zt = arpgZoneTier(p)
           p.tell(`World Tier ${zt.tier} (${zt.name}) | Gold: ${arpgGold(p)} | Respec cost: ${arpgRespecCost(p)}`)

@@ -50,6 +50,21 @@
     "y": -473,
     "definition": "warrior_defense_minor_2"
   },
+  "warrior_defense_w1_m1": {
+    "x": 195,
+    "y": -479,
+    "definition": "warrior_defense_mastery_1"
+  },
+  "warrior_defense_w1_m2": {
+    "x": 188,
+    "y": -517,
+    "definition": "warrior_defense_mastery_2"
+  },
+  "warrior_defense_w1_m3": {
+    "x": 159,
+    "y": -492,
+    "definition": "warrior_defense_mastery_3"
+  },
   "warrior_defense_p1_1": {
     "x": 146,
     "y": -400,
@@ -104,6 +119,21 @@
     "x": 215,
     "y": -712,
     "definition": "warrior_defense_minor"
+  },
+  "warrior_defense_w2_m1": {
+    "x": 292,
+    "y": -730,
+    "definition": "warrior_defense_mastery_1"
+  },
+  "warrior_defense_w2_m2": {
+    "x": 283,
+    "y": -778,
+    "definition": "warrior_defense_mastery_2"
+  },
+  "warrior_defense_w2_m3": {
+    "x": 246,
+    "y": -747,
+    "definition": "warrior_defense_mastery_3"
   },
   "warrior_defense_p2_1": {
     "x": 216,
@@ -175,6 +205,21 @@
     "y": -982,
     "definition": "warrior_defense_minor_3"
   },
+  "warrior_defense_w3_m1": {
+    "x": 400,
+    "y": -1011,
+    "definition": "warrior_defense_mastery_1"
+  },
+  "warrior_defense_w3_m2": {
+    "x": 389,
+    "y": -1070,
+    "definition": "warrior_defense_mastery_2"
+  },
+  "warrior_defense_w3_m3": {
+    "x": 344,
+    "y": -1031,
+    "definition": "warrior_defense_mastery_3"
+  },
   "warrior_defense_p3_1": {
     "x": 314,
     "y": -864,
@@ -245,6 +290,21 @@
     "y": -490,
     "definition": "warrior_twohanded_minor_2"
   },
+  "warrior_twohanded_w1_m1": {
+    "x": 19,
+    "y": -517,
+    "definition": "warrior_twohanded_mastery_1"
+  },
+  "warrior_twohanded_w1_m2": {
+    "x": 0,
+    "y": -550,
+    "definition": "warrior_twohanded_mastery_2"
+  },
+  "warrior_twohanded_w1_m3": {
+    "x": -19,
+    "y": -517,
+    "definition": "warrior_twohanded_mastery_3"
+  },
   "warrior_twohanded_p1_1": {
     "x": 0,
     "y": -426,
@@ -299,6 +359,21 @@
     "x": -41,
     "y": -743,
     "definition": "warrior_twohanded_minor"
+  },
+  "warrior_twohanded_w2_m1": {
+    "x": 24,
+    "y": -786,
+    "definition": "warrior_twohanded_mastery_1"
+  },
+  "warrior_twohanded_w2_m2": {
+    "x": 0,
+    "y": -828,
+    "definition": "warrior_twohanded_mastery_2"
+  },
+  "warrior_twohanded_w2_m3": {
+    "x": -24,
+    "y": -786,
+    "definition": "warrior_twohanded_mastery_3"
   },
   "warrior_twohanded_p2_1": {
     "x": 0,
@@ -370,6 +445,21 @@
     "y": -1029,
     "definition": "warrior_twohanded_minor_3"
   },
+  "warrior_twohanded_w3_m1": {
+    "x": 30,
+    "y": -1087,
+    "definition": "warrior_twohanded_mastery_1"
+  },
+  "warrior_twohanded_w3_m2": {
+    "x": 0,
+    "y": -1139,
+    "definition": "warrior_twohanded_mastery_2"
+  },
+  "warrior_twohanded_w3_m3": {
+    "x": -30,
+    "y": -1087,
+    "definition": "warrior_twohanded_mastery_3"
+  },
   "warrior_twohanded_p3_1": {
     "x": 0,
     "y": -919,
@@ -440,6 +530,21 @@
     "y": -447,
     "definition": "warrior_command_minor_2"
   },
+  "warrior_command_w1_m1": {
+    "x": -159,
+    "y": -492,
+    "definition": "warrior_command_mastery_1"
+  },
+  "warrior_command_w1_m2": {
+    "x": -188,
+    "y": -517,
+    "definition": "warrior_command_mastery_2"
+  },
+  "warrior_command_w1_m3": {
+    "x": -195,
+    "y": -479,
+    "definition": "warrior_command_mastery_3"
+  },
   "warrior_command_p1_1": {
     "x": -146,
     "y": -400,
@@ -494,6 +599,21 @@
     "x": -293,
     "y": -684,
     "definition": "warrior_command_minor"
+  },
+  "warrior_command_w2_m1": {
+    "x": -246,
+    "y": -747,
+    "definition": "warrior_command_mastery_1"
+  },
+  "warrior_command_w2_m2": {
+    "x": -283,
+    "y": -778,
+    "definition": "warrior_command_mastery_2"
+  },
+  "warrior_command_w2_m3": {
+    "x": -292,
+    "y": -730,
+    "definition": "warrior_command_mastery_3"
   },
   "warrior_command_p2_1": {
     "x": -216,
@@ -564,6 +684,21 @@
     "x": -393,
     "y": -952,
     "definition": "warrior_command_minor_3"
+  },
+  "warrior_command_w3_m1": {
+    "x": -344,
+    "y": -1031,
+    "definition": "warrior_command_mastery_1"
+  },
+  "warrior_command_w3_m2": {
+    "x": -389,
+    "y": -1070,
+    "definition": "warrior_command_mastery_2"
+  },
+  "warrior_command_w3_m3": {
+    "x": -400,
+    "y": -1011,
+    "definition": "warrior_command_mastery_3"
   },
   "warrior_command_p3_1": {
     "x": -314,
@@ -641,6 +776,21 @@
     "y": -123,
     "definition": "paladin_holy_minor_2"
   },
+  "paladin_holy_w1_m1": {
+    "x": 513,
+    "y": -71,
+    "definition": "paladin_holy_mastery_1"
+  },
+  "paladin_holy_w1_m2": {
+    "x": 541,
+    "y": -95,
+    "definition": "paladin_holy_mastery_2"
+  },
+  "paladin_holy_w1_m3": {
+    "x": 506,
+    "y": -108,
+    "definition": "paladin_holy_mastery_3"
+  },
   "paladin_holy_p1_1": {
     "x": 419,
     "y": -74,
@@ -695,6 +845,21 @@
     "x": 725,
     "y": -170,
     "definition": "paladin_holy_minor"
+  },
+  "paladin_holy_w2_m1": {
+    "x": 778,
+    "y": -112,
+    "definition": "paladin_holy_mastery_1"
+  },
+  "paladin_holy_w2_m2": {
+    "x": 816,
+    "y": -144,
+    "definition": "paladin_holy_mastery_2"
+  },
+  "paladin_holy_w2_m3": {
+    "x": 770,
+    "y": -160,
+    "definition": "paladin_holy_mastery_3"
   },
   "paladin_holy_p2_1": {
     "x": 622,
@@ -766,6 +931,21 @@
     "y": -221,
     "definition": "paladin_holy_minor_3"
   },
+  "paladin_holy_w3_m1": {
+    "x": 1075,
+    "y": -159,
+    "definition": "paladin_holy_mastery_1"
+  },
+  "paladin_holy_w3_m2": {
+    "x": 1121,
+    "y": -198,
+    "definition": "paladin_holy_mastery_2"
+  },
+  "paladin_holy_w3_m3": {
+    "x": 1065,
+    "y": -218,
+    "definition": "paladin_holy_mastery_3"
+  },
   "paladin_holy_p3_1": {
     "x": 905,
     "y": -160,
@@ -836,6 +1016,21 @@
     "y": -278,
     "definition": "paladin_bulwark_minor_2"
   },
+  "paladin_bulwark_w1_m1": {
+    "x": 457,
+    "y": -242,
+    "definition": "paladin_bulwark_mastery_1"
+  },
+  "paladin_bulwark_w1_m2": {
+    "x": 476,
+    "y": -275,
+    "definition": "paladin_bulwark_mastery_2"
+  },
+  "paladin_bulwark_w1_m3": {
+    "x": 438,
+    "y": -275,
+    "definition": "paladin_bulwark_mastery_3"
+  },
   "paladin_bulwark_p1_1": {
     "x": 369,
     "y": -213,
@@ -890,6 +1085,21 @@
     "x": 623,
     "y": -407,
     "definition": "paladin_bulwark_minor"
+  },
+  "paladin_bulwark_w2_m1": {
+    "x": 693,
+    "y": -372,
+    "definition": "paladin_bulwark_mastery_1"
+  },
+  "paladin_bulwark_w2_m2": {
+    "x": 717,
+    "y": -414,
+    "definition": "paladin_bulwark_mastery_2"
+  },
+  "paladin_bulwark_w2_m3": {
+    "x": 668,
+    "y": -414,
+    "definition": "paladin_bulwark_mastery_3"
   },
   "paladin_bulwark_p2_1": {
     "x": 547,
@@ -961,6 +1171,21 @@
     "y": -552,
     "definition": "paladin_bulwark_minor_3"
   },
+  "paladin_bulwark_w3_m1": {
+    "x": 956,
+    "y": -517,
+    "definition": "paladin_bulwark_mastery_1"
+  },
+  "paladin_bulwark_w3_m2": {
+    "x": 986,
+    "y": -569,
+    "definition": "paladin_bulwark_mastery_2"
+  },
+  "paladin_bulwark_w3_m3": {
+    "x": 926,
+    "y": -569,
+    "definition": "paladin_bulwark_mastery_3"
+  },
   "paladin_bulwark_p3_1": {
     "x": 796,
     "y": -460,
@@ -1031,6 +1256,21 @@
     "y": -400,
     "definition": "paladin_zeal_minor_2"
   },
+  "paladin_zeal_w1_m1": {
+    "x": 347,
+    "y": -384,
+    "definition": "paladin_zeal_mastery_1"
+  },
+  "paladin_zeal_w1_m2": {
+    "x": 353,
+    "y": -421,
+    "definition": "paladin_zeal_mastery_2"
+  },
+  "paladin_zeal_w1_m3": {
+    "x": 318,
+    "y": -408,
+    "definition": "paladin_zeal_mastery_3"
+  },
   "paladin_zeal_p1_1": {
     "x": 274,
     "y": -326,
@@ -1085,6 +1325,21 @@
     "x": 446,
     "y": -596,
     "definition": "paladin_zeal_minor"
+  },
+  "paladin_zeal_w2_m1": {
+    "x": 524,
+    "y": -586,
+    "definition": "paladin_zeal_mastery_1"
+  },
+  "paladin_zeal_w2_m2": {
+    "x": 532,
+    "y": -634,
+    "definition": "paladin_zeal_mastery_2"
+  },
+  "paladin_zeal_w2_m3": {
+    "x": 486,
+    "y": -618,
+    "definition": "paladin_zeal_mastery_3"
   },
   "paladin_zeal_p2_1": {
     "x": 406,
@@ -1155,6 +1410,21 @@
     "x": 628,
     "y": -816,
     "definition": "paladin_zeal_minor_3"
+  },
+  "paladin_zeal_w3_m1": {
+    "x": 721,
+    "y": -813,
+    "definition": "paladin_zeal_mastery_1"
+  },
+  "paladin_zeal_w3_m2": {
+    "x": 732,
+    "y": -872,
+    "definition": "paladin_zeal_mastery_2"
+  },
+  "paladin_zeal_w3_m3": {
+    "x": 676,
+    "y": -852,
+    "definition": "paladin_zeal_mastery_3"
   },
   "paladin_zeal_p3_1": {
     "x": 591,
@@ -1232,6 +1502,21 @@
     "y": 350,
     "definition": "rogue_shadow_minor_2"
   },
+  "rogue_shadow_w1_m1": {
+    "x": 318,
+    "y": 408,
+    "definition": "rogue_shadow_mastery_1"
+  },
+  "rogue_shadow_w1_m2": {
+    "x": 353,
+    "y": 421,
+    "definition": "rogue_shadow_mastery_2"
+  },
+  "rogue_shadow_w1_m3": {
+    "x": 347,
+    "y": 384,
+    "definition": "rogue_shadow_mastery_3"
+  },
   "rogue_shadow_p1_1": {
     "x": 274,
     "y": 326,
@@ -1286,6 +1571,21 @@
     "x": 509,
     "y": 543,
     "definition": "rogue_shadow_minor"
+  },
+  "rogue_shadow_w2_m1": {
+    "x": 486,
+    "y": 618,
+    "definition": "rogue_shadow_mastery_1"
+  },
+  "rogue_shadow_w2_m2": {
+    "x": 532,
+    "y": 634,
+    "definition": "rogue_shadow_mastery_2"
+  },
+  "rogue_shadow_w2_m3": {
+    "x": 524,
+    "y": 586,
+    "definition": "rogue_shadow_mastery_3"
   },
   "rogue_shadow_p2_1": {
     "x": 406,
@@ -1357,6 +1657,21 @@
     "y": 761,
     "definition": "rogue_shadow_minor_3"
   },
+  "rogue_shadow_w3_m1": {
+    "x": 676,
+    "y": 852,
+    "definition": "rogue_shadow_mastery_1"
+  },
+  "rogue_shadow_w3_m2": {
+    "x": 732,
+    "y": 872,
+    "definition": "rogue_shadow_mastery_2"
+  },
+  "rogue_shadow_w3_m3": {
+    "x": 721,
+    "y": 813,
+    "definition": "rogue_shadow_mastery_3"
+  },
   "rogue_shadow_p3_1": {
     "x": 591,
     "y": 704,
@@ -1427,6 +1742,21 @@
     "y": 211,
     "definition": "rogue_blades_minor_2"
   },
+  "rogue_blades_w1_m1": {
+    "x": 438,
+    "y": 275,
+    "definition": "rogue_blades_mastery_1"
+  },
+  "rogue_blades_w1_m2": {
+    "x": 476,
+    "y": 275,
+    "definition": "rogue_blades_mastery_2"
+  },
+  "rogue_blades_w1_m3": {
+    "x": 457,
+    "y": 242,
+    "definition": "rogue_blades_mastery_3"
+  },
   "rogue_blades_p1_1": {
     "x": 369,
     "y": 213,
@@ -1481,6 +1811,21 @@
     "x": 664,
     "y": 336,
     "definition": "rogue_blades_minor"
+  },
+  "rogue_blades_w2_m1": {
+    "x": 668,
+    "y": 414,
+    "definition": "rogue_blades_mastery_1"
+  },
+  "rogue_blades_w2_m2": {
+    "x": 717,
+    "y": 414,
+    "definition": "rogue_blades_mastery_2"
+  },
+  "rogue_blades_w2_m3": {
+    "x": 693,
+    "y": 372,
+    "definition": "rogue_blades_mastery_3"
   },
   "rogue_blades_p2_1": {
     "x": 547,
@@ -1552,6 +1897,21 @@
     "y": 477,
     "definition": "rogue_blades_minor_3"
   },
+  "rogue_blades_w3_m1": {
+    "x": 926,
+    "y": 569,
+    "definition": "rogue_blades_mastery_1"
+  },
+  "rogue_blades_w3_m2": {
+    "x": 986,
+    "y": 569,
+    "definition": "rogue_blades_mastery_2"
+  },
+  "rogue_blades_w3_m3": {
+    "x": 956,
+    "y": 517,
+    "definition": "rogue_blades_mastery_3"
+  },
   "rogue_blades_p3_1": {
     "x": 796,
     "y": 460,
@@ -1622,6 +1982,21 @@
     "y": 47,
     "definition": "rogue_venom_minor_2"
   },
+  "rogue_venom_w1_m1": {
+    "x": 506,
+    "y": 108,
+    "definition": "rogue_venom_mastery_1"
+  },
+  "rogue_venom_w1_m2": {
+    "x": 541,
+    "y": 95,
+    "definition": "rogue_venom_mastery_2"
+  },
+  "rogue_venom_w1_m3": {
+    "x": 513,
+    "y": 71,
+    "definition": "rogue_venom_mastery_3"
+  },
   "rogue_venom_p1_1": {
     "x": 419,
     "y": 74,
@@ -1676,6 +2051,21 @@
     "x": 739,
     "y": 88,
     "definition": "rogue_venom_minor"
+  },
+  "rogue_venom_w2_m1": {
+    "x": 770,
+    "y": 160,
+    "definition": "rogue_venom_mastery_1"
+  },
+  "rogue_venom_w2_m2": {
+    "x": 816,
+    "y": 144,
+    "definition": "rogue_venom_mastery_2"
+  },
+  "rogue_venom_w2_m3": {
+    "x": 778,
+    "y": 112,
+    "definition": "rogue_venom_mastery_3"
   },
   "rogue_venom_p2_1": {
     "x": 622,
@@ -1746,6 +2136,21 @@
     "x": 1021,
     "y": 136,
     "definition": "rogue_venom_minor_3"
+  },
+  "rogue_venom_w3_m1": {
+    "x": 1065,
+    "y": 218,
+    "definition": "rogue_venom_mastery_1"
+  },
+  "rogue_venom_w3_m2": {
+    "x": 1121,
+    "y": 198,
+    "definition": "rogue_venom_mastery_2"
+  },
+  "rogue_venom_w3_m3": {
+    "x": 1075,
+    "y": 159,
+    "definition": "rogue_venom_mastery_3"
   },
   "rogue_venom_p3_1": {
     "x": 905,
@@ -1823,6 +2228,21 @@
     "y": 473,
     "definition": "ranger_marksman_minor_2"
   },
+  "ranger_marksman_w1_m1": {
+    "x": -195,
+    "y": 479,
+    "definition": "ranger_marksman_mastery_1"
+  },
+  "ranger_marksman_w1_m2": {
+    "x": -188,
+    "y": 517,
+    "definition": "ranger_marksman_mastery_2"
+  },
+  "ranger_marksman_w1_m3": {
+    "x": -159,
+    "y": 492,
+    "definition": "ranger_marksman_mastery_3"
+  },
   "ranger_marksman_p1_1": {
     "x": -146,
     "y": 400,
@@ -1877,6 +2297,21 @@
     "x": -215,
     "y": 712,
     "definition": "ranger_marksman_minor"
+  },
+  "ranger_marksman_w2_m1": {
+    "x": -292,
+    "y": 730,
+    "definition": "ranger_marksman_mastery_1"
+  },
+  "ranger_marksman_w2_m2": {
+    "x": -283,
+    "y": 778,
+    "definition": "ranger_marksman_mastery_2"
+  },
+  "ranger_marksman_w2_m3": {
+    "x": -246,
+    "y": 747,
+    "definition": "ranger_marksman_mastery_3"
   },
   "ranger_marksman_p2_1": {
     "x": -216,
@@ -1948,6 +2383,21 @@
     "y": 982,
     "definition": "ranger_marksman_minor_3"
   },
+  "ranger_marksman_w3_m1": {
+    "x": -400,
+    "y": 1011,
+    "definition": "ranger_marksman_mastery_1"
+  },
+  "ranger_marksman_w3_m2": {
+    "x": -389,
+    "y": 1070,
+    "definition": "ranger_marksman_mastery_2"
+  },
+  "ranger_marksman_w3_m3": {
+    "x": -344,
+    "y": 1031,
+    "definition": "ranger_marksman_mastery_3"
+  },
   "ranger_marksman_p3_1": {
     "x": -314,
     "y": 864,
@@ -2018,6 +2468,21 @@
     "y": 490,
     "definition": "ranger_hunter_minor_2"
   },
+  "ranger_hunter_w1_m1": {
+    "x": -19,
+    "y": 517,
+    "definition": "ranger_hunter_mastery_1"
+  },
+  "ranger_hunter_w1_m2": {
+    "x": 0,
+    "y": 550,
+    "definition": "ranger_hunter_mastery_2"
+  },
+  "ranger_hunter_w1_m3": {
+    "x": 19,
+    "y": 517,
+    "definition": "ranger_hunter_mastery_3"
+  },
   "ranger_hunter_p1_1": {
     "x": 0,
     "y": 426,
@@ -2072,6 +2537,21 @@
     "x": 41,
     "y": 743,
     "definition": "ranger_hunter_minor"
+  },
+  "ranger_hunter_w2_m1": {
+    "x": -24,
+    "y": 786,
+    "definition": "ranger_hunter_mastery_1"
+  },
+  "ranger_hunter_w2_m2": {
+    "x": 0,
+    "y": 828,
+    "definition": "ranger_hunter_mastery_2"
+  },
+  "ranger_hunter_w2_m3": {
+    "x": 24,
+    "y": 786,
+    "definition": "ranger_hunter_mastery_3"
   },
   "ranger_hunter_p2_1": {
     "x": 0,
@@ -2143,6 +2623,21 @@
     "y": 1029,
     "definition": "ranger_hunter_minor_3"
   },
+  "ranger_hunter_w3_m1": {
+    "x": -30,
+    "y": 1087,
+    "definition": "ranger_hunter_mastery_1"
+  },
+  "ranger_hunter_w3_m2": {
+    "x": 0,
+    "y": 1139,
+    "definition": "ranger_hunter_mastery_2"
+  },
+  "ranger_hunter_w3_m3": {
+    "x": 30,
+    "y": 1087,
+    "definition": "ranger_hunter_mastery_3"
+  },
   "ranger_hunter_p3_1": {
     "x": 0,
     "y": 919,
@@ -2213,6 +2708,21 @@
     "y": 447,
     "definition": "ranger_survival_minor_2"
   },
+  "ranger_survival_w1_m1": {
+    "x": 159,
+    "y": 492,
+    "definition": "ranger_survival_mastery_1"
+  },
+  "ranger_survival_w1_m2": {
+    "x": 188,
+    "y": 517,
+    "definition": "ranger_survival_mastery_2"
+  },
+  "ranger_survival_w1_m3": {
+    "x": 195,
+    "y": 479,
+    "definition": "ranger_survival_mastery_3"
+  },
   "ranger_survival_p1_1": {
     "x": 146,
     "y": 400,
@@ -2267,6 +2777,21 @@
     "x": 293,
     "y": 684,
     "definition": "ranger_survival_minor"
+  },
+  "ranger_survival_w2_m1": {
+    "x": 246,
+    "y": 747,
+    "definition": "ranger_survival_mastery_1"
+  },
+  "ranger_survival_w2_m2": {
+    "x": 283,
+    "y": 778,
+    "definition": "ranger_survival_mastery_2"
+  },
+  "ranger_survival_w2_m3": {
+    "x": 292,
+    "y": 730,
+    "definition": "ranger_survival_mastery_3"
   },
   "ranger_survival_p2_1": {
     "x": 216,
@@ -2337,6 +2862,21 @@
     "x": 393,
     "y": 952,
     "definition": "ranger_survival_minor_3"
+  },
+  "ranger_survival_w3_m1": {
+    "x": 344,
+    "y": 1031,
+    "definition": "ranger_survival_mastery_1"
+  },
+  "ranger_survival_w3_m2": {
+    "x": 389,
+    "y": 1070,
+    "definition": "ranger_survival_mastery_2"
+  },
+  "ranger_survival_w3_m3": {
+    "x": 400,
+    "y": 1011,
+    "definition": "ranger_survival_mastery_3"
   },
   "ranger_survival_p3_1": {
     "x": 314,
@@ -2414,6 +2954,21 @@
     "y": 123,
     "definition": "sorcerer_fire_minor_2"
   },
+  "sorcerer_fire_w1_m1": {
+    "x": -513,
+    "y": 71,
+    "definition": "sorcerer_fire_mastery_1"
+  },
+  "sorcerer_fire_w1_m2": {
+    "x": -541,
+    "y": 95,
+    "definition": "sorcerer_fire_mastery_2"
+  },
+  "sorcerer_fire_w1_m3": {
+    "x": -506,
+    "y": 108,
+    "definition": "sorcerer_fire_mastery_3"
+  },
   "sorcerer_fire_p1_1": {
     "x": -419,
     "y": 74,
@@ -2468,6 +3023,21 @@
     "x": -725,
     "y": 170,
     "definition": "sorcerer_fire_minor"
+  },
+  "sorcerer_fire_w2_m1": {
+    "x": -778,
+    "y": 112,
+    "definition": "sorcerer_fire_mastery_1"
+  },
+  "sorcerer_fire_w2_m2": {
+    "x": -816,
+    "y": 144,
+    "definition": "sorcerer_fire_mastery_2"
+  },
+  "sorcerer_fire_w2_m3": {
+    "x": -770,
+    "y": 160,
+    "definition": "sorcerer_fire_mastery_3"
   },
   "sorcerer_fire_p2_1": {
     "x": -622,
@@ -2539,6 +3109,21 @@
     "y": 221,
     "definition": "sorcerer_fire_minor_3"
   },
+  "sorcerer_fire_w3_m1": {
+    "x": -1075,
+    "y": 159,
+    "definition": "sorcerer_fire_mastery_1"
+  },
+  "sorcerer_fire_w3_m2": {
+    "x": -1121,
+    "y": 198,
+    "definition": "sorcerer_fire_mastery_2"
+  },
+  "sorcerer_fire_w3_m3": {
+    "x": -1065,
+    "y": 218,
+    "definition": "sorcerer_fire_mastery_3"
+  },
   "sorcerer_fire_p3_1": {
     "x": -905,
     "y": 160,
@@ -2609,6 +3194,21 @@
     "y": 278,
     "definition": "sorcerer_ice_minor_2"
   },
+  "sorcerer_ice_w1_m1": {
+    "x": -457,
+    "y": 242,
+    "definition": "sorcerer_ice_mastery_1"
+  },
+  "sorcerer_ice_w1_m2": {
+    "x": -476,
+    "y": 275,
+    "definition": "sorcerer_ice_mastery_2"
+  },
+  "sorcerer_ice_w1_m3": {
+    "x": -438,
+    "y": 275,
+    "definition": "sorcerer_ice_mastery_3"
+  },
   "sorcerer_ice_p1_1": {
     "x": -369,
     "y": 213,
@@ -2663,6 +3263,21 @@
     "x": -623,
     "y": 407,
     "definition": "sorcerer_ice_minor"
+  },
+  "sorcerer_ice_w2_m1": {
+    "x": -693,
+    "y": 372,
+    "definition": "sorcerer_ice_mastery_1"
+  },
+  "sorcerer_ice_w2_m2": {
+    "x": -717,
+    "y": 414,
+    "definition": "sorcerer_ice_mastery_2"
+  },
+  "sorcerer_ice_w2_m3": {
+    "x": -668,
+    "y": 414,
+    "definition": "sorcerer_ice_mastery_3"
   },
   "sorcerer_ice_p2_1": {
     "x": -547,
@@ -2734,6 +3349,21 @@
     "y": 552,
     "definition": "sorcerer_ice_minor_3"
   },
+  "sorcerer_ice_w3_m1": {
+    "x": -956,
+    "y": 517,
+    "definition": "sorcerer_ice_mastery_1"
+  },
+  "sorcerer_ice_w3_m2": {
+    "x": -986,
+    "y": 569,
+    "definition": "sorcerer_ice_mastery_2"
+  },
+  "sorcerer_ice_w3_m3": {
+    "x": -926,
+    "y": 569,
+    "definition": "sorcerer_ice_mastery_3"
+  },
   "sorcerer_ice_p3_1": {
     "x": -796,
     "y": 460,
@@ -2804,6 +3434,21 @@
     "y": 400,
     "definition": "sorcerer_storm_minor_2"
   },
+  "sorcerer_storm_w1_m1": {
+    "x": -347,
+    "y": 384,
+    "definition": "sorcerer_storm_mastery_1"
+  },
+  "sorcerer_storm_w1_m2": {
+    "x": -353,
+    "y": 421,
+    "definition": "sorcerer_storm_mastery_2"
+  },
+  "sorcerer_storm_w1_m3": {
+    "x": -318,
+    "y": 408,
+    "definition": "sorcerer_storm_mastery_3"
+  },
   "sorcerer_storm_p1_1": {
     "x": -274,
     "y": 326,
@@ -2858,6 +3503,21 @@
     "x": -446,
     "y": 596,
     "definition": "sorcerer_storm_minor"
+  },
+  "sorcerer_storm_w2_m1": {
+    "x": -524,
+    "y": 586,
+    "definition": "sorcerer_storm_mastery_1"
+  },
+  "sorcerer_storm_w2_m2": {
+    "x": -532,
+    "y": 634,
+    "definition": "sorcerer_storm_mastery_2"
+  },
+  "sorcerer_storm_w2_m3": {
+    "x": -486,
+    "y": 618,
+    "definition": "sorcerer_storm_mastery_3"
   },
   "sorcerer_storm_p2_1": {
     "x": -406,
@@ -2928,6 +3588,21 @@
     "x": -628,
     "y": 816,
     "definition": "sorcerer_storm_minor_3"
+  },
+  "sorcerer_storm_w3_m1": {
+    "x": -721,
+    "y": 813,
+    "definition": "sorcerer_storm_mastery_1"
+  },
+  "sorcerer_storm_w3_m2": {
+    "x": -732,
+    "y": 872,
+    "definition": "sorcerer_storm_mastery_2"
+  },
+  "sorcerer_storm_w3_m3": {
+    "x": -676,
+    "y": 852,
+    "definition": "sorcerer_storm_mastery_3"
   },
   "sorcerer_storm_p3_1": {
     "x": -591,
@@ -3005,6 +3680,21 @@
     "y": -350,
     "definition": "necromancer_bone_minor_2"
   },
+  "necromancer_bone_w1_m1": {
+    "x": -318,
+    "y": -408,
+    "definition": "necromancer_bone_mastery_1"
+  },
+  "necromancer_bone_w1_m2": {
+    "x": -353,
+    "y": -421,
+    "definition": "necromancer_bone_mastery_2"
+  },
+  "necromancer_bone_w1_m3": {
+    "x": -347,
+    "y": -384,
+    "definition": "necromancer_bone_mastery_3"
+  },
   "necromancer_bone_p1_1": {
     "x": -274,
     "y": -326,
@@ -3059,6 +3749,21 @@
     "x": -509,
     "y": -543,
     "definition": "necromancer_bone_minor"
+  },
+  "necromancer_bone_w2_m1": {
+    "x": -486,
+    "y": -618,
+    "definition": "necromancer_bone_mastery_1"
+  },
+  "necromancer_bone_w2_m2": {
+    "x": -532,
+    "y": -634,
+    "definition": "necromancer_bone_mastery_2"
+  },
+  "necromancer_bone_w2_m3": {
+    "x": -524,
+    "y": -586,
+    "definition": "necromancer_bone_mastery_3"
   },
   "necromancer_bone_p2_1": {
     "x": -406,
@@ -3130,6 +3835,21 @@
     "y": -761,
     "definition": "necromancer_bone_minor_3"
   },
+  "necromancer_bone_w3_m1": {
+    "x": -676,
+    "y": -852,
+    "definition": "necromancer_bone_mastery_1"
+  },
+  "necromancer_bone_w3_m2": {
+    "x": -732,
+    "y": -872,
+    "definition": "necromancer_bone_mastery_2"
+  },
+  "necromancer_bone_w3_m3": {
+    "x": -721,
+    "y": -813,
+    "definition": "necromancer_bone_mastery_3"
+  },
   "necromancer_bone_p3_1": {
     "x": -591,
     "y": -704,
@@ -3200,6 +3920,21 @@
     "y": -211,
     "definition": "necromancer_blood_minor_2"
   },
+  "necromancer_blood_w1_m1": {
+    "x": -438,
+    "y": -275,
+    "definition": "necromancer_blood_mastery_1"
+  },
+  "necromancer_blood_w1_m2": {
+    "x": -476,
+    "y": -275,
+    "definition": "necromancer_blood_mastery_2"
+  },
+  "necromancer_blood_w1_m3": {
+    "x": -457,
+    "y": -242,
+    "definition": "necromancer_blood_mastery_3"
+  },
   "necromancer_blood_p1_1": {
     "x": -369,
     "y": -213,
@@ -3254,6 +3989,21 @@
     "x": -664,
     "y": -336,
     "definition": "necromancer_blood_minor"
+  },
+  "necromancer_blood_w2_m1": {
+    "x": -668,
+    "y": -414,
+    "definition": "necromancer_blood_mastery_1"
+  },
+  "necromancer_blood_w2_m2": {
+    "x": -717,
+    "y": -414,
+    "definition": "necromancer_blood_mastery_2"
+  },
+  "necromancer_blood_w2_m3": {
+    "x": -693,
+    "y": -372,
+    "definition": "necromancer_blood_mastery_3"
   },
   "necromancer_blood_p2_1": {
     "x": -547,
@@ -3325,6 +4075,21 @@
     "y": -477,
     "definition": "necromancer_blood_minor_3"
   },
+  "necromancer_blood_w3_m1": {
+    "x": -926,
+    "y": -569,
+    "definition": "necromancer_blood_mastery_1"
+  },
+  "necromancer_blood_w3_m2": {
+    "x": -986,
+    "y": -569,
+    "definition": "necromancer_blood_mastery_2"
+  },
+  "necromancer_blood_w3_m3": {
+    "x": -956,
+    "y": -517,
+    "definition": "necromancer_blood_mastery_3"
+  },
   "necromancer_blood_p3_1": {
     "x": -796,
     "y": -460,
@@ -3395,6 +4160,21 @@
     "y": -47,
     "definition": "necromancer_curse_minor_2"
   },
+  "necromancer_curse_w1_m1": {
+    "x": -506,
+    "y": -108,
+    "definition": "necromancer_curse_mastery_1"
+  },
+  "necromancer_curse_w1_m2": {
+    "x": -541,
+    "y": -95,
+    "definition": "necromancer_curse_mastery_2"
+  },
+  "necromancer_curse_w1_m3": {
+    "x": -513,
+    "y": -71,
+    "definition": "necromancer_curse_mastery_3"
+  },
   "necromancer_curse_p1_1": {
     "x": -419,
     "y": -74,
@@ -3449,6 +4229,21 @@
     "x": -739,
     "y": -88,
     "definition": "necromancer_curse_minor"
+  },
+  "necromancer_curse_w2_m1": {
+    "x": -770,
+    "y": -160,
+    "definition": "necromancer_curse_mastery_1"
+  },
+  "necromancer_curse_w2_m2": {
+    "x": -816,
+    "y": -144,
+    "definition": "necromancer_curse_mastery_2"
+  },
+  "necromancer_curse_w2_m3": {
+    "x": -778,
+    "y": -112,
+    "definition": "necromancer_curse_mastery_3"
   },
   "necromancer_curse_p2_1": {
     "x": -622,
@@ -3520,6 +4315,21 @@
     "y": -136,
     "definition": "necromancer_curse_minor_3"
   },
+  "necromancer_curse_w3_m1": {
+    "x": -1065,
+    "y": -218,
+    "definition": "necromancer_curse_mastery_1"
+  },
+  "necromancer_curse_w3_m2": {
+    "x": -1121,
+    "y": -198,
+    "definition": "necromancer_curse_mastery_2"
+  },
+  "necromancer_curse_w3_m3": {
+    "x": -1075,
+    "y": -159,
+    "definition": "necromancer_curse_mastery_3"
+  },
   "necromancer_curse_p3_1": {
     "x": -905,
     "y": -160,
@@ -3558,12 +4368,12 @@
   "bridge_paladin_holy_2_2": {
     "x": 738,
     "y": -290,
-    "definition": "bridge"
+    "definition": "bridge_paladin_holy"
   },
   "bridge_paladin_holy_3_1": {
     "x": 1054,
     "y": -327,
-    "definition": "bridge"
+    "definition": "bridge_paladin_holy"
   },
   "bridge_paladin_holy_3_2": {
     "x": 1036,
@@ -3573,7 +4383,7 @@
   "bridge_paladin_holy_3_3": {
     "x": 1018,
     "y": -427,
-    "definition": "bridge"
+    "definition": "bridge_paladin_holy"
   },
   "bridge_paladin_bulwark_1_1": {
     "x": 406,
@@ -3588,12 +4398,12 @@
   "bridge_paladin_bulwark_2_2": {
     "x": 594,
     "y": -525,
-    "definition": "bridge"
+    "definition": "bridge_paladin_bulwark"
   },
   "bridge_paladin_bulwark_3_1": {
     "x": 879,
     "y": -668,
-    "definition": "bridge"
+    "definition": "bridge_paladin_bulwark"
   },
   "bridge_paladin_bulwark_3_2": {
     "x": 844,
@@ -3603,7 +4413,7 @@
   "bridge_paladin_bulwark_3_3": {
     "x": 810,
     "y": -749,
-    "definition": "bridge"
+    "definition": "bridge_paladin_bulwark"
   },
   "bridge_paladin_zeal_1_1": {
     "x": 265,
@@ -3618,12 +4428,12 @@
   "bridge_paladin_zeal_2_2": {
     "x": 378,
     "y": -696,
-    "definition": "bridge"
+    "definition": "bridge_paladin_zeal"
   },
   "bridge_paladin_zeal_3_1": {
     "x": 597,
     "y": -928,
-    "definition": "bridge"
+    "definition": "bridge_paladin_zeal"
   },
   "bridge_paladin_zeal_3_2": {
     "x": 551,
@@ -3633,7 +4443,7 @@
   "bridge_paladin_zeal_3_3": {
     "x": 505,
     "y": -981,
-    "definition": "bridge"
+    "definition": "bridge_paladin_zeal"
   },
   "bridge_warrior_defense_1_1": {
     "x": 92,
@@ -3648,12 +4458,12 @@
   "bridge_warrior_defense_2_2": {
     "x": 117,
     "y": -784,
-    "definition": "bridge"
+    "definition": "bridge_warrior_defense"
   },
   "bridge_warrior_defense_3_1": {
     "x": 244,
     "y": -1076,
-    "definition": "bridge"
+    "definition": "bridge_warrior_defense"
   },
   "bridge_warrior_defense_3_2": {
     "x": 191,
@@ -3663,7 +4473,7 @@
   "bridge_warrior_defense_3_3": {
     "x": 139,
     "y": -1095,
-    "definition": "bridge"
+    "definition": "bridge_warrior_defense"
   },
   "bridge_warrior_twohanded_1_1": {
     "x": -92,
@@ -3678,12 +4488,12 @@
   "bridge_warrior_twohanded_2_2": {
     "x": -158,
     "y": -777,
-    "definition": "bridge"
+    "definition": "bridge_warrior_twohanded"
   },
   "bridge_warrior_twohanded_3_1": {
     "x": -139,
     "y": -1095,
-    "definition": "bridge"
+    "definition": "bridge_warrior_twohanded"
   },
   "bridge_warrior_twohanded_3_2": {
     "x": -191,
@@ -3693,7 +4503,7 @@
   "bridge_warrior_twohanded_3_3": {
     "x": -244,
     "y": -1076,
-    "definition": "bridge"
+    "definition": "bridge_warrior_twohanded"
   },
   "bridge_warrior_command_1_1": {
     "x": -265,
@@ -3708,12 +4518,12 @@
   "bridge_warrior_command_2_2": {
     "x": -414,
     "y": -676,
-    "definition": "bridge"
+    "definition": "bridge_warrior_command"
   },
   "bridge_warrior_command_3_1": {
     "x": -505,
     "y": -981,
-    "definition": "bridge"
+    "definition": "bridge_warrior_command"
   },
   "bridge_warrior_command_3_2": {
     "x": -551,
@@ -3723,7 +4533,7 @@
   "bridge_warrior_command_3_3": {
     "x": -597,
     "y": -928,
-    "definition": "bridge"
+    "definition": "bridge_warrior_command"
   },
   "bridge_necromancer_bone_1_1": {
     "x": -406,
@@ -3738,12 +4548,12 @@
   "bridge_necromancer_bone_2_2": {
     "x": -620,
     "y": -494,
-    "definition": "bridge"
+    "definition": "bridge_necromancer_bone"
   },
   "bridge_necromancer_bone_3_1": {
     "x": -810,
     "y": -749,
-    "definition": "bridge"
+    "definition": "bridge_necromancer_bone"
   },
   "bridge_necromancer_bone_3_2": {
     "x": -844,
@@ -3753,7 +4563,7 @@
   "bridge_necromancer_bone_3_3": {
     "x": -879,
     "y": -668,
-    "definition": "bridge"
+    "definition": "bridge_necromancer_bone"
   },
   "bridge_necromancer_blood_1_1": {
     "x": -497,
@@ -3768,12 +4578,12 @@
   "bridge_necromancer_blood_2_2": {
     "x": -752,
     "y": -252,
-    "definition": "bridge"
+    "definition": "bridge_necromancer_blood"
   },
   "bridge_necromancer_blood_3_1": {
     "x": -1018,
     "y": -427,
-    "definition": "bridge"
+    "definition": "bridge_necromancer_blood"
   },
   "bridge_necromancer_blood_3_2": {
     "x": -1036,
@@ -3783,7 +4593,7 @@
   "bridge_necromancer_blood_3_3": {
     "x": -1054,
     "y": -327,
-    "definition": "bridge"
+    "definition": "bridge_necromancer_blood"
   },
   "bridge_necromancer_curse_1_1": {
     "x": -529,
@@ -3798,12 +4608,12 @@
   "bridge_necromancer_curse_2_2": {
     "x": -792,
     "y": 21,
-    "definition": "bridge"
+    "definition": "bridge_necromancer_curse"
   },
   "bridge_necromancer_curse_3_1": {
     "x": -1102,
     "y": -53,
-    "definition": "bridge"
+    "definition": "bridge_necromancer_curse"
   },
   "bridge_necromancer_curse_3_2": {
     "x": -1102,
@@ -3813,7 +4623,7 @@
   "bridge_necromancer_curse_3_3": {
     "x": -1102,
     "y": 53,
-    "definition": "bridge"
+    "definition": "bridge_necromancer_curse"
   },
   "bridge_sorcerer_fire_1_1": {
     "x": -497,
@@ -3828,12 +4638,12 @@
   "bridge_sorcerer_fire_2_2": {
     "x": -738,
     "y": 290,
-    "definition": "bridge"
+    "definition": "bridge_sorcerer_fire"
   },
   "bridge_sorcerer_fire_3_1": {
     "x": -1054,
     "y": 327,
-    "definition": "bridge"
+    "definition": "bridge_sorcerer_fire"
   },
   "bridge_sorcerer_fire_3_2": {
     "x": -1036,
@@ -3843,7 +4653,7 @@
   "bridge_sorcerer_fire_3_3": {
     "x": -1018,
     "y": 427,
-    "definition": "bridge"
+    "definition": "bridge_sorcerer_fire"
   },
   "bridge_sorcerer_ice_1_1": {
     "x": -406,
@@ -3858,12 +4668,12 @@
   "bridge_sorcerer_ice_2_2": {
     "x": -594,
     "y": 525,
-    "definition": "bridge"
+    "definition": "bridge_sorcerer_ice"
   },
   "bridge_sorcerer_ice_3_1": {
     "x": -879,
     "y": 668,
-    "definition": "bridge"
+    "definition": "bridge_sorcerer_ice"
   },
   "bridge_sorcerer_ice_3_2": {
     "x": -844,
@@ -3873,7 +4683,7 @@
   "bridge_sorcerer_ice_3_3": {
     "x": -810,
     "y": 749,
-    "definition": "bridge"
+    "definition": "bridge_sorcerer_ice"
   },
   "bridge_sorcerer_storm_1_1": {
     "x": -265,
@@ -3888,12 +4698,12 @@
   "bridge_sorcerer_storm_2_2": {
     "x": -378,
     "y": 696,
-    "definition": "bridge"
+    "definition": "bridge_sorcerer_storm"
   },
   "bridge_sorcerer_storm_3_1": {
     "x": -597,
     "y": 928,
-    "definition": "bridge"
+    "definition": "bridge_sorcerer_storm"
   },
   "bridge_sorcerer_storm_3_2": {
     "x": -551,
@@ -3903,7 +4713,7 @@
   "bridge_sorcerer_storm_3_3": {
     "x": -505,
     "y": 981,
-    "definition": "bridge"
+    "definition": "bridge_sorcerer_storm"
   },
   "bridge_ranger_marksman_1_1": {
     "x": -92,
@@ -3918,12 +4728,12 @@
   "bridge_ranger_marksman_2_2": {
     "x": -117,
     "y": 784,
-    "definition": "bridge"
+    "definition": "bridge_ranger_marksman"
   },
   "bridge_ranger_marksman_3_1": {
     "x": -244,
     "y": 1076,
-    "definition": "bridge"
+    "definition": "bridge_ranger_marksman"
   },
   "bridge_ranger_marksman_3_2": {
     "x": -191,
@@ -3933,7 +4743,7 @@
   "bridge_ranger_marksman_3_3": {
     "x": -139,
     "y": 1095,
-    "definition": "bridge"
+    "definition": "bridge_ranger_marksman"
   },
   "bridge_ranger_hunter_1_1": {
     "x": 92,
@@ -3948,12 +4758,12 @@
   "bridge_ranger_hunter_2_2": {
     "x": 158,
     "y": 777,
-    "definition": "bridge"
+    "definition": "bridge_ranger_hunter"
   },
   "bridge_ranger_hunter_3_1": {
     "x": 139,
     "y": 1095,
-    "definition": "bridge"
+    "definition": "bridge_ranger_hunter"
   },
   "bridge_ranger_hunter_3_2": {
     "x": 191,
@@ -3963,7 +4773,7 @@
   "bridge_ranger_hunter_3_3": {
     "x": 244,
     "y": 1076,
-    "definition": "bridge"
+    "definition": "bridge_ranger_hunter"
   },
   "bridge_ranger_survival_1_1": {
     "x": 265,
@@ -3978,12 +4788,12 @@
   "bridge_ranger_survival_2_2": {
     "x": 414,
     "y": 676,
-    "definition": "bridge"
+    "definition": "bridge_ranger_survival"
   },
   "bridge_ranger_survival_3_1": {
     "x": 505,
     "y": 981,
-    "definition": "bridge"
+    "definition": "bridge_ranger_survival"
   },
   "bridge_ranger_survival_3_2": {
     "x": 551,
@@ -3993,7 +4803,7 @@
   "bridge_ranger_survival_3_3": {
     "x": 597,
     "y": 928,
-    "definition": "bridge"
+    "definition": "bridge_ranger_survival"
   },
   "bridge_rogue_shadow_1_1": {
     "x": 406,
@@ -4008,12 +4818,12 @@
   "bridge_rogue_shadow_2_2": {
     "x": 620,
     "y": 494,
-    "definition": "bridge"
+    "definition": "bridge_rogue_shadow"
   },
   "bridge_rogue_shadow_3_1": {
     "x": 810,
     "y": 749,
-    "definition": "bridge"
+    "definition": "bridge_rogue_shadow"
   },
   "bridge_rogue_shadow_3_2": {
     "x": 844,
@@ -4023,7 +4833,7 @@
   "bridge_rogue_shadow_3_3": {
     "x": 879,
     "y": 668,
-    "definition": "bridge"
+    "definition": "bridge_rogue_shadow"
   },
   "bridge_rogue_blades_1_1": {
     "x": 497,
@@ -4038,12 +4848,12 @@
   "bridge_rogue_blades_2_2": {
     "x": 752,
     "y": 252,
-    "definition": "bridge"
+    "definition": "bridge_rogue_blades"
   },
   "bridge_rogue_blades_3_1": {
     "x": 1018,
     "y": 427,
-    "definition": "bridge"
+    "definition": "bridge_rogue_blades"
   },
   "bridge_rogue_blades_3_2": {
     "x": 1036,
@@ -4053,7 +4863,7 @@
   "bridge_rogue_blades_3_3": {
     "x": 1054,
     "y": 327,
-    "definition": "bridge"
+    "definition": "bridge_rogue_blades"
   },
   "bridge_rogue_venom_1_1": {
     "x": 529,
@@ -4068,12 +4878,12 @@
   "bridge_rogue_venom_2_2": {
     "x": 792,
     "y": -21,
-    "definition": "bridge"
+    "definition": "bridge_rogue_venom"
   },
   "bridge_rogue_venom_3_1": {
     "x": 1102,
     "y": 53,
-    "definition": "bridge"
+    "definition": "bridge_rogue_venom"
   },
   "bridge_rogue_venom_3_2": {
     "x": 1102,
@@ -4083,6 +4893,6 @@
   "bridge_rogue_venom_3_3": {
     "x": 1102,
     "y": -53,
-    "definition": "bridge"
+    "definition": "bridge_rogue_venom"
   }
 }

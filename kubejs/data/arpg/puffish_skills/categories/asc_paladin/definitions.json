@@ -72,7 +72,7 @@
   },
   "crusader_m2": {
     "title": "Rebuke",
-    "description": "25% chance on hit: Weakness 1 for 4 s. Also +6% Holy Spell Power, +3% Melee Damage.",
+    "description": "25% chance on hit to apply Weakness 1 for 4 s. Also +6% Holy Spell Power, +3% Melee Damage.",
     "extra_description": "Crusader, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
@@ -598,7 +598,7 @@
   },
   "inquisitor_m3": {
     "title": "Brand of Guilt",
-    "description": "50% chance on hit: Glowing 1 for 6 s. 25% chance on hit: Weakness 1 for 4 s. Also +8% Holy Spell Power.",
+    "description": "50% chance on hit to apply Glowing 1 for 6 s. 25% chance on hit to apply Weakness 1 for 4 s. Also +8% Holy Spell Power.",
     "extra_description": "Inquisitor, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",

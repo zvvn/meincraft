@@ -247,7 +247,7 @@ def js_keys(path: Path, name: str) -> set[str]:
 
 # ---------------------------------------------------------------- 5. skill trees
 def check_skill_trees() -> dict[str, list[str]]:
-    """Returns {tag: [definition files that add it]} for arpg_ks_/arpg_ax_ tags."""
+    """Returns {tag: [definition files that add it]} for arpg_ks_/arpg_ax_/arpg_nt_ tags."""
     base = ROOT / "kubejs" / "data" / "arpg" / "puffish_skills"
     tags: dict[str, list[str]] = {}
     if not base.is_dir():
@@ -283,7 +283,7 @@ def check_skill_trees() -> dict[str, list[str]]:
                 warnings.append(f"{cat}/definitions.json: definition '{did}' is not used by any skill")
             for r in dd.get("rewards", []):
                 if r.get("type") == "puffish_skills:command":
-                    for t in re.findall(r"tag @s add (arpg_(?:ks|ax)_\w+)", r["data"].get("unlock_command", "")):
+                    for t in re.findall(r"tag @s add (arpg_(?:ks|ax|nt)_\w+)", r["data"].get("unlock_command", "")):
                         tags.setdefault(t, []).append(f"{cat}/{did}")
                         lock = r["data"].get("lock_command", "")
                         if f"tag @s remove {t}" not in lock:
@@ -342,7 +342,9 @@ def check_fx(tags: dict[str, list[str]]) -> None:
                 idx, which = FX_COND[kind]
                 if idx < len(e):
                     c = e[idx]
-                    ok = (c in take) if which == "take" else (c in deal or (c.startswith("spell:") and len(c) > 6))
+                    # a condition may combine parts with '+'; every part must be handled
+                    ok = all((p in take) if which == "take" else (p in deal or (p.startswith("spell:") and len(p) > 6))
+                             for p in c.split("+"))
                     if not ok:
                         err(f"ARPG_ASC_FX['{t}']: condition '{c}' for '{kind}' is not handled "
                             f"by {'arpgTakeCond' if which == 'take' else 'arpgDealCond'} (it is always false)")

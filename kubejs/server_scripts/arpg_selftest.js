@@ -8,8 +8,9 @@
 //   fx    Every keystone and ascendancy node (each arpg_ks_/arpg_ax_ tag in ARPG_ASC_FX): the test gives you
 //         that one tag, makes the hit its effect needs (arrow, melee, spell, summon, kill, ...) on a test mob
 //         next to you, and checks the result (damage ratio, effect applied, fire, heal, splash, ...).
-//   cross Every keystone's damage, fire, on-hit effect and leech mechanic, tried with each kind of hit (melee,
-//         arrow, fire spell, holy spell, Iron's magic arrow spell, summon) while you belong to another class.
+//   cross Every keystone's and notable's damage, fire, on-hit effect and leech mechanic, tried with each kind of
+//         hit (melee, arrow, fire spell, holy spell, Iron's Magic Arrow and Firebolt projectiles, summon) while
+//         you belong to another class.
 //         It must fire exactly for the hits the node's text covers.
 //
 // Run it as a player (op, in survival for the damage-taken tests) for full coverage. Your own keystone and
@@ -28,12 +29,13 @@ const ArpgStRegistries = Java.loadClass('net.minecraft.core.registries.Registrie
 const ArpgStResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey')
 const ArpgStDamageSource = Java.loadClass('net.minecraft.world.damagesource.DamageSource')
 const ArpgStFakePlayers = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayerFactory')
+const ArpgStSlot = Java.loadClass('net.minecraft.world.entity.EquipmentSlot')
 
 const ARPG_ST_TAG = 'arpg_selftest'
 // Test target: a monster that is not undead (undead ignore poison and wither) and doesn't burn in daylight.
 const ARPG_ST_MOB = 'minecraft:vindicator'
 const arpgStType = (e) => arpgTypeId(e)
-const arpgStFxTag = (t) => t.startsWith('arpg_ks_') || t.startsWith('arpg_ax_') || t.startsWith('arpg_un_')
+const arpgStFxTag = (t) => t.startsWith('arpg_ks_') || t.startsWith('arpg_ax_') || t.startsWith('arpg_un_') || t.startsWith('arpg_nt_')
 
 // ---------------------------------------------------------------- reporting
 const arpgStNew = (server, source) => ({ server: server, source: source, pass: 0, fail: 0, skip: 0, failed: [] })
@@ -180,9 +182,30 @@ const arpgStEffectOn = (entity, id) => arpgHasEffect(entity, [id])
 // when the condition can't be set up (the check is then skipped).
 const arpgStPrepare = (ctx, cond, victim) => {
   var p = ctx.player
+  if (cond.indexOf('+') >= 0) {
+    var undos = [], failed = null
+    cond.split('+').forEach(part => {
+      if (failed) return
+      var u = arpgStPrepare(ctx, part, victim)
+      if (typeof u === 'string') failed = u; else undos.push(u)
+    })
+    var undoAll = () => undos.slice().reverse().forEach(f => f())
+    if (failed) { undoAll(); return failed }
+    return undoAll
+  }
+  var hands = (main, off) => {
+    var m0 = p.getMainHandItem().copy(), o0 = p.getOffhandItem().copy()
+    p.setItemSlot(ArpgStSlot.MAINHAND, Item.of(main))
+    p.setItemSlot(ArpgStSlot.OFFHAND, Item.of(off))
+    return () => { p.setItemSlot(ArpgStSlot.MAINHAND, m0); p.setItemSlot(ArpgStSlot.OFFHAND, o0) }
+  }
   switch (cond) {
     case 'always': case 'direct': case 'melee': case 'arrow': case 'spell': case 'summon': case 'magic': case 'target_full':
+    case 'projectile': case 'area': case 'near':
       return () => {}
+    case 'two_handed': return hands('minecraft:iron_sword', 'minecraft:air')
+    case 'dual_wield': return hands('minecraft:iron_sword', 'minecraft:iron_sword')
+    case 'shield': return hands('minecraft:iron_sword', 'minecraft:shield')
     case 'burning': victim.setRemainingFireTicks(200); return () => {}
     case 'slowed': arpgRun(ctx.server, `effect give ${victim.uuid} minecraft:slowness 30 0 true`); return () => {}
     case 'cursed': arpgRun(ctx.server, `effect give ${victim.uuid} minecraft:poison 30 0 true`); return () => {}
@@ -201,9 +224,16 @@ const arpgStPrepare = (ctx, cond, victim) => {
 
 // Makes the hit a condition needs: the attacker is the test player (or their tamed wolf for 'summon').
 // Returns the damage source.
+const ARPG_ST_HIT_TAGS = ['summon', 'arrow', 'projectile', 'area', 'spell', 'melee']
 const arpgStHitSource = (ctx, cond) => {
   var s = ctx.server, p = ctx.player
-  if (cond === 'arrow') {
+  if (cond.indexOf('+') >= 0) {
+    var parts = cond.split('+')
+    var tag = parts.filter(c => ARPG_ST_HIT_TAGS.indexOf(c) >= 0 || c.startsWith('spell:'))[0]
+    return arpgStHitSource(ctx, tag || 'melee')
+  }
+  if (cond === 'area') return arpgStDamageSource(s, 'irons_spellbooks:fire_magic', p, p)
+  if (cond === 'arrow' || cond === 'projectile') {
     var arrow = ctx.level.createEntity('minecraft:arrow')
     arrow.setOwner(p)
     return arpgStDamageSource(s, 'minecraft:arrow', arrow, p)
@@ -258,7 +288,7 @@ const arpgStFxCheck = (ctx, tag, e) => {
     if (typeof undo === 'string') { victim.discard(); return ['SKIP', undo] }
     try {
       var src = arpgStHitSource(ctx, cond)
-      var viaSummon = cond === 'summon'
+      var viaSummon = cond.split('+').indexOf('summon') >= 0
       var typeId = String(src.typeHolder().getRegisteredName())
       if (!arpgDealCond(cond, p, victim, typeId, src.getImmediate(), viaSummon))
         return ['FAIL', `condition '${cond}' is false for a real ${cond} hit (damage type ${typeId}, direct ${arpgStType(src.getImmediate())})`]
@@ -341,8 +371,9 @@ const arpgStFxCheck = (ctx, tag, e) => {
     var undo = arpgStPrepare(ctx, cond, husk)
     try {
       var src
-      if (cond === 'arrow') { var a = ctx.level.createEntity('minecraft:arrow'); a.setOwner(husk); src = arpgStDamageSource(s, 'minecraft:arrow', a, husk) }
-      else if (cond === 'magic') src = arpgStDamageSource(s, 'minecraft:magic', husk, husk)
+      var cparts = cond.split('+')
+      if (cparts.indexOf('arrow') >= 0) { var a = ctx.level.createEntity('minecraft:arrow'); a.setOwner(husk); src = arpgStDamageSource(s, 'minecraft:arrow', a, husk) }
+      else if (cparts.indexOf('magic') >= 0) src = arpgStDamageSource(s, 'minecraft:magic', husk, husk)
       else if (cond === 'ice') src = arpgStDamageSource(s, 'irons_spellbooks:ice_magic', husk, husk)
       else src = arpgStDamageSource(s, 'minecraft:mob_attack', husk, husk)
       p.setAbsorptionAmount(0)
@@ -436,26 +467,35 @@ const arpgStFireArrow = (ctx, withTag, done) => {
 // hit while the test player belongs to a different class than the keystone's (e.g. a Sorcerer with Sniper hitting
 // with a fire spell). The expected result comes from what the node's text promises (arpgStPromised), written
 // separately from arpgDealCond, so a condition that fires on the wrong kind of hit fails here.
-const ARPG_ST_KINDS = ['melee', 'arrow', 'spell:fire', 'spell:holy', 'magic_arrow', 'summon']
+// Kinds of hit: spell:fire and spell:holy are cast at the target (area), magic_arrow and firebolt are
+// Iron's spell projectiles (ender and fire school).
+const ARPG_ST_KINDS = ['melee', 'arrow', 'spell:fire', 'spell:holy', 'magic_arrow', 'firebolt', 'summon']
+const ARPG_ST_KIND_SCHOOL = { 'spell:fire': 'fire', 'spell:holy': 'holy', magic_arrow: 'ender', firebolt: 'fire' }
+const arpgStIsTagPart = (c) => ['melee', 'arrow', 'projectile', 'spell', 'area', 'summon', 'direct', 'sprinting', 'far', 'near',
+  'airborne', 'two_handed', 'dual_wield'].indexOf(c) >= 0 || c.startsWith('spell:')
 const arpgStPromised = (cond, kind) => {
-  var spell = kind.startsWith('spell:') || kind === 'magic_arrow'
+  if (cond.indexOf('+') >= 0) return cond.split('+').every(c => arpgStPromised(c, kind))
+  var school = ARPG_ST_KIND_SCHOOL[kind]
   switch (cond) {
     case 'melee': return kind === 'melee'
     case 'arrow': return kind === 'arrow'          // Iron's spell arrows are spells, not arrows
-    case 'spell': return spell
+    case 'projectile': return kind === 'arrow' || kind === 'magic_arrow' || kind === 'firebolt'
+    case 'spell': return !!school
+    case 'area': return kind === 'spell:fire' || kind === 'spell:holy'
     case 'summon': return kind === 'summon'
-    case 'direct': case 'sprinting': case 'far': case 'airborne': return kind !== 'summon'
+    case 'direct': case 'sprinting': case 'far': case 'near': case 'airborne': case 'two_handed': case 'dual_wield':
+      return kind !== 'summon'
   }
-  if (cond.startsWith('spell:')) return kind === cond || (kind === 'magic_arrow' && cond === 'spell:ender')
+  if (cond.startsWith('spell:')) return school === cond.substring(6)
   return true   // conditions on your or the target's state hold for any hit
 }
 const arpgStKindSource = (ctx, kind) => {
-  if (kind === 'magic_arrow') {
+  if (kind === 'magic_arrow' || kind === 'firebolt') {
     var proj = null
-    try { proj = ctx.level.createEntity('irons_spellbooks:magic_arrow') } catch (e) { proj = null }
+    try { proj = ctx.level.createEntity(`irons_spellbooks:${kind}`) } catch (e) { proj = null }
     if (!proj) return null
     try { proj.setOwner(ctx.player) } catch (e) { /* owner only matters for the causing entity below */ }
-    return arpgStDamageSource(ctx.server, 'irons_spellbooks:ender_magic', proj, ctx.player)
+    return arpgStDamageSource(ctx.server, `irons_spellbooks:${ARPG_ST_KIND_SCHOOL[kind]}_magic`, proj, ctx.player)
   }
   return arpgStHitSource(ctx, kind)
 }
@@ -464,7 +504,7 @@ const arpgStCrossTypes = ['dmg', 'ignite', 'hit_effect', 'leech']
 const arpgStCrossCases = () => {
   var out = []
   Object.keys(ARPG_ASC_FX).forEach(tag => {
-    if (!tag.startsWith('arpg_ks_')) return
+    if (!tag.startsWith('arpg_ks_') && !tag.startsWith('arpg_nt_')) return
     ARPG_ASC_FX[tag].forEach(e => {
       if (arpgStCrossTypes.indexOf(e[0]) < 0) return
       if ((e[0] === 'ignite' && e[2] < 1) || (e[0] === 'hit_effect' && e[4] < 1)) return   // chance-based: covered by fx
@@ -504,7 +544,13 @@ const arpgStCross = (ctx, tag, e, kind) => {
       p.addTag(tag)
       var got = minHit(victim)
       if (base <= 0) return ['FAIL', as + 'baseline hit did no damage']
-      var want = promised ? e[1] : 1
+      // Every damage tuple of the node counts: its tags from the text, its states as the test set them up.
+      var want = 1, viaSummon = kind === 'summon', typeId = String(src.typeHolder().getRegisteredName())
+      ARPG_ASC_FX[tag].forEach(x => {
+        if (x[0] !== 'dmg' || !arpgStPromised(x[2], kind)) return
+        var states = x[2].split('+').filter(c => !arpgStIsTagPart(c))
+        if (states.every(c => arpgDealCond(c, p, victim, typeId, src.getImmediate(), viaSummon))) want *= x[1]
+      })
       return arpgStNear(got / base, want) ? ['PASS', as + `x${(got / base).toFixed(2)}`]
         : ['FAIL', as + `damage x${(got / base).toFixed(2)}, the text promises x${want}`]
     }
@@ -650,6 +696,7 @@ const arpgStRun = (st, what) => {
   if (what === 'all' || what === 'safety') queue.push(['safety.loose_item_stays', (done) => arpgSafetyLooseItemTest(ctx, done)])
   if (what === 'all' || what === 'hideout') queue.push(['hideout.guest_cannot_break', (done) => arpgHideoutBreakTest(ctx, done)])
   if (what === 'all' || what === 'jewels') queue.push(['jewel.sockets', (done) => done(arpgStJewels(ctx))])
+  if (what === 'all' || what === 'jewels') queue.push(['tree.level_health', (done) => done(arpgLevelHealthSelftest(ctx.player))])
   if (what === 'all' || what === 'cross') {
     arpgStCrossCases().forEach(c => queue.push([`cross.${c[0].substring(8)}.${c[1][0]}.${c[2]}`, (done) => {
       var tag = c[0], e = c[1], kind = c[2]
