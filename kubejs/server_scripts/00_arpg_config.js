@@ -162,9 +162,11 @@ const arpgTypeId = (entity) => {
 // (a second time when it finds a new built-in data pack, e.g. the Aether's accessories pack): the commands
 // stay bound to the first load and the event handlers to the second, so a plain {} is two different
 // objects and a command's change never reaches the tick handler. KubeJS's `global` is the same object
-// for every load. (Pure caches built from data can stay per load.)
+// for every load; server scripts may not assign to it, so the container itself is made by the startup
+// script arpg_shared_state.js. (Pure caches built from data can stay per load.)
+const ARPG_SHARED = global.arpgShared || {}
+if (!global.arpgShared) console.error('[arpg] global.arpgShared is missing (startup script arpg_shared_state.js did not run): state is per load')
 const arpgShared = (key, init) => {
-  if (!global.arpgShared) global.arpgShared = {}
-  if (global.arpgShared[key] === undefined || global.arpgShared[key] === null) global.arpgShared[key] = init
-  return global.arpgShared[key]
+  if (ARPG_SHARED[key] === undefined || ARPG_SHARED[key] === null) ARPG_SHARED[key] = init
+  return ARPG_SHARED[key]
 }
