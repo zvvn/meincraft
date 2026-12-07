@@ -18,7 +18,7 @@ hash = "5533e45c472ee14579737053ba7b77748eb864522838d46830a7153a14c65ea4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/end.snbt"
-hash = "0f08a91323a2f697a45c9696e9fab7b3a7e74abe452d6cc398ab22c6581a946a"
+hash = "3bdefa013752bdf6c9d709d362f2345801fdf65599a562d34a3b650fafa62819"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/otherside.snbt"
@@ -81,6 +81,14 @@ file = "kubejs/assets/kubejs/textures/item/trial_key_2.png"
 hash = "88bf43c29582250a74eed1b178674f2cd35780fcf4cca0eaa40a69ce6dc3542b"
 
 [[files]]
+file = "kubejs/client_scripts/arpg_gear_tiers_data.js"
+hash = "08c89903620323508d04e28ed72c81557fb4032cbed0d774ef73b6acf8f614dc"
+
+[[files]]
+file = "kubejs/client_scripts/arpg_gear_tooltip.js"
+hash = "65ac0b427c416bf4d98d9d8119100576b54fc776c05fffe8fa582054b8285283"
+
+[[files]]
 file = "kubejs/client_scripts/arpg_keybinds.js"
 hash = "9bdfa9f5dd0753f2c0db60018f3ed4771a18c46a57e38f222a4136a58fb0be6b"
 
@@ -129,7 +137,15 @@ file = "kubejs/data/arpg/advancement/boss/cataclysm_ignis.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
+file = "kubejs/data/arpg/advancement/boss/cataclysm_maledictus.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
 file = "kubejs/data/arpg/advancement/boss/cataclysm_netherite_monstrosity.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/boss/cataclysm_scylla.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
@@ -678,7 +694,7 @@ hash = "00ef5125c247c5cb66c8e8de159ba53216766fba8415312260bacf118cf56255"
 
 [[files]]
 file = "kubejs/data/arpg/tags/entity_type/bosses.json"
-hash = "b70d2a129e26e3d0f420bfd221bb8d6f21c802dd10472028eead16879437fac0"
+hash = "c4e422eccf34d5aa9487287f578488eb3363f5fb4eb132ea9970097096abd069"
 
 [[files]]
 file = "kubejs/data/arpg/tags/entity_type/gate_bosses.json"
@@ -766,7 +782,7 @@ hash = "da9e70f123e5d224bdc2ee753913fd459ef94d79fcc9ad4dc4ccff07a2862e94"
 
 [[files]]
 file = "kubejs/server_scripts/00_arpg_config.js"
-hash = "309c87f5c865b51a3ba381b6c4aae4c9f94a2126a05e6e0dd057d144cf006040"
+hash = "d134aae5e54137beebade3988829da33384b2b60b4f68f669525d5594d15e83a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_ascendancy_data.js"
@@ -805,6 +821,14 @@ file = "kubejs/server_scripts/arpg_economy.js"
 hash = "59427b2621b4431a6d8064d6dc831da59ad407a468ee78ab550961016d1fa7ce"
 
 [[files]]
+file = "kubejs/server_scripts/arpg_gear_lock.js"
+hash = "39d386f768a5139f4b1937c66722b35eea2d9ce0ac722dd2305b827472174811"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_gear_tiers_data.js"
+hash = "41d3448b48cf38600091dddb7d42201a0765bf9cb32d00856b4f878a1d1ebb9f"
+
+[[files]]
 file = "kubejs/server_scripts/arpg_guards.js"
 hash = "91c6f3c5a041e9254703a9fd0048911c5675172d6b1e2fd22af0718491331ee3"
 
@@ -818,11 +842,11 @@ hash = "1c8bf6a21d7140da5afb6a88abd377b7d54acf42d916a3e03267330697476cb2"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_kits.js"
-hash = "c11b03c8079dfdffab39b35b183aff4a28ddecdc35c9c9ef7ff82c0fa859c450"
+hash = "1e9069a349d9768213f3fb0d8ab2fbebea4342ff635e2241cebce27cf9ee7ff4"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_quests.js"
-hash = "8f2701e1ebe2d95fd1b455306ce3ca204bb856255294d47988dc4d1b6a7c942c"
+hash = "0d5f1b9e128058ddaf07557530dac9c2e969a5ddce6fbeef27fe9127a60563e0"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_safety.js"
@@ -830,11 +854,11 @@ hash = "c43b95d96279c6d25ecf2d735c0fd1543a8f04d03ccdf236729c605ac897e28b"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "0ce66d83e993307427c49bd534c9dbb6c9495ab47193796bd259acd3ebe628fc"
+hash = "bb98d629fbc0f10728ad41e95ec18cb2c996a62cb6ac278344c51dbd2ed6b33f"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
-hash = "7d6bfee5888d9c6ba088f4808af55a31902ddbd01d6e5198e0f77e674c3d5fa6"
+hash = "0b135c04d094599a548054d63604eca514a27493e4d6bdb42c76efcc8baf308b"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story.js"
@@ -866,7 +890,11 @@ hash = "bbe876cc37094499790566ed5260e470d1a94795c5f806c2ea14af85549d515b"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_xp.js"
-hash = "453ca867c77fcfe4c0774b3ff20d182d38b9c8523b582c614b998abd24ce6ff6"
+hash = "3cf6cdef61402584fbd4d1aeb0bff06bfe762e3b63213195343612808eeeb99c"
+
+[[files]]
+file = "kubejs/startup_scripts/arpg_aether_stats.js"
+hash = "c502ac7b4dbd35d905b8fff597f4231ee46ffd8ef380bbe9ef21971bf7fe76c9"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_items.js"
