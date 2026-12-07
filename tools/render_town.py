@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render preview images of Lanternfall from the committed structure tiles.
 
-The tiles in kubejs/data/arpg/structure/lanternfall/ are the source of truth since Zach's
+The tiles in kubejs/data/arpg/structure/lanternfall/ are the source of truth since Player's
 in-game edit (exported with /arpg town export). Use this instead of `gen_town.py --render`,
 which renders the generator's original layout.
 

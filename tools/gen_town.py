@@ -10,7 +10,7 @@ The town is 128 x 128 blocks. Local y = G is the ground surface; the server scri
 that this layer sits at the chosen site's ground height, clears the air above and blends the edges.
 
 Run: python3 tools/gen_town.py [--render] [--tiles]
-  By default only arpg_town_data.js is written. The committed tiles are Zach's in-game edit (exported
+  By default only arpg_town_data.js is written. The committed tiles are Player's in-game edit (exported
   with /arpg town export), so the generator no longer overwrites them unless you pass --tiles.
   --render renders the generator's layout; tools/render_town.py renders the committed tiles instead.
 """

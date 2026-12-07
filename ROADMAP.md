@@ -18,7 +18,7 @@ Story, towns, NPCs and the world itself. Story bible: [docs/STORY.md](docs/STORY
 | Story outline (*The Ninth Bell*), zone map, town plan | Done |
 | Lanternfall, generated version, with townsfolk and dialogue | Done |
 | Chapters 1 and 2 story text, Night Watch, lore books | Done |
-| Creative build pass on Lanternfall (Zach), then re-export | Next |
+| Creative build pass on Lanternfall (Player), then re-export | First pass in (0.4.1) |
 | Chapters 3 to 7: text, outposts, set pieces (Dark Tower, Warden escape, sky-dock, siege), endings | Planned |
 | Tier 6 zone for the Forsaken Wastes | Planned |
 
