@@ -2,7 +2,7 @@
 
 How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge). Read it top to bottom on your first day, then use the [Quick reference](#quick-reference) as a cheat sheet.
 
-> **Pack version:** 0.4.3 · **Guide last updated:** 2026-12-07
+> **Pack version:** 0.4.4 · **Guide last updated:** 2026-12-07
 >
 > **Status markers:** ✅ in the pack now · 🚧 being built, not playable yet · 💭 idea under discussion, may change
 
@@ -866,6 +866,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-07:** Fix: after a refused placement in Lanternfall, the item now shows in your hotbar right away instead of looking empty until clicked.
 - **2026-12-07:** Lanternfall's gate guards now fight: monsters near the gate or inside the walls are hunted down, and the guards return to their posts afterwards. Monsters are no longer teleported out of town.
 - **2026-12-07:** Fix: trying to place a block inside Lanternfall (such as the Inscription Table from a caster kit) no longer uses up the item.
 - **2026-12-07:** Player hideouts: `/hideout` takes you to your own private 64×64 island in a void realm. Invite friends with `/hideout invite <player>`; only you can build, open chests or use things there. See [Hideouts](#hideouts-).
