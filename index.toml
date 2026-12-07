@@ -401,6 +401,14 @@ file = "kubejs/data/arpg/curios/slots/jewel.json"
 hash = "73211043b5e20ad33eeffa3093e28057930d2cb87828d4df9e9cb0df246eda3f"
 
 [[files]]
+file = "kubejs/data/arpg/dimension/hideouts.json"
+hash = "1c082f12b5f1c47c0dcff7d385abfa25b2aa0814bdaca1925577888ec752c5cc"
+
+[[files]]
+file = "kubejs/data/arpg/dimension_type/hideout.json"
+hash = "6ab75d6d1e761147e1dd0f42de730b17d7d8684945aa2675770b5560392a4c45"
+
+[[files]]
 file = "kubejs/data/arpg/function/jewel_socket_close.mcfunction"
 hash = "fee3e1daeb2bed5ac5dfa589e1395085320a85b6d9e73a80adccca0f69930cf0"
 
@@ -801,6 +809,10 @@ file = "kubejs/server_scripts/arpg_hardcore.js"
 hash = "10f6d47d7a11f38e5d099c0e93d7cfb7c92c51fb9a237086d7ad8920c0c7f16a"
 
 [[files]]
+file = "kubejs/server_scripts/arpg_hideout.js"
+hash = "1c8bf6a21d7140da5afb6a88abd377b7d54acf42d916a3e03267330697476cb2"
+
+[[files]]
 file = "kubejs/server_scripts/arpg_kits.js"
 hash = "c11b03c8079dfdffab39b35b183aff4a28ddecdc35c9c9ef7ff82c0fa859c450"
 
@@ -814,7 +826,7 @@ hash = "1fb23b80aabefb3dcbd87d45f42b3000f7bade14dc7baa3b6e535ce5920d85ac"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "1cab362196aadfa4f199ce1f0c16da0ccfcf60245ddd775d370e40a10568f210"
+hash = "81f76de6b2a803421be65f3a59bde7e74fa1532cf5b9c6c9579cc2373b584020"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
