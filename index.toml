@@ -530,67 +530,67 @@ hash = "7b9893fd873b8444f855ddbb865434e39f9f77feadc2005445573955448dca61"
 
 [[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_0_0.nbt"
-hash = "a07660e4ee542d2809114a48d5f0c7f653275b5ed67a617d460a6f8507c3fa62"
+hash = "f97710e12b47bc40d3b5e3a994d756a1ce5c1314f2c046a16c17498f0b98af3c"
 
 [[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_0_1.nbt"
-hash = "8aa3692008146e7acde9902ab81857fdb2601c2790ac7dbab34058ebb1fae999"
+hash = "d2bdfd58d43d5bae02b79800be615f178d5e15d94498c0fb2f448e8f0a9a1058"
 
 [[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_0_2.nbt"
-hash = "10e989f363147df54faa3f90956901521c5751e37378bc92fe2c19cca6b011d9"
+hash = "9ae3d6bc8eedbd7a86da34d56950990106660f0a1e1fbc75881d2d3abd71bd0d"
 
 [[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_0_3.nbt"
-hash = "5a33bdf87fceb387039520f0c48927910a97b8057ebe554036acdfcadf367729"
+hash = "68976a3f911d1ea40037d81da5d2ac0c99c3f461b8c54bfb7ec8b5596741a839"
 
 [[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_1_0.nbt"
-hash = "4fcf7b4c2cab098334140ca3db6f8f5db6c774feb412514a79ffb86afd27c955"
+hash = "ee8c7f1b243b2ed5725f73f3909b07e209d5594d077d72bc3a134ce59b257dcb"
 
 [[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_1_1.nbt"
-hash = "26f87327e98f8a908de3e76ab95928ad5c2cc91d6bd56c0cb49d3f15cd35c1f4"
+hash = "b70898278b3bee2ce033e7d58b8911e44a7349a863a06eb92f9ce10d4944d59a"
 
 [[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_1_2.nbt"
-hash = "73cc60bda0cc741ad10b34a5b3bc20daedab23a276bb74bfb886efa3c56c4b72"
+hash = "07ddf36c392ace46c82e773c4a39ada0fa6f172915696cfe78344d245647b18f"
 
 [[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_1_3.nbt"
-hash = "c2627de6b11038298a751acb0666a1312926bd3aa46ded0a19f808a92ef03d64"
+hash = "26e2fd59928206c91c99562f0118d9c954b3f122ce716ca97c955de6478f5e6f"
 
 [[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_2_0.nbt"
-hash = "4e0fc51755ed1d625d36d10c7fd915e9785af99f2b68a2884c1c140e0d628efc"
+hash = "25e9fff67970b8d20aaaea3f846b20fc3da6f2c492fa4d13ab9fd24a9ad23a6f"
 
 [[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_2_1.nbt"
-hash = "b185dcb45053710bf943f830229b826fcfaa95ce1c7d6a0ce1e7a9ea6dd16e7e"
+hash = "ce8e5f330eeb88476977af94e475af5bbaa82771fcb63a5af146bc49a96ca8a4"
 
 [[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_2_2.nbt"
-hash = "5f003548032dc9f034dfe857e78b6bbdee5c56a962c1465a657241dd7bc0fd40"
+hash = "751e88a80c386ef0504b76ad6ca27bb946801d9d34a1c293f11bf3bf8e7e996e"
 
 [[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_2_3.nbt"
-hash = "362ad81ca98885c756c5608fc06ec1e116a32512ace19702320e7acce539fcd8"
+hash = "c278b0e5aa4d424ba4cbf399b058e0c70272019353bece368c944c119740fa34"
 
 [[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_3_0.nbt"
-hash = "e49e442cc0ae7bc18ca13ca7e1a41ceb1d7447b6bc84a2e2773b1cf50daa52ce"
+hash = "88da6567d18593cff5d7d686cba62ddd17d12a5f3d13a032b7116a5fe408e070"
 
 [[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_3_1.nbt"
-hash = "d41a2d43b6ce16b1f0cec286277a594211aaf05b7ac257fde4c7c3484d64c1ae"
+hash = "58c5bd634419f4d18640060953237ccccfaf4b384c8bf6b6da18e930c8e8761a"
 
 [[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_3_2.nbt"
-hash = "8aed162165baaa758657191617d5c7d11266dd3d712149dcdd065b1609b0fa33"
+hash = "c5d8357db342075e8359e0e503956088ac6d2747295dc9092811c8bc3d92ce83"
 
 [[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_3_3.nbt"
-hash = "a982bfd9817144d5c7524bd5b41ce80c5d264bb24d511824f7b1e0a31c300206"
+hash = "00ef5125c247c5cb66c8e8de159ba53216766fba8415312260bacf118cf56255"
 
 [[files]]
 file = "kubejs/data/arpg/tags/entity_type/gate_bosses.json"
@@ -686,7 +686,7 @@ hash = "2503f4a4cf07c3e2c029c86739c58082b8f6c3358d8f57ff45da15c531d615da"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_bosses.js"
-hash = "97ace2cf91999e8575ce2a646c11c485ba0203ad21e9acabd6fd5f69d7ca43ef"
+hash = "86f916d85a9958d2727593b44d5a1b8d155b5ea2fad670213587116414de9ee9"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_bounties.js"
@@ -702,7 +702,7 @@ hash = "e127588c3663f02adbb3e1e1f295d565a75a2550e197a119519a2e97d9af2259"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_commands.js"
-hash = "b58cc43c55496d8e5e43f830f8b8a0114de4708efe32b9ee76368224f035e7c3"
+hash = "20658819817a4e751d97a0de95b1a3953d948c2e33837d6adf9368a4ed0dc46f"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_death.js"
@@ -710,7 +710,7 @@ hash = "e2103070916639ec8eaabca50196cc47cf8f3145e19a6257232cd463844698cd"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_economy.js"
-hash = "2160c0f60d116117f5e6fe0c74237a6c7176074dcc6b243a256f4b8281795123"
+hash = "59427b2621b4431a6d8064d6dc831da59ad407a468ee78ab550961016d1fa7ce"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_hardcore.js"
@@ -718,15 +718,19 @@ hash = "10f6d47d7a11f38e5d099c0e93d7cfb7c92c51fb9a237086d7ad8920c0c7f16a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_kits.js"
-hash = "741bfb16b7e34f2202a17f7915706976f7bed54f1a1391c92e33108d0fdaa868"
+hash = "c11b03c8079dfdffab39b35b183aff4a28ddecdc35c9c9ef7ff82c0fa859c450"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_quests.js"
-hash = "b2d123da19dff257fcc2af4b5dac13ece97b5b23f3208fcc885500ea59531d00"
+hash = "8f2701e1ebe2d95fd1b455306ce3ca204bb856255294d47988dc4d1b6a7c942c"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_safety.js"
+hash = "1fb23b80aabefb3dcbd87d45f42b3000f7bade14dc7baa3b6e535ce5920d85ac"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "4ebab40e03bede125bb6105d26f32cf215ce61213a656b9a1c05f6bff4b1af1e"
+hash = "1cab362196aadfa4f199ce1f0c16da0ccfcf60245ddd775d370e40a10568f210"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
@@ -734,7 +738,7 @@ hash = "7f02c5d2b0e662e3ca00f88348b27fd785c6ceb3ab82668f01d160de721f7165"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story.js"
-hash = "548a59cda2aabdbc957756771b9af57de8a2179483315939b624e068b2c9070a"
+hash = "266f689191fa6cec8c585d741ad65f2051cb20c2de2969c83b8d99394067ab43"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story_data.js"
@@ -742,7 +746,7 @@ hash = "cdd84fe6e7cc13209782ea0fe264b20240695b468180d30f9ffc6d08cf1bec58"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town.js"
-hash = "8407b2212102b952cca63f371a4a9934e29c679ec79b1d2697c402d47b6bc005"
+hash = "18ae63928052de7af71eeaa55bbd0a90c72540f59bde52d6876a7268763147a2"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town_data.js"
@@ -750,11 +754,11 @@ hash = "ff047cd9a40de3b62b80937f514e2c96fa5da08fce47856bc8b75899d99a699a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_trials.js"
-hash = "ab3e75b1254fddfde5f8a1767420ebf0122336ea5773b7e92350244d82346808"
+hash = "06905cff81b280646e0d6db0f731a7c88ea9587ec672fcc1580d04102277ca64"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_uniques.js"
-hash = "b8cf1e7d895a4b54c971ee2b91e75087c99b5b2ef559158f53b5dc65bea54469"
+hash = "f7f30c1b0e71138559fd4eb6ae43886089a28417917035e6a706d4d5c10a75a6"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_uniques_data.js"
