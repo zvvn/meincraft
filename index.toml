@@ -805,6 +805,10 @@ file = "kubejs/server_scripts/arpg_economy.js"
 hash = "59427b2621b4431a6d8064d6dc831da59ad407a468ee78ab550961016d1fa7ce"
 
 [[files]]
+file = "kubejs/server_scripts/arpg_guards.js"
+hash = "91c6f3c5a041e9254703a9fd0048911c5675172d6b1e2fd22af0718491331ee3"
+
+[[files]]
 file = "kubejs/server_scripts/arpg_hardcore.js"
 hash = "10f6d47d7a11f38e5d099c0e93d7cfb7c92c51fb9a237086d7ad8920c0c7f16a"
 
@@ -826,7 +830,7 @@ hash = "c43b95d96279c6d25ecf2d735c0fd1543a8f04d03ccdf236729c605ac897e28b"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "e0a1781c0e86552f43fb11686e2b5c25cd338c6e1947ea1410dfdd682a36f68c"
+hash = "95dee9dad9ae836248d30e4103e6f84e4c8d79b6e152737d6ac1a5b94f72417a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
@@ -842,7 +846,7 @@ hash = "cdd84fe6e7cc13209782ea0fe264b20240695b468180d30f9ffc6d08cf1bec58"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town.js"
-hash = "874e27e961b84cd9e0ab80e04ba01561da352c0e1b3cbfd891d8d96cd291b54b"
+hash = "b927ceec89307a99b2063f9e501e235d97c856e68c7d325b996c221e96d534d1"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town_data.js"
