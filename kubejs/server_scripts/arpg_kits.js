@@ -1,4 +1,4 @@
-// Class starter kits. Given once per class per character: the first time a player holds a class
+// Class starter kits. Given once per class per character, through arpgGive (arpg_safety.js): what doesn't fit waits in the Lost & Found: the first time a player holds a class
 // tag (picked in the Character tree). A respec of the same class does not re-give it; a class
 // change with the Tome of Rebirth gives the new class's kit once.
 // Item and spell ids checked against Epic Fight 1.21.1 and Iron's Spellbooks 1.21 sources.
@@ -17,23 +17,22 @@ const ARPG_KITS = {
 
 // Component format from Iron's SpellContainer.CODEC (1.21 branch): maxSpells, spellWheel, mustEquip, data[{id, index, level}]
 // spells: 'id' or ['id', level]. Book items and slot counts from Iron's ItemRegistry (copper 5, iron 6, gold 8, diamond 10).
-const arpgBookCommand = (name, spells, book, slots) => {
+const arpgBookSpec = (spells, book, slots) => {
   const data = spells.map((s, i) => {
     const [id, lvl] = Array.isArray(s) ? s : [s, 1]
     return `{id:"irons_spellbooks:${id}",index:${i},level:${lvl}}`
   }).join(',')
-  return `give ${name} irons_spellbooks:${book || 'copper_spell_book'}[irons_spellbooks:spell_container={maxSpells:${slots || 5},spellWheel:1b,mustEquip:1b,data:[${data}]}]`
+  return `irons_spellbooks:${book || 'copper_spell_book'}[irons_spellbooks:spell_container={maxSpells:${slots || 5},spellWheel:1b,mustEquip:1b,data:[${data}]}]`
 }
 
 const arpgGiveKit = (player, cls) => {
   const kit = ARPG_KITS[cls]
   if (!kit) return
-  const n = player.username
-  player.give('8x minecraft:bread')
-  kit.items.forEach(i => player.give(i))
+  arpgGive(player, '8x minecraft:bread')
+  kit.items.forEach(i => arpgGive(player, i))
   if (kit.book.length) {
-    arpgRun(player.server, arpgBookCommand(n, kit.book))
-    player.give('irons_spellbooks:inscription_table')
+    arpgGive(player, arpgBookSpec(kit.book))
+    arpgGive(player, 'irons_spellbooks:inscription_table')
     player.tell(Text.aqua('Your spells are inscribed in your spellbook. Equip it (it goes in the spellbook slot), then cast with the spell wheel.'))
   }
   player.tell(Text.gold(`Your ${cls} starter kit has been added to your inventory.`))
@@ -43,8 +42,8 @@ const arpgGiveKit = (player, cls) => {
 const arpgKitFix = (player, cls) => {
   const kit = ARPG_KITS[cls]
   if (!kit || !kit.book.length) return
-  arpgRun(player.server, arpgBookCommand(player.username, kit.book))
-  player.give('irons_spellbooks:inscription_table')
+  arpgGive(player, arpgBookSpec(kit.book))
+  arpgGive(player, 'irons_spellbooks:inscription_table')
   player.tell(Text.gold('Kit update: here is a spellbook with your starter spells already inscribed, plus an Inscription Table.'))
 }
 

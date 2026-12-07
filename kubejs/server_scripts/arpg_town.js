@@ -193,30 +193,29 @@ ServerEvents.loaded(event => {
 })
 
 // ---------------------------------------------------------------- protection
+// The region itself is listed in ARPG_PROTECTED (arpg_safety.js), which also keeps items safe there.
 const arpgTownGuarded = (player) => !(player && player.hasPermissions(2) && player.isCreative())
 
 const arpgTownOverworld = (level) => String(level.dimension) === 'minecraft:overworld'
 
 BlockEvents.broken(event => {
   const b = event.block
-  if (!arpgTownOverworld(b.level)) return
-  if (arpgInTown(b.level.server, b.x, b.z, ARPG_TOWN_CFG.PROTECT_PAD) && arpgTownGuarded(event.player)) {
-    event.player.setStatusMessage(Text.gray('Lanternfall is protected. Build outside the walls.'))
+  const r = arpgProtectedAt(b.level, b.x, b.z, ARPG_TOWN_CFG.PROTECT_PAD)
+  if (r && arpgTownGuarded(event.player)) {
+    event.player.setStatusMessage(Text.gray(`${r.name} is protected. Build outside the walls.`))
     event.cancel()
   }
 })
 
 BlockEvents.placed(event => {
   const b = event.block
-  if (!arpgTownOverworld(b.level)) return
-  if (event.player && arpgInTown(b.level.server, b.x, b.z, ARPG_TOWN_CFG.PROTECT_PAD) && arpgTownGuarded(event.player)) event.cancel()
+  if (event.player && arpgProtectedAt(b.level, b.x, b.z, ARPG_TOWN_CFG.PROTECT_PAD) && arpgTownGuarded(event.player)) event.cancel()
 })
 
 LevelEvents.beforeExplosion(event => {
-  if (!arpgTownOverworld(event.level)) return
   let x, z
   try { x = event.x; z = event.z } catch (e) { return }
-  if (x !== undefined && arpgInTown(event.level.server, x, z, 8)) event.cancel()
+  if (x !== undefined && arpgProtectedAt(event.level, x, z, 8)) event.cancel()
 })
 
 // Tools that place water, lava or fire. Milk is fine.
@@ -225,9 +224,10 @@ const arpgTownBannedItem = (id) => (id.endsWith('_bucket') && id !== 'minecraft:
 
 const arpgTownBlockUse = (event, x, z) => {
   const p = event.player
-  if (!p || !arpgTownOverworld(p.level) || !arpgTownBannedItem(String(event.item.id))) return
-  if (arpgInTown(p.server, x, z, ARPG_TOWN_CFG.PROTECT_PAD) && arpgTownGuarded(p)) {
-    p.setStatusMessage(Text.gray('Not inside Lanternfall.'))
+  if (!p || !arpgTownBannedItem(String(event.item.id))) return
+  const r = arpgProtectedAt(p.level, x, z, ARPG_TOWN_CFG.PROTECT_PAD)
+  if (r && arpgTownGuarded(p)) {
+    p.setStatusMessage(Text.gray(`Not inside ${r.name}.`))
     event.cancel()
   }
 }

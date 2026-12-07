@@ -94,8 +94,8 @@ const ARPG_JEWEL_GRADES = [
   ['Prismatic Jewel', '#AF6025'] // 3 rolls
 ]
 
-// Give a random jewel. Higher World Tiers roll more and bigger stats.
-const arpgGiveJewel = (player, tier) => {
+// A random jewel's give spec. Higher World Tiers roll more and bigger stats.
+const arpgJewelSpec = (tier) => {
   let rolls = 1
   if (Math.random() < 0.25 + 0.08 * tier) rolls++
   if (rolls === 2 && Math.random() < 0.05 * tier) rolls++
@@ -112,8 +112,10 @@ const arpgGiveJewel = (player, tier) => {
   })
   const grade = ARPG_JEWEL_GRADES[rolls - 1]
   const name = `'{"text":"${grade[0]}","color":"${grade[1]}","italic":false}'`
-  arpgRun(player.server, `give ${player.username} kubejs:jewel[curios:attribute_modifiers={modifiers:[${mods.join(',')}]},custom_name=${name},lore=[${ARPG_JEWEL_LORE}]]`)
+  return `kubejs:jewel[curios:attribute_modifiers={modifiers:[${mods.join(',')}]},custom_name=${name},lore=[${ARPG_JEWEL_LORE}]]`
 }
+
+const arpgGiveJewel = (player, tier) => arpgGive(player, arpgJewelSpec(tier))
 
 // ---------- Socketing ----------
 // Jewel slots live in the Curios inventory (press G, or the small button next to your character in the inventory).
