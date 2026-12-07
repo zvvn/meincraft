@@ -3,7 +3,7 @@
 // Each guard has a post (the guard_w / guard_e spots, inside the south gate). Twice a second:
 // - a hostile mob within ARPG_GUARD.RADIUS blocks of a post is that guard's target; with MODE 'hunt' any
 //   hostile mob inside the walls is too (the nearest guard goes);
-// - the guard walks to its target and hits it with its sword (DAMAGE, once per COOLDOWN ticks); the mob
+// - the guard walks to its target (stepped by the script: Easy NPCs don't path on their own) and hits it with its sword (DAMAGE, once per COOLDOWN ticks); the mob
 //   turns on the guard;
 // - with nothing left to fight, the guard walks back to its post and stands on its spawn block facing out.
 // Guards can't die (the NPCs are invulnerable). They leave alone: Night Watch waves (that fight is the
@@ -12,6 +12,9 @@
 // MODE: 'hunt'    guards also chase mobs anywhere inside the walls
 //       'posts'   guards only fight around their posts; mobs that slip past are left to players
 //       'push'    guards fight around their posts, and mobs deeper in town are moved outside
+const ArpgGuardMover = Java.loadClass('net.minecraft.world.entity.MoverType')
+const ArpgGuardVec3 = Java.loadClass('net.minecraft.world.phys.Vec3')
+
 const ARPG_GUARD = {
   MODE: 'hunt',
   RADIUS: 6,
@@ -59,12 +62,17 @@ const arpgGuardHit = (g, target) => {
   if (target.setTarget) target.setTarget(g)
 }
 
-// Where each guard is walking this half-second: uuid -> { g, x, z }. Applied every tick by steering the
-// guard's motion (Easy NPC's own pathfinding doesn't move it), with a hop when it bumps into a step.
+// Where each guard is walking this half-second: uuid -> { g, x, z }. Easy NPCs don't move under their own
+// AI (pathfinding and motion do nothing, CI showed), so the guard is stepped along every tick with
+// Entity.move, which keeps collisions; it hops up when it bumps into a step and falls onto the ground.
 const ARPG_GUARD_GOAL = {}
 
 const arpgGuardWalk = (g, x, z) => { ARPG_GUARD_GOAL[String(g.uuid)] = { g: g, x: x, z: z } }
 const arpgGuardStop = (g) => { delete ARPG_GUARD_GOAL[String(g.uuid)] }
+
+const arpgGuardFace = (g, yaw) => {
+  try { g.yBodyRot = yaw; g.yHeadRot = yaw; g.yaw = yaw } catch (e) { /* facing is cosmetic */ }
+}
 
 ServerEvents.tick(event => {
   Object.keys(ARPG_GUARD_GOAL).forEach(k => {
@@ -73,10 +81,13 @@ ServerEvents.tick(event => {
     var dx = w.x - g.x, dz = w.z - g.z, d = Math.hypot(dx, dz)
     if (d < 0.3) return
     var v = Math.min(ARPG_GUARD.STEP, d)
-    var vy = g.motionY
-    if (g.horizontalCollision && g.onGround()) vy = 0.42
-    g.setMotion(dx / d * v, vy, dz / d * v)
-    g.getLookControl().setLookAt(w.x, g.y + 1.6, w.z)
+    var vx = dx / d * v, vz = dz / d * v
+    g.move(ArpgGuardMover.SELF, new ArpgGuardVec3(vx, -0.4, vz))
+    if (g.horizontalCollision) {
+      g.move(ArpgGuardMover.SELF, new ArpgGuardVec3(0, 1.05, 0))
+      g.move(ArpgGuardMover.SELF, new ArpgGuardVec3(vx, 0, vz))
+    }
+    arpgGuardFace(g, Math.atan2(-dx, dz) * 180 / Math.PI)
   })
 })
 
@@ -190,7 +201,7 @@ const arpgGuardSelftest = (ctx, done) => {
       var w = ARPG_GUARD_GOAL[String(pair.guard.uuid)]
       diag = `zombie seen ${seen}, monster ${z.isMonster()}, ignored ${arpgGuardIgnores(z)}, near post ${arpgGuardNear(z, p.x + 0.5, p.y, p.z + 0.5, ARPG_GUARD.RADIUS)}, ` +
         `hp ${z.health}/${hp0}, guard at ${pair.guard.x.toFixed(1)} ${pair.guard.y.toFixed(1)} ${pair.guard.z.toFixed(1)}, goal ${w ? w.x.toFixed(1) + ' ' + w.z.toFixed(1) : 'none'}, ` +
-        `motion ${pair.guard.motionX.toFixed(2)} ${pair.guard.motionZ.toFixed(2)}, last hit ${pair.guard.persistentData.getLong('arpg_guard_hit')}, now ${server.tickCount}`
+        `last hit ${pair.guard.persistentData.getLong('arpg_guard_hit')}, now ${server.tickCount}`
     } catch (e) { diag = 'diag failed: ' + e }
   })
   server.scheduleInTicks(40, () => {
