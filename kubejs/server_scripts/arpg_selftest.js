@@ -1,4 +1,4 @@
-// /arpg selftest [all|data|fx|fire|uniques]   (op level 2; also runs from the server console, which is how CI uses it)
+// /arpg selftest [all|data|fx|fire|uniques|safety|hideout|jewels]   (op level 2; also runs from the server console, which is how CI uses it)
 //
 //   data  Checks that every id the pack refers to exists in the running game: bosses, dimensions, items and
 //         spells in kits and quest rewards, keystone effect ids, and everything listed in arpg_selftest_ids.js
@@ -110,6 +110,7 @@ const arpgStData = (st) => {
   arpgTownSelftest(st, check)
   arpgStorySelftest(st, check)
   arpgSafetySelftest(st, check)
+  arpgHideoutSelftest(st, check)
   arpgStSay(st, `data: ${st.pass - before} ids found`, 'green')
 }
 
@@ -519,6 +520,7 @@ const arpgStRun = (st, what) => {
     queue.push(['safety.place_block_in_town', (done) => arpgSafetyPlaceTest(ctx, 'minecraft:oak_planks', done)])
   }
   if (what === 'all' || what === 'safety') queue.push(['safety.loose_item_stays', (done) => arpgSafetyLooseItemTest(ctx, done)])
+  if (what === 'all' || what === 'hideout') queue.push(['hideout.guest_cannot_break', (done) => arpgHideoutBreakTest(ctx, done)])
   if (what === 'all' || what === 'jewels') queue.push(['jewel.sockets', (done) => done(arpgStJewels(ctx))])
   if (what === 'all' || what === 'uniques') {
     Object.keys(ARPG_UNIQUES).forEach(id => queue.push([`unique.${id}`, (done) => done(arpgStUnique(ctx, id))]))
@@ -572,6 +574,7 @@ ServerEvents.commandRegistry(event => {
         .then(Commands.literal('data').executes(run('data')))
         .then(Commands.literal('fire').executes(run('fire')))
         .then(Commands.literal('safety').executes(run('safety')))
+        .then(Commands.literal('hideout').executes(run('hideout')))
         .then(Commands.literal('fx').executes(run('fx')))
         .then(Commands.literal('uniques').executes(run('uniques')))
         .then(Commands.literal('jewels').executes(run('jewels')))
