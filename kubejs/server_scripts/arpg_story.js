@@ -56,7 +56,8 @@ const arpgTownSpawnNpcs = (server) => {
     arpgRun(server, `execute in minecraft:overworld run kill @e[tag=arpg_npc_${key},x=${s.x},y=${s.y},z=${s.z},distance=..3]`)
     let nbt = arpgNpcSummonNbt(key, ARPG_NPCS[key], s.face)
     if (ent === ARPG_NPC_FALLBACK) nbt += ',NoAI:1b,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}'
-    n += arpgRun(server, `execute in minecraft:overworld run summon ${ent} ${s.x + 0.5} ${s.y} ${s.z + 0.5} {${nbt}}`) > 0 ? 1 : 0
+    arpgRun(server, `execute in minecraft:overworld run summon ${ent} ${s.x + 0.5} ${s.y} ${s.z + 0.5} {${nbt}}`)
+    n++
   })
   console.info(`[story] spawned ${n} townsfolk as ${ent}`)
   return n
@@ -105,8 +106,14 @@ const arpgTalk = (player, key, nodeId) => {
   return 1
 }
 
-const arpgNearNpc = (player, key) =>
-  arpgRun(player.server, `execute as ${player.username} at @s if entity @e[tag=arpg_npc_${key},distance=..${ARPG_TALK_RANGE}]`) > 0
+// (Not with an `execute if entity` command: runCommandSilent doesn't return the match count.)
+const arpgNearNpc = (player, key) => {
+  var found = false
+  player.level.getEntitiesWithin(player.getBoundingBox().inflate(ARPG_TALK_RANGE)).forEach(e => {
+    if (e.tags.contains('arpg_npc_' + key)) found = true
+  })
+  return found
+}
 
 ItemEvents.entityInteracted(event => {
   if (String(event.hand) !== 'MAIN_HAND') return
@@ -192,7 +199,11 @@ PlayerEvents.tick(event => {
     return
   }
   if (!player.isAlive() || dist > ARPG_SURGE.LEASH) { arpgSurgeEnd(player, false); return }
-  const left = arpgRun(server, `execute if entity @e[tag=${arpgSurgeTag(player)}]`)
+  const tag = arpgSurgeTag(player)
+  let left = 0
+  player.level.getEntitiesWithin(player.getBoundingBox().inflate(ARPG_SURGE.LEASH + 16)).forEach(e => {
+    if (e.isAlive() && e.tags.contains(tag)) left++
+  })
   if (left > 0) return
   const next = pd.getInt('arpg_surge_wave') + 1
   if (next >= ARPG_SURGE.WAVES.length) { arpgSurgeEnd(player, true); return }
@@ -212,7 +223,8 @@ const arpgGiveLore = (player, id) => {
   if (!book) return 0
   const pages = book.pages.map(p => arpgSnbtStr(JSON.stringify(p))).join(',')
   const comp = `written_book_content={title:${JSON.stringify(book.title)},author:${JSON.stringify(book.author)},pages:[${pages}]}`
-  return arpgRun(player.server, `give ${player.username} minecraft:written_book[${comp}] 1`) > 0 ? 1 : 0
+  arpgRun(player.server, `give ${player.username} minecraft:written_book[${comp}] 1`)
+  return 1
 }
 
 // ---------------------------------------------------------------- commands

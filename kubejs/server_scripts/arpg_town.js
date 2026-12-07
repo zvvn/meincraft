@@ -8,7 +8,8 @@
 //  3. Move world spawn to the plaza below the bell tower and spawn the townsfolk (arpg_story.js).
 //
 // Inside the walls, blocks can't be broken or placed except by ops in creative, explosions do no
-// block damage, and monsters don't spawn naturally.
+// block damage, buckets and fire items don't work, lightning doesn't strike, monsters don't spawn,
+// and hostile mobs that wander in are removed.
 //
 // Admin: /arpg town info | tp | npcs (respawn the townsfolk) | export (save edits back to tiles) | rebuild (places
 // the tiles again at the same spot: undoes any edits inside the town).
@@ -17,6 +18,7 @@ const ArpgTownHm = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$
 const ArpgTownBuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 const ArpgTownBlockPos = Java.loadClass('net.minecraft.core.BlockPos')
 const ArpgTownVec3i = Java.loadClass('net.minecraft.core.Vec3i')
+const ArpgTownAABB = Java.loadClass('net.minecraft.world.phys.AABB')
 
 const ARPG_TOWN_CFG = {
   SEARCH_RADIUS: 768,   // blocks from world spawn to look for a site
@@ -116,7 +118,16 @@ const arpgTownBuild = (server, site) => {
     }
   }
 
-  // 3. the town itself
+  // 3. empty the town's volume first. /fill clears containers before replacing them; a template
+  //    doesn't, so chests of structures that were here would spill their loot on the ground.
+  const H = ARPG_TOWN.height
+  for (let x = ox; x < ox + S; x += 32) {
+    for (let z = oz; z < oz + S; z += 32) {
+      for (let y = oy; y < oy + H; y += 32) {
+        arpgRun(server, `${o}fill ${x} ${y} ${z} ${x + 31} ${Math.min(y + 31, oy + H - 1)} ${z + 31} minecraft:air`)
+      }
+    }
+  }
   ARPG_TOWN.tiles.forEach(t => {
     arpgRun(server, `${o}place template ${t.id} ${ox + t.dx} ${oy} ${oz + t.dz}`)
   })
@@ -140,6 +151,12 @@ const arpgTownBuild = (server, site) => {
       }
     }
   }
+
+  // 5. whatever was living or lying there: villagers, mobs, minecarts, armor stands, then any drops
+  const sel = `x=${ox - B},y=${oy - 16},z=${oz - B},dx=${S + 2 * B},dy=${H + 32},dz=${S + 2 * B}`
+  arpgRun(server, `${o}kill @e[type=!minecraft:player,${sel}]`)
+  arpgRun(server, `${o}kill @e[type=minecraft:item,${sel}]`)
+  arpgRun(server, `${o}kill @e[type=minecraft:experience_orb,${sel}]`)
 
   for (let cx = c0x; cx <= c1x; cx++) for (let cz = c0z; cz <= c1z; cz++) level.setChunkForced(cx, cz, false)
 
@@ -203,8 +220,42 @@ LevelEvents.beforeExplosion(event => {
   if (x !== undefined && arpgInTown(event.level.server, x, z, 8)) event.cancel()
 })
 
+// Tools that place water, lava or fire. Milk is fine.
+const arpgTownBannedItem = (id) => (id.endsWith('_bucket') && id !== 'minecraft:milk_bucket') ||
+  ['minecraft:flint_and_steel', 'minecraft:fire_charge'].indexOf(id) >= 0
+
+const arpgTownBlockUse = (event, x, z) => {
+  const p = event.player
+  if (!p || !arpgTownOverworld(p.level) || !arpgTownBannedItem(String(event.item.id))) return
+  if (arpgInTown(p.server, x, z, ARPG_TOWN_CFG.PROTECT_PAD) && arpgTownGuarded(p)) {
+    p.setStatusMessage(Text.gray('Not inside Lanternfall.'))
+    event.cancel()
+  }
+}
+ItemEvents.rightClicked(event => arpgTownBlockUse(event, event.player.x, event.player.z))
+BlockEvents.rightClicked(event => arpgTownBlockUse(event, event.block.x, event.block.z))
+
+// Every 5 seconds: hostile mobs that walked in through the gates are removed. Tagged mobs (Night Watch,
+// self-test) and bosses are left alone.
+ServerEvents.tick(event => {
+  const server = event.server
+  if (server.tickCount % 100 !== 0) return
+  const t = arpgTownState(server)
+  if (!t) return
+  const box = new ArpgTownAABB(t.x, t.y - 8, t.z, t.x + ARPG_TOWN.size, t.y + ARPG_TOWN.height + 16, t.z + ARPG_TOWN.size)
+  server.overworld().getEntitiesWithin(box).forEach(e => {
+    if (!e.isMonster() || e.tags.size() > 0) return
+    if (ARPG.BOSSES[arpgTypeId(e)] !== undefined) return
+    e.discard()
+  })
+})
+
 EntityEvents.spawned(event => {
   const e = event.entity
+  if (arpgTypeId(e) === 'minecraft:lightning_bolt' && arpgTownOverworld(e.level) && arpgInTown(e.level.server, e.x, e.z, 4)) {
+    event.cancel()   // lightning is what sets wooden roofs on fire
+    return
+  }
   if (!e.isMonster() || !arpgTownOverworld(e.level)) return
   if (e.tags.size() > 0) return   // scripted mobs (story events, self-test) are tagged
   if (arpgInTown(e.level.server, e.x, e.z, 0)) event.cancel()
@@ -221,20 +272,33 @@ const arpgTownInfo = (src) => {
 // Saves the town as it stands now back into its 16 tiles, for the creative build pass:
 // <world>/generated/arpg/structures/lanternfall/t_<i>_<j>.nbt. Copy those into
 // kubejs/data/arpg/structure/lanternfall/ in the repo (see docs/STORY.md, "Editing the town").
+// Saves one 32x32 column of the town into structure `id`. Returns null, or the error text.
+const arpgTownExportTile = (server, t, tile, id) => {
+  try {
+    var level = server.overworld()
+    var mgr = server.getStructureManager()
+    var x = t.x + tile.dx, z = t.z + tile.dz
+    for (var cx = x >> 4; cx <= (x + 31) >> 4; cx++) for (var cz = z >> 4; cz <= (z + 31) >> 4; cz++) level.getChunk(cx, cz)
+    var rl = ArpgRL.parse(id)
+    var tpl = mgr.getOrCreate(rl)
+    tpl.fillFromWorld(level, new ArpgTownBlockPos(x, t.y, z), new ArpgTownVec3i(32, ARPG_TOWN.height, 32), false, null)
+    if (!mgr.save(rl)) return 'the game refused to save it'
+    return null
+  } catch (e) {
+    console.error(`[town] export of ${id} failed: ${e}`)
+    return String(e)
+  }
+}
+
 const arpgTownExport = (src) => {
   const server = src.server
   const t = arpgTownState(server)
-  if (!t) return 0
-  const level = server.overworld()
-  const mgr = server.getStructureManager()
+  if (!t) { src.sendSystemMessage(Text.of('Lanternfall has not been placed in this world.')); return 0 }
   let n = 0
   ARPG_TOWN.tiles.forEach(tile => {
-    var x = t.x + tile.dx, z = t.z + tile.dz
-    for (var cx = x >> 4; cx <= (x + 31) >> 4; cx++) for (var cz = z >> 4; cz <= (z + 31) >> 4; cz++) level.getChunk(cx, cz)
-    var id = ArpgRL.parse(tile.id)
-    var tpl = mgr.getOrCreate(id)
-    tpl.fillFromWorld(level, new ArpgTownBlockPos(x, t.y, z), new ArpgTownVec3i(32, ARPG_TOWN.height, 32), false, null)
-    if (mgr.save(id)) n++
+    var err = arpgTownExportTile(server, t, tile, tile.id)
+    if (err) src.sendSystemMessage(Text.red(`${tile.id}: ${err}`))
+    else n++
   })
   src.sendSystemMessage(Text.of(`Saved ${n} of ${ARPG_TOWN.tiles.length} tiles to <world>/generated/arpg/structures/lanternfall/`))
   return n
@@ -246,5 +310,10 @@ const arpgTownSelftest = (st, check) => {
   check('town', 'placed', arpgTownState(server) != null)
   check('town', 'bell', arpgTownCheck(server))
   ARPG_TOWN.tiles.forEach(t => check('town', t.id, server.getStructureManager().get(ArpgRL.parse(t.id)).isPresent()))
+  const t = arpgTownState(server)
+  if (t) {
+    var err = arpgTownExportTile(server, t, ARPG_TOWN.tiles[0], 'arpg:selftest/export_probe')
+    check('town', 'export' + (err ? ' (' + err + ')' : ''), err == null)
+  }
   check('town', 'npc entity ' + ARPG_NPC_ENTITY, ArpgTownBuiltIn.ENTITY_TYPE.containsKey(ArpgRL.parse(ARPG_NPC_ENTITY)))
 }
