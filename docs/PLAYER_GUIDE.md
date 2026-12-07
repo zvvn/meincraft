@@ -602,6 +602,31 @@ Two different rules decide who shares what:
 - **Waystones:** right-click a waystone to activate it. From any waystone you can travel to any one you have activated. Villages often have one. *Warp scrolls* (chapter 2 reward) take you to a waystone from anywhere.
 - **Dungeons:** YUNG's Better Dungeons, mineshafts and trial chambers are good early targets. When Dungeons Arise structures are bigger and harder, so save them for chapter 2 and up.
 
+### Hideouts ✅
+
+Everyone has a private **hideout**: a 64×64 grass island floating in its own void realm, far from everyone else's. Build it up however you like.
+
+| Command | What it does |
+| --- | --- |
+| `/hideout` | Takes you to your hideout. The first time, it makes the island |
+| `/hideout leave` | Takes you back to exactly where you were when you went in |
+| `/hideout invite <player>` | Asks a friend over. They get a chat message with **[Accept]** and **[Decline]** buttons |
+| `/hideout accept` / `/hideout decline` | Answers the latest invite. Invites last 2 minutes |
+| `/hideout kick` / `/hideout kick <player>` | Sends all your guests (or one) back where they came from |
+| `/hideout setspawn` | Where you and your guests arrive: stand on the spot in your own hideout |
+
+**Only you can touch your hideout.** Guests can walk around and look, but can't break or place blocks, open chests or doors, press buttons, use crafting stations, use item frames or armor stands, hurt your animals, cast spells, or use buckets, fire or spawn eggs. Nobody can hurt another player in a hideout, and explosions do nothing. You can drop items for a guest to pick up, so trading works.
+
+**Guests stay while you're online.** If you log off or kick them, they're sent back where they came from. A guest who logs out is sent back too when they log in again, and needs a new invite.
+
+**Good to know:**
+
+- You can't build past the edge of your island. If you fall off or fly past it, you land back at your hideout's spawn.
+- It's always midday there, nothing spawns and it never rains.
+- You can't use `/hideout` (or accept an invite) during an ascendancy trial or within about 5 seconds of a monster hitting you.
+- Going from your hideout to a friend's (or back) keeps your original way out: `/hideout leave` still takes you to where you first went in.
+- A bed in your hideout sets your respawn point there, like anywhere else.
+
 ## 14. Coming soon
 
 These are planned or undecided. They are **not** in the game yet.
@@ -728,6 +753,7 @@ Three layers, from cheapest to most thorough. The first two run on GitHub by the
 | --- | --- |
 | `/arpg selftest` | Everything below |
 | `/arpg selftest data` | Every id the pack uses exists: bosses, dimensions, kit and reward items and spells, keystone effects, skill tree attributes, quest items, entities and advancements |
+| `/arpg selftest hideout` | Hideouts: a fake player can't break a block or hurt a cow in a plot that isn't theirs, and can break the block in their own. (`data` also checks the hideout dimension exists, the plot edges, that an island builds, and that the attack and spell hooks are live) |
 | `/arpg selftest safety` | An item lying in town stays there; on a server console (fake player) also that an item dropped in town goes back to the inventory |
 | `/arpg selftest fire` | Rapid Fire end to end: a real arrow from you kills a 1 HP cow. With the keystone the cow must drop cooked beef; a control cow without it drops raw beef |
 | `/arpg selftest fx` | Every keystone and ascendancy mechanic, one at a time: it gives you that node's tag, makes the hit it needs (arrow, melee, spell, summon, kill, getting hit) on a test mob (a vindicator with no AI), and checks the result: damage ratio, effect applied, fire, heal, splash, thorns, aura |
@@ -804,6 +830,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 | `/arpg fxdebug` | Toggles a per-hit readout of which keystone and ascendancy mechanics fired. Handy if one seems not to work |
 | `/arpg hardcore accept` | Become hardcore (up to level 5 only) |
 | `/arpg ascend <player> <1\|2>` | Admin only. Grants an ascendancy trial without the challenge and arena, if the player meets the level and gate. All admin commands: [Admin and testing](#15-admin-and-testing) |
+| `/hideout` | Go to your private hideout. Also `leave`, `invite <player>`, `accept`, `decline`, `kick`, `setspawn` (see [Hideouts](#hideouts-)) |
 | `/ftbteams party create <name>` | Make a party |
 | `/ftbteams party invite <player>` | Invite someone to your party |
 
@@ -838,6 +865,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-07:** Player hideouts: `/hideout` takes you to your own private 64×64 island in a void realm. Invite friends with `/hideout invite <player>`; only you can build, open chests or use things there. See [Hideouts](#hideouts-).
 - **2026-12-07:** Normal monsters now drop loot that scales with the zone's World Tier: affixed gear (up to Epic), potions and elixirs, Iron's Spells essence, inks and scrolls, Apotheosis materials, zone materials, and rarely jewels and Scrolls of Unlearning. Mobs from spawners don't.
 - **2026-12-07:** New [Walkthrough](#2-walkthrough-start-to-finish) replaces *Your first hour*: every chapter in order, from Lanternfall to the Wither. Chapter 1 and 2 entries now follow the story quests. Quick reference adds G, NPC talk, `/arpg stash` and `/arpg respec`. Hardcore deaths also clear socketed jewels.
 
