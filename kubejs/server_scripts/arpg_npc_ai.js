@@ -52,7 +52,12 @@ const ARPG_NPC_DRIVER = {}  // entity type -> 'native' | 'scripted', learned at 
 const arpgNpcKey = (mob) => String(mob.uuid)
 const arpgNpcType = (mob) => { try { return arpgTypeId(mob) } catch (e) { return String(mob.type) } }
 
-const arpgNpcOnGround = (mob) => { try { return mob.onGround() } catch (e) { return mob.verticalCollisionBelow } }
+// Standing on something: the entity's own flag, or our last scripted move landed (Easy NPCs don't run
+// their own physics, so their flag only changes when we move them).
+const arpgNpcOnGround = (mob) => {
+  try { if (mob.onGround()) return true } catch (e) { /* fall back to the collision flag */ }
+  try { return mob.verticalCollisionBelow } catch (e) { return false }
+}
 
 const arpgNpcDescribe = (mob) => {
   var s = `${arpgNpcType(mob)} at ${mob.x.toFixed(1)} ${mob.y.toFixed(1)} ${mob.z.toFixed(1)}`
@@ -330,7 +335,7 @@ const arpgNpcTestRun = (ctx, build, start, goal, ticks, check, done) => {
   const s = arpgNpcTestSite(ctx)
   arpgNpcTestCourse(ctx, s, build)
   const npc = arpgNpcTestSpawn(ctx, s.x + start[0] + 0.5, s.y + start[1], s.z + start[2] + 0.5)
-  const info = { maxY: npc.y, base: s.y, site: s, status: 'idle', diag: '' }
+  const info = { maxY: npc.y, base: s.y, site: s, status: 'idle', diag: '', trace: [] }
   var t = 0, finished = false
   const finish = (res) => {
     if (finished) return
@@ -344,8 +349,14 @@ const arpgNpcTestRun = (ctx, build, start, goal, ticks, check, done) => {
       if (t === 2) arpgNpcGoTo(npc, s.x + goal[0] + 0.5, s.y + goal[1], s.z + goal[2] + 0.5, { speed: 'run', range: 0.6 })
       info.maxY = Math.max(info.maxY, npc.y)
       info.status = arpgNpcStatus(npc)
+      if (t % 4 === 0) {
+        var o = ARPG_NPC_ORDERS[arpgNpcKey(npc)]
+        var n = o && o.path && !o.path.isDone() ? o.path.getNextNode() : null
+        info.trace.push(`${t}:${(npc.x - s.x).toFixed(2)},${(npc.y - s.y).toFixed(2)}${arpgNpcOnGround(npc) ? 'g' : ''}${n ? '>' + (n.x - s.x) + ',' + (n.y - s.y) : ''}`)
+        if (info.trace.length > 14) info.trace.shift()
+      }
       if (t > 2 && (info.status !== 'moving' || t >= ticks)) {
-        info.diag = arpgNpcDescribe(npc)
+        info.diag = `${arpgNpcDescribe(npc)}; trace x,y relative to the site: ${info.trace.join(' ')}`
         finish(check(npc, info))
         return
       }
