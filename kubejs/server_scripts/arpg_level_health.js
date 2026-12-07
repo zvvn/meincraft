@@ -16,7 +16,8 @@ const arpgApplyLevelHealth = (player, want) => {
   if (!inst) return false
   const have = inst.getModifier(ARPG_HP_ID)
   if (have && have.amount() === want) return false
-  if (have) inst.removeModifier(have)   // by object: removeModifier(ResourceLocation) is ambiguous to Rhino
+  // Rhino can't choose between the two removeModifier overloads, so the vanilla command removes it.
+  if (have) arpgRun(player.server, `attribute ${player.uuid} minecraft:generic.max_health modifier remove arpg:level_health`)
   if (want > 0) inst.addPermanentModifier(new ArpgTrModifier(ARPG_HP_ID, want, ArpgTrOperation.ADD_VALUE))
   return true
 }
