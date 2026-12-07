@@ -61,7 +61,7 @@ for i, l in enumerate(log):
         # Continuation lines: stack traces, and multi-line messages such as Pufferfish's Skills config errors.
         follow = []
         for x in log[i + 1:i + 6]:
-            if re.match(r"^\[\d\d:\d\d:\d\d", x):
+            if x.startswith("["):   # the next log line (any timestamp format)
                 break
             if x.strip():
                 follow.append(x.strip())
