@@ -47,8 +47,8 @@ const ARPG_NPC_AI = {
   SCRIPTED_TYPES: ['easy_npc:humanoid']  // known not to move under native navigation (skip the trial)
 }
 
-const ARPG_NPC_ORDERS = {}  // uuid -> current order
-const ARPG_NPC_DRIVER = {}  // entity type -> 'native' | 'scripted', learned at runtime
+const ARPG_NPC_ORDERS = arpgShared('npc_orders', {})  // uuid -> current order
+const ARPG_NPC_DRIVER = arpgShared('npc_driver', {})  // entity type -> 'native' | 'scripted', learned at runtime
 
 const arpgNpcKey = (mob) => String(mob.uuid)
 const arpgNpcType = (mob) => { try { return arpgTypeId(mob) } catch (e) { return String(mob.type) } }

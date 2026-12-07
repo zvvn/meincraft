@@ -201,8 +201,12 @@ const arpgStPrepare = (ctx, cond, victim) => {
   }
   switch (cond) {
     case 'always': case 'direct': case 'melee': case 'arrow': case 'spell': case 'summon': case 'magic': case 'target_full':
-    case 'projectile': case 'area': case 'near':
+    case 'projectile': case 'area':
       return () => {}
+    // Distances are measured from where the player stands now: in game the player can walk away from the
+    // test spot during a run, so the spot itself can end up more than 5 blocks off. A twin mob keeps its
+    // sideways offset from the test spot.
+    case 'near': victim.setPos(p.x + 2, p.y, p.z + (victim.z - ctx.z)); return () => {}
     case 'two_handed': return hands('minecraft:iron_sword', 'minecraft:air')
     case 'dual_wield': return hands('minecraft:iron_sword', 'minecraft:iron_sword')
     case 'shield': return hands('minecraft:iron_sword', 'minecraft:shield')
@@ -214,7 +218,7 @@ const arpgStPrepare = (ctx, cond, victim) => {
     case 'low_hp': { var h = p.health; p.setHealth(p.maxHealth * 0.4); return () => p.setHealth(h) }
     case 'sprinting': p.setSprinting(true); return () => p.setSprinting(false)
     case 'airborne': p.setOnGround(false); return () => p.setOnGround(true)
-    case 'far': { victim.setPos(victim.x + 16, victim.y, victim.z); return () => {} }
+    case 'far': { victim.setPos(p.x + 16, p.y, p.z + (victim.z - ctx.z)); return () => {} }
     case 'still': { var k = String(p.uuid); ARPG_STILL[k] = true; return () => { delete ARPG_STILL[k] } }
     case 'ice': return () => {}
   }
@@ -610,8 +614,26 @@ const arpgStJewels = (ctx) => {
   if (ctx.fake) return ['PASS', `jewel slot type loaded (${slots.getSlots()} slot(s)); socketing needs a real player`]
   var before = slots.getSlots()
   ctx.server.runCommandSilent(`execute as ${p.uuid} run function arpg:jewel_socket_open`)
-  slots = arpgJewelSlots(p)
-  if (slots.getSlots() !== before + 1) return ['FAIL', `the Jewel Socket node's function did not add a slot (${before} -> ${slots.getSlots()})`]
+  // In game the new slot once showed up only after the command (0 -> 0 straight after, while the function
+  // had run): give Curios a few ticks to resize the slot list before calling it a failure.
+  return (done) => {
+    var tries = 0
+    var check = () => {
+      slots = arpgJewelSlots(p)
+      if (slots && slots.getSlots() === before + 1) { arpgStJewelsSocket(ctx, before, done); return }
+      if (++tries < 5) { ctx.server.scheduleInTicks(1, check); return }
+      ctx.server.runCommandSilent(`execute as ${p.uuid} run function arpg:jewel_socket_close`)
+      done(['FAIL', `the Jewel Socket node's function did not add a slot (${before} -> ${slots ? slots.getSlots() : 'none'} after ${tries} ticks)`])
+    }
+    check()
+  }
+}
+
+// Second half of the jewel test, once the socket is there: socket a jewel, then refund the node.
+const arpgStJewelsSocket = (ctx, before, done) => {
+  var p = ctx.player
+  var test = Item.of('kubejs:jewel')
+  var slots = arpgJewelSlots(p)
   var held = test.copy()
   var r = arpgSocketJewel(p, held)
   var res
@@ -621,9 +643,14 @@ const arpgStJewels = (ctx) => {
   else res = ['PASS', `socket added, jewel went into socket ${r + 1}, socket removed`]
   if (r >= 0) slots.setStackInSlot(r, Item.of('minecraft:air'))
   ctx.server.runCommandSilent(`execute as ${p.uuid} run function arpg:jewel_socket_close`)
-  var after = arpgJewelSlots(p).getSlots()
-  if (after !== before && res[0] === 'PASS') res = ['FAIL', `the refund function did not remove the slot (${before} -> ${after})`]
-  return res
+  var tries = 0
+  var check = () => {
+    var after = arpgJewelSlots(p).getSlots()
+    if (after === before || res[0] !== 'PASS') { done(res); return }
+    if (++tries < 5) { ctx.server.scheduleInTicks(1, check); return }
+    done(['FAIL', `the refund function did not remove the slot (${before} -> ${after})`])
+  }
+  check()
 }
 
 // ---------------------------------------------------------------- runner
@@ -703,7 +730,7 @@ const arpgStRun = (st, what) => {
   }
   if (what === 'all' || what === 'safety') queue.push(['safety.loose_item_stays', (done) => arpgSafetyLooseItemTest(ctx, done)])
   if (what === 'all' || what === 'hideout') queue.push(['hideout.guest_cannot_break', (done) => arpgHideoutBreakTest(ctx, done)])
-  if (what === 'all' || what === 'jewels') queue.push(['jewel.sockets', (done) => done(arpgStJewels(ctx))])
+  if (what === 'all' || what === 'jewels') queue.push(['jewel.sockets', (done) => { var r = arpgStJewels(ctx); if (typeof r === 'function') r(done); else done(r) }])
   if (what === 'all' || what === 'jewels') queue.push(['tree.level_health', (done) => done(arpgLevelHealthSelftest(ctx.player))])
   if (what === 'all' || what === 'cross') {
     arpgStCrossCases().forEach(c => queue.push([`cross.${c[0].substring(8)}.${c[1][0]}.${c[2]}`, (done) => {

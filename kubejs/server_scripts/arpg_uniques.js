@@ -28,7 +28,7 @@ const arpgSyncUniques = (player) => {
 }
 
 // Every half second: equipped uniques, and whether the player stood still (for the 'still' condition).
-const ARPG_LAST_POS = {}
+const ARPG_LAST_POS = arpgShared('last_pos', {})
 PlayerEvents.tick(event => {
   var player = event.player
   if (player.tickCount % 10 !== 3) return

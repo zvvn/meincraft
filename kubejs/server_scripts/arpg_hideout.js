@@ -37,9 +37,10 @@ const ARPG_HO = {
 }
 
 // In memory only (a restart or /reload clears them, which sends every guest home on the next check).
-const ARPG_HO_INVITES = {}   // guest uuid -> { host: uuid, name: host name, until: server tick }
-const ARPG_HO_VISIT = {}     // guest uuid -> host uuid while the guest is allowed in that host's plot
-let arpgHoOwnerCache = null  // slot -> owner uuid
+const ARPG_HO_INVITES = arpgShared('hideout_invites', {})   // guest uuid -> { host: uuid, name: host name, until: server tick }
+const ARPG_HO_VISIT = arpgShared('hideout_visit', {})     // guest uuid -> host uuid while the guest is allowed in that host's plot
+const ARPG_HO_CACHE = arpgShared('hideout_cache', { owner: null })  // owner: slot -> owner uuid
+ARPG_HO_CACHE.owner = null   // rebuilt from the saved plots after every load
 const ARPG_HO_HOOKS = { attack: false, spell: false }
 
 // ---------------------------------------------------------------- plots
@@ -66,12 +67,12 @@ const arpgHoBuilt = (server) => arpgHoTag(server, 'arpg_hideout_built')   // slo
 
 const arpgHoOwnerOf = (server, slot) => {
   if (slot < 0) return null
-  if (!arpgHoOwnerCache) {
-    arpgHoOwnerCache = {}
+  if (!ARPG_HO_CACHE.owner) {
+    ARPG_HO_CACHE.owner = {}
     var tag = arpgHoSlots(server)
-    tag.getAllKeys().forEach(k => { arpgHoOwnerCache[tag.getInt(k)] = String(k) })
+    tag.getAllKeys().forEach(k => { ARPG_HO_CACHE.owner[tag.getInt(k)] = String(k) })
   }
-  return arpgHoOwnerCache[slot] || null
+  return ARPG_HO_CACHE.owner[slot] || null
 }
 
 const arpgHoNameOf = (server, uuid) => {
@@ -132,7 +133,7 @@ const arpgHoEnsure = (server, uuid, name) => {
     if (slot === ARPG_HO.TEST_SLOT) slot++
     pd.putInt('arpg_hideout_next', slot + 1)
     slots.putInt(uuid, slot)
-    arpgHoOwnerCache = null
+    ARPG_HO_CACHE.owner = null
     console.info(`[hideout] plot ${slot} assigned to ${name || uuid}`)
   }
   const built = arpgHoBuilt(server)
@@ -500,7 +501,7 @@ const arpgHideoutBreakTest = (ctx, done) => {
   try {
     arpgHoBuildAt(server, level, c.x, c.z)
     fp.setPos(c.x + 0.5, y, c.z + 2.5)
-    slots.putInt(stranger, slot); arpgHoOwnerCache = null
+    slots.putInt(stranger, slot); ARPG_HO_CACHE.owner = null
     arpgRun(server, `execute in ${ARPG_HO.DIM} run setblock ${c.x} ${y} ${c.z} minecraft:stone`)
     fp.gameMode.destroyBlock(pos)
     var guestBlocked = String(level.getBlock(c.x, y, c.z).id) === 'minecraft:stone'
@@ -513,7 +514,7 @@ const arpgHideoutBreakTest = (ctx, done) => {
     cow.attack(arpgStDamageSource(server, 'minecraft:player_attack', fp, fp), 4)
     var guestHurt = cow.health < cow.maxHealth
     cow.discard()
-    slots.remove(stranger); slots.putInt(fpId, slot); arpgHoOwnerCache = null
+    slots.remove(stranger); slots.putInt(fpId, slot); ARPG_HO_CACHE.owner = null
     fp.gameMode.destroyBlock(pos)
     var ownerBroke = String(level.getBlock(c.x, y, c.z).id) === 'minecraft:air'
     if (!guestBlocked) res.push('a guest broke the block')
@@ -524,7 +525,7 @@ const arpgHideoutBreakTest = (ctx, done) => {
   }
   slots.remove(stranger)
   if (hadSlot != null) slots.putInt(fpId, hadSlot); else slots.remove(fpId)
-  arpgHoOwnerCache = null
+  ARPG_HO_CACHE.owner = null
   arpgRun(server, `execute in ${ARPG_HO.DIM} run fill ${c.x - 32} ${ARPG_HO.FLOOR_Y - 3} ${c.z - 32} ${c.x + 31} ${ARPG_HO.FLOOR_Y + 3} ${c.z + 31} minecraft:air`)
   done(res.length ? ['FAIL', res.join('; ')] : ['PASS', 'guest could not break a block or hurt an animal; owner could break it'])
 }

@@ -212,7 +212,7 @@ BlockEvents.broken(event => {
 // is cancelled, but for some blocks (the Inscription Table from the caster kit is one) the item was used up.
 // So: remember what the player held when they right-clicked a block, and after a refused placement top
 // the hand back up to that, then resend the inventory so the client shows the truth.
-const ARPG_PLACE_SNAP = {}
+const ARPG_PLACE_SNAP = arpgShared('place_snap', {})
 
 BlockEvents.rightClicked(event => {
   const p = event.player
