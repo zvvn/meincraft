@@ -16,7 +16,8 @@
 // Test mobs are vindicators (no AI) and cows tagged arpg_selftest, spawned 4 blocks east of you and removed afterwards.
 // Results: one line per check, then "ARPG SELFTEST RESULT: passed=X failed=Y skipped=Z" (CI greps this).
 // Unique items: their mechanics (arpg_un_ tags) are tested the same way; 'uniques' gives each item and checks
-// that wearing or holding it adds its tag.
+// that wearing or holding it adds its tag. 'jewels' opens a socket with the skill node's function, sockets a
+// jewel by the right-click path and closes the socket again.
 // Not covered here (manual checklist in docs/PLAYER_GUIDE.md): undying, trials, bounties, quest flow, class kits.
 
 const ArpgStBuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
@@ -339,8 +340,15 @@ const arpgStFxCheck = (ctx, tag, e) => {
         return ['FAIL', `you never got ${e[1]} when hit`]
       }
       if (type === 'hurt_burst') {
-        for (var i = 0; i < 40 && husk.health >= husk.maxHealth; i++) { arpgStHit(p, src, 0.5); p.setHealth(p.maxHealth) }
-        return (done) => s.scheduleInTicks(3, () => done(husk.health < husk.maxHealth ? ['PASS', `burst hit the attacker for ${(husk.maxHealth - husk.health).toFixed(1)}`] : ['FAIL', 'no burst damage on the attacker after 40 hits']))
+        // The burst is a chance per hit, so hit until it fires (at most 40 times), then look at the attacker a few ticks later.
+        var fired0 = ARPG_FX_COUNT.burst || 0, landed = 0, hp0 = husk.health
+        for (var i = 0; i < 40 && (ARPG_FX_COUNT.burst || 0) === fired0; i++) { if (arpgStHit(p, src, 2) > 0) landed++; p.setHealth(p.maxHealth) }
+        var fired = (ARPG_FX_COUNT.burst || 0) - fired0
+        return (done) => s.scheduleInTicks(3, () => {
+          if (husk.health < hp0) return done(['PASS', `burst hit the attacker for ${(hp0 - husk.health).toFixed(1)}`])
+          if (!fired) return done(['FAIL', `the burst never fired in ${i} hits (${landed} of them did damage)`])
+          done(['FAIL', `the burst fired but did not damage the attacker (attacker ${husk.isAlive() ? 'alive' : 'dead'}, hp ${husk.health}/${husk.maxHealth})`])
+        })
       }
       if (type === 'retaliate') { arpgStHit(p, src, 1); return arpgStEffectOn(husk, e[1]) ? ['PASS', e[1]] : ['FAIL', `attacker did not get ${e[1]}`] }
       arpgStHit(p, src, 4)
@@ -412,6 +420,34 @@ const arpgStUnique = (ctx, id) => {
   return ['PASS', u.name]
 }
 
+// Jewel sockets: the slot type exists, the skill node's function adds a slot, right-click socketing fills it,
+// and the refund function takes the slot away again.
+const arpgStJewels = (ctx) => {
+  var p = ctx.player
+  var test = Item.of('kubejs:jewel')
+  try { if (!Ingredient.of('#curios:jewel').test(test)) return ['FAIL', 'kubejs:jewel is not in the item tag curios:jewel, so Curios will not accept it'] }
+  catch (e) { return ['FAIL', `could not check the curios:jewel tag: ${e}`] }
+  var slots = arpgJewelSlots(p)
+  if (!slots) return ['FAIL', 'players have no "jewel" Curios slot type (data/arpg/curios slots or entities not loaded)']
+  if (ctx.fake) return ['PASS', `jewel slot type loaded (${slots.getSlots()} slot(s)); socketing needs a real player`]
+  var before = slots.getSlots()
+  ctx.server.runCommandSilent(`execute as ${p.uuid} run function arpg:jewel_socket_open`)
+  slots = arpgJewelSlots(p)
+  if (slots.getSlots() !== before + 1) return ['FAIL', `the Jewel Socket node's function did not add a slot (${before} -> ${slots.getSlots()})`]
+  var held = test.copy()
+  var r = arpgSocketJewel(p, held)
+  var res
+  if (r < 0) res = ['FAIL', `right-click socketing found no empty slot (code ${r})`]
+  else if (!held.isEmpty()) res = ['FAIL', 'socketing did not take the jewel from your hand']
+  else if (String(slots.getStackInSlot(r).id) !== 'kubejs:jewel') res = ['FAIL', `socket ${r + 1} holds ${slots.getStackInSlot(r).id}`]
+  else res = ['PASS', `socket added, jewel went into socket ${r + 1}, socket removed`]
+  if (r >= 0) slots.setStackInSlot(r, Item.of('minecraft:air'))
+  ctx.server.runCommandSilent(`execute as ${p.uuid} run function arpg:jewel_socket_close`)
+  var after = arpgJewelSlots(p).getSlots()
+  if (after !== before && res[0] === 'PASS') res = ['FAIL', `the refund function did not remove the slot (${before} -> ${after})`]
+  return res
+}
+
 // ---------------------------------------------------------------- runner
 const arpgStSaveTags = (p) => {
   var mine = []
@@ -473,6 +509,7 @@ const arpgStRun = (st, what) => {
     queue.push(['fire.control', (done) => arpgStFireArrow(ctx, false, done)])
     queue.push(['fire.rapid_fire', (done) => arpgStFireArrow(ctx, true, done)])
   }
+  if (what === 'all' || what === 'jewels') queue.push(['jewel.sockets', (done) => done(arpgStJewels(ctx))])
   if (what === 'all' || what === 'uniques') {
     Object.keys(ARPG_UNIQUES).forEach(id => queue.push([`unique.${id}`, (done) => done(arpgStUnique(ctx, id))]))
   }
@@ -526,6 +563,7 @@ ServerEvents.commandRegistry(event => {
         .then(Commands.literal('fire').executes(run('fire')))
         .then(Commands.literal('fx').executes(run('fx')))
         .then(Commands.literal('uniques').executes(run('uniques')))
+        .then(Commands.literal('jewels').executes(run('jewels')))
         .then(Commands.literal('all').executes(run('all'))))
   )
 })
