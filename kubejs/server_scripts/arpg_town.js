@@ -17,7 +17,6 @@
 const ArpgTownHm = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
 const ArpgTownBuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 const ArpgTownBlockPos = Java.loadClass('net.minecraft.core.BlockPos')
-const ArpgTownVec3i = Java.loadClass('net.minecraft.core.Vec3i')
 const ArpgTownAABB = Java.loadClass('net.minecraft.world.phys.AABB')
 
 const ARPG_TOWN_CFG = {
@@ -281,7 +280,9 @@ const arpgTownExportTile = (server, t, tile, id) => {
     for (var cx = x >> 4; cx <= (x + 31) >> 4; cx++) for (var cz = z >> 4; cz <= (z + 31) >> 4; cz++) level.getChunk(cx, cz)
     var rl = ArpgRL.parse(id)
     var tpl = mgr.getOrCreate(rl)
-    tpl.fillFromWorld(level, new ArpgTownBlockPos(x, t.y, z), new ArpgTownVec3i(32, ARPG_TOWN.height, 32), false, null)
+    // The size is a Vec3i in vanilla, but KubeJS converts every Vec3i argument through its BlockPos
+    // wrapper, which rejects a plain Vec3i ("Invalid BlockPos input"); a BlockPos is a Vec3i, so pass one.
+    tpl.fillFromWorld(level, new ArpgTownBlockPos(x, t.y, z), new ArpgTownBlockPos(32, ARPG_TOWN.height, 32), false, null)
     if (!mgr.save(rl)) return 'the game refused to save it'
     return null
   } catch (e) {
