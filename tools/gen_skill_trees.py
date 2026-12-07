@@ -27,266 +27,304 @@ def xp_curve():
                                + 1.3 * (L ** 2.1) * (1.05 ** L)) / 10)) * 10) for L in range(100)]
 
 # ---------- class trees ----------
-# each branch: (branch_id, branch_name, minor_title, [minor rewards], [4 notables (title, desc, rewards)], keystone)
+# each branch: (branch_id, branch_name, minor_title, [minor rewards]); notables and keystones are in NOTABLES / KEYSTONES
 CLASSES = {
  "warrior": {"name": "Warrior", "icon": "minecraft:iron_sword", "angle": 90, "branches": [
-   ("defense", "Defense", "Vitality: +2 Health, +1 Armor", [attr(MC+"max_health", 2), attr(MC+"armor", 1)], [
-     ("Iron Skin", "+10% Armor", [attr(MC+"armor", 0.10, "multiply_base")]),
-     ("Stalwart", "+20% Knockback Resistance", [attr(MC+"knockback_resistance", 0.2)]),
-     ("Fortified", "+3 Armor Toughness", [attr(MC+"armor_toughness", 3)]),
-     ("Last Stand", "+10% Max Health", [attr(MC+"max_health", 0.10, "multiply_base")])],
-     ("Unbreakable", "+30% Max Health, -10% Movement Speed", [attr(MC+"max_health", 0.30, "multiply_base"), attr(MC+"movement_speed", -0.10, "multiply_base")])),
-   ("twohanded", "Two-Handed", "Strength: +2% Melee Damage", [attr(MC+"attack_damage", 0.02, "multiply_base")], [
-     ("Heavy Blows", "+8% Melee Damage", [attr(MC+"attack_damage", 0.08, "multiply_base")]),
-     ("Cleaver", "+1.5 Armor Pierce", [attr(AA+"armor_pierce", 1.5)]),
-     ("Brutality", "+15% Crit Damage", [attr(AA+"crit_damage", 0.15)]),
-     ("Executioner", "+10% Melee Damage", [attr(MC+"attack_damage", 0.10, "multiply_base")])],
-     ("Titan's Grip", "+25% Melee Damage, -10% Attack Speed", [attr(MC+"attack_damage", 0.25, "multiply_base"), attr(MC+"attack_speed", -0.10, "multiply_base")])),
-   ("command", "Command", "Vitality: +1 Health, +2% Knockback Resistance", [attr(MC+"max_health", 1), attr(MC+"knockback_resistance", 0.02)], [
-     ("Rallying Presence", "+4 Health", [attr(MC+"max_health", 4)]),
-     ("Veteran", "+5% Attack Speed", [attr(MC+"attack_speed", 0.05, "multiply_base")]),
-     ("Battle Hardened", "+2 Armor, +2 Toughness", [attr(MC+"armor", 2), attr(MC+"armor_toughness", 2)]),
-     ("Commander", "+5% Movement Speed", [attr(MC+"movement_speed", 0.05, "multiply_base")])],
-     ("Warbringer", "+15% Melee Damage, +15% Max Health", [attr(MC+"attack_damage", 0.15, "multiply_base"), attr(MC+"max_health", 0.15, "multiply_base")]))]},
+   ("defense", "Defense", "Vitality: +2 Health, +1 Armor", [attr(MC+"max_health", 2), attr(MC+"armor", 1)]),
+   ("twohanded", "Two-Handed", "Strength: +2% Melee Damage", [attr(MC+"attack_damage", 0.02, "multiply_base")]),
+   ("command", "Command", "Vitality: +1 Health, +2% Knockback Resistance", [attr(MC+"max_health", 1), attr(MC+"knockback_resistance", 0.02)])]},
  "paladin": {"name": "Paladin", "icon": "minecraft:golden_sword", "angle": 30, "branches": [
-   ("holy", "Holy", "Faith: +3% Holy Spell Power", [attr(IS+"holy_spell_power", 0.03, "multiply_base")], [
-     ("Smiter", "+10% Holy Spell Power", [attr(IS+"holy_spell_power", 0.10, "multiply_base")]),
-     ("Devotion", "+50 Max Mana", [attr(IS+"max_mana", 50)]),
-     ("Radiance", "+10% Mana Regen", [attr(IS+"mana_regen", 0.10, "multiply_base")]),
-     ("Divine Favor", "+8% Cooldown Reduction", [attr(IS+"cooldown_reduction", 0.08, "multiply_base")])],
-     ("Avatar of Light", "+30% Holy Spell Power, -10% Melee Damage", [attr(IS+"holy_spell_power", 0.30, "multiply_base"), attr(MC+"attack_damage", -0.10, "multiply_base")])),
-   ("bulwark", "Bulwark", "Vitality: +2 Health, +1 Armor", [attr(MC+"max_health", 2), attr(MC+"armor", 1)], [
-     ("Shield Wall", "+10% Armor", [attr(MC+"armor", 0.10, "multiply_base")]),
-     ("Steadfast", "+20% Knockback Resistance", [attr(MC+"knockback_resistance", 0.2)]),
-     ("Sacred Guard", "+5% Spell Resistance", [attr(IS+"spell_resist", 0.05, "multiply_base")]),
-     ("Bastion", "+10% Max Health", [attr(MC+"max_health", 0.10, "multiply_base")])],
-     ("Aegis", "+25% Armor, +10% Spell Resistance", [attr(MC+"armor", 0.25, "multiply_base"), attr(IS+"spell_resist", 0.10, "multiply_base")])),
-   ("zeal", "Zeal", "Strength: +2% Melee Damage", [attr(MC+"attack_damage", 0.02, "multiply_base")], [
-     ("Righteous Strikes", "+8% Melee Damage", [attr(MC+"attack_damage", 0.08, "multiply_base")]),
-     ("Fervor", "+5% Attack Speed", [attr(MC+"attack_speed", 0.05, "multiply_base")]),
-     ("Judgement", "+10% Crit Damage", [attr(AA+"crit_damage", 0.10)]),
-     ("Crusade", "+5% Holy Spell Power, +5% Melee Damage", [attr(IS+"holy_spell_power", 0.05, "multiply_base"), attr(MC+"attack_damage", 0.05, "multiply_base")])],
-     ("Holy Wrath", "+20% Melee Damage, +15% Holy Spell Power", [attr(MC+"attack_damage", 0.20, "multiply_base"), attr(IS+"holy_spell_power", 0.15, "multiply_base")]))]},
+   ("holy", "Holy", "Faith: +3% Holy Spell Power", [attr(IS+"holy_spell_power", 0.03, "multiply_base")]),
+   ("bulwark", "Bulwark", "Vitality: +2 Health, +1 Armor", [attr(MC+"max_health", 2), attr(MC+"armor", 1)]),
+   ("zeal", "Zeal", "Strength: +2% Melee Damage", [attr(MC+"attack_damage", 0.02, "multiply_base")])]},
  "rogue": {"name": "Rogue", "icon": "minecraft:shears", "angle": -30, "branches": [
-   ("shadow", "Shadow", "Dexterity: +1% Crit Chance", [attr(AA+"crit_chance", 0.01)], [
-     ("Ambush", "+4% Crit Chance", [attr(AA+"crit_chance", 0.04)]),
-     ("Fleet", "+5% Movement Speed", [attr(MC+"movement_speed", 0.05, "multiply_base")]),
-     ("Evasion", "+3% Dodge Chance", [attr(AA+"dodge_chance", 0.03)]),
-     ("Assassinate", "+20% Crit Damage", [attr(AA+"crit_damage", 0.20)])],
-     ("Death Mark", "+10% Crit Chance, +30% Crit Damage, -15% Max Health", [attr(AA+"crit_chance", 0.10), attr(AA+"crit_damage", 0.30), attr(MC+"max_health", -0.15, "multiply_base")])),
-   ("blades", "Blades", "Dexterity: +2% Attack Speed", [attr(MC+"attack_speed", 0.02, "multiply_base")], [
-     ("Flurry", "+6% Attack Speed", [attr(MC+"attack_speed", 0.06, "multiply_base")]),
-     ("Keen Edge", "+6% Melee Damage", [attr(MC+"attack_damage", 0.06, "multiply_base")]),
-     ("Bloodletting", "+3% Life Steal", [attr(AA+"life_steal", 0.03)]),
-     ("Whirling Steel", "+8% Attack Speed", [attr(MC+"attack_speed", 0.08, "multiply_base")])],
-     ("Thousand Cuts", "+20% Attack Speed, -10% Melee Damage", [attr(MC+"attack_speed", 0.20, "multiply_base"), attr(MC+"attack_damage", -0.10, "multiply_base")])),
-   ("venom", "Venom", "Dexterity: +3% Crit Damage", [attr(AA+"crit_damage", 0.03)], [
-     ("Toxic Edge", "+1 Armor Pierce", [attr(AA+"armor_pierce", 1)]),
-     ("Lingering", "+5% Melee Damage", [attr(MC+"attack_damage", 0.05, "multiply_base")]),
-     ("Virulence", "+2 Armor Pierce", [attr(AA+"armor_pierce", 2)]),
-     ("Plaguebringer", "+15% Crit Damage", [attr(AA+"crit_damage", 0.15)])],
-     ("Blight", "+4 Armor Pierce, +10% Melee Damage", [attr(AA+"armor_pierce", 4), attr(MC+"attack_damage", 0.10, "multiply_base")]))]},
+   ("shadow", "Shadow", "Dexterity: +1% Crit Chance", [attr(AA+"crit_chance", 0.01)]),
+   ("blades", "Blades", "Dexterity: +2% Attack Speed", [attr(MC+"attack_speed", 0.02, "multiply_base")]),
+   ("venom", "Venom", "Dexterity: +3% Crit Damage", [attr(AA+"crit_damage", 0.03)])]},
  "ranger": {"name": "Ranger", "icon": "minecraft:bow", "angle": -90, "branches": [
-   ("marksman", "Marksman", "Dexterity: +2% Arrow Damage", [attr(AA+"arrow_damage", 0.02, "multiply_base")], [
-     ("Deadeye", "+3% Crit Chance", [attr(AA+"crit_chance", 0.03)]),
-     ("Power Shot", "+8% Arrow Damage", [attr(AA+"arrow_damage", 0.08, "multiply_base")]),
-     ("Velocity", "+10% Arrow Velocity", [attr(AA+"arrow_velocity", 0.10, "multiply_base")]),
-     ("Headhunter", "+20% Crit Damage", [attr(AA+"crit_damage", 0.20)])],
-     ("Sniper", "+25% Arrow Damage, -10% Draw Speed", [attr(AA+"arrow_damage", 0.25, "multiply_base"), attr(AA+"draw_speed", -0.10, "multiply_base")])),
-   ("hunter", "Hunter", "Dexterity: +2% Draw Speed", [attr(AA+"draw_speed", 0.02, "multiply_base")], [
-     ("Quick Draw", "+8% Draw Speed", [attr(AA+"draw_speed", 0.08, "multiply_base")]),
-     ("Tracker", "+5% Movement Speed", [attr(MC+"movement_speed", 0.05, "multiply_base")]),
-     ("Volley", "+6% Arrow Damage", [attr(AA+"arrow_damage", 0.06, "multiply_base")]),
-     ("Predator", "+10% Draw Speed", [attr(AA+"draw_speed", 0.10, "multiply_base")])],
-     ("Rapid Fire", "+25% Draw Speed, -10% Arrow Damage", [attr(AA+"draw_speed", 0.25, "multiply_base"), attr(AA+"arrow_damage", -0.10, "multiply_base")])),
-   ("survival", "Survival", "Vitality: +2 Health", [attr(MC+"max_health", 2)], [
-     ("Nimble", "+3% Dodge Chance", [attr(AA+"dodge_chance", 0.03)]),
-     ("Hardy", "+4 Health", [attr(MC+"max_health", 4)]),
-     ("Light Step", "+5% Movement Speed", [attr(MC+"movement_speed", 0.05, "multiply_base")]),
-     ("Wild Instinct", "+3% Dodge Chance", [attr(AA+"dodge_chance", 0.03)])],
-     ("One With Nature", "+10% Dodge Chance, +10% Max Health", [attr(AA+"dodge_chance", 0.10), attr(MC+"max_health", 0.10, "multiply_base")]))]},
+   ("marksman", "Marksman", "Dexterity: +2% Arrow Damage", [attr(AA+"arrow_damage", 0.02, "multiply_base")]),
+   ("hunter", "Hunter", "Dexterity: +2% Draw Speed", [attr(AA+"draw_speed", 0.02, "multiply_base")]),
+   ("survival", "Survival", "Vitality: +2 Health", [attr(MC+"max_health", 2)])]},
  "sorcerer": {"name": "Sorcerer", "icon": "minecraft:blaze_rod", "angle": -150, "branches": [
-   ("fire", "Fire", "Intelligence: +3% Fire Spell Power", [attr(IS+"fire_spell_power", 0.03, "multiply_base")], [
-     ("Kindling", "+10% Fire Spell Power", [attr(IS+"fire_spell_power", 0.10, "multiply_base")]),
-     ("Mana Font", "+50 Max Mana", [attr(IS+"max_mana", 50)]),
-     ("Quick Cast", "+8% Cast Time Reduction", [attr(IS+"cast_time_reduction", 0.08, "multiply_base")]),
-     ("Inferno", "+10% Fire Spell Power", [attr(IS+"fire_spell_power", 0.10, "multiply_base")])],
-     ("Pyre Heart", "+30% Fire Spell Power, -10% Max Health", [attr(IS+"fire_spell_power", 0.30, "multiply_base"), attr(MC+"max_health", -0.10, "multiply_base")])),
-   ("ice", "Ice", "Intelligence: +3% Ice Spell Power", [attr(IS+"ice_spell_power", 0.03, "multiply_base")], [
-     ("Frostbite", "+10% Ice Spell Power", [attr(IS+"ice_spell_power", 0.10, "multiply_base")]),
-     ("Glacial Ward", "+5% Spell Resistance", [attr(IS+"spell_resist", 0.05, "multiply_base")]),
-     ("Clear Mind", "+10% Mana Regen", [attr(IS+"mana_regen", 0.10, "multiply_base")]),
-     ("Permafrost", "+10% Ice Spell Power", [attr(IS+"ice_spell_power", 0.10, "multiply_base")])],
-     ("Absolute Zero", "+30% Ice Spell Power, -10% Cast Time Reduction", [attr(IS+"ice_spell_power", 0.30, "multiply_base"), attr(IS+"cast_time_reduction", -0.10, "multiply_base")])),
-   ("storm", "Storm", "Intelligence: +3% Lightning Spell Power", [attr(IS+"lightning_spell_power", 0.03, "multiply_base")], [
-     ("Static", "+10% Lightning Spell Power", [attr(IS+"lightning_spell_power", 0.10, "multiply_base")]),
-     ("Overcharge", "+8% Cooldown Reduction", [attr(IS+"cooldown_reduction", 0.08, "multiply_base")]),
-     ("Arc Mastery", "+5% Spell Power", [attr(IS+"spell_power", 0.05, "multiply_base")]),
-     ("Thunderhead", "+10% Lightning Spell Power", [attr(IS+"lightning_spell_power", 0.10, "multiply_base")])],
-     ("Eye of the Storm", "+15% Cooldown Reduction, +15% Lightning Spell Power", [attr(IS+"cooldown_reduction", 0.15, "multiply_base"), attr(IS+"lightning_spell_power", 0.15, "multiply_base")]))]},
+   ("fire", "Fire", "Intelligence: +3% Fire Spell Power", [attr(IS+"fire_spell_power", 0.03, "multiply_base")]),
+   ("ice", "Ice", "Intelligence: +3% Ice Spell Power", [attr(IS+"ice_spell_power", 0.03, "multiply_base")]),
+   ("storm", "Storm", "Intelligence: +3% Lightning Spell Power", [attr(IS+"lightning_spell_power", 0.03, "multiply_base")])]},
  "necromancer": {"name": "Necromancer", "icon": "minecraft:wither_skeleton_skull", "angle": 150, "branches": [
-   ("bone", "Bone", "Intelligence: +3% Summon Damage", [attr(IS+"summon_damage", 0.03, "multiply_base")], [
-     ("Grave Call", "+10% Summon Damage", [attr(IS+"summon_damage", 0.10, "multiply_base")]),
-     ("Bone Armor", "+2 Armor", [attr(MC+"armor", 2)]),
-     ("Legion", "+8% Cooldown Reduction", [attr(IS+"cooldown_reduction", 0.08, "multiply_base")]),
-     ("Lord of Bones", "+10% Summon Damage", [attr(IS+"summon_damage", 0.10, "multiply_base")])],
-     ("Army of the Dead", "+35% Summon Damage, -10% Spell Power", [attr(IS+"summon_damage", 0.35, "multiply_base"), attr(IS+"spell_power", -0.10, "multiply_base")])),
-   ("blood", "Blood", "Intelligence: +3% Blood Spell Power", [attr(IS+"blood_spell_power", 0.03, "multiply_base")], [
-     ("Sanguine", "+10% Blood Spell Power", [attr(IS+"blood_spell_power", 0.10, "multiply_base")]),
-     ("Vitae", "+4 Health", [attr(MC+"max_health", 4)]),
-     ("Leech", "+3% Life Steal", [attr(AA+"life_steal", 0.03)]),
-     ("Hemomancy", "+10% Blood Spell Power", [attr(IS+"blood_spell_power", 0.10, "multiply_base")])],
-     ("Crimson Pact", "+30% Blood Spell Power, -15% Max Mana", [attr(IS+"blood_spell_power", 0.30, "multiply_base"), attr(IS+"max_mana", -0.15, "multiply_base")])),
-   ("curse", "Curse", "Intelligence: +3% Eldritch Spell Power", [attr(IS+"eldritch_spell_power", 0.03, "multiply_base")], [
-     ("Hex", "+10% Eldritch Spell Power", [attr(IS+"eldritch_spell_power", 0.10, "multiply_base")]),
-     ("Dark Pool", "+50 Max Mana", [attr(IS+"max_mana", 50)]),
-     ("Malice", "+5% Spell Power", [attr(IS+"spell_power", 0.05, "multiply_base")]),
-     ("Doom", "+10% Eldritch Spell Power", [attr(IS+"eldritch_spell_power", 0.10, "multiply_base")])],
-     ("Void Touched", "+25% Eldritch Spell Power, +10% Spell Power, -10% Max Health", [attr(IS+"eldritch_spell_power", 0.25, "multiply_base"), attr(IS+"spell_power", 0.10, "multiply_base"), attr(MC+"max_health", -0.10, "multiply_base")]))]},
+   ("bone", "Bone", "Intelligence: +3% Summon Damage", [attr(IS+"summon_damage", 0.03, "multiply_base")]),
+   ("blood", "Blood", "Intelligence: +3% Blood Spell Power", [attr(IS+"blood_spell_power", 0.03, "multiply_base")]),
+   ("curse", "Curse", "Intelligence: +3% Eldritch Spell Power", [attr(IS+"eldritch_spell_power", 0.03, "multiply_base")])]},
 }
 
-# Extra keystones: each branch ends in three keystones (the one in CLASSES plus these two), all buyable.
 A, M = AA, "multiply_base"
-EXTRA_KEYSTONES = {
- ("warrior", "defense"): [
-   ("Colossus", "+6 Armor Toughness, +30% Knockback Resistance, -5% Attack Speed", [attr(MC+"armor_toughness", 6), attr(MC+"knockback_resistance", 0.30), attr(MC+"attack_speed", -0.05, M)]),
-   ("Bloodwall", "+5% Life Steal, +10% Max Health, -10% Melee Damage", [attr(A+"life_steal", 0.05), attr(MC+"max_health", 0.10, M), attr(MC+"attack_damage", -0.10, M)])],
- ("warrior", "twohanded"): [
-   ("Reaver", "+30% Crit Damage, +5% Crit Chance, -10% Armor", [attr(A+"crit_damage", 0.30), attr(A+"crit_chance", 0.05), attr(MC+"armor", -0.10, M)]),
-   ("Sunder", "+6 Armor Pierce, +10% Melee Damage, -5% Movement Speed", [attr(A+"armor_pierce", 6), attr(MC+"attack_damage", 0.10, M), attr(MC+"movement_speed", -0.05, M)])],
- ("warrior", "command"): [
-   ("Vanguard", "+10% Attack Speed, +10% Movement Speed, -10% Max Health", [attr(MC+"attack_speed", 0.10, M), attr(MC+"movement_speed", 0.10, M), attr(MC+"max_health", -0.10, M)]),
-   ("Iron Banner", "+20% Armor, +4 Health, -10% Attack Speed", [attr(MC+"armor", 0.20, M), attr(MC+"max_health", 4), attr(MC+"attack_speed", -0.10, M)])],
- ("paladin", "holy"): [
-   ("Sanctified", "+25% Mana Regen, +100 Max Mana, -10% Armor", [attr(IS+"mana_regen", 0.25, M), attr(IS+"max_mana", 100), attr(MC+"armor", -0.10, M)]),
-   ("Lightbringer", "+15% Cooldown Reduction, +10% Holy Spell Power, -10% Max Health", [attr(IS+"cooldown_reduction", 0.15, M), attr(IS+"holy_spell_power", 0.10, M), attr(MC+"max_health", -0.10, M)])],
- ("paladin", "bulwark"): [
-   ("Rampart", "+20% Spell Resistance, +4 Armor Toughness, -10% Movement Speed", [attr(IS+"spell_resist", 0.20, M), attr(MC+"armor_toughness", 4), attr(MC+"movement_speed", -0.10, M)]),
-   ("Martyr", "+25% Max Health, -15% Melee Damage", [attr(MC+"max_health", 0.25, M), attr(MC+"attack_damage", -0.15, M)])],
- ("paladin", "zeal"): [
-   ("Zealot", "+15% Attack Speed, +10% Melee Damage, -10% Armor", [attr(MC+"attack_speed", 0.15, M), attr(MC+"attack_damage", 0.10, M), attr(MC+"armor", -0.10, M)]),
-   ("Final Verdict", "+10% Crit Chance, +15% Holy Spell Power, -50 Max Mana", [attr(A+"crit_chance", 0.10), attr(IS+"holy_spell_power", 0.15, M), attr(IS+"max_mana", -50)])],
- ("rogue", "shadow"): [
-   ("Phantom", "+15% Dodge Chance, +10% Movement Speed, -10% Max Health", [attr(A+"dodge_chance", 0.15), attr(MC+"movement_speed", 0.10, M), attr(MC+"max_health", -0.10, M)]),
-   ("Cutthroat", "+40% Crit Damage, -10% Attack Speed", [attr(A+"crit_damage", 0.40), attr(MC+"attack_speed", -0.10, M)])],
- ("rogue", "blades"): [
-   ("Whirlwind", "+10% Attack Speed, +10% Movement Speed, -10% Armor", [attr(MC+"attack_speed", 0.10, M), attr(MC+"movement_speed", 0.10, M), attr(MC+"armor", -0.10, M)]),
-   ("Duelist", "+10% Dodge Chance, +10% Melee Damage, -10% Max Health", [attr(A+"dodge_chance", 0.10), attr(MC+"attack_damage", 0.10, M), attr(MC+"max_health", -0.10, M)])],
- ("rogue", "venom"): [
-   ("Toxic Blood", "+5% Life Steal, +15% Crit Damage, -10% Armor", [attr(A+"life_steal", 0.05), attr(A+"crit_damage", 0.15), attr(MC+"armor", -0.10, M)]),
-   ("Plaguebearer", "+20% Nature Spell Power, +6 Armor Pierce, -10% Attack Speed", [attr(IS+"nature_spell_power", 0.20, M), attr(A+"armor_pierce", 6), attr(MC+"attack_speed", -0.10, M)])],
- ("ranger", "marksman"): [
-   ("Bullseye", "+10% Crit Chance, +25% Crit Damage, -10% Movement Speed", [attr(A+"crit_chance", 0.10), attr(A+"crit_damage", 0.25), attr(MC+"movement_speed", -0.10, M)]),
-   ("Longshot", "+30% Arrow Velocity, +10% Arrow Damage, -10% Max Health", [attr(A+"arrow_velocity", 0.30, M), attr(A+"arrow_damage", 0.10, M), attr(MC+"max_health", -0.10, M)])],
- ("ranger", "hunter"): [
-   ("Apex Predator", "+15% Arrow Damage, +10% Movement Speed, -10% Armor", [attr(A+"arrow_damage", 0.15, M), attr(MC+"movement_speed", 0.10, M), attr(MC+"armor", -0.10, M)]),
-   ("Arrow Storm", "+15% Draw Speed, +20% Arrow Velocity, -10% Crit Damage", [attr(A+"draw_speed", 0.15, M), attr(A+"arrow_velocity", 0.20, M), attr(A+"crit_damage", -0.10)])],
- ("ranger", "survival"): [
-   ("Wild Heart", "+20% Nature Spell Power, +5% Life Steal, -10% Arrow Damage", [attr(IS+"nature_spell_power", 0.20, M), attr(A+"life_steal", 0.05), attr(A+"arrow_damage", -0.10, M)]),
-   ("Trailblazer", "+15% Movement Speed, +4 Armor, -10% Draw Speed", [attr(MC+"movement_speed", 0.15, M), attr(MC+"armor", 4), attr(A+"draw_speed", -0.10, M)])],
- ("sorcerer", "fire"): [
-   ("Wildfire", "+15% Cooldown Reduction, +10% Fire Spell Power, -50 Max Mana", [attr(IS+"cooldown_reduction", 0.15, M), attr(IS+"fire_spell_power", 0.10, M), attr(IS+"max_mana", -50)]),
-   ("Phoenix", "+15% Max Health, +10% Spell Resistance, -10% Fire Spell Power", [attr(MC+"max_health", 0.15, M), attr(IS+"spell_resist", 0.10, M), attr(IS+"fire_spell_power", -0.10, M)])],
- ("sorcerer", "ice"): [
-   ("Glacial Shell", "+6 Armor, +15% Spell Resistance, -10% Movement Speed", [attr(MC+"armor", 6), attr(IS+"spell_resist", 0.15, M), attr(MC+"movement_speed", -0.10, M)]),
-   ("Hypothermia", "+20% Ice Spell Power, +10% Cast Time Reduction, -10% Max Health", [attr(IS+"ice_spell_power", 0.20, M), attr(IS+"cast_time_reduction", 0.10, M), attr(MC+"max_health", -0.10, M)])],
- ("sorcerer", "storm"): [
-   ("Supercell", "+30% Lightning Spell Power, -20% Mana Regen", [attr(IS+"lightning_spell_power", 0.30, M), attr(IS+"mana_regen", -0.20, M)]),
-   ("Tempest", "+15% Cast Time Reduction, +10% Movement Speed, -10% Spell Power", [attr(IS+"cast_time_reduction", 0.15, M), attr(MC+"movement_speed", 0.10, M), attr(IS+"spell_power", -0.10, M)])],
- ("necromancer", "bone"): [
-   ("Bone King", "+20% Summon Damage, +100 Max Mana, -10% Movement Speed", [attr(IS+"summon_damage", 0.20, M), attr(IS+"max_mana", 100), attr(MC+"movement_speed", -0.10, M)]),
-   ("Ossuary", "+20% Armor, +10% Max Health, -10% Summon Damage", [attr(MC+"armor", 0.20, M), attr(MC+"max_health", 0.10, M), attr(IS+"summon_damage", -0.10, M)])],
- ("necromancer", "blood"): [
-   ("Bloodbound", "+8% Life Steal, +15% Blood Spell Power, -10% Armor", [attr(A+"life_steal", 0.08), attr(IS+"blood_spell_power", 0.15, M), attr(MC+"armor", -0.10, M)]),
-   ("Hemorrhage", "+15% Cooldown Reduction, +10% Blood Spell Power, -10% Max Health", [attr(IS+"cooldown_reduction", 0.15, M), attr(IS+"blood_spell_power", 0.10, M), attr(MC+"max_health", -0.10, M)])],
- ("necromancer", "curse"): [
-   ("Harbinger of Doom", "+30% Eldritch Spell Power, -10% Cast Time Reduction", [attr(IS+"eldritch_spell_power", 0.30, M), attr(IS+"cast_time_reduction", -0.10, M)]),
-   ("Hex Master", "+15% Cooldown Reduction, +15% Spell Resistance, -10% Spell Power", [attr(IS+"cooldown_reduction", 0.15, M), attr(IS+"spell_resist", 0.15, M), attr(IS+"spell_power", -0.10, M)])],
-}
 
 
-# ---------- keystone mechanics: one unique build-changing effect per keystone ----------
-# Keyed by (class, branch); order matches [CLASSES keystone] + EXTRA_KEYSTONES. Effect types are listed
-# above ASC_FX. Keystones cost KEYSTONE_COST and their stat drawbacks are halved by keystone_rewards().
-KS_FX = {
- ("warrior", "defense"):   [[("thorns", 0.3)], [("taken", 0.8, "melee")], [("kill_effect", "minecraft:absorption", 8, 1)]],
- ("warrior", "twohanded"): [[("hit_effect", "minecraft:slowness", 3, 2, 0.4, "melee")], [("execute", 0.15)],
-                            [("hit_effect", "minecraft:weakness", 5, 0, 0.5, "melee"), ("kill_burst", 0.25, 4)]],
- ("warrior", "command"):   [[("aura", "minecraft:strength", 0, 8)], [("dmg", 1.25, "sprinting")], [("aura", "minecraft:resistance", 0, 8)]],
- ("paladin", "holy"):      [[("leech", 0.1, "spell:holy")], [("aura", "minecraft:regeneration", 0, 8)], [("kill_burst", 0.3, 5)]],
- ("paladin", "bulwark"):   [[("taken", 0.75, "magic")], [("hurt_effect", "minecraft:absorption", 6, 1, 0.2)], [("hurt_effect", "minecraft:regeneration", 4, 1, 0.3)]],
- ("paladin", "zeal"):      [[("ignite", 3, 0.5, "melee")], [("hit_buff", "minecraft:haste", 4, 1, 1.0, "melee")], [("dmg", 1.4, "target_low")]],
- ("rogue", "shadow"):      [[("hit_effect", "minecraft:wither", 3, 1, 0.35, "melee")], [("hurt_effect", "minecraft:invisibility", 3, 0, 0.25)], [("dmg", 1.35, "target_full")]],
- ("rogue", "blades"):      [[("hit_buff", "minecraft:speed", 3, 1, 1.0, "melee")], [("splash", 0.3, 3, "melee")], [("hurt_effect", "minecraft:strength", 4, 0, 0.3)]],
- ("rogue", "venom"):       [[("hit_effect", "minecraft:poison", 4, 1, 1.0, "melee")], [("retaliate", "minecraft:poison", 4, 1)], [("kill_spread", "minecraft:poison", 5, 1, 4)]],
- ("ranger", "marksman"):   [[("dmg", 1.35, "far")], [("dmg", 1.3, "airborne")], [("splash", 0.3, 3, "arrow")]],
- ("ranger", "hunter"):     [[("ignite", 4, 1.0, "arrow")], [("kill_heal", 0.05), ("kill_effect", "minecraft:speed", 4, 1)], [("hit_effect", "minecraft:slowness", 2, 1, 1.0, "arrow")]],
- ("ranger", "survival"):   [[("self_effect", "minecraft:regeneration", 0)], [("leech", 0.08, "arrow")], [("self_effect", "minecraft:speed", 0), ("self_effect", "minecraft:jump_boost", 0)]],
- ("sorcerer", "fire"):     [[("ignite", 5, 1.0, "spell")], [("dmg", 1.3, "burning")], [("undying", 240)]],
- ("sorcerer", "ice"):      [[("hit_effect", "minecraft:slowness", 3, 2, 1.0, "spell")], [("retaliate", "minecraft:slowness", 3, 2)], [("dmg", 1.3, "slowed")]],
- ("sorcerer", "storm"):    [[("splash", 0.35, 4, "spell:lightning")], [("dmg", 1.3, "full_hp")], [("hit_effect", "minecraft:levitation", 1, 1, 0.25, "spell")]],
- ("necromancer", "bone"):  [[("hit_effect", "minecraft:wither", 3, 0, 0.3, "summon")], [("leech", 0.05, "summon")], [("taken", 0.8, "arrow")]],
- ("necromancer", "blood"): [[("leech", 0.12, "spell:blood")], [("dmg", 1.3, "low_hp")], [("hit_effect", "minecraft:wither", 4, 1, 0.5, "spell")]],
- ("necromancer", "curse"): [[("hit_effect", "minecraft:weakness", 5, 1, 1.0, "spell")], [("kill_spread", "minecraft:wither", 5, 1, 5)], [("dmg", 1.3, "cursed")]],
-}
 
 
-def keystone_rewards(rewards):
-    """Keystone drawbacks are half strength."""
-    out = []
-    for r in rewards:
-        v = r["data"]["value"]
-        out.append(attr(r["data"]["attribute"], v / 2 if v < 0 else v, r["data"]["operation"]) if v < 0 else r)
-    return out
-
-
-# ---------- web tree: extra small passives (2 per region, the region's own minor is the third) and
-# 2 extra notables per region (the 4 in CLASSES make 6: two per cluster) ----------
+# ---------- web tree: extra small passives (2 per region, the region's own minor is the third) ----------
 REGION_EXTRA = {
- ("warrior", "defense"): {"minors": [("Toughness: +1 Armor Toughness", [attr(MC+"armor_toughness", 1)]), ("Grit: +3% Knockback Resistance", [attr(MC+"knockback_resistance", 0.03)])],
-   "notables": [("Bulwark Stance", "+3 Armor, +6% Max Health", [attr(MC+"armor", 3), attr(MC+"max_health", 0.06, M)]), ("Iron Will", "+10% Spell Resistance, +2 Armor Toughness", [attr(IS+"spell_resist", 0.10, M), attr(MC+"armor_toughness", 2)])]},
- ("warrior", "twohanded"): {"minors": [("Momentum: +2% Attack Speed", [attr(MC+"attack_speed", 0.02, M)]), ("Ferocity: +3% Crit Damage", [attr(A+"crit_damage", 0.03)])],
-   "notables": [("Overhead Smash", "+12% Melee Damage, +10% Crit Damage", [attr(MC+"attack_damage", 0.12, M), attr(A+"crit_damage", 0.10)]), ("Bloodied Edge", "+3% Life Steal, +5% Melee Damage", [attr(A+"life_steal", 0.03), attr(MC+"attack_damage", 0.05, M)])]},
- ("warrior", "command"): {"minors": [("March: +1% Movement Speed", [attr(MC+"movement_speed", 0.01, M)]), ("Drill: +1% Attack Speed, +1 Health", [attr(MC+"attack_speed", 0.01, M), attr(MC+"max_health", 1)])],
-   "notables": [("Inspiring Cry", "+6 Health, +5% Melee Damage", [attr(MC+"max_health", 6), attr(MC+"attack_damage", 0.05, M)]), ("Forced March", "+8% Movement Speed, +10% Knockback Resistance", [attr(MC+"movement_speed", 0.08, M), attr(MC+"knockback_resistance", 0.10)])]},
- ("paladin", "holy"): {"minors": [("Prayer: +10 Max Mana", [attr(IS+"max_mana", 10)]), ("Grace: +3% Mana Regen", [attr(IS+"mana_regen", 0.03, M)])],
-   "notables": [("Consecration", "+12% Holy Spell Power, +5% Cast Time Reduction", [attr(IS+"holy_spell_power", 0.12, M), attr(IS+"cast_time_reduction", 0.05, M)]), ("Blessed Reserves", "+80 Max Mana, +10% Mana Regen", [attr(IS+"max_mana", 80), attr(IS+"mana_regen", 0.10, M)])]},
- ("paladin", "bulwark"): {"minors": [("Ward: +2% Spell Resistance", [attr(IS+"spell_resist", 0.02, M)]), ("Plating: +1 Armor Toughness", [attr(MC+"armor_toughness", 1)])],
-   "notables": [("Sanctuary", "+12% Spell Resistance, +4 Health", [attr(IS+"spell_resist", 0.12, M), attr(MC+"max_health", 4)]), ("Unyielding", "+25% Knockback Resistance, +3 Armor", [attr(MC+"knockback_resistance", 0.25), attr(MC+"armor", 3)])]},
- ("paladin", "zeal"): {"minors": [("Ardor: +2% Attack Speed", [attr(MC+"attack_speed", 0.02, M)]), ("Righteous: +3% Holy Spell Power", [attr(IS+"holy_spell_power", 0.03, M)])],
-   "notables": [("Sacred Blade", "+10% Melee Damage, +10% Holy Spell Power", [attr(MC+"attack_damage", 0.10, M), attr(IS+"holy_spell_power", 0.10, M)]), ("Relentless Faith", "+8% Attack Speed, +3% Life Steal", [attr(MC+"attack_speed", 0.08, M), attr(A+"life_steal", 0.03)])]},
- ("rogue", "shadow"): {"minors": [("Stealth: +1% Dodge Chance", [attr(A+"dodge_chance", 0.01)]), ("Precision: +3% Crit Damage", [attr(A+"crit_damage", 0.03)])],
-   "notables": [("Night Stalker", "+5% Dodge Chance, +5% Movement Speed", [attr(A+"dodge_chance", 0.05), attr(MC+"movement_speed", 0.05, M)]), ("Vital Strike", "+4% Crit Chance, +15% Crit Damage", [attr(A+"crit_chance", 0.04), attr(A+"crit_damage", 0.15)])]},
- ("rogue", "blades"): {"minors": [("Footwork: +1% Movement Speed", [attr(MC+"movement_speed", 0.01, M)]), ("Edge: +2% Melee Damage", [attr(MC+"attack_damage", 0.02, M)])],
-   "notables": [("Blade Storm", "+10% Attack Speed, +5% Melee Damage", [attr(MC+"attack_speed", 0.10, M), attr(MC+"attack_damage", 0.05, M)]), ("Dancing Steel", "+5% Dodge Chance, +5% Attack Speed", [attr(A+"dodge_chance", 0.05), attr(MC+"attack_speed", 0.05, M)])]},
- ("rogue", "venom"): {"minors": [("Toxin: +3% Nature Spell Power", [attr(IS+"nature_spell_power", 0.03, M)]), ("Serrated: +0.5 Armor Pierce", [attr(A+"armor_pierce", 0.5)])],
-   "notables": [("Neurotoxin", "+15% Nature Spell Power, +2 Armor Pierce", [attr(IS+"nature_spell_power", 0.15, M), attr(A+"armor_pierce", 2)]), ("Leeching Poison", "+4% Life Steal, +10% Crit Damage", [attr(A+"life_steal", 0.04), attr(A+"crit_damage", 0.10)])]},
- ("ranger", "marksman"): {"minors": [("Focus: +1% Crit Chance", [attr(A+"crit_chance", 0.01)]), ("Fletching: +3% Arrow Velocity", [attr(A+"arrow_velocity", 0.03, M)])],
-   "notables": [("Eagle Eye", "+5% Crit Chance, +15% Arrow Velocity", [attr(A+"crit_chance", 0.05), attr(A+"arrow_velocity", 0.15, M)]), ("Piercing Shot", "+10% Arrow Damage, +2 Armor Pierce", [attr(A+"arrow_damage", 0.10, M), attr(A+"armor_pierce", 2)])]},
- ("ranger", "hunter"): {"minors": [("Stride: +1% Movement Speed", [attr(MC+"movement_speed", 0.01, M)]), ("Quarry: +2% Arrow Damage", [attr(A+"arrow_damage", 0.02, M)])],
-   "notables": [("Pursuit", "+8% Movement Speed, +8% Draw Speed", [attr(MC+"movement_speed", 0.08, M), attr(A+"draw_speed", 0.08, M)]), ("Thrill of the Hunt", "+10% Arrow Damage, +3% Life Steal", [attr(A+"arrow_damage", 0.10, M), attr(A+"life_steal", 0.03)])]},
- ("ranger", "survival"): {"minors": [("Agility: +1% Dodge Chance", [attr(A+"dodge_chance", 0.01)]), ("Wilds: +3% Nature Spell Power", [attr(IS+"nature_spell_power", 0.03, M)])],
-   "notables": [("Herbalism", "+8 Health, +10% Mana Regen", [attr(MC+"max_health", 8), attr(IS+"mana_regen", 0.10, M)]), ("Thornhide", "+4 Armor, +10% Nature Spell Power", [attr(MC+"armor", 4), attr(IS+"nature_spell_power", 0.10, M)])]},
- ("sorcerer", "fire"): {"minors": [("Tinder: +2% Cast Time Reduction", [attr(IS+"cast_time_reduction", 0.02, M)]), ("Ember: +10 Max Mana", [attr(IS+"max_mana", 10)])],
-   "notables": [("Combustion", "+12% Fire Spell Power, +5% Spell Power", [attr(IS+"fire_spell_power", 0.12, M), attr(IS+"spell_power", 0.05, M)]), ("Flame Ward", "+10% Spell Resistance, +6 Health", [attr(IS+"spell_resist", 0.10, M), attr(MC+"max_health", 6)])]},
- ("sorcerer", "ice"): {"minors": [("Frost: +2% Spell Resistance", [attr(IS+"spell_resist", 0.02, M)]), ("Clarity: +3% Mana Regen", [attr(IS+"mana_regen", 0.03, M)])],
-   "notables": [("Winter's Grasp", "+12% Ice Spell Power, +5% Cooldown Reduction", [attr(IS+"ice_spell_power", 0.12, M), attr(IS+"cooldown_reduction", 0.05, M)]), ("Ice Armor", "+5 Armor, +8% Spell Resistance", [attr(MC+"armor", 5), attr(IS+"spell_resist", 0.08, M)])]},
- ("sorcerer", "storm"): {"minors": [("Spark: +2% Cooldown Reduction", [attr(IS+"cooldown_reduction", 0.02, M)]), ("Charge: +1% Movement Speed", [attr(MC+"movement_speed", 0.01, M)])],
-   "notables": [("Overload", "+12% Lightning Spell Power, +5% Cast Time Reduction", [attr(IS+"lightning_spell_power", 0.12, M), attr(IS+"cast_time_reduction", 0.05, M)]), ("Stormrider", "+8% Movement Speed, +5% Cooldown Reduction", [attr(MC+"movement_speed", 0.08, M), attr(IS+"cooldown_reduction", 0.05, M)])]},
- ("necromancer", "bone"): {"minors": [("Ossify: +1 Armor", [attr(MC+"armor", 1)]), ("Command: +10 Max Mana", [attr(IS+"max_mana", 10)])],
-   "notables": [("Bone Shield", "+4 Armor, +8% Max Health", [attr(MC+"armor", 4), attr(MC+"max_health", 0.08, M)]), ("Grave Legion", "+15% Summon Damage, +5% Cooldown Reduction", [attr(IS+"summon_damage", 0.15, M), attr(IS+"cooldown_reduction", 0.05, M)])]},
- ("necromancer", "blood"): {"minors": [("Vein: +2 Health", [attr(MC+"max_health", 2)]), ("Thirst: +0.5% Life Steal", [attr(A+"life_steal", 0.005)])],
-   "notables": [("Blood Pact", "+12% Blood Spell Power, +3% Life Steal", [attr(IS+"blood_spell_power", 0.12, M), attr(A+"life_steal", 0.03)]), ("Transfusion", "+10 Health, +10% Mana Regen", [attr(MC+"max_health", 10), attr(IS+"mana_regen", 0.10, M)])]},
- ("necromancer", "curse"): {"minors": [("Jinx: +2% Cooldown Reduction", [attr(IS+"cooldown_reduction", 0.02, M)]), ("Dread: +2% Spell Power", [attr(IS+"spell_power", 0.02, M)])],
-   "notables": [("Malediction", "+12% Eldritch Spell Power, +5% Spell Power", [attr(IS+"eldritch_spell_power", 0.12, M), attr(IS+"spell_power", 0.05, M)]), ("Void Gaze", "+10% Spell Resistance, +5% Cast Time Reduction", [attr(IS+"spell_resist", 0.10, M), attr(IS+"cast_time_reduction", 0.05, M)])]},
+ ("warrior", "defense"): {"minors": [("Toughness: +1 Armor Toughness", [attr(MC+"armor_toughness", 1)]), ("Grit: +3% Knockback Resistance", [attr(MC+"knockback_resistance", 0.03)])]},
+ ("warrior", "twohanded"): {"minors": [("Momentum: +2% Attack Speed", [attr(MC+"attack_speed", 0.02, M)]), ("Ferocity: +3% Crit Damage", [attr(A+"crit_damage", 0.03)])]},
+ ("warrior", "command"): {"minors": [("March: +1% Movement Speed", [attr(MC+"movement_speed", 0.01, M)]), ("Drill: +1% Attack Speed, +1 Health", [attr(MC+"attack_speed", 0.01, M), attr(MC+"max_health", 1)])]},
+ ("paladin", "holy"): {"minors": [("Prayer: +10 Max Mana", [attr(IS+"max_mana", 10)]), ("Grace: +3% Mana Regen", [attr(IS+"mana_regen", 0.03, M)])]},
+ ("paladin", "bulwark"): {"minors": [("Ward: +2% Spell Resistance", [attr(IS+"spell_resist", 0.02, M)]), ("Plating: +1 Armor Toughness", [attr(MC+"armor_toughness", 1)])]},
+ ("paladin", "zeal"): {"minors": [("Ardor: +2% Attack Speed", [attr(MC+"attack_speed", 0.02, M)]), ("Righteous: +3% Holy Spell Power", [attr(IS+"holy_spell_power", 0.03, M)])]},
+ ("rogue", "shadow"): {"minors": [("Stealth: +1% Dodge Chance", [attr(A+"dodge_chance", 0.01)]), ("Precision: +3% Crit Damage", [attr(A+"crit_damage", 0.03)])]},
+ ("rogue", "blades"): {"minors": [("Footwork: +1% Movement Speed", [attr(MC+"movement_speed", 0.01, M)]), ("Edge: +2% Melee Damage", [attr(MC+"attack_damage", 0.02, M)])]},
+ ("rogue", "venom"): {"minors": [("Toxin: +3% Nature Spell Power", [attr(IS+"nature_spell_power", 0.03, M)]), ("Serrated: +0.5 Armor Pierce", [attr(A+"armor_pierce", 0.5)])]},
+ ("ranger", "marksman"): {"minors": [("Focus: +1% Crit Chance", [attr(A+"crit_chance", 0.01)]), ("Fletching: +3% Arrow Velocity", [attr(A+"arrow_velocity", 0.03, M)])]},
+ ("ranger", "hunter"): {"minors": [("Stride: +1% Movement Speed", [attr(MC+"movement_speed", 0.01, M)]), ("Quarry: +2% Arrow Damage", [attr(A+"arrow_damage", 0.02, M)])]},
+ ("ranger", "survival"): {"minors": [("Agility: +1% Dodge Chance", [attr(A+"dodge_chance", 0.01)]), ("Wilds: +3% Nature Spell Power", [attr(IS+"nature_spell_power", 0.03, M)])]},
+ ("sorcerer", "fire"): {"minors": [("Tinder: +2% Cast Time Reduction", [attr(IS+"cast_time_reduction", 0.02, M)]), ("Ember: +10 Max Mana", [attr(IS+"max_mana", 10)])]},
+ ("sorcerer", "ice"): {"minors": [("Frost: +2% Spell Resistance", [attr(IS+"spell_resist", 0.02, M)]), ("Clarity: +3% Mana Regen", [attr(IS+"mana_regen", 0.03, M)])]},
+ ("sorcerer", "storm"): {"minors": [("Spark: +2% Cooldown Reduction", [attr(IS+"cooldown_reduction", 0.02, M)]), ("Charge: +1% Movement Speed", [attr(MC+"movement_speed", 0.01, M)])]},
+ ("necromancer", "bone"): {"minors": [("Ossify: +1 Armor", [attr(MC+"armor", 1)]), ("Command: +10 Max Mana", [attr(IS+"max_mana", 10)])]},
+ ("necromancer", "blood"): {"minors": [("Vein: +2 Health", [attr(MC+"max_health", 2)]), ("Thirst: +0.5% Life Steal", [attr(A+"life_steal", 0.005)])]},
+ ("necromancer", "curse"): {"minors": [("Jinx: +2% Cooldown Reduction", [attr(IS+"cooldown_reduction", 0.02, M)]), ("Dread: +2% Spell Power", [attr(IS+"spell_power", 0.02, M)])]},
+}
+
+# =====================================================================================================
+# Tree v2 (PoE-inspired redesign). Each region has 6 notables: the first of each cluster's pair is a
+# small rule (an effect from the ASC_FX list, scoped by tags), the second a themed pair of stats.
+# Entry: (title, [rewards], [fx]). Descriptions are generated from fx and rewards.
+# Condition tags (combine with '+', e.g. "spell+burning"): melee, arrow, projectile (arrows and projectile
+# spells), spell, spell:<school>, area (spells that aren't projectiles), summon, direct (your own hits),
+# two_handed (weapon in main hand, off-hand empty), dual_wield (weapon in both hands), shield (shield held).
+# =====================================================================================================
+NOTABLES = {
+ ("warrior", "defense"): [
+   ("Iron Skin", [attr(MC+"armor", 2)], [("taken", 0.92, "melee")]),
+   ("Stalwart", [attr(MC+"knockback_resistance", 0.2), attr(MC+"armor_toughness", 2)], []),
+   ("Fortified", [attr(MC+"armor_toughness", 2)], [("hurt_effect", "minecraft:absorption", 4, 0, 0.15)]),
+   ("Last Stand", [attr(MC+"max_health", 0.08, M), attr(MC+"armor_toughness", 1)], []),
+   ("Bulwark Stance", [attr(MC+"armor", 2)], [("taken", 0.85, "low_hp")]),
+   ("Iron Will", [attr(IS+"spell_resist", 0.10, M), attr(MC+"armor_toughness", 2)], [])],
+ ("warrior", "twohanded"): [
+   ("Heavy Blows", [], [("dmg", 1.15, "melee+two_handed")]),
+   ("Cleaver", [attr(A+"armor_pierce", 1.5), attr(MC+"attack_damage", 0.05, M)], []),
+   ("Brutality", [], [("dmg", 1.2, "melee+target_low")]),
+   ("Executioner", [attr(A+"crit_damage", 0.15), attr(MC+"attack_damage", 0.05, M)], []),
+   ("Overhead Smash", [], [("hit_effect", "minecraft:weakness", 3, 0, 0.3, "melee+two_handed")]),
+   ("Bloodied Edge", [attr(A+"life_steal", 0.03), attr(MC+"attack_damage", 0.05, M)], [])],
+ ("warrior", "command"): [
+   ("Rallying Presence", [attr(MC+"max_health", 2)], [("kill_effect", "minecraft:regeneration", 3, 0)]),
+   ("Veteran", [attr(MC+"attack_speed", 0.05, M), attr(MC+"max_health", 3)], []),
+   ("Battle Hardened", [attr(MC+"armor", 2)], [("hurt_effect", "minecraft:resistance", 3, 0, 0.1)]),
+   ("Commander", [attr(MC+"attack_damage", 0.05, M), attr(MC+"movement_speed", 0.05, M)], []),
+   ("Inspiring Cry", [attr(MC+"max_health", 4)], [("kill_effect", "minecraft:speed", 3, 0)]),
+   ("Forced March", [attr(MC+"movement_speed", 0.08, M), attr(MC+"knockback_resistance", 0.10)], [])],
+ ("paladin", "holy"): [
+   ("Smiter", [attr(IS+"holy_spell_power", 0.05, M)], [("leech", 0.03, "spell:holy")]),
+   ("Devotion", [attr(IS+"max_mana", 50), attr(IS+"holy_spell_power", 0.05, M)], []),
+   ("Radiance", [attr(IS+"mana_regen", 0.05, M)], [("hit_effect", "minecraft:weakness", 3, 0, 0.3, "spell:holy")]),
+   ("Divine Favor", [attr(IS+"cooldown_reduction", 0.08, M), attr(IS+"mana_regen", 0.05, M)], []),
+   ("Consecration", [attr(IS+"holy_spell_power", 0.08, M)], [("ignite", 3, 0.3, "spell:holy")]),
+   ("Blessed Reserves", [attr(IS+"max_mana", 80), attr(IS+"mana_regen", 0.10, M)], [])],
+ ("paladin", "bulwark"): [
+   ("Shield Wall", [attr(MC+"armor", 2)], [("taken", 0.9, "shield")]),
+   ("Steadfast", [attr(MC+"knockback_resistance", 0.2), attr(IS+"spell_resist", 0.05, M)], []),
+   ("Sacred Guard", [attr(IS+"spell_resist", 0.05, M)], [("retaliate", "minecraft:weakness", 3, 0)]),
+   ("Bastion", [attr(MC+"max_health", 0.08, M), attr(IS+"spell_resist", 0.05, M)], []),
+   ("Sanctuary", [attr(MC+"max_health", 4)], [("taken", 0.85, "magic+shield")]),
+   ("Unyielding", [attr(MC+"knockback_resistance", 0.25), attr(MC+"armor", 3)], [])],
+ ("paladin", "zeal"): [
+   ("Righteous Strikes", [attr(MC+"attack_damage", 0.03, M)], [("hit_buff", "minecraft:strength", 3, 0, 0.15, "melee")]),
+   ("Fervor", [attr(MC+"attack_speed", 0.05, M), attr(IS+"holy_spell_power", 0.05, M)], []),
+   ("Judgement", [attr(IS+"holy_spell_power", 0.03, M)], [("dmg", 1.2, "spell:holy+target_low")]),
+   ("Crusade", [attr(IS+"holy_spell_power", 0.05, M), attr(MC+"attack_damage", 0.05, M)], []),
+   ("Sacred Blade", [attr(MC+"attack_damage", 0.03, M)], [("ignite", 3, 0.25, "melee")]),
+   ("Relentless Faith", [attr(MC+"attack_speed", 0.08, M), attr(A+"life_steal", 0.03)], [])],
+ ("rogue", "shadow"): [
+   ("Ambush", [], [("dmg", 1.3, "melee+target_full")]),
+   ("Fleet", [attr(MC+"movement_speed", 0.05, M), attr(A+"dodge_chance", 0.02)], []),
+   ("Evasion", [attr(A+"dodge_chance", 0.01)], [("hurt_effect", "minecraft:speed", 3, 1, 0.2)]),
+   ("Assassinate", [attr(A+"crit_damage", 0.20), attr(A+"crit_chance", 0.02)], []),
+   ("Night Stalker", [attr(A+"dodge_chance", 0.03)], [("kill_effect", "minecraft:invisibility", 2, 0)]),
+   ("Vital Strike", [attr(A+"crit_chance", 0.04), attr(A+"crit_damage", 0.15)], [])],
+ ("rogue", "blades"): [
+   ("Flurry", [attr(MC+"attack_speed", 0.03, M)], [("hit_buff", "minecraft:haste", 3, 0, 0.3, "melee+dual_wield")]),
+   ("Keen Edge", [attr(MC+"attack_damage", 0.06, M), attr(A+"crit_chance", 0.02)], []),
+   ("Bloodletting", [], [("leech", 0.04, "melee+dual_wield")]),
+   ("Whirling Steel", [attr(MC+"attack_speed", 0.08, M), attr(MC+"movement_speed", 0.02, M)], []),
+   ("Blade Storm", [], [("splash", 0.15, 2, "melee+dual_wield")]),
+   ("Dancing Steel", [attr(A+"dodge_chance", 0.05), attr(MC+"attack_speed", 0.05, M)], [])],
+ ("rogue", "venom"): [
+   ("Toxic Edge", [], [("hit_effect", "minecraft:poison", 2, 0, 1.0, "melee")]),
+   ("Lingering", [attr(MC+"attack_damage", 0.05, M), attr(A+"armor_pierce", 1)], []),
+   ("Virulence", [], [("dmg", 1.15, "cursed")]),
+   ("Plaguebringer", [attr(A+"crit_damage", 0.15), attr(IS+"nature_spell_power", 0.05, M)], []),
+   ("Neurotoxin", [attr(IS+"nature_spell_power", 0.10, M)], [("hit_effect", "minecraft:slowness", 2, 0, 0.3, "melee")]),
+   ("Leeching Poison", [attr(A+"life_steal", 0.04), attr(A+"crit_damage", 0.10)], [])],
+ ("ranger", "marksman"): [
+   ("Deadeye", [], [("dmg", 1.15, "projectile+target_full")]),
+   ("Power Shot", [attr(A+"arrow_damage", 0.08, M), attr(A+"arrow_velocity", 0.05, M)], []),
+   ("Velocity", [attr(A+"arrow_velocity", 0.05, M)], [("dmg", 1.15, "projectile+far")]),
+   ("Headhunter", [attr(A+"crit_damage", 0.15), attr(A+"arrow_damage", 0.05, M)], []),
+   ("Eagle Eye", [attr(A+"crit_chance", 0.03)], [("hit_effect", "minecraft:glowing", 5, 0, 1.0, "projectile")]),
+   ("Piercing Shot", [attr(A+"arrow_damage", 0.10, M), attr(A+"armor_pierce", 2)], [])],
+ ("ranger", "hunter"): [
+   ("Quick Draw", [attr(A+"draw_speed", 0.05, M)], [("hit_buff", "minecraft:speed", 2, 0, 0.3, "projectile")]),
+   ("Tracker", [attr(MC+"movement_speed", 0.05, M), attr(A+"draw_speed", 0.05, M)], []),
+   ("Volley", [], [("splash", 0.15, 2, "arrow")]),
+   ("Predator", [attr(A+"draw_speed", 0.10, M), attr(A+"arrow_damage", 0.03, M)], []),
+   ("Pursuit", [attr(A+"draw_speed", 0.05, M)], [("kill_effect", "minecraft:speed", 4, 0)]),
+   ("Thrill of the Hunt", [attr(A+"arrow_damage", 0.10, M), attr(A+"life_steal", 0.03)], [])],
+ ("ranger", "survival"): [
+   ("Nimble", [], [("hurt_effect", "minecraft:speed", 2, 1, 0.2)]),
+   ("Hardy", [attr(MC+"max_health", 6), attr(MC+"armor", 1)], []),
+   ("Light Step", [attr(MC+"movement_speed", 0.03, M)], [("taken", 0.9, "arrow")]),
+   ("Wild Instinct", [attr(A+"dodge_chance", 0.03), attr(IS+"nature_spell_power", 0.05, M)], []),
+   ("Herbalism", [attr(IS+"mana_regen", 0.10, M)], [("kill_heal", 0.02)]),
+   ("Thornhide", [attr(MC+"armor", 4), attr(IS+"nature_spell_power", 0.10, M)], [])],
+ ("sorcerer", "fire"): [
+   ("Kindling", [], [("ignite", 3, 1.0, "spell:fire")]),
+   ("Mana Font", [attr(IS+"max_mana", 50), attr(IS+"fire_spell_power", 0.03, M)], []),
+   ("Inferno", [], [("dmg", 1.2, "spell+burning")]),
+   ("Quick Cast", [attr(IS+"cast_time_reduction", 0.08, M), attr(IS+"fire_spell_power", 0.03, M)], []),
+   ("Combustion", [attr(IS+"fire_spell_power", 0.05, M)], [("kill_ignite", 3, 3)]),
+   ("Flame Ward", [attr(IS+"spell_resist", 0.10, M), attr(MC+"max_health", 6)], [])],
+ ("sorcerer", "ice"): [
+   ("Frostbite", [], [("hit_effect", "minecraft:slowness", 2, 0, 1.0, "spell:ice")]),
+   ("Glacial Ward", [attr(IS+"spell_resist", 0.05, M), attr(MC+"armor", 3)], []),
+   ("Permafrost", [], [("dmg", 1.2, "spell+slowed")]),
+   ("Clear Mind", [attr(IS+"mana_regen", 0.10, M), attr(IS+"ice_spell_power", 0.03, M)], []),
+   ("Winter's Grasp", [attr(IS+"ice_spell_power", 0.08, M)], [("retaliate", "minecraft:slowness", 2, 0)]),
+   ("Ice Armor", [attr(MC+"armor", 5), attr(IS+"spell_resist", 0.08, M)], [])],
+ ("sorcerer", "storm"): [
+   ("Static", [], [("splash", 0.2, 3, "spell:lightning")]),
+   ("Overcharge", [attr(IS+"cooldown_reduction", 0.08, M), attr(IS+"lightning_spell_power", 0.03, M)], []),
+   ("Thunderhead", [], [("dmg", 1.2, "spell+full_hp")]),
+   ("Arc Mastery", [attr(IS+"spell_power", 0.05, M), attr(IS+"cast_time_reduction", 0.03, M)], []),
+   ("Overload", [attr(IS+"lightning_spell_power", 0.08, M)], [("hit_buff", "minecraft:speed", 2, 0, 0.3, "spell:lightning")]),
+   ("Stormrider", [attr(MC+"movement_speed", 0.08, M), attr(IS+"cooldown_reduction", 0.05, M)], [])],
+ ("necromancer", "bone"): [
+   ("Grave Call", [], [("dmg", 1.15, "summon")]),
+   ("Bone Armor", [attr(MC+"armor", 3), attr(IS+"summon_damage", 0.03, M)], []),
+   ("Legion", [], [("hit_effect", "minecraft:slowness", 2, 0, 0.25, "summon")]),
+   ("Lord of Bones", [attr(IS+"cooldown_reduction", 0.08, M), attr(IS+"summon_damage", 0.05, M)], []),
+   ("Bone Shield", [attr(MC+"armor", 3)], [("kill_effect", "minecraft:absorption", 4, 0)]),
+   ("Grave Legion", [attr(IS+"summon_damage", 0.15, M), attr(IS+"cooldown_reduction", 0.05, M)], [])],
+ ("necromancer", "blood"): [
+   ("Sanguine", [], [("leech", 0.04, "spell:blood")]),
+   ("Vitae", [attr(MC+"max_health", 6), attr(IS+"blood_spell_power", 0.03, M)], []),
+   ("Hemomancy", [], [("dmg", 1.2, "spell+low_hp")]),
+   ("Leech", [attr(A+"life_steal", 0.03), attr(IS+"blood_spell_power", 0.03, M)], []),
+   ("Blood Pact", [attr(IS+"blood_spell_power", 0.08, M)], [("kill_heal", 0.03)]),
+   ("Transfusion", [attr(MC+"max_health", 10), attr(IS+"mana_regen", 0.10, M)], [])],
+ ("necromancer", "curse"): [
+   ("Hex", [], [("hit_effect", "minecraft:weakness", 3, 0, 0.35, "spell:eldritch")]),
+   ("Dark Pool", [attr(IS+"max_mana", 50), attr(IS+"eldritch_spell_power", 0.03, M)], []),
+   ("Doom", [], [("dmg", 1.2, "spell+cursed")]),
+   ("Malice", [attr(IS+"spell_power", 0.05, M), attr(IS+"eldritch_spell_power", 0.03, M)], []),
+   ("Malediction", [attr(IS+"eldritch_spell_power", 0.05, M)], [("kill_spread", "minecraft:weakness", 3, 0, 3)]),
+   ("Void Gaze", [attr(IS+"spell_resist", 0.10, M), attr(IS+"cast_time_reduction", 0.05, M)], [])],
+}
+
+# Keystones: 3 per region, one pick per region (exclusive), KEYSTONE_COST points each. The drawback is
+# the price, at full strength. Entry: (title, [rewards], [fx]).
+KEYSTONES = {
+ ("warrior", "defense"): [
+   ("Unbreakable", [attr(MC+"movement_speed", -0.20, M)], [("taken", 0.75, "always")]),
+   ("Thornmail", [attr(MC+"knockback_resistance", 0.5), attr(MC+"attack_speed", -0.15, M)], [("thorns", 0.4)]),
+   ("Bloodwall", [attr(MC+"attack_damage", -0.15, M)], [("kill_effect", "minecraft:absorption", 8, 1), ("kill_heal", 0.03)])],
+ ("warrior", "twohanded"): [
+   ("Titan's Grip", [attr(MC+"attack_speed", -0.20, M)], [("dmg", 1.5, "melee+two_handed")]),
+   ("Executioner's Oath", [], [("execute", 0.15), ("dmg", 0.85, "target_full")]),
+   ("Cleave", [attr(MC+"armor", -0.20, M)], [("splash", 0.35, 3, "melee")])],
+ ("warrior", "command"): [
+   ("Warbanner", [], [("aura", "minecraft:strength", 0, 8), ("taken", 1.1, "always")]),
+   ("Vanguard", [attr(MC+"armor", -0.20, M)], [("dmg", 1.3, "sprinting")]),
+   ("Iron Banner", [], [("aura", "minecraft:resistance", 0, 8), ("dmg", 0.85, "always")])],
+ ("paladin", "holy"): [
+   ("Avatar of Light", [attr(MC+"attack_damage", -0.25, M)], [("dmg", 1.25, "spell:holy"), ("leech", 0.08, "spell:holy")]),
+   ("Sanctified", [attr(IS+"max_mana", -0.25, M)], [("aura", "minecraft:regeneration", 0, 8)]),
+   ("Lightbringer", [attr(MC+"max_health", -0.15, M)], [("kill_burst", 0.3, 5)])],
+ ("paladin", "bulwark"): [
+   ("Aegis", [], [("taken", 0.75, "shield"), ("dmg", 0.85, "always")]),
+   ("Rampart", [attr(MC+"movement_speed", -0.15, M)], [("hurt_effect", "minecraft:absorption", 6, 1, 0.25)]),
+   ("Martyr", [attr(MC+"attack_damage", -0.20, M)], [("hurt_effect", "minecraft:regeneration", 4, 1, 0.3)])],
+ ("paladin", "zeal"): [
+   ("Holy Wrath", [attr(IS+"max_mana", -0.20, M)], [("ignite", 3, 0.5, "melee")]),
+   ("Zealot", [attr(MC+"armor", -0.20, M)], [("hit_buff", "minecraft:haste", 4, 1, 1.0, "melee")]),
+   ("Final Verdict", [], [("dmg", 1.5, "target_low"), ("dmg", 0.85, "target_full")])],
+ ("rogue", "shadow"): [
+   ("Death Mark", [attr(MC+"max_health", -0.15, M)], [("dmg", 1.8, "melee+target_full")]),
+   ("Phantom", [attr(MC+"armor", -0.30, M)], [("hurt_effect", "minecraft:invisibility", 3, 0, 0.25)]),
+   ("Withering Blade", [attr(MC+"max_health", -0.10, M)], [("hit_effect", "minecraft:wither", 3, 1, 0.35, "melee")])],
+ ("rogue", "blades"): [
+   ("Thousand Cuts", [attr(MC+"attack_speed", 0.30, M)], [("dmg", 0.8, "melee")]),
+   ("Whirlwind", [attr(MC+"armor", -0.20, M)], [("splash", 0.3, 3, "melee+dual_wield")]),
+   ("Duelist", [attr(MC+"max_health", -0.15, M)], [("hit_buff", "minecraft:speed", 3, 1, 1.0, "melee"), ("hurt_effect", "minecraft:strength", 4, 0, 0.3)])],
+ ("rogue", "venom"): [
+   ("Blight", [], [("hit_effect", "minecraft:poison", 4, 1, 1.0, "melee"), ("dmg", 0.85, "melee")]),
+   ("Toxic Blood", [attr(MC+"armor", -0.15, M)], [("retaliate", "minecraft:poison", 4, 1)]),
+   ("Plaguebearer", [attr(MC+"attack_speed", -0.10, M)], [("kill_spread", "minecraft:poison", 5, 1, 4)])],
+ ("ranger", "marksman"): [
+   ("Sniper", [], [("dmg", 1.4, "projectile+far"), ("dmg", 0.8, "projectile+near")]),
+   ("Longshot", [attr(MC+"max_health", -0.10, M)], [("dmg", 1.3, "projectile+airborne")]),
+   ("Ricochet", [attr(A+"draw_speed", -0.15, M)], [("splash", 0.3, 3, "projectile")])],
+ ("ranger", "hunter"): [
+   ("Rapid Fire", [attr(A+"draw_speed", 0.15, M), attr(A+"arrow_damage", -0.15, M)], [("ignite", 4, 1.0, "arrow")]),
+   ("Apex Predator", [attr(MC+"armor", -0.20, M)], [("kill_heal", 0.05), ("kill_effect", "minecraft:speed", 4, 1)]),
+   ("Pinning Shot", [], [("hit_effect", "minecraft:slowness", 2, 1, 1.0, "arrow"), ("dmg", 0.9, "arrow")])],
+ ("ranger", "survival"): [
+   ("One With Nature", [attr(A+"arrow_damage", -0.15, M)], [("self_effect", "minecraft:regeneration", 0)]),
+   ("Wild Heart", [attr(MC+"max_health", -0.10, M)], [("leech", 0.08, "arrow")]),
+   ("Trailblazer", [attr(MC+"armor", -0.20, M)], [("self_effect", "minecraft:speed", 0), ("self_effect", "minecraft:jump_boost", 0)])],
+ ("sorcerer", "fire"): [
+   ("Pyre Heart", [], [("ignite", 5, 1.0, "spell:fire"), ("self_burn",)]),
+   ("Wildfire", [attr(IS+"max_mana", -0.20, M)], [("dmg", 1.3, "burning")]),
+   ("Phoenix", [attr(IS+"fire_spell_power", -0.15, M)], [("undying", 240)])],
+ ("sorcerer", "ice"): [
+   ("Absolute Zero", [attr(IS+"cast_time_reduction", -0.15, M)], [("hit_effect", "minecraft:slowness", 3, 2, 1.0, "spell")]),
+   ("Glacial Shell", [attr(MC+"movement_speed", -0.10, M)], [("retaliate", "minecraft:slowness", 3, 2)]),
+   ("Shatter", [attr(MC+"max_health", -0.10, M)], [("dmg", 1.35, "slowed")])],
+ ("sorcerer", "storm"): [
+   ("Eye of the Storm", [attr(IS+"mana_regen", -0.20, M)], [("splash", 0.35, 4, "spell:lightning")]),
+   ("Supercell", [attr(MC+"max_health", -0.15, M)], [("dmg", 1.35, "spell+full_hp")]),
+   ("Tempest", [attr(IS+"spell_power", -0.10, M)], [("hit_effect", "minecraft:levitation", 1, 1, 0.25, "spell")])],
+ ("necromancer", "bone"): [
+   ("Army of the Dead", [], [("dmg", 1.5, "summon"), ("dmg", 0.5, "direct")]),
+   ("Bone King", [attr(MC+"armor", -0.15, M)], [("leech", 0.05, "summon")]),
+   ("Ossuary", [attr(IS+"summon_damage", -0.10, M)], [("taken", 0.75, "arrow")])],
+ ("necromancer", "blood"): [
+   ("Crimson Pact", [attr(IS+"max_mana", -0.30, M)], [("leech", 0.12, "spell:blood")]),
+   ("Bloodbound", [attr(MC+"max_health", -0.10, M)], [("dmg", 1.35, "low_hp")]),
+   ("Hemorrhage", [attr(MC+"armor", -0.20, M)], [("hit_effect", "minecraft:wither", 4, 1, 0.5, "spell")])],
+ ("necromancer", "curse"): [
+   ("Void Touched", [attr(MC+"max_health", -0.15, M)], [("hit_effect", "minecraft:weakness", 5, 1, 1.0, "spell")]),
+   ("Harbinger of Doom", [attr(IS+"cast_time_reduction", -0.10, M)], [("kill_spread", "minecraft:wither", 5, 1, 5)]),
+   ("Hex Master", [attr(IS+"spell_resist", -0.15, M)], [("dmg", 1.35, "spell+cursed")])],
+}
+
+# Masteries: inside each cluster's ring, pick one of the region's three options (exclusive within the ring).
+MASTERIES = {
+ ("warrior", "defense"): [attr(MC+"knockback_resistance", 0.15), attr(IS+"spell_resist", 0.05, M), attr(MC+"armor_toughness", 2)],
+ ("warrior", "twohanded"): [attr(A+"crit_damage", 0.10), attr(A+"armor_pierce", 1), attr(A+"life_steal", 0.02)],
+ ("warrior", "command"): [attr(MC+"max_health", 4), attr(MC+"movement_speed", 0.04, M), attr(MC+"attack_speed", 0.04, M)],
+ ("paladin", "holy"): [attr(IS+"max_mana", 40), attr(IS+"cooldown_reduction", 0.05, M), attr(IS+"cast_time_reduction", 0.05, M)],
+ ("paladin", "bulwark"): [attr(MC+"armor", 3), attr(IS+"spell_resist", 0.06, M), attr(MC+"knockback_resistance", 0.15)],
+ ("paladin", "zeal"): [attr(A+"crit_chance", 0.03), attr(A+"life_steal", 0.02), attr(IS+"holy_spell_power", 0.06, M)],
+ ("rogue", "shadow"): [attr(A+"dodge_chance", 0.03), attr(A+"crit_chance", 0.03), attr(MC+"movement_speed", 0.04, M)],
+ ("rogue", "blades"): [attr(MC+"attack_speed", 0.05, M), attr(A+"life_steal", 0.02), attr(A+"dodge_chance", 0.02)],
+ ("rogue", "venom"): [attr(A+"armor_pierce", 1.5), attr(IS+"nature_spell_power", 0.06, M), attr(A+"crit_damage", 0.10)],
+ ("ranger", "marksman"): [attr(A+"crit_chance", 0.03), attr(A+"arrow_velocity", 0.10, M), attr(A+"armor_pierce", 1)],
+ ("ranger", "hunter"): [attr(A+"draw_speed", 0.06, M), attr(MC+"movement_speed", 0.04, M), attr(A+"life_steal", 0.02)],
+ ("ranger", "survival"): [attr(A+"dodge_chance", 0.03), attr(MC+"max_health", 4), attr(IS+"nature_spell_power", 0.06, M)],
+ ("sorcerer", "fire"): [attr(IS+"max_mana", 40), attr(IS+"cast_time_reduction", 0.05, M), attr(IS+"spell_resist", 0.05, M)],
+ ("sorcerer", "ice"): [attr(IS+"mana_regen", 0.08, M), attr(MC+"armor", 3), attr(IS+"cooldown_reduction", 0.05, M)],
+ ("sorcerer", "storm"): [attr(IS+"cooldown_reduction", 0.05, M), attr(MC+"movement_speed", 0.04, M), attr(IS+"spell_power", 0.03, M)],
+ ("necromancer", "bone"): [attr(IS+"summon_damage", 0.06, M), attr(MC+"armor", 3), attr(IS+"max_mana", 40)],
+ ("necromancer", "blood"): [attr(A+"life_steal", 0.02), attr(MC+"max_health", 4), attr(IS+"mana_regen", 0.08, M)],
+ ("necromancer", "curse"): [attr(IS+"spell_power", 0.03, M), attr(IS+"cast_time_reduction", 0.05, M), attr(IS+"spell_resist", 0.05, M)],
 }
 
 # ---------- web tree layout ----------
 # One shared web (Path of Exile style). Each class root sits on an inner ring; each of its 3 regions
 # runs outward through 3 circular clusters (rings of small passives with 2 notables each) and ends
 # in 3 keystones. Neighbouring regions are linked ring-to-ring, so builds can cross into other themes.
-KEYSTONE_SPENT = 22             # about the cheapest path, so the first keystone lands near level 30
-MINOR_COST, NOTABLE_COST, KEYSTONE_COST = 1, 2, 20
+KEYSTONE_SPENT = 25             # about the cheapest path, so the first keystone lands near level 25-30
+MINOR_COST, NOTABLE_COST, KEYSTONE_COST, MASTERY_COST = 1, 2, 2, 1
+MASTERY_R = 0.40                # mastery triangle radius, as a share of its ring's radius
 ROOT_R = 150
 START_R = 236                      # first node of each region; one path node before the first ring
 REGION_SPREAD = 20                 # degrees between neighbouring regions (18 regions = 360)
@@ -318,7 +356,6 @@ def minor_icon(rewards, fallback):
             return MINOR_ICONS[key]
     return fallback
 
-BRIDGE = ("Pathfinder: +2 Health, +1% Movement Speed", [attr(MC+"max_health", 2), attr(MC+"movement_speed", 0.01, "multiply_base")])
 
 def frame(kind):
     return {"type": "advancement", "data": {"frame": kind}}
@@ -330,7 +367,7 @@ def write(path, obj):
         f.write("\n")
 
 def character_category():
-    defs, skills, conns = {}, {}, []
+    defs, skills, conns, exclusive = {}, {}, [], []
 
     def pt(r, deg):
         t = math.radians(deg)
@@ -363,9 +400,6 @@ def character_category():
                             "frame": frame("goal"), "size": 1.25, "cost": MINOR_COST,
                             "rewards": [{"type": "puffish_skills:command", "data": {
                                 "unlock_command": "function arpg:jewel_socket_open", "lock_command": "function arpg:jewel_socket_close"}}]}
-    defs["bridge"] = {"title": BRIDGE[0], "description": "Links two regions of the tree.",
-                      "icon": {"type": "item", "data": {"item": minor_icon(BRIDGE[1], "minecraft:string")}},
-                      "frame": frame("task"), "cost": MINOR_COST, "rewards": BRIDGE[1]}
     regions = []   # (angle, cid, bid, rings) for bridges
     path_cost = 0
     for cid, c in CLASSES.items():
@@ -380,7 +414,7 @@ def character_category():
                 "unlock_command": f"tag @s add arpg_class_{cid}",
                 "lock_command": f"tag @s remove arpg_class_{cid}"}}]}
         add(root, rx, ry, root, root=True)
-        for bi, (bid, bname, mtitle, mrew, notables, keystone) in enumerate(c["branches"]):
+        for bi, (bid, bname, mtitle, mrew) in enumerate(c["branches"]):
             ang = c["angle"] + (bi - 1) * REGION_SPREAD
             ex = REGION_EXTRA[(cid, bid)]
             minor_defs = []
@@ -390,7 +424,7 @@ def character_category():
                             "icon": {"type": "item", "data": {"item": minor_icon(mr, ("minecraft:glowstone_dust", "minecraft:redstone", "minecraft:lapis_lazuli")[mi])}},
                             "frame": frame("task"), "cost": MINOR_COST, "rewards": mr}
                 minor_defs.append(md)
-            all_notables = list(notables) + ex["notables"]
+            all_notables = NOTABLES[(cid, bid)]
             # notable order per cluster: 2 from CLASSES, 2 from CLASSES, then the 2 extra
             # first node of the region fans out from the class root
             fx, fy = pt(START_R, ang)
@@ -410,16 +444,37 @@ def character_category():
                 notable_idx = {round(3 * n / 8): all_notables[2 * wi], round(5 * n / 8): all_notables[2 * wi + 1]}
                 for k, (sid, x, y) in enumerate(ring):
                     if k in notable_idx:
-                        title, desc, rew = notable_idx[k]
+                        title, rew, nfx = notable_idx[k]
                         nd = f"{cid}_{bid}_notable_{2 * wi + (1 if k == round(3 * n / 8) else 2)}"
+                        desc = " ".join(x for x in (fx_text(nfx) if nfx else "", (describe(rew) + ".") if rew else "") if x)
+                        tagr = [{"type": "puffish_skills:command", "data": {
+                            "unlock_command": f"tag @s add arpg_nt_{nd}", "lock_command": f"tag @s remove arpg_nt_{nd}"}}] if nfx else []
                         defs[nd] = {"title": title, "description": desc,
                                     "icon": {"type": "item", "data": {"item": "minecraft:amethyst_shard"}},
-                                    "frame": frame("goal"), "size": 1.25, "cost": NOTABLE_COST, "rewards": rew}
+                                    "frame": frame("goal"), "size": 1.25, "cost": NOTABLE_COST, "rewards": rew + tagr}
                         add(sid, x, y, nd)
                     else:
                         add(sid, x, y, minor_defs[k % 3])
                 for k in range(n):
                     conns.append([ring[k][0], ring[(k + 1) % n][0]])
+                # mastery: a small triangle inside the ring, reached from either notable, pick one
+                notable_sids = [ring[i][0] for i in notable_idx]
+                hub = []
+                for m, mrew in enumerate(MASTERIES[(cid, bid)]):
+                    md = f"{cid}_{bid}_mastery_{m + 1}"
+                    if md not in defs:
+                        defs[md] = {"title": f"Mastery: {describe([mrew])}", "description": f"{c['name']} - {bname} mastery. Pick one per cluster.",
+                                    "icon": {"type": "item", "data": {"item": "minecraft:enchanted_book"}},
+                                    "frame": frame("task"), "cost": MASTERY_COST, "rewards": [mrew]}
+                    ox, oy = pt(rr * MASTERY_R, inward + 180 + 120 * (m - 1))
+                    msid = f"{cid}_{bid}_w{wi + 1}_m{m + 1}"
+                    add(msid, cx + ox, cy + oy, md)
+                    for nsid in notable_sids:
+                        conns.append([nsid, msid])
+                    hub.append(msid)
+                for a_ in range(3):
+                    for b_ in range(a_ + 1, 3):
+                        exclusive.append([hub[a_], hub[b_]])
                 # path from the previous node to this ring's inner node
                 e_sid, e_x, e_y = ring[0]
                 cost += line(prev, e_sid, px, py, e_x, e_y, f"{cid}_{bid}_p{wi + 1}", minor_defs[0]) + 1 + n // 2
@@ -427,12 +482,11 @@ def character_category():
                 rings.append(ring)
             # 3 keystones fanned out past the last ring
             kr = WHEELS[-1][0] + WHEELS[-1][1] + KEYSTONE_GAP
-            for k, (ktitle, kdesc, krew) in enumerate([keystone] + EXTRA_KEYSTONES[(cid, bid)]):
+            kids = []
+            for k, (ktitle, krew, kfx) in enumerate(KEYSTONES[(cid, bid)]):
                 kdef = f"{cid}_{bid}_keystone" if k == 0 else f"{cid}_{bid}_keystone_{k + 1}"
-                krew = keystone_rewards(krew)
-                kfx = KS_FX[(cid, bid)][k]
-                defs[kdef] = {"title": f"Keystone: {ktitle}", "description": fx_text(kfx) + " " + describe(krew) + ".",
-                              "extra_description": f"Costs {KEYSTONE_COST} points. Needs {KEYSTONE_SPENT} points spent in your tree.",
+                defs[kdef] = {"title": f"Keystone: {ktitle}", "description": " ".join(x for x in (fx_text(kfx), (describe(krew) + ".") if krew else "") if x),
+                              "extra_description": f"Costs {KEYSTONE_COST} points. Needs {KEYSTONE_SPENT} points spent in your tree. Only one keystone per region.",
                               "icon": {"type": "item", "data": {"item": "minecraft:nether_star"}},
                               "frame": frame("challenge"), "size": 1.5, "cost": KEYSTONE_COST,
                               "required_spent_points": KEYSTONE_SPENT,
@@ -441,6 +495,10 @@ def character_category():
                 kx, ky = pt(kr, ang + (0, KEYSTONE_FAN, -KEYSTONE_FAN)[k])
                 add(kdef, kx, ky, kdef)
                 conns.append([prev, kdef])
+                kids.append(kdef)
+            for a_ in range(3):
+                for b_ in range(a_ + 1, 3):
+                    exclusive.append([kids[a_], kids[b_]])
             path_cost = max(path_cost, cost)
             regions.append((ang % 360, cid, bid, rings))
     # bridges between neighbouring regions, one per cluster
@@ -451,7 +509,17 @@ def character_category():
         for wi, (_, _, n) in enumerate(WHEELS):
             s0, x0, y0 = r0[wi][(3 * n) // 4]   # side facing the higher angle
             s1, x1, y1 = r1[wi][n // 4]         # side facing the lower angle
-            line(s0, s1, x0, y0, x1, y1, f"bridge_{c0}_{b0}_{wi + 1}", "bridge", mid="jewel_socket")
+            bd = f"bridge_{c0}_{b0}"
+            if bd not in defs:
+                half = lambda rs: [attr(r["data"]["attribute"], r["data"]["value"] / 2, r["data"]["operation"]) for r in rs]
+                m0 = half(CLASSES[c0]["branches"][[b[0] for b in CLASSES[c0]["branches"]].index(b0)][3])
+                m1 = half(CLASSES[c1]["branches"][[b[0] for b in CLASSES[c1]["branches"]].index(b1)][3])
+                n0 = CLASSES[c0]["name"] + " " + dict((b[0], b[1]) for b in CLASSES[c0]["branches"])[b0]
+                n1 = CLASSES[c1]["name"] + " " + dict((b[0], b[1]) for b in CLASSES[c1]["branches"])[b1]
+                defs[bd] = {"title": f"Crossing: {describe(m0 + m1)}", "description": f"Links {n0} and {n1}: half of each region's small passive.",
+                            "icon": {"type": "item", "data": {"item": minor_icon(m0 + m1, "minecraft:string")}},
+                            "frame": frame("task"), "cost": MINOR_COST, "rewards": m0 + m1}
+            line(s0, s1, x0, y0, x1, y1, f"bridge_{c0}_{b0}_{wi + 1}", bd, mid="jewel_socket")
     base = os.path.join(OUT, "categories", "character")
     write(os.path.join(base, "category.json"), {
         "title": "Character", "description": "Your level, class and talent tree.",
@@ -460,7 +528,7 @@ def character_category():
         "unlocked_by_default": True, "exclusive_root": True, "starting_points": 1})
     write(os.path.join(base, "definitions.json"), defs)
     write(os.path.join(base, "skills.json"), skills)
-    write(os.path.join(base, "connections.json"), conns)
+    write(os.path.join(base, "connections.json"), {"normal": {"bidirectional": conns}, "exclusive": {"bidirectional": exclusive}})
     write(os.path.join(base, "experience.json"), {
         "level_limit": 100,
         "experience_per_level": {"type": "values", "data": {"values": xp_curve()}},
@@ -588,19 +656,26 @@ ASC_FX = {
                 ("Blood Moon", [("dmg", 1.35, "spell:blood")]), ("Crimson Feast", [("kill_heal", 0.08)])],
 }
 
-FX_TEXT = {
- "always": "", "low_hp": " while you are below 50% health", "target_full": " against enemies at full health",
- "target_low": " against enemies below 35% health", "melee": " with melee attacks", "arrow": " with arrows",
- "spell": " with spells", "summon": " from your summons", "magic": " from magic",
- "sprinting": " while sprinting", "full_hp": " while you are at full health", "airborne": " with your own hits (not summons) while you are in the air",
- "far": " with your own hits (not summons) against enemies 15 or more blocks away", "burning": " against burning enemies", "slowed": " against slowed enemies",
- "cursed": " against poisoned, withered, slowed or weakened enemies",
+# Condition wording. A condition may combine a hit tag and states with '+', e.g. "projectile+far".
+TAG_TEXT = {
+ "melee": " with melee attacks", "arrow": " with arrows", "projectile": " with projectiles (arrows and projectile spells)",
+ "spell": " with spells", "area": " with spells that aren't projectiles", "summon": " from your summons",
+ "direct": " with your own hits (not summons)",
 }
+STATE_TEXT = {
+ "always": "", "low_hp": " while you are below 50% health", "target_full": " against enemies at full health",
+ "target_low": " against enemies below 35% health", "sprinting": " while sprinting", "full_hp": " while you are at full health",
+ "airborne": " while you are in the air", "far": " against enemies 15 or more blocks away",
+ "near": " against enemies within 5 blocks", "burning": " against burning enemies", "slowed": " against slowed enemies",
+ "cursed": " against poisoned, withered, slowed or weakened enemies",
+ "two_handed": " while wielding a weapon with your off-hand empty", "dual_wield": " while holding a weapon in each hand",
+ "shield": " while holding a shield", "magic": " from magic",
+}
+# Conditions that only make sense for your own hits get "(not summons)" when no tag names the hit.
+OWN_ONLY = {"far", "near", "airborne", "sprinting", "two_handed", "dual_wield"}
 TAKEN_TEXT = {"always": "", "low_hp": " while below 50% health", "arrow": " from arrows", "magic": " from magic",
               "melee": " from melee hits", "full_hp": " while at full health", "still": " while standing still",
-              "ice": " from ice and freezing"}
-HIT_TEXT = {None: "on hit", "always": "on hit", "melee": "on melee hit", "arrow": "on arrow hit", "spell": "on spell hit",
-            "summon": "when your summons hit"}
+              "ice": " from ice and freezing", "shield": " while holding a shield"}
 
 
 def eff_name(e):
@@ -608,7 +683,21 @@ def eff_name(e):
 
 
 def cond_where(cond):
-    return f" with {cond.split(':')[1]} spells" if cond.startswith("spell:") else FX_TEXT[cond]
+    parts = cond.split("+")
+    tags = [p for p in parts if p in TAG_TEXT or p.startswith("spell:")]
+    states = [p for p in parts if p not in tags]
+    out = "".join(f" with {p.split(':')[1]} spells" if p.startswith("spell:") else TAG_TEXT[p] for p in tags)
+    if not tags and any(p in OWN_ONLY for p in states):
+        out = TAG_TEXT["direct"]
+    return out + "".join(STATE_TEXT[p] for p in states)
+
+
+def taken_where(cond):
+    return "".join(TAKEN_TEXT[p] for p in cond.split("+"))
+
+
+def hit_where(cond):
+    return cond_where(cond or "direct") if cond not in (None, "always", "direct") else ""
 
 
 def fx_text(fx):
@@ -616,34 +705,29 @@ def fx_text(fx):
     for e in fx:
         t = e[0]
         if t == "dmg":
-            cond = e[2]
-            where = f" with {cond.split(':')[1]} spells" if cond.startswith("spell:") else FX_TEXT[cond]
-            out.append(f"{round((e[1] - 1) * 100)}% more damage{where}")
+            amount = f"{round((e[1] - 1) * 100)}% more" if e[1] >= 1 else f"{round((1 - e[1]) * 100)}% less"
+            out.append(f"{amount} damage{cond_where(e[2])}")
         elif t == "taken":
             if e[1] > 1:
-                out.append(f"{round((e[1] - 1) * 100)}% more damage taken{TAKEN_TEXT[e[2]]}")
+                out.append(f"{round((e[1] - 1) * 100)}% more damage taken{taken_where(e[2])}")
             else:
-                out.append(f"{round((1 - e[1]) * 100)}% less damage taken{TAKEN_TEXT[e[2]]}")
+                out.append(f"{round((1 - e[1]) * 100)}% less damage taken{taken_where(e[2])}")
         elif t == "kill_heal":
             out.append(f"Heal {round(e[1] * 100)}% of max health on kill")
         elif t == "kill_effect":
-            out.append(f"On kill: {e[1].split(':')[1].replace('_', ' ').title()} {e[3] + 1} for {e[2]} s")
+            out.append(f"On kill: {eff_name(e[1])} {e[3] + 1} for {e[2]} s")
         elif t == "hit_effect":
-            when = HIT_TEXT[e[5] if len(e) > 5 else None]
-            pre = "Every hit" if e[4] >= 1 else f"{round(e[4] * 100)}% chance {when}"
+            where = hit_where(e[5] if len(e) > 5 else None)
             if e[4] >= 1:
-                pre = {"on hit": "Every hit", "on melee hit": "Every melee hit", "on arrow hit": "Every arrow",
-                       "on spell hit": "Every spell hit", "when your summons hit": "Every summon hit"}[when]
-                out.append(f"{pre} applies {eff_name(e[1])} {e[3] + 1} for {e[2]} s")
+                out.append(f"Hits{where} apply {eff_name(e[1])} {e[3] + 1} for {e[2]} s")
             else:
-                out.append(f"{pre}: {eff_name(e[1])} {e[3] + 1} for {e[2]} s")
+                out.append(f"{round(e[4] * 100)}% chance on hit{where} to apply {eff_name(e[1])} {e[3] + 1} for {e[2]} s")
         elif t == "ignite":
-            when = HIT_TEXT[e[3] if len(e) > 3 else None]
+            where = hit_where(e[3] if len(e) > 3 else None)
             if e[2] >= 1:
-                what = {"on arrow hit": "Every arrow", "on spell hit": "Every spell", "on melee hit": "Every melee hit"}.get(when, "Every hit")
-                out.append(f"{what} sets the target on fire for {e[1]} s")
+                out.append(f"Hits{where} set the target on fire for {e[1]} s")
             else:
-                out.append(f"{round(e[2] * 100)}% chance {when} to set the target on fire for {e[1]} s")
+                out.append(f"{round(e[2] * 100)}% chance on hit{where} to set the target on fire for {e[1]} s")
         elif t == "thorns":
             out.append(f"Reflect {round(e[1] * 100)}% of melee damage taken back at the attacker")
         elif t == "splash":
@@ -659,8 +743,11 @@ def fx_text(fx):
         elif t == "hurt_effect":
             out.append(f"{round(e[4] * 100)}% chance when hit to gain {eff_name(e[1])} {e[3] + 1} for {e[2]} s")
         elif t == "hit_buff":
-            pre = "Every " + HIT_TEXT[e[5]].replace("on ", "") if e[4] >= 1 else f"{round(e[4] * 100)}% chance {HIT_TEXT[e[5]]}"
-            out.append(f"{pre} grants you {eff_name(e[1])} {e[3] + 1} for {e[2]} s" if e[4] >= 1 else f"{pre}: gain {eff_name(e[1])} {e[3] + 1} for {e[2]} s")
+            where = hit_where(e[5])
+            if e[4] >= 1:
+                out.append(f"Hits{where} grant you {eff_name(e[1])} {e[3] + 1} for {e[2]} s")
+            else:
+                out.append(f"{round(e[4] * 100)}% chance on hit{where} to gain {eff_name(e[1])} {e[3] + 1} for {e[2]} s")
         elif t == "kill_ignite":
             out.append(f"Killing a burning enemy sets enemies within {e[2]} blocks on fire for {e[1]} s")
         elif t == "hurt_burst":
@@ -740,10 +827,14 @@ def write_fx_table():
         for k, (title, eff) in enumerate(nodes):
             node = f"{aid}_m{k + 1}" if k < 3 else f"{aid}_c{k - 2}"
             table[f"arpg_ax_{node}"] = [list(e) for e in eff]
-    for (cid, bid), nodes in KS_FX.items():
-        for k, eff in enumerate(nodes):
+    for (cid, bid), nodes in KEYSTONES.items():
+        for k, (_, _, eff) in enumerate(nodes):
             kdef = f"{cid}_{bid}_keystone" if k == 0 else f"{cid}_{bid}_keystone_{k + 1}"
             table[f"arpg_ks_{kdef}"] = [list(e) for e in eff]
+    for (cid, bid), nodes in NOTABLES.items():
+        for i, (_, _, eff) in enumerate(nodes):
+            if eff:
+                table[f"arpg_nt_{cid}_{bid}_notable_{i + 1}"] = [list(e) for e in eff]
     import importlib.util
     spec = importlib.util.spec_from_file_location("gen_uniques", os.path.join(HERE, "gen_uniques.py"))
     gu = importlib.util.module_from_spec(spec); spec.loader.exec_module(gu)
@@ -755,9 +846,49 @@ def write_fx_table():
         f.write("const ARPG_ASC_FX = " + json.dumps(table, indent=1) + "\n")
 
 
+def write_guide_tables():
+    """Rewrites the tree tables in docs/PLAYER_GUIDE.md, between the region heading and "### One stat sheet"."""
+    path = os.path.join(HERE, "..", "docs", "PLAYER_GUIDE.md")
+    if not os.path.exists(path):
+        return
+    text = open(path, encoding="utf-8").read()
+    start, end = "### Regions, notables and keystones per class", "### One stat sheet"
+    if start not in text or end not in text:
+        return
+    out = [start, "", "Hover a node in game for its exact numbers. Notables in **bold** have a mechanic; the others are two stats.", "",
+           "| Class | Region | Notables | Keystones (pick one) | Mastery options |", "| --- | --- | --- | --- | --- |"]
+    for cid, c in CLASSES.items():
+        for i, (bid, bname, _, _) in enumerate(c["branches"]):
+            nts = ", ".join(f"**{t}**" if fx else t for t, _, fx in NOTABLES[(cid, bid)])
+            kss = ", ".join(t for t, _, _ in KEYSTONES[(cid, bid)])
+            mas = "; ".join(describe([m]) for m in MASTERIES[(cid, bid)])
+            out.append(f"| {c['name'] if i == 0 else ''} | {bname} | {nts} | {kss} | {mas} |")
+    out += ["", "### What each notable mechanic does", "", "| Class | Notable | Mechanic | Stats |", "| --- | --- | --- | --- |"]
+    for cid, c in CLASSES.items():
+        first = True
+        for bid, *_ in c["branches"]:
+            for t, rew, fx in NOTABLES[(cid, bid)]:
+                if fx:
+                    out.append(f"| {c['name'] if first else ''} | {t} | {fx_text(fx)} | {describe(rew)} |")
+                    first = False
+    out += ["", "### What each keystone does", "",
+            f"Keystones cost {KEYSTONE_COST} points and need {KEYSTONE_SPENT} points spent in your tree. You can take **one keystone per region**; the drawback is the price.", "",
+            "| Class | Keystone | Mechanic | Stats |", "| --- | --- | --- | --- |"]
+    for cid, c in CLASSES.items():
+        first = True
+        for bid, *_ in c["branches"]:
+            for t, rew, fx in KEYSTONES[(cid, bid)]:
+                out.append(f"| {c['name'] if first else ''} | {t} | {fx_text(fx)} | {describe(rew)} |")
+                first = False
+    a, b = text.index(start), text.index(end)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text[:a] + "\n".join(out) + "\n\n" + text[b:])
+
+
 if __name__ == "__main__":
     n = character_category()
     m = sum(asc_category(c) for c in CLASSES)
     write_fx_table()
+    write_guide_tables()
     write(os.path.join(OUT, "config.json"), {"version": 3, "categories": ["character"] + [f"asc_{c}" for c in CLASSES]})
     print(f"character skills: {n}, ascendancy skills: {m}")

@@ -494,7 +494,7 @@
   },
   "venomblade_m1": {
     "title": "Serrated Edge",
-    "description": "30% chance on hit: Poison 1 for 4 s. Also +1.5 Armor Pierce, +3% Attack Speed.",
+    "description": "30% chance on hit to apply Poison 1 for 4 s. Also +1.5 Armor Pierce, +3% Attack Speed.",
     "extra_description": "Venomblade, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
@@ -538,7 +538,7 @@
   },
   "venomblade_m2": {
     "title": "Crippling Toxin",
-    "description": "30% chance on hit: Slowness 2 for 3 s. Also +1.5 Armor Pierce, +3% Attack Speed.",
+    "description": "30% chance on hit to apply Slowness 2 for 3 s. Also +1.5 Armor Pierce, +3% Attack Speed.",
     "extra_description": "Venomblade, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
@@ -626,7 +626,7 @@
   },
   "venomblade_c1": {
     "title": "Virulence",
-    "description": "35% chance on hit: Wither 2 for 4 s. Also +3 Armor Pierce, +8% Melee Damage.",
+    "description": "35% chance on hit to apply Wither 2 for 4 s. Also +3 Armor Pierce, +8% Melee Damage.",
     "extra_description": "Venomblade, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -671,7 +671,7 @@
   },
   "venomblade_c2": {
     "title": "Toxic Bloom",
-    "description": "60% chance on hit: Poison 2 for 5 s. Heal 3% of max health on kill. Also +3 Armor Pierce, +8% Melee Damage.",
+    "description": "60% chance on hit to apply Poison 2 for 5 s. Heal 3% of max health on kill. Also +3 Armor Pierce, +8% Melee Damage.",
     "extra_description": "Venomblade, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",

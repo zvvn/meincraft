@@ -273,7 +273,7 @@
   },
   "cryomancer_m2": {
     "title": "Frostbound",
-    "description": "50% chance on hit: Slowness 2 for 3 s. Also +8% Ice Spell Power.",
+    "description": "50% chance on hit to apply Slowness 2 for 3 s. Also +8% Ice Spell Power.",
     "extra_description": "Cryomancer, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
@@ -345,7 +345,7 @@
   },
   "cryomancer_c1": {
     "title": "Glacial Prison",
-    "description": "50% chance on hit: Slowness 4 for 3 s. 20% more damage with ice spells. Also +10% Ice Spell Power, +6% Spell Resistance.",
+    "description": "50% chance on hit to apply Slowness 4 for 3 s. 20% more damage with ice spells. Also +10% Ice Spell Power, +6% Spell Resistance.",
     "extra_description": "Cryomancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -534,7 +534,7 @@
   },
   "stormcaller_m3": {
     "title": "Shock",
-    "description": "30% chance on hit: Weakness 1 for 3 s. Also +8% Lightning Spell Power.",
+    "description": "30% chance on hit to apply Weakness 1 for 3 s. Also +8% Lightning Spell Power.",
     "extra_description": "Stormcaller, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",

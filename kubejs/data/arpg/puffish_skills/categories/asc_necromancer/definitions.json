@@ -325,7 +325,7 @@
   },
   "lich_m3": {
     "title": "Withering Touch",
-    "description": "30% chance on hit: Wither 1 for 4 s. Also +8% Eldritch Spell Power, +40 Max Mana.",
+    "description": "30% chance on hit to apply Wither 1 for 4 s. Also +8% Eldritch Spell Power, +40 Max Mana.",
     "extra_description": "Lich, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
@@ -574,7 +574,7 @@
   },
   "bloodwitch_m3": {
     "title": "Hemorrhage",
-    "description": "25% chance on hit: Wither 1 for 4 s. Also +8% Blood Spell Power, +2% Life Steal.",
+    "description": "25% chance on hit to apply Wither 1 for 4 s. Also +8% Blood Spell Power, +2% Life Steal.",
     "extra_description": "Blood Witch, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
