@@ -758,6 +758,7 @@ Three layers, from cheapest to most thorough. The first two run on GitHub by the
 | `/arpg selftest guards` | A zombie appears 4 blocks from the west gate guard's post: the guard must hurt it, then walk back to its post |
 | `/arpg selftest fire` | Rapid Fire end to end: a real arrow from you kills a 1 HP cow. With the keystone the cow must drop cooked beef; a control cow without it drops raw beef |
 | `/arpg selftest fx` | Every keystone and ascendancy mechanic, one at a time: it gives you that node's tag, makes the hit it needs (arrow, melee, spell, summon, kill, getting hit) on a test mob (a vindicator with no AI), and checks the result: damage ratio, effect applied, fire, heal, splash, thorns, aura |
+| `/arpg selftest cross` | Cross-class keystones: every keystone damage, fire, on-hit and leech mechanic is tried with a melee hit, an arrow, a fire spell, a holy spell, Iron's Magic Arrow spell and a pet hit, while the test player is a different class than the keystone's. It must fire for exactly the hits its text covers (e.g. a Sorcerer with Sniper gets the distance bonus on spells, Rapid Fire does not ignite with spell arrows) |
 | `/arpg selftest uniques` | Each unique item is put on a test armor stand; wearing or holding it must add its mechanic, taking it off must remove it |
 | `/arpg selftest jewels` | Jewels can go in Curios jewel slots; the Jewel Socket node's function adds a slot, right-click socketing fills it, and the refund removes it |
 
