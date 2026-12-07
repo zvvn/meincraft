@@ -37,6 +37,8 @@ def main() -> None:
         j = json.loads(f.read_text(encoding="utf-8"))
         walk(j, {"item"}, ids["item"])
         walk(j, {"attribute"}, ids["attribute"])
+        if "/loot_table/" in f.as_posix():
+            walk(j, {"name"}, ids["item"])
         if "/tags/entity_type/" in f.as_posix():
             for v in j.get("values", []):
                 v = v["id"] if isinstance(v, dict) else v

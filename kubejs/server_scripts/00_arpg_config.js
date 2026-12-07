@@ -91,6 +91,12 @@ const ARPG = {
   // ---- Jewels: socketed in jewel slots from the skill tree's jewel nodes (Curios slot 'jewel') ----
   JEWEL_ELITE_CHANCE: 0.15,  // per elite kill, for the killer
   JEWEL_BOSS_CHANCE: 1.0,    // per boss kill, for each player in range
+  // Normal monsters, for the killer, by World Tier 1-7. Their jewels roll stats one tier lower than the zone.
+  JEWEL_NORMAL_CHANCE: [0.004, 0.006, 0.008, 0.010, 0.012, 0.013, 0.015],
+
+  // ---- Normal-mob loot ----
+  // Gear, consumables and materials are data files written by tools/gen_mob_loot.py (rates are at the top of it).
+  RESPEC_NORMAL_CHANCE: 0.001,   // Scroll of Unlearning per normal monster kill, World Tier 2 and up
 
   // ---- Ascendancy trials ----
   ASCENDANCY: {
