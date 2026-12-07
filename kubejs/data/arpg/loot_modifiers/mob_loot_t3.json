@@ -1,0 +1,51 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "condition": "apotheosis:killed_by_real_player"
+    },
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "type_specific": {
+          "type": "apotheosis:is_monster"
+        }
+      }
+    },
+    {
+      "condition": "minecraft:inverted",
+      "term": {
+        "condition": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {
+          "type": "#arpg:bosses"
+        }
+      }
+    },
+    {
+      "condition": "minecraft:inverted",
+      "term": {
+        "condition": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {
+          "nbt": "{Tags:[\"arpg_spawner\"]}"
+        }
+      }
+    },
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "location": {
+          "dimension": "twilightforest:twilight_forest"
+        }
+      }
+    },
+    {
+      "condition": "apotheosis:loot_table_pattern_matcher",
+      "path_regex": "entities/.*"
+    }
+  ],
+  "table": "arpg:zone/t3"
+}

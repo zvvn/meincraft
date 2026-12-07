@@ -49,6 +49,7 @@ EntityEvents.death(event => {
   const isElite = !isBoss && (entity.hasCustomName() || arpgIsElite(entity))
   const gold = arpgKillGold(entity, isBoss, isElite)
   const tier = arpgZoneTier(entity).tier
+  const fromSpawner = entity.tags.contains('arpg_spawner')   // set by startup_scripts/arpg_spawner_tag.js
   receivers.forEach(p => {
     let xp = share
     if (p.tags.contains('arpg_hardcore')) xp *= cfg.HARDCORE_XP
@@ -60,5 +61,11 @@ EntityEvents.death(event => {
     // Jewels: bosses for everyone in range, elites for the killer
     if (isBoss && Math.random() < cfg.JEWEL_BOSS_CHANCE) arpgGiveJewel(p, tier)
     else if (isElite && p === killer && Math.random() < cfg.JEWEL_ELITE_CHANCE) arpgGiveJewel(p, tier)
+    else if (!isBoss && !isElite && p === killer && !fromSpawner) {
+      // Normal monsters: rare jewels (one tier weaker) and Scrolls of Unlearning. The rest of their loot is data
+      // (tools/gen_mob_loot.py).
+      if (Math.random() < cfg.JEWEL_NORMAL_CHANCE[tier - 1]) arpgGiveJewel(p, Math.max(1, tier - 1))
+      if (tier >= 2 && Math.random() < cfg.RESPEC_NORMAL_CHANCE) arpgGive(p, 'kubejs:respec_scroll')
+    }
   })
 })

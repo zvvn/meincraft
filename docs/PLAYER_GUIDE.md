@@ -433,7 +433,7 @@ Every major node also gives the ascendancy's trial-1 stats, and each capstone it
 
 ## 8. Gear, loot and gems
 
-- **Affixed loot (Apotheosis).** Weapons and armor drop with a rarity and random affixes (extra stats). Gear is meant to be your biggest source of power, more than the talent tree. Elites, bosses and dungeon chests drop the best of it, and better rarities show up at higher Apotheosis World Tiers (Haven, Frontier, Ascent, Summit, Pinnacle), which Apotheosis unlocks through its own progression.
+- **Affixed loot (Apotheosis).** Weapons and armor drop with a rarity and random affixes (extra stats). Gear is meant to be your biggest source of power, more than the talent tree. Elites, bosses and dungeon chests drop the best of it, and normal monsters drop it now and then (1.5% of kills in World Tier 1, up to 5% in Tier 7, never Mythic), and better rarities show up at higher Apotheosis World Tiers (Haven, Frontier, Ascent, Summit, Pinnacle), which Apotheosis unlocks through its own progression.
 
 | Rarity | Colour | What it rolls | Shows up from |
 | --- | --- | --- | --- |
@@ -469,8 +469,17 @@ Stat affixes are flat or % stats. Effect and ability affixes add special effects
 
 The ranges go from Common (low end) to Legendary (high end).
 - **Elites.** Some monsters spawn stronger, with a name above their head. They are worth 3× XP and drop affixed gear.
-- **Gems and sockets.** Gems drop from elites, bosses and dungeon chests. Put a socketed item and a gem in a **smithing table** to socket it. A **Sigil of Socketing** adds a socket to an item. Chapter 2 gives you sigils and gem dust.
-- **Jewels.** Jewel Socket nodes in the skill tree each open a jewel slot. **To socket a jewel, right-click it** and it goes into your first empty slot. Your jewel slots are in the Curios inventory: press **G** (or click the small button next to your character in the inventory) to see them, take jewels out or swap them. The jewel slots only show up there once you have at least one socket. Jewels drop from every boss (one for the killer and each party member within 100 blocks) and 15% of elites (for the killer). A jewel rolls 1 to 3 stats from a pool of 24 (health, armor, crit, life steal, dodge, arrow damage, spell power per school, mana, cooldowns, summon damage and more); higher World Tiers roll more and bigger stats. Jewels stay in their slots when you die, unless you are hardcore.
+- **Gems and sockets.** Gems drop from elites, bosses, dungeon chests and about 1 in 20 monsters you kill. Put a socketed item and a gem in a **smithing table** to socket it. A **Sigil of Socketing** adds a socket to an item. Chapter 2 gives you sigils and gem dust.
+- **Normal monster drops.** Besides vanilla loot and gold, monsters you kill can drop:
+  - Potions and Iron's Spells elixirs, and Waystones warp scrolls.
+  - Arcane essence and inks. Higher tiers drop rarer inks, so you can craft rarer spells.
+  - Spell scrolls, which get better in higher tiers.
+  - Apotheosis crafting materials for your tier, for reforging and gems.
+  - The zone's own materials: quartz and blaze powder in the Nether; ironwood, steeleaf and armor shards in the Twilight Forest; soul dust, sculk bone and resonarium in the Otherside; zanite and ambrosium in the Aether; shulker shells and ender pearls in the End.
+  - A few very rare finds: Sigils of Socketing, Sigils of Withdrawal and Scrolls of Unlearning.
+
+  The better the zone's World Tier, the more often these drop (about 5 to 10% of kills for each kind). Only your own kills count. Mobs from spawners and mob farms give only vanilla loot, gold and XP. Bosses keep their own loot.
+- **Jewels.** Jewel Socket nodes in the skill tree each open a jewel slot. **To socket a jewel, right-click it** and it goes into your first empty slot. Your jewel slots are in the Curios inventory: press **G** (or click the small button next to your character in the inventory) to see them, take jewels out or swap them. The jewel slots only show up there once you have at least one socket. Jewels drop from every boss (one for the killer and each party member within 100 blocks) 15% of elites (for the killer) and, rarely, normal monsters (0.4% in Tier 1 up to 1.5% in Tier 7, with one tier weaker stats). A jewel rolls 1 to 3 stats from a pool of 24 (health, armor, crit, life steal, dodge, arrow damage, spell power per school, mana, cooldowns, summon damage and more); higher World Tiers roll more and bigger stats. Jewels stay in their slots when you die, unless you are hardcore.
 - **Uniques.** Hand-made items with fixed stats and a mechanic that changes your build, in Unique orange. Each boss below has a 25% chance per player in range to drop its unique. Armor works while worn, weapons while held in your main hand.
 
 | Unique | Slot | Drops from | Stats | Mechanic |
@@ -599,7 +608,6 @@ These are planned or undecided. They are **not** in the game yet.
 
 | Item | Status | Notes |
 | --- | --- | --- |
-| Loot from normal monsters | 🚧 | Being built now. Today, affixed gear comes from elites, bosses and chests |
 | Exploration quests | 🚧 | One quest per structure mod |
 | Story for chapters 3 to 7 | 🚧 | Chapters 1 and 2 are written. The rest, outposts in each realm, and the siege of Lanternfall come one chapter at a time |
 | Lanternfall's look | 🚧 | The first hand-built pass is in. NPCs still use the default Easy NPC skin |
@@ -830,6 +838,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-07:** Normal monsters now drop loot that scales with the zone's World Tier: affixed gear (up to Epic), potions and elixirs, Iron's Spells essence, inks and scrolls, Apotheosis materials, zone materials, and rarely jewels and Scrolls of Unlearning. Mobs from spawners don't.
 - **2026-12-07:** New [Walkthrough](#2-walkthrough-start-to-finish) replaces *Your first hour*: every chapter in order, from Lanternfall to the Wither. Chapter 1 and 2 entries now follow the story quests. Quick reference adds G, NPC talk, `/arpg stash` and `/arpg respec`. Hardcore deaths also clear socketed jewels.
 
 - **2026-12-07:** Lanternfall has its first hand-built look (new worlds only; existing worlds keep their town). Items dropped in town go back to your inventory instead of vanishing, and rewards or kits that don't fit go to a Lost & Found (`/arpg stash`) instead of the ground.
