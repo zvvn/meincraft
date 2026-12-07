@@ -646,7 +646,15 @@ const arpgStRun = (st, what) => {
     queue.push(['safety.place_table_in_town', (done) => arpgSafetyPlaceTest(ctx, 'irons_spellbooks:inscription_table', done)])
     queue.push(['safety.place_block_in_town', (done) => arpgSafetyPlaceTest(ctx, 'minecraft:oak_planks', done)])
   }
-  if (what === 'all' || what === 'guards') queue.push(['town.gate_guard_fights', (done) => arpgGuardSelftest(ctx, done)])
+  if (what === 'all' || what === 'npc') {
+    queue.push(['npc.path_around_wall', (done) => arpgNpcTestWall(ctx, done), 160])
+    queue.push(['npc.step_up_no_fly', (done) => arpgNpcTestStep(ctx, done), 140])
+    queue.push(['npc.unreachable_no_climb', (done) => arpgNpcTestSealed(ctx, done), 150])
+  }
+  if (what === 'all' || what === 'guards') {
+    queue.push(['town.gate_guard_fights', (done) => arpgGuardSelftest(ctx, done), 120])
+    queue.push(['town.gate_guard_unsticks', (done) => arpgGuardTrappedSelftest(ctx, done), 140])
+  }
   if (what === 'all' || what === 'safety') queue.push(['safety.loose_item_stays', (done) => arpgSafetyLooseItemTest(ctx, done)])
   if (what === 'all' || what === 'hideout') queue.push(['hideout.guest_cannot_break', (done) => arpgHideoutBreakTest(ctx, done)])
   if (what === 'all' || what === 'jewels') queue.push(['jewel.sockets', (done) => done(arpgStJewels(ctx))])
@@ -675,7 +683,7 @@ const arpgStRun = (st, what) => {
 
   var next = (i) => {
     if (i >= queue.length) { arpgStCleanup(ctx); arpgStFinish(st, ctx); return }
-    var [name, fn] = queue[i]
+    var [name, fn, limit] = queue[i]
     var finished = false
     var done = (res) => {
       if (finished) return
@@ -684,7 +692,7 @@ const arpgStRun = (st, what) => {
       arpgStCleanup(ctx)
       st.server.scheduleInTicks(1, () => next(i + 1))
     }
-    st.server.scheduleInTicks(80, () => done(['FAIL', 'timed out']))
+    st.server.scheduleInTicks(limit || 80, () => done(['FAIL', 'timed out']))
     try { fn(done) } catch (e) { done(['FAIL', `crashed: ${e}`]) }
   }
   next(0)
@@ -712,6 +720,7 @@ ServerEvents.commandRegistry(event => {
         .then(Commands.literal('fire').executes(run('fire')))
         .then(Commands.literal('safety').executes(run('safety')))
         .then(Commands.literal('guards').executes(run('guards')))
+        .then(Commands.literal('npc').executes(run('npc')))
         .then(Commands.literal('hideout').executes(run('hideout')))
         .then(Commands.literal('fx').executes(run('fx')))
         .then(Commands.literal('cross').executes(run('cross')))
