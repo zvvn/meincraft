@@ -21,36 +21,37 @@ const ARPG_QUEST_REWARDS = {
     sorcerer:    { items: [], scrolls: [['magic_missile', 1], ['scorch', 1]] },
     necromancer: { items: [], scrolls: [['wither_skull', 1], ['raise_dead', 2]] }
   },
-  // Chapter 4: a gold spellbook (8 slots) with the kit and chapter 1 spells already inscribed
+  // Chapter 4: a gold spellbook (8 slots) with the kit and chapter 1 spells already inscribed.
+  // Item rewards match the gear tier open at that point (tools/gen_progression.py): ch. 4 = T4, ch. 5 = T5 to T6, ch. 7 = T7.
   book: {
-    warrior:     { items: ['minecraft:diamond_chestplate'], scrolls: [] },
+    warrior:     { items: ['twilightforest:fiery_chestplate'], scrolls: [] },
     paladin:     { items: [], scrolls: [], book: ['heal', 'wisp', 'guiding_bolt'] },
-    rogue:       { items: ['minecraft:diamond_chestplate'], scrolls: [] },
+    rogue:       { items: ['twilightforest:fiery_chestplate'], scrolls: [] },
     ranger:      { items: ['irons_spellbooks:inscription_table'], scrolls: [], book: [] },
     sorcerer:    { items: [], scrolls: [], book: ['firebolt', 'icicle', 'magic_missile', 'scorch'] },
     necromancer: { items: [], scrolls: [], book: [['raise_dead', 2], 'blood_needles', 'wither_skull'] }
   },
   // Chapter 5: one per Aether boss (Slider, Valkyrie Queen, Sun Spirit). Rare scrolls are level 3.
   sky1: {
-    warrior:     { items: ['epicfight:diamond_greatsword'], scrolls: [] },
+    warrior:     { items: ['epicfight:netherite_greatsword'], scrolls: [] },
     paladin:     { items: [], scrolls: [['divine_smite', 3]] },
-    rogue:       { items: ['2x epicfight:diamond_dagger'], scrolls: [] },
+    rogue:       { items: ['2x epicfight:netherite_dagger'], scrolls: [] },
     ranger:      { items: [], scrolls: [['arrow_volley', 3]] },
     sorcerer:    { items: [], scrolls: [['fireball', 3]] },
     necromancer: { items: [], scrolls: [['summon_vex', 3]] }
   },
   sky2: {
-    warrior:     { items: ['minecraft:diamond_helmet', 'minecraft:diamond_leggings'], scrolls: [] },
-    paladin:     { items: ['epicfight:diamond_longsword'], scrolls: [['greater_heal', 3]] },
-    rogue:       { items: ['epicfight:diamond_tachi'], scrolls: [] },
+    warrior:     { items: ['minecraft:netherite_helmet', 'minecraft:netherite_leggings'], scrolls: [] },
+    paladin:     { items: ['epicfight:netherite_longsword'], scrolls: [['greater_heal', 3]] },
+    rogue:       { items: ['epicfight:netherite_tachi'], scrolls: [] },
     ranger:      { items: [], scrolls: [['poison_arrow', 3]] },
     sorcerer:    { items: [], scrolls: [['blizzard', 3]] },
     necromancer: { items: [], scrolls: [['ray_of_siphoning', 3]] }
   },
   sky3: {
-    warrior:     { items: ['epicfight:netherite_greatsword'], scrolls: [] },
-    paladin:     { items: ['epicfight:netherite_longsword'], scrolls: [['sunbeam', 3]] },
-    rogue:       { items: ['2x epicfight:netherite_dagger'], scrolls: [] },
+    warrior:     { items: ['aether:valkyrie_chestplate', 'aether:valkyrie_leggings'], scrolls: [] },
+    paladin:     { items: ['irons_spellbooks:paladin_chestplate'], scrolls: [['sunbeam', 3]] },
+    rogue:       { items: ['aether:valkyrie_chestplate', 'aether:valkyrie_leggings'], scrolls: [] },
     ranger:      { items: [], scrolls: [['root', 3]] },
     sorcerer:    { items: [], scrolls: [['chain_lightning', 3]] },
     necromancer: { items: [], scrolls: [['sculk_tentacles', 3]] }
@@ -67,10 +68,10 @@ const ARPG_QUEST_REWARDS = {
   // Chapter 7 finale: a legendary piece for the class. Casters get an empty netherite spellbook
   // (12 slots, Iron's ItemRegistry) to move their spells into, plus a top-tier scroll.
   final: {
-    warrior:     { items: ['epicfight:netherite_greatsword', 'minecraft:netherite_chestplate'], scrolls: [] },
-    paladin:     { items: ['irons_spellbooks:netherite_spell_book', 'minecraft:netherite_chestplate'], scrolls: [['fortify', 5]] },
-    rogue:       { items: ['epicfight:netherite_tachi', 'minecraft:netherite_chestplate'], scrolls: [] },
-    ranger:      { items: ['irons_spellbooks:netherite_spell_book', 'minecraft:netherite_chestplate'], scrolls: [['arrow_volley', 5]] },
+    warrior:     { items: ['epicfight:netherite_greatsword', 'cataclysm:ignitium_elytra_chestplate'], scrolls: [] },
+    paladin:     { items: ['irons_spellbooks:netherite_spell_book', 'cataclysm:ignitium_elytra_chestplate'], scrolls: [['fortify', 5]] },
+    rogue:       { items: ['epicfight:netherite_tachi', 'cataclysm:ignitium_elytra_chestplate'], scrolls: [] },
+    ranger:      { items: ['irons_spellbooks:netherite_spell_book', 'cataclysm:ignitium_elytra_chestplate'], scrolls: [['arrow_volley', 5]] },
     sorcerer:    { items: ['irons_spellbooks:netherite_spell_book'], scrolls: [['ball_lightning', 5]] },
     necromancer: { items: ['irons_spellbooks:netherite_spell_book'], scrolls: [['raise_dead', 5]] }
   }

@@ -1,3 +1,4 @@
+// Class starter kits: T0 gear only (stone weapons), so nothing in a kit is level-locked.
 // Class starter kits. Given once per class per character, through arpgGive (arpg_safety.js): what doesn't fit waits in the Lost & Found: the first time a player holds a class
 // tag (picked in the Character tree). A respec of the same class does not re-give it; a class
 // change with the Tome of Rebirth gives the new class's kit once.
@@ -7,10 +8,10 @@
 // Iron's refuses to cast recast spells such as Raise Dead from a scroll. They also get an
 // Inscription Table so quest scrolls can be added to the book.
 const ARPG_KITS = {
-  warrior:     { items: ['epicfight:iron_greatsword'], book: [] },
-  paladin:     { items: ['epicfight:iron_longsword', 'minecraft:shield'], book: ['heal'] },
-  rogue:       { items: ['2x epicfight:iron_dagger'], book: [] },
-  ranger:      { items: ['minecraft:bow', '64x minecraft:arrow', 'epicfight:iron_dagger'], book: [] },
+  warrior:     { items: ['epicfight:stone_greatsword'], book: [] },
+  paladin:     { items: ['epicfight:stone_longsword', 'minecraft:shield'], book: ['heal'] },
+  rogue:       { items: ['2x epicfight:stone_dagger'], book: [] },
+  ranger:      { items: ['minecraft:bow', '64x minecraft:arrow', 'epicfight:stone_dagger'], book: [] },
   sorcerer:    { items: [], book: ['firebolt', 'icicle'] },
   necromancer: { items: [], book: ['raise_dead', 'blood_needles'] }
 }

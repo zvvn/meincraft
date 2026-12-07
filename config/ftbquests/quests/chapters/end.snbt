@@ -214,6 +214,108 @@
 			shape: "hexagon"
 			size: 2.0d
 		}
+		{
+			id: "3C55D6C453B95A16"
+			x: 8.0d
+			y: -1.0d
+			title: "The Cursed Tombstone"
+			description: [
+				"After the story (level 88 and up). Maledictus sleeps in a Cursed Tombstone deep in the Frosted Prison,"
+				"out in the snowy plains. Aptrgangr there drop the Strange Key to its sealed door."
+				"Its Cursium makes the strongest gear in the pack."
+			]
+			dependencies: [
+				"40A62B8B04C36538"
+			]
+			tasks: [
+				{
+					id: "376F331014BCBCAE"
+					type: "advancement"
+					advancement: "arpg:boss/cataclysm_maledictus"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "508BD492A3BB4466"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 32
+				}
+				{
+					id: "78063E8159CABC35"
+					type: "item"
+					item: "apotheosis:sigil_of_socketing"
+					count: 2
+				}
+				{
+					id: "556F1524C2A49506"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+				{
+					id: "008FE6F083CB0862"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "64D4F07E07D3E0F1"
+			x: 8.0d
+			y: 1.0d
+			title: "Eye of the Storm"
+			description: [
+				"After the story (level 88 and up). Scylla sleeps in the Acropolis, a temple high above a warm ocean."
+				"Wake her and survive the storm she brings. Her Lacrima and Essence of the Storm forge Ceraunus and Astrape."
+			]
+			dependencies: [
+				"40A62B8B04C36538"
+			]
+			tasks: [
+				{
+					id: "4E5954603CCBBAB5"
+					type: "advancement"
+					advancement: "arpg:boss/cataclysm_scylla"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "7853B8B90B5625FE"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 32
+				}
+				{
+					id: "6DE2A65D2462D72E"
+					type: "item"
+					item: "apotheosis:sigil_of_withdrawal"
+				}
+				{
+					id: "53F03127BE6F8065"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+				{
+					id: "6EBBF9B4D821E367"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
 	]
 	quest_links: [ ]
 	images: [ ]

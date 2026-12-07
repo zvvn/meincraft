@@ -23,7 +23,7 @@ EntityEvents.death(event => {
   let rank = 1.0
   if (isBoss) rank = cfg.BOSS_XP
   else if (entity.hasCustomName()) rank = cfg.ELITE_XP
-  const base = entity.maxHealth * dimMult * rank
+  const base = entity.maxHealth * dimMult * rank * (cfg.XP_MULT || 1)
 
   // Party: killer plus FTB Teams party members within range
   const receivers = [killer]

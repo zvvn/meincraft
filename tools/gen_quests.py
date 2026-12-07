@@ -241,7 +241,7 @@ QUEST_BOSSES = [
     "twilightforest:naga", "twilightforest:lich", "twilightforest:minoshroom", "twilightforest:hydra",
     "twilightforest:knight_phantom", "twilightforest:ur_ghast", "twilightforest:alpha_yeti", "twilightforest:snow_queen",
     "cataclysm:ignis", "cataclysm:netherite_monstrosity", "cataclysm:the_harbinger", "cataclysm:ender_guardian",
-    "cataclysm:the_leviathan", "cataclysm:ancient_remnant",
+    "cataclysm:the_leviathan", "cataclysm:ancient_remnant", "cataclysm:maledictus", "cataclysm:scylla",
     "aether:slider", "aether:valkyrie_queen", "aether:sun_spirit",
     "minecraft:wither", "minecraft:ender_dragon", "minecraft:elder_guardian", "minecraft:warden",
 ]
@@ -539,6 +539,24 @@ def chapter_end():
                          item_reward(f"{k}/wither/star", "minecraft:nether_star"),
                          quest_xp(f"{k}/wither", FINALE_XP)],
                         deps=prev, shape="hexagon", size=2.0))
+    # After the story: two optional Cataclysm bosses for levels 88 to 100 (Pinnacle gear, tier T8)
+    quests.append(quest(f"{k}/maledictus", x + 2, -1, "The Cursed Tombstone",
+                        ["After the story (level 88 and up). Maledictus sleeps in a Cursed Tombstone deep in the Frosted Prison,",
+                         "out in the snowy plains. Aptrgangr there drop the Strange Key to its sealed door.",
+                         "Its Cursium makes the strongest gear in the pack."],
+                        [adv_done(f"{k}/maledictus/t", boss_adv("cataclysm:maledictus"))],
+                        [item_reward(f"{k}/maledictus/dust", "apotheosis:gem_dust", 32),
+                         item_reward(f"{k}/maledictus/sigil", "apotheosis:sigil_of_socketing", 2),
+                         quest_xp(f"{k}/maledictus", FINALE_XP)],
+                        deps=[f"{k}/wither"]))
+    quests.append(quest(f"{k}/scylla", x + 2, 1, "Eye of the Storm",
+                        ["After the story (level 88 and up). Scylla sleeps in the Acropolis, a temple high above a warm ocean.",
+                         "Wake her and survive the storm she brings. Her Lacrima and Essence of the Storm forge Ceraunus and Astrape."],
+                        [adv_done(f"{k}/scylla/t", boss_adv("cataclysm:scylla"))],
+                        [item_reward(f"{k}/scylla/dust", "apotheosis:gem_dust", 32),
+                         item_reward(f"{k}/scylla/withdrawal", "apotheosis:sigil_of_withdrawal", 1),
+                         quest_xp(f"{k}/scylla", FINALE_XP)],
+                        deps=[f"{k}/wither"]))
     return chapter(k, 6, "7. The End of All Things", "minecraft:dragon_head", quests)
 
 
