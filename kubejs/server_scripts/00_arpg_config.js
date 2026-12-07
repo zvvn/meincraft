@@ -7,7 +7,8 @@ const ARPG = {
   CLASSES: ['warrior', 'paladin', 'rogue', 'ranger', 'sorcerer', 'necromancer'],
 
   // ---- XP from kills (all XP is granted here, not by Pufferfish's own sources) ----
-  // XP = mob max health x dimension multiplier x rank multiplier
+  // XP = mob max health x dimension multiplier x rank multiplier x XP_MULT
+  XP_MULT: 2.0,         // global kill XP multiplier: 2.0 puts level 100 at about 290 h instead of 580 h
   DIMENSION_XP: {
     'minecraft:overworld': 1.0,
     'minecraft:the_nether': 1.5,
@@ -46,6 +47,8 @@ const ARPG = {
     'cataclysm:ender_guardian': null,
     'cataclysm:the_leviathan': 'endgame',
     'cataclysm:ancient_remnant': null,
+    'cataclysm:maledictus': null,          // post-story (Frosted Prison), level 88+
+    'cataclysm:scylla': null,              // post-story (Acropolis), level 88+
     'aether:slider': null,
     'aether:valkyrie_queen': null,
     'aether:sun_spirit': null,
@@ -103,6 +106,12 @@ const ARPG = {
     1: { level: 30, gate: 'mid', points: 5 },
     2: { level: 60, gate: 'late', points: 3 }
   },
+
+  // ---- Gear level locks (tiers and items: arpg_gear_tiers_data.js, from tools/gen_progression.py) ----
+  // Armor, shields and spellbooks above your level can't be worn. Holding a weapon or staff above your level
+  // scales all damage you deal; holding a tool above your level slows mining.
+  GEAR_LOCK_DAMAGE: 0.5,       // x damage while holding an under-level weapon, staff or tool
+  GEAR_LOCK_MINING: -0.3,      // block break speed while holding an under-level tool (-30%)
 
   // ---- Boss loot ----
   RESPEC_DROP_CHANCE: 0.25,  // per player, from any gate boss

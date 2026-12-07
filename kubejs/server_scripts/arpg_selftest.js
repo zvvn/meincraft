@@ -84,6 +84,32 @@ const arpgStData = (st) => {
     spellList(rw.scrolls).concat(spellList(rw.book), spellList(rw.pool))
       .forEach(s => check('reward_spell', `${r}.${cls} ${s}`, arpgStHasIn(spells, 'irons_spellbooks:' + s)))
   }))
+  // Gear tiers (arpg_gear_tiers_data.js): every rule must match at least one item. On a miss, log the ids that mod
+  // registers that look like gear, so a wrong guess can be fixed in tools/gen_progression.py.
+  var allItems = []
+  items.keySet().forEach(rl => allItems.push(String(rl)))
+  ARPG_GEAR_RULES.forEach(r => {
+    var rx = new RegExp('^(?:' + r[1] + ')$')
+    var hits = allItems.filter(id => rx.test(id))
+    if (hits.length) { st.pass++; return }
+    var ns = String(r[1]).split(':')[0].replace(/[^a-z0-9_]/g, '')
+    var near = allItems.filter(id => id.indexOf(ns + ':') === 0 &&
+      /(helmet|chestplate|leggings|boots|sword|axe|bow|spear|staff|gauntlet|blade|claw|forge|shield|book|dagger|lance|helm)/.test(id))
+    arpgStResult(st, 'FAIL', 'data.gear_tier', `T${r[0]} ${r[2]} (${r[1]}) matches no item. ${ns} gear ids: ${near.join(' ')}`)
+  })
+  // Aether stat boost (startup_scripts/arpg_aether_stats.js): the valkyrie chestplate's default armor is now 9
+  try {
+    var vk = items.get(ArpgRL.parse('aether:valkyrie_chestplate'))
+    var vmods = vk.components().get(ArpgDataComponents.ATTRIBUTE_MODIFIERS)
+    var armor = -1
+    vmods.modifiers().forEach(e => { if (String(e.attribute().getRegisteredName()) === 'minecraft:generic.armor') armor = e.modifier().amount() })
+    if (armor === 9) st.pass++
+    else arpgStResult(st, 'FAIL', 'data.aether_stats', `aether:valkyrie_chestplate armor is ${armor}, expected 9 (startup_scripts/arpg_aether_stats.js)`)
+  } catch (e) {
+    arpgStResult(st, 'FAIL', 'data.aether_stats', `could not read aether:valkyrie_chestplate modifiers: ${e}`)
+  }
+  check('attribute', 'minecraft:player.block_break_speed', arpgStHasIn(ArpgStBuiltIn.ATTRIBUTE, 'minecraft:player.block_break_speed'))
+
   ;['respec_scroll', 'tome_of_rebirth', 'trial_key_1', 'trial_key_2']
     .forEach(i => check('item', 'kubejs:' + i, arpgStHasIn(items, 'kubejs:' + i)))
 

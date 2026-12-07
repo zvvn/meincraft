@@ -94,7 +94,7 @@ Once you're level 30 with the mid gate, open the **Ascendancy Trials** chapter. 
 
 1. Find an **Ancient City** in the Deep Dark. Move quietly, because sculk shriekers call the Warden.
 2. Kill the **Warden**. Its Heart of the Deep lights the portal in the city's reinforced deepslate frame.
-3. ***Beyond the Veil:*** step into the **Otherside**. Class reward: a gold spellbook with your spells (Paladin, Sorcerer, Necromancer), a diamond chestplate (Warrior, Rogue) or an Inscription Table (Ranger).
+3. ***Beyond the Veil:*** step into the **Otherside**. Class reward: a gold spellbook with your spells (Paladin, Sorcerer, Necromancer), a Fiery chestplate (Warrior, Rogue) or an Inscription Table (Ranger).
 4. ***Into the Fire:*** enter the Nether.
 5. ***Forged in Ruin:*** kill the **Netherite Monstrosity** (Nether, Soul Black Smith) or **The Harbinger** (overworld, Ancient Factory). This is the **late gate**. It opens the Aether and the Second Ascension. Reward: a Tome of Rebirth, if you want to change class.
 
@@ -122,9 +122,11 @@ At level 60 with the late gate, the Ascendancy Trials chapter opens trial 2. The
 
 1. Find a stronghold with Eyes of Ender and enter the End.
 2. Kill the **Ender Dragon**, then the **Ender Guardian** in the Ruined Citadel (outer islands).
-3. ***The Last Storm:*** summon and kill the **Wither**. Your class's final reward arrives (netherite gear or a 12-slot netherite spellbook plus a level 5 scroll), and the whole server hears about it.
+3. ***The Last Storm:*** summon and kill the **Wither**. Your class's final reward arrives (an Ignitium Elytra Chestplate with a netherite weapon, or a 12-slot netherite spellbook plus a level 5 scroll), and the whole server hears about it.
 
 ### After the story
+
+- **Two more bosses** (level 88 and up), both optional quests in chapter 7: **Maledictus** in the Frosted Prison (snowy plains; Aptrgangr there drop the Strange Key to its door) and **Scylla** in the Acropolis, high above a warm ocean. Their drops make the Pinnacle (T8) gear: Cursium armor, Soul Render, The Annihilator, the Cursed Bow, Ceraunus and Astrape.
 
 - **Bounties** keep giving XP, gems, sigils, scrolls and Scrolls of Unlearning (see [The quest book](#9-the-quest-book)).
 - **World Tier 7** (the End) drops the best rarities and the biggest jewels and gives the most gold. Farm it for Legendary gear.
@@ -158,14 +160,14 @@ There are six classes. Your class is the first node you buy in the skill tree. I
 
 | Class | Role | Combat mode | Starter kit | Talent branches |
 | --- | --- | --- | --- | --- |
-| **Warrior** | Melee tank and bruiser | Epic Fight | Iron greatsword | Defense, Two-Handed, Command |
-| **Paladin** | Holy melee with healing | Epic Fight | Iron longsword, shield, spellbook with *Heal* | Holy, Bulwark, Zeal |
-| **Rogue** | Fast crits and dodges | Epic Fight | Two iron daggers | Shadow, Blades, Venom |
-| **Ranger** | Bow damage and mobility | Vanilla | Bow, 64 arrows, iron dagger | Marksman, Hunter, Survival |
+| **Warrior** | Melee tank and bruiser | Epic Fight | Stone greatsword | Defense, Two-Handed, Command |
+| **Paladin** | Holy melee with healing | Epic Fight | Stone longsword, shield, spellbook with *Heal* | Holy, Bulwark, Zeal |
+| **Rogue** | Fast crits and dodges | Epic Fight | Two stone daggers | Shadow, Blades, Venom |
+| **Ranger** | Bow damage and mobility | Vanilla | Bow, 64 arrows, stone dagger | Marksman, Hunter, Survival |
 | **Sorcerer** | Elemental caster | Vanilla | Spellbook with *Firebolt* and *Icicle*, Inscription Table | Fire, Ice, Storm |
 | **Necromancer** | Summoner and blood/curse caster | Vanilla | Spellbook with *Raise Dead* and *Blood Needles*, Inscription Table | Bone, Blood, Curse |
 
-Every kit also includes 8 bread. You get each class's kit once per character. Picking the same class again after a talent reset does not give a second kit.
+Kits are starter (T0) gear, so nothing in them is level-locked. Iron opens at level 6 (see [Gear tiers and level locks](#gear-tiers-and-level-locks)). Every kit also includes 8 bread. You get each class's kit once per character. Picking the same class again after a talent reset does not give a second kit.
 
 **Changing class.** Use a **Tome of Rebirth** (rare boss drop). It removes your class, your talents and your ascendancy, but keeps your level. Pick a new class in the tree and its kit arrives. Ascendancy trials you already earned carry over to the new class.
 
@@ -213,9 +215,9 @@ Spells come from **Iron's Spells 'n Spellbooks**. Sorcerers and Necromancers liv
 
 | Class | Chapter 4: *Beyond the Veil* | Chapter 5: Slider | Chapter 5: Valkyrie Queen | Chapter 5: Sun Spirit |
 | --- | --- | --- | --- | --- |
-| Warrior | Diamond chestplate | Diamond greatsword | Diamond helmet and leggings | Netherite greatsword |
-| Paladin | Gold spellbook with *Heal*, *Wisp*, *Guiding Bolt* | *Divine Smite* scroll | Diamond longsword, *Greater Heal* scroll | Netherite longsword, *Sunbeam* scroll |
-| Rogue | Diamond chestplate | Two diamond daggers | Diamond tachi | Two netherite daggers |
+| Warrior | Fiery chestplate | Netherite greatsword | Netherite helmet and leggings | Valkyrie chestplate and leggings |
+| Paladin | Gold spellbook with *Heal*, *Wisp*, *Guiding Bolt* | *Divine Smite* scroll | Netherite longsword, *Greater Heal* scroll | Paladin chestplate, *Sunbeam* scroll |
+| Rogue | Fiery chestplate | Two netherite daggers | Netherite tachi | Valkyrie chestplate and leggings |
 | Ranger | Inscription Table | *Arrow Volley* scroll | *Poison Arrow* scroll | *Root* scroll |
 | Sorcerer | Gold spellbook with *Firebolt*, *Icicle*, *Magic Missile*, *Scorch* | *Fireball* scroll | *Blizzard* scroll | *Chain Lightning* scroll |
 | Necromancer | Gold spellbook with *Raise Dead* (level 2), *Blood Needles*, *Wither Skull* | *Summon Vex* scroll | *Ray of Siphoning* scroll | *Sculk Tentacles* scroll |
@@ -226,10 +228,10 @@ The gold spellbook has 8 slots. Swap it into your spellbook slot. Chapter 5 scro
 
 | Class | Reward |
 | --- | --- |
-| Warrior | Netherite greatsword, netherite chestplate |
-| Paladin | Netherite spellbook (12 slots, empty), netherite chestplate, *Fortify* scroll (level 5) |
-| Rogue | Netherite tachi, netherite chestplate |
-| Ranger | Netherite spellbook (12 slots, empty), netherite chestplate, *Arrow Volley* scroll (level 5) |
+| Warrior | Netherite greatsword, Ignitium Elytra Chestplate |
+| Paladin | Netherite spellbook (12 slots, empty), Ignitium Elytra Chestplate, *Fortify* scroll (level 5) |
+| Rogue | Netherite tachi, Ignitium Elytra Chestplate |
+| Ranger | Netherite spellbook (12 slots, empty), Ignitium Elytra Chestplate, *Arrow Volley* scroll (level 5) |
 | Sorcerer | Netherite spellbook (12 slots, empty), *Ball Lightning* scroll (level 5) |
 | Necromancer | Netherite spellbook (12 slots, empty), *Raise Dead* scroll (level 5) |
 
@@ -241,7 +243,7 @@ Every spell can reach at least level 5. Spells that already went higher keep the
 
 All XP is pack XP shown in the *Character* tab of the skill screen (K). Vanilla XP orbs still exist for enchanting but don't level you.
 
-- **Kills:** XP = the monster's max health × the dimension multiplier × its rank.
+- **Kills:** XP = the monster's max health × the dimension multiplier × its rank × 2 (the pack-wide XP multiplier).
 
 | Dimension | XP multiplier |
 | --- | --- |
@@ -262,7 +264,7 @@ All XP is pack XP shown in the *Character* tab of the skill screen (K). Vanilla 
 - **Party sharing:** see [Playing with friends](#11-playing-with-friends).
 - **Hardcore** characters get +25% XP.
 
-**Level cap:** 100. Expect roughly 6 hours to level 20, 30 hours to 45, 120 hours to 70 and 300 hours to 90.
+**Level cap:** 100. Expect roughly 3 hours to level 20, 15 hours to 45, 60 hours to 70, 150 hours to 90 and 290 hours to 100.
 
 ### The skill tree (press K)
 
@@ -493,6 +495,32 @@ The ranges go from Common (low end) to Legendary (high end).
 | **Maw of the Leviathan** | Weapon (bow) | The Leviathan | +25% Arrow Damage, +10% Draw Speed | Every arrow applies Slowness 3 for 3 s. Every arrow applies Glowing 1 for 5 s. 30% more damage against slowed enemies. |
 
 - **Epic Fight weapons** (greatswords, longswords, daggers, tachis and more) give melee classes their movesets. Craft or loot better materials as you progress.
+
+### Gear tiers and level locks
+
+Every weapon, armor piece, tool and spellbook belongs to a **gear tier**, and each tier needs a character level. Hover an item to see *Requires level N* under its name.
+
+| Tier | Level | Where it shows up | Examples |
+| --- | --- | --- | --- |
+| T0 Starter | 1 | Kits, chapter 1 | Wood, stone and gold; leather and chainmail; Epic Fight wooden, stone and golden weapons; bow, crossbow, shield; copper spellbook |
+| T1 Iron | 6 | Chapters 1 and 2 | Iron armor, tools and Epic Fight weapons; Wandering Magician robes; iron spellbook; Mowzie's Spear, Naga Fang Dagger, Blowgun |
+| T2 Sealbreaker | 14 | Late chapter 2 | Wrought Axe and Wrought Helm, Sol Visage, Ice Crystal, Earthrend Gauntlet; Naga Scale, Ironwood and Arctic armor |
+| T3 Diamond | 22 | Chapter 3 | Diamond; Steeleaf and Knightmetal; minotaur axes, Block and Chain; Iron's school robes (Pyromancer, Cryomancer and the rest); gold spellbook |
+| T4 Twilight-forged | 32 | Chapter 4 | Fiery, Phantom and Yeti armor; Twilight bows and swords; Resonarium; diamond spellbook; Ice, Blood and Pyrium staves, Lightning Rod |
+| T5 Netherite | 45 | Late chapter 4, chapter 5 | Netherite; Netherite Battlemage robes; Zanite and Gravitite; Monstrous Helm, Infernal Forge; the Harbinger's weapons |
+| T6 Mythic | 60 | Chapters 5 and 6 | Warden gear; Paladin and Infernal Sorcerer chestplates; Valkyrie, Phoenix, Obsidian and Neptune armor; Ignitium and Bone Reptile armor; Ignis and Cursed Pyramid weapons |
+| T7 Void | 75 | Chapter 7 | Tidal Claws, Gauntlet of Guard, the fusion weapons, Ignitium Elytra Chestplate; netherite spellbook |
+| T8 Pinnacle | 88 | After the story | Cursium armor, Soul Render, The Annihilator, Cursed Bow, Ceraunus, Astrape |
+
+**Under your level:**
+- **Armor, shields and spellbooks can't be worn.** They go back to your bags (or the Lost & Found if your bags are full) with a message.
+- **Weapons and staves still work, at half damage.** Holding an under-level item in either hand halves all damage you deal. Your summons aren't affected.
+- **Tools still work, 30% slower.** An under-level pickaxe, axe, shovel or hoe in your main hand mines 30% slower.
+
+So hold on to gear that drops early: it's yours to use once you reach its level. Uniques follow their base item's tier. Items not in any tier (food, building blocks, curios) are never locked. Creative mode ignores the locks.
+
+**Aether gear is boosted to its tier.** Zanite and Gravitite armor have netherite stats (3/8/6/3 armor, 3 toughness), and Valkyrie, Phoenix, Obsidian and Neptune armor have 3/9/7/4 armor and 4 toughness. Aether swords hit like netherite (T5) or a bit harder (T6). Their special effects are unchanged.
+
 - **Look things up.** JEI (the item list on the right of your inventory) shows every recipe. Jade shows what you are looking at.
 
 ## 9. The quest book
@@ -850,7 +878,9 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 | | |
 | --- | --- |
-| Level cap | 100 |
+| Level cap | 100 (about 290 hours) |
+| Gear tiers | Iron 6, Sealbreaker 14, Diamond 22, Twilight-forged 32, Netherite 45, Mythic 60, Void 75, Pinnacle 88 |
+| Under-level gear | Armor and spellbooks can't be worn; weapons deal 50% damage; tools mine 30% slower |
 | Talent points | 1 per level, +1 at start for your class, +1 per first-time quest (+2 for a chapter finale) |
 | Keystones | Need 22 points spent, cost 20 (first one around level 30) |
 | Party / boss range | 100 blocks, same dimension |
@@ -865,6 +895,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 ## Guide changelog
 
 Newest first. One line per pack update that changes how the game plays.
+
+- **2026-12-07:** Gear is now level-locked by tier: iron at level 6, diamond at 22, netherite at 45, up to Pinnacle gear at 88 (see [Gear tiers and level locks](#gear-tiers-and-level-locks)). Under-level armor and spellbooks can't be worn, weapons deal half damage and tools mine 30% slower. Kill XP is doubled (level 100 in about 290 hours instead of 580). Starter kits now give stone weapons. Later class rewards are upgraded to match their chapter (Fiery, netherite, Valkyrie, Ignitium Elytra Chestplate). Aether armor and swords are boosted to their tier. New optional post-story bosses: Maledictus and Scylla.
 
 - **2026-12-07:** Lanternfall's gate guards now fight: monsters near the gate or inside the walls are hunted down, and the guards return to their posts afterwards. Monsters are no longer teleported out of town.
 - **2026-12-07:** Fix: trying to place a block inside Lanternfall (such as the Inscription Table from a caster kit) no longer uses up the item.
