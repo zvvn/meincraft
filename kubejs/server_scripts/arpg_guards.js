@@ -56,7 +56,7 @@ const arpgGuardHit = (g, target) => {
   const now = g.server.tickCount
   if (now - pd.getLong('arpg_guard_hit') < ARPG_GUARD.COOLDOWN) return
   pd.putLong('arpg_guard_hit', now)
-  g.getLookControl().setLookAt(target, 30, 30)
+  arpgGuardFace(g, Math.atan2(-(target.x - g.x), target.z - g.z) * 180 / Math.PI)
   g.swing(ArpgSafeHand.MAIN_HAND)
   target.attack(g.damageSources().mobAttack(g), ARPG_GUARD.DAMAGE)
   if (target.setTarget) target.setTarget(g)
