@@ -207,9 +207,46 @@ BlockEvents.broken(event => {
   }
 })
 
+// A refused placement must never cost the item. The game is supposed to give it back when the placement
+// is cancelled, but for some blocks (the Inscription Table from the caster kit is one) the item was used up.
+// So: remember what the player held when they right-clicked a block, and after a refused placement top
+// the hand back up to that, then resend the inventory so the client shows the truth.
+const ARPG_PLACE_SNAP = {}
+
+BlockEvents.rightClicked(event => {
+  const p = event.player
+  if (!p || p.level.isClientSide()) return
+  const it = event.item
+  if (!it || it.isEmpty()) return
+  ARPG_PLACE_SNAP[String(p.uuid)] = { hand: event.hand, stack: it.copy(), tick: p.server.tickCount }
+})
+
+const arpgRestorePlaced = (p, snap) => {
+  if (snap && p.server.tickCount - snap.tick <= 3 && p.isAlive()) {
+    var held = p.getItemInHand(snap.hand)
+    var same = ArpgSafeItemStack.isSameItemSameComponents(held, snap.stack)
+    var missing = snap.stack.count - (same ? held.count : 0)
+    if (missing > 0) {
+      if (same) held.grow(missing)
+      else if (held.isEmpty()) p.setItemInHand(snap.hand, snap.stack.copy())
+      else arpgGive(p, snap.stack.copyWithCount(missing))
+      console.info(`[town] gave back ${missing}x ${snap.stack.id} to ${p.username} after a refused placement`)
+    }
+  }
+  p.inventoryMenu.sendAllDataToRemote()
+  p.containerMenu.sendAllDataToRemote()
+}
+
 BlockEvents.placed(event => {
   const b = event.block
-  if (event.player && arpgProtectedAt(b.level, b.x, b.z, ARPG_TOWN_CFG.PROTECT_PAD) && arpgTownGuarded(event.player)) event.cancel()
+  const p = event.player
+  if (!p || !arpgProtectedAt(b.level, b.x, b.z, ARPG_TOWN_CFG.PROTECT_PAD) || !arpgTownGuarded(p)) return
+  event.cancel()
+  if (!p.isPlayer() || p.level.isClientSide()) return
+  const key = String(p.uuid)
+  const snap = ARPG_PLACE_SNAP[key]
+  delete ARPG_PLACE_SNAP[key]   // one give-back per click, even if a block places two parts
+  p.server.scheduleInTicks(1, () => arpgRestorePlaced(p, snap))
 })
 
 LevelEvents.beforeExplosion(event => {

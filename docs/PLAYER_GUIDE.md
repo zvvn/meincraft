@@ -2,7 +2,7 @@
 
 How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge). Read it top to bottom on your first day, then use the [Quick reference](#quick-reference) as a cheat sheet.
 
-> **Pack version:** 0.4.1 · **Guide last updated:** 2026-12-07
+> **Pack version:** 0.4.2 · **Guide last updated:** 2026-12-07
 >
 > **Status markers:** ✅ in the pack now · 🚧 being built, not playable yet · 💭 idea under discussion, may change
 
@@ -754,7 +754,7 @@ Three layers, from cheapest to most thorough. The first two run on GitHub by the
 | `/arpg selftest` | Everything below |
 | `/arpg selftest data` | Every id the pack uses exists: bosses, dimensions, kit and reward items and spells, keystone effects, skill tree attributes, quest items, entities and advancements |
 | `/arpg selftest hideout` | Hideouts: a fake player can't break a block or hurt a cow in a plot that isn't theirs, and can break the block in their own. (`data` also checks the hideout dimension exists, the plot edges, that an island builds, and that the attack and spell hooks are live) |
-| `/arpg selftest safety` | An item lying in town stays there; on a server console (fake player) also that an item dropped in town goes back to the inventory |
+| `/arpg selftest safety` | An item lying in town stays there; on a server console (fake player) also that an item dropped in town goes back to the inventory and that a refused block placement in town keeps the item |
 | `/arpg selftest fire` | Rapid Fire end to end: a real arrow from you kills a 1 HP cow. With the keystone the cow must drop cooked beef; a control cow without it drops raw beef |
 | `/arpg selftest fx` | Every keystone and ascendancy mechanic, one at a time: it gives you that node's tag, makes the hit it needs (arrow, melee, spell, summon, kill, getting hit) on a test mob (a vindicator with no AI), and checks the result: damage ratio, effect applied, fire, heal, splash, thorns, aura |
 | `/arpg selftest uniques` | Each unique item is put on a test armor stand; wearing or holding it must add its mechanic, taking it off must remove it |
@@ -865,6 +865,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-07:** Fix: trying to place a block inside Lanternfall (such as the Inscription Table from a caster kit) no longer uses up the item.
 - **2026-12-07:** Player hideouts: `/hideout` takes you to your own private 64×64 island in a void realm. Invite friends with `/hideout invite <player>`; only you can build, open chests or use things there. See [Hideouts](#hideouts-).
 - **2026-12-07:** Normal monsters now drop loot that scales with the zone's World Tier: affixed gear (up to Epic), potions and elixirs, Iron's Spells essence, inks and scrolls, Apotheosis materials, zone materials, and rarely jewels and Scrolls of Unlearning. Mobs from spawners don't.
 - **2026-12-07:** New [Walkthrough](#2-walkthrough-start-to-finish) replaces *Your first hour*: every chapter in order, from Lanternfall to the Wither. Chapter 1 and 2 entries now follow the story quests. Quick reference adds G, NPC talk, `/arpg stash` and `/arpg respec`. Hardcore deaths also clear socketed jewels.

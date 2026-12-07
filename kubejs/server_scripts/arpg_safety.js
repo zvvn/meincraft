@@ -16,6 +16,11 @@
 const ArpgSafeItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
 const ArpgSafeListTag = Java.loadClass('net.minecraft.nbt.ListTag')
 const ArpgSafeAABB = Java.loadClass('net.minecraft.world.phys.AABB')
+const ArpgSafeHit = Java.loadClass('net.minecraft.world.phys.BlockHitResult')
+const ArpgSafeVec3 = Java.loadClass('net.minecraft.world.phys.Vec3')
+const ArpgSafeDirection = Java.loadClass('net.minecraft.core.Direction')
+const ArpgSafeHand = Java.loadClass('net.minecraft.world.InteractionHand')
+const ArpgSafeBlockPos = Java.loadClass('net.minecraft.core.BlockPos')
 
 // ---------------------------------------------------------------- protected regions
 // Each region: id, a name for messages, and box(server) -> {dim, x0, z0, x1, z1} (x1/z1 exclusive), or null
@@ -265,5 +270,26 @@ const arpgSafetyLooseItemTest = (ctx, done) => {
     ie.discard()
     if (alive) done(['PASS', 'the item is still there' + (onGround ? ', on the ground' : ' (it has not landed)')])
     else done(['FAIL', 'a loose item in town was removed within 3 seconds'])
+  })
+}
+
+// Live test (fake player): placing a block in town is refused and the item stays in the hand. Uses the
+// caster kit's Inscription Table (two blocks wide), which was lost this way in 0.4.1, and a plain block.
+const arpgSafetyPlaceTest = (ctx, id, done) => {
+  var p = ctx.player
+  var sp = arpgTownSpot(ctx.server, 'spawn')
+  if (!sp || !arpgProtectedAt(p.level, sp.x, sp.z, 0)) { done(['SKIP', 'the town is not placed']); return }
+  p.inventory.clearContent()
+  p.setItemInHand(ArpgSafeHand.MAIN_HAND, Item.of(id))
+  var below = new ArpgSafeBlockPos(sp.x, sp.y - 1, sp.z)
+  var hit = new ArpgSafeHit(new ArpgSafeVec3(sp.x + 0.5, sp.y, sp.z + 0.5), ArpgSafeDirection.UP, below, false)
+  var before = String(ctx.level.getBlock(sp.x, sp.y, sp.z).id)
+  p.gameMode.useItemOn(p, ctx.level, p.getItemInHand(ArpgSafeHand.MAIN_HAND), ArpgSafeHand.MAIN_HAND, hit)
+  ctx.server.scheduleInTicks(4, () => {
+    var held = p.getItemInHand(ArpgSafeHand.MAIN_HAND)
+    var after = String(ctx.level.getBlock(sp.x, sp.y, sp.z).id)
+    var ok = String(held.id) === id && held.count === 1 && after === before
+    p.inventory.clearContent()
+    done(ok ? ['PASS', 'refused, and the item is still in hand'] : ['FAIL', `hand holds ${held.count}x ${held.id}; block at the spot ${before} -> ${after}`])
   })
 }
