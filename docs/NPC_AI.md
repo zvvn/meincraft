@@ -45,7 +45,8 @@ first added), so the foundation does what vanilla does, with the parts that stil
 - **Planning** is vanilla's A* (`createPath`) on the NPC's own navigation, the same as a zombie's.
 - **Following** has two drivers. Normal mobs get the path handed to their own navigation (`native`).
   Easy NPCs are walked node to node with `Entity.move` (`scripted`): real collisions, vanilla gravity,
-  and a jump only where the next node is a full block higher. Stairs and slabs are climbed by the
+  and a step up only where the next node is a full block higher (a short lift, since Easy NPCs keep
+  their own gravity), never because they bumped into something. Stairs and slabs are climbed by the
   entity's step height. Any mob that doesn't move under native navigation is switched to scripted
   automatically (logged once per entity type).
 - **Recovery**: chases re-plan when the target moves; no progress re-plans, and three failures report

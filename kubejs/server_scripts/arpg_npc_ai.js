@@ -8,7 +8,7 @@
 //   and water where it can, and says when a goal can't be reached.
 // - Following: 'native' mobs (any normal mob) get the path handed to their own navigation. Mobs that
 //   don't move under their own AI (Easy NPCs: their navigation and motion do nothing) are 'scripted':
-//   this file walks them node to node with Entity.move (real collisions), with real gravity and a jump only
+//   this file walks them node to node with Entity.move (real collisions), with gravity and a step up only
 //   where the next node is a block higher. It never climbs a wall it bumps into (that was the old guards'
 //   "flying" bug). The driver is picked on its own: a mob that doesn't move under native navigation within
 //   NATIVE_GRACE ticks is switched to scripted for the rest of the run (logged once per entity type).
@@ -40,7 +40,8 @@ const ARPG_NPC_AI = {
   FOLLOW_RANGE: 48,      // path search range; NPCs with a lower follow_range attribute are raised to this
   GRAVITY: 0.08,         // vanilla living-entity gravity and drag per tick
   DRAG: 0.98,
-  JUMP: 0.42,            // vanilla jump strength: clears one full block
+  CLIMB: 0.42,           // lift per tick while stepping up a full block...
+  CLIMB_TICKS: 5,        // ...for at most this many ticks
   NATIVE_GRACE: 12,      // ticks a native mob gets to cover NATIVE_MIN blocks before it's scripted
   NATIVE_MIN: 0.6,
   SCRIPTED_TYPES: ['easy_npc:humanoid']  // known not to move under native navigation (skip the trial)
@@ -106,7 +107,7 @@ const arpgNpcOrder = (mob, goal, opts) => {
   o = {
     mob: mob, target: goal.target || null, x: goal.x, y: goal.y, z: goal.z, speed: speed, range: range,
     driver: arpgNpcPickDriver(mob), path: null, reach: false, plans: 0, planned: 0, status: 'moving',
-    vy: 0, strikes: 0, checkAt: 0, cx: mob.x, cy: mob.y, cz: mob.z, born: mob.server.tickCount
+    vy: 0, climb: 0, strikes: 0, checkAt: 0, cx: mob.x, cy: mob.y, cz: mob.z, born: mob.server.tickCount
   }
   ARPG_NPC_ORDERS[k] = o
   arpgNpcPlan(o)
@@ -231,19 +232,30 @@ const arpgNpcFollow = (o) => {
   arpgNpcWalk(o, next.x + 0.5, next.y, next.z + 0.5)
 }
 
-// One tick of walking toward (x, y, z): horizontal steer, vanilla gravity, a jump only for a node that is
-// a full block up. Slabs, stairs and paths are climbed by Entity.move's own step height.
+// One tick of walking toward (x, y, z): horizontal steer, and a step up only where the path's next node
+// is a block higher (the pathfinder has checked there is room). Easy NPCs keep their own gravity (CI showed
+// a real jump arc only reaching half a block because of it), so a step up is a short climb: lift up to
+// CLIMB_TICKS ticks until level with the node, then walk on. It is never done for a plain collision, so a
+// wall is never climbed. Slabs, stairs and paths are taken by Entity.move's own step height.
 const arpgNpcWalk = (o, x, y, z) => {
   const mob = o.mob
   const dx = x - mob.x, dz = z - mob.z, d = Math.hypot(dx, dz)
   const v = Math.min(ARPG_NPC_AI.SPEED[o.speed] || ARPG_NPC_AI.SPEED.walk, d)
   const vx = d > 1e-3 ? dx / d * v : 0, vz = d > 1e-3 ? dz / d * v : 0
+  const ground = arpgNpcOnGround(mob)
+  const below = y - mob.y
+  var climbing = false
+  if (o.climb > 0 && o.climb < ARPG_NPC_AI.CLIMB_TICKS && below > -0.05 && d < 1.6) climbing = true
+  else if (ground && below > 0.55 && d < 1.6) { o.climb = 0; climbing = true }
   var vy
-  if (mob.isInWater() || mob.isInLava()) vy = y > mob.y - 0.2 ? 0.06 : -0.03
-  else if (arpgNpcOnGround(mob)) vy = (y - mob.y > 0.6 && d < 1.8) ? ARPG_NPC_AI.JUMP : -ARPG_NPC_AI.GRAVITY
-  else vy = (o.vy - ARPG_NPC_AI.GRAVITY) * ARPG_NPC_AI.DRAG
+  if (climbing) { vy = ARPG_NPC_AI.CLIMB; o.climb++ } else {
+    o.climb = 0
+    if (mob.isInWater() || mob.isInLava()) vy = y > mob.y - 0.2 ? 0.06 : -0.03
+    else if (ground) vy = -ARPG_NPC_AI.GRAVITY
+    else vy = Math.max((o.vy - ARPG_NPC_AI.GRAVITY) * ARPG_NPC_AI.DRAG, -1)
+  }
   mob.move(ArpgNpcMover.SELF, new ArpgNpcVec3(vx, vy, vz))
-  o.vy = arpgNpcOnGround(mob) ? 0 : vy
+  o.vy = arpgNpcOnGround(mob) ? 0 : Math.min(vy, 0)
   if (d > 0.05) arpgNpcFace(mob, x, z)
 }
 
@@ -375,7 +387,7 @@ const arpgNpcTestWall = (ctx, done) => arpgNpcTestRun(ctx,
     ? ['PASS', `walked around the wall (${i.diag})`]
     : ['FAIL', `ended ${i.status}, wanted arrived past the wall (${i.diag})`], done)
 
-// A 1-block ledge: the NPC must jump up onto it, and never rise much more than a jump.
+// A 1-block ledge: the NPC must step up onto it, and never rise much more than a jump.
 const arpgNpcTestStep = (ctx, done) => arpgNpcTestRun(ctx,
   (r) => { const s = arpgNpcTestSite(ctx); r(`fill ${s.x + 1} ${s.y} ${s.z - 6} ${s.x + 6} ${s.y} ${s.z + 6} minecraft:glass`) },
   [-3, 0, 0], [4, 1, 0], 90,
