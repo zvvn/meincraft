@@ -5,7 +5,7 @@
 	filename: "awakening"
 	title: "1. Awakening"
 	icon: {
-		id: "minecraft:writable_book"
+		id: "minecraft:bell"
 	}
 	default_quest_shape: ""
 	default_hide_dependency_lines: false
@@ -14,18 +14,23 @@
 			id: "0DA49C7E7086A7DA"
 			x: 0.0d
 			y: 0.0d
-			title: "Welcome, Wanderer"
+			title: "The Ninth Bell"
 			description: [
-				"This book follows your whole journey: from this town to the End."
+				"You walked out of the Storm at the edge of the fields, and the great bell of Lanternfall was ringing."
+				"Nobody comes back from the grey. Except, some years, a handful do: the Stormborn. You are the ninth this year."
 				""
-				"Kill monsters to level up. Each level gives a talent point: press K to open your skill tree."
+				"Talk to Harrow, the Bellwright, below the bell tower (right-click him)."
+				""
+				"Kill monsters to level up; each level gives a talent point (K opens your skill tree)."
 				"Hardcore is optional: type /arpg hardcore accept before level 5 for +25% XP, at the risk of losing your gear."
 			]
 			dependencies: [ ]
 			tasks: [
 				{
 					id: "1C720FE6DD456915"
-					type: "checkmark"
+					type: "advancement"
+					advancement: "arpg:story/talk_harrow_arrive"
+					criterion: "done"
 				}
 			]
 			rewards: [
@@ -67,13 +72,22 @@
 			y: 0.0d
 			title: "Choose Your Path"
 			description: [
-				"Press K and spend your first point on one of the six class nodes in the middle of the Character tree."
+				"Sabeline runs the Wake Yard north of the bell. She trains every Stormborn the bell brings back."
+				"\"The Storm keeps your name and gives back your hands. Your body still knows one way to fight.\""
+				""
+				"Talk to Sabeline, then press K and spend your first point on one of the six class nodes in the middle of the Character tree."
 				"Your class starter kit arrives a moment later."
 			]
 			dependencies: [
 				"0DA49C7E7086A7DA"
 			]
 			tasks: [
+				{
+					id: "5CDCC0091E17766B"
+					type: "advancement"
+					advancement: "arpg:story/talk_sabeline_arrive"
+					criterion: "done"
+				}
 				{
 					id: "2C355FDE9E03B79E"
 					type: "advancement"
@@ -101,11 +115,71 @@
 			]
 		}
 		{
+			id: "2041BC42E64AF137"
+			x: 3.0d
+			y: -2.0d
+			title: "Night Watch"
+			description: [
+				"\"The Storm sends things at our walls most nights. Tonight you're on the wall.\""
+				""
+				"Talk to Sabeline again, then stand in the arch of Lanternfall's south gate."
+				"Three waves come out of the fields. Hold the gate until the bell rings the all-clear."
+				"Walking away from the gate calls it off; talk to Sabeline to try again."
+			]
+			dependencies: [
+				"1545AE0C3AA212B8"
+			]
+			tasks: [
+				{
+					id: "769C6040E9990AD8"
+					type: "advancement"
+					advancement: "arpg:story/talk_sabeline_ch1"
+					criterion: "done"
+				}
+				{
+					id: "570B8A16F04AF769"
+					type: "advancement"
+					advancement: "arpg:story/surge"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "31DA76ACBF8F4A81"
+					type: "item"
+					item: "minecraft:iron_ingot"
+					count: 8
+				}
+				{
+					id: "0B10D136CACB9986"
+					type: "item"
+					item: "minecraft:golden_apple"
+				}
+				{
+					id: "2F96B0E7DADE7853"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "6E9846DBADB27653"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
 			id: "41BAE44E4B2A84A3"
 			x: 4.0d
 			y: -1.0d
 			title: "First Blood"
 			description: [
+				"Things crawl out of the dark every night, and the Storm makes them bolder."
 				"Kill 10 hostile monsters. Zombies, skeletons, spiders and creepers all count."
 			]
 			dependencies: [
@@ -151,12 +225,20 @@
 			y: 1.0d
 			title: "Tools of the Trade"
 			description: [
-				"Craft an iron pickaxe and a shield."
+				"Tamsin Kell keeps the forge by the south-east lane. \"Mind the anvil, it bites.\""
+				""
+				"Talk to Tamsin, then craft an iron pickaxe and a shield."
 			]
 			dependencies: [
 				"1545AE0C3AA212B8"
 			]
 			tasks: [
+				{
+					id: "07BD40B311BD093B"
+					type: "advancement"
+					advancement: "arpg:story/talk_tamsin_ch1"
+					criterion: "done"
+				}
 				{
 					id: "5D9985981DA8D0C3"
 					type: "item"
@@ -213,14 +295,23 @@
 			y: -1.0d
 			title: "Learn Your Craft"
 			description: [
+				"Brother Fen keeps the Choir's tower in the west quarter, with its spellbooks and Inscription Table."
+				"\"A book in your hand is a paperweight.\""
+				""
 				"Casters: put your spellbook in its slot and cast a spell from it."
 				"Warriors, Paladins and Rogues fight with Epic Fight's combos: land one. Rangers: hit something with an arrow."
-				"Tick the box when you have, and claim gear for your class."
+				"Talk to Fen, then tick the box when you have, and claim gear for your class."
 			]
 			dependencies: [
 				"41BAE44E4B2A84A3"
 			]
 			tasks: [
+				{
+					id: "06A54ABB08C7CB4D"
+					type: "advancement"
+					advancement: "arpg:story/talk_fen_ch1"
+					criterion: "done"
+				}
 				{
 					id: "5503BF9E7E11E378"
 					type: "checkmark"
@@ -259,13 +350,23 @@
 			y: 1.0d
 			title: "Delve"
 			description: [
-				"Find a dungeon: a YUNG's Better Dungeons crypt, a mineshaft or trial chambers."
+				"Harrow wants to know what Ilse Marrow was carrying when she went past the seals a year ago."
+				"Her crew left supply caches in the old dungeons. Find a dungeon: a YUNG's Better Dungeons crypt, a mineshaft or trial chambers."
 				"Dungeons Arise structures are bigger and tougher: save them for chapter 2."
+				""
+				"Reward: Marrow's own map. Read it, then show it to the people of Lanternfall."
 			]
 			dependencies: [
 				"32FB2D75A9378B56"
+				"2041BC42E64AF137"
 			]
 			tasks: [
+				{
+					id: "349B556C369CF50F"
+					type: "advancement"
+					advancement: "arpg:story/talk_harrow_ch1"
+					criterion: "done"
+				}
 				{
 					id: "7F3E5183EB195A41"
 					type: "structure"
@@ -278,6 +379,22 @@
 					type: "item"
 					item: "minecraft:experience_bottle"
 					count: 8
+				}
+				{
+					id: "536E873515641737"
+					type: "command"
+					command: "/arpg lore {p} marrow_map"
+					permission_level: 2
+					silent: true
+					title: "Lore: Marrow's Map"
+				}
+				{
+					id: "4BE456847D44E0E3"
+					type: "command"
+					command: "/arpg story {p} ch1"
+					permission_level: 2
+					silent: true
+					title: "Chapter 2 begins"
 				}
 				{
 					id: "26C69E1F3EFE6108"

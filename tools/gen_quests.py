@@ -130,34 +130,62 @@ def quest(key, x, y, title, desc, tasks, rewards, deps=(), shape=None, size=None
 XP, FINALE_XP = 20, 35
 
 
+def talk_task(key, npc, stage):
+    """Done by right-clicking a Lanternfall NPC at that story stage (kubejs/server_scripts/arpg_story.js)."""
+    return advancement_task(key, f"arpg:story/talk_{npc}_{stage}", "done")
+
+
 def chapter_awakening():
     k = "awakening"
     quests = [
-        quest(f"{k}/welcome", 0, 0, "Welcome, Wanderer",
-              ["This book follows your whole journey: from this town to the End.",
+        quest(f"{k}/welcome", 0, 0, "The Ninth Bell",
+              ["You walked out of the Storm at the edge of the fields, and the great bell of Lanternfall was ringing.",
+               "Nobody comes back from the grey. Except, some years, a handful do: the Stormborn. You are the ninth this year.",
                "",
-               "Kill monsters to level up. Each level gives a talent point: press K to open your skill tree.",
+               "Talk to Harrow, the Bellwright, below the bell tower (right-click him).",
+               "",
+               "Kill monsters to level up; each level gives a talent point (K opens your skill tree).",
                "Hardcore is optional: type /arpg hardcore accept before level 5 for +25% XP, at the risk of losing your gear."],
-              [checkmark(f"{k}/welcome/t")],
+              [talk_task(f"{k}/welcome/t", "harrow", "arrive")],
               [item_reward(f"{k}/welcome/bread", "minecraft:bread", 16),
                item_reward(f"{k}/welcome/emerald", "minecraft:emerald", 8),
                quest_xp(f"{k}/welcome", XP)],
               shape="gear", size=1.5),
         quest(f"{k}/class", 2, 0, "Choose Your Path",
-              ["Press K and spend your first point on one of the six class nodes in the middle of the Character tree.",
+              ["Sabeline runs the Wake Yard north of the bell. She trains every Stormborn the bell brings back.",
+               "\"The Storm keeps your name and gives back your hands. Your body still knows one way to fight.\"",
+               "",
+               "Talk to Sabeline, then press K and spend your first point on one of the six class nodes in the middle of the Character tree.",
                "Your class starter kit arrives a moment later."],
-              [advancement_task(f"{k}/class/t", "arpg:class_chosen", "chosen")],
+              [talk_task(f"{k}/class/talk", "sabeline", "arrive"),
+               advancement_task(f"{k}/class/t", "arpg:class_chosen", "chosen")],
               [quest_xp(f"{k}/class", XP)],
               deps=[f"{k}/welcome"]),
+        quest(f"{k}/watch", 3, -2, "Night Watch",
+              ["\"The Storm sends things at our walls most nights. Tonight you're on the wall.\"",
+               "",
+               "Talk to Sabeline again, then stand in the arch of Lanternfall's south gate.",
+               "Three waves come out of the fields. Hold the gate until the bell rings the all-clear.",
+               "Walking away from the gate calls it off; talk to Sabeline to try again."],
+              [talk_task(f"{k}/watch/talk", "sabeline", "ch1"),
+               advancement_task(f"{k}/watch/t", "arpg:story/surge", "done")],
+              [item_reward(f"{k}/watch/iron", "minecraft:iron_ingot", 8),
+               item_reward(f"{k}/watch/apple", "minecraft:golden_apple", 1),
+               quest_xp(f"{k}/watch", XP)],
+              deps=[f"{k}/class"]),
         quest(f"{k}/firstblood", 4, -1, "First Blood",
-              ["Kill 10 hostile monsters. Zombies, skeletons, spiders and creepers all count."],
+              ["Things crawl out of the dark every night, and the Storm makes them bolder.",
+               "Kill 10 hostile monsters. Zombies, skeletons, spiders and creepers all count."],
               [kill_task(f"{k}/firstblood/t", 10, tag="arpg:hostile")],
               [item_reward(f"{k}/firstblood/iron", "minecraft:iron_ingot", 12),
                quest_xp(f"{k}/firstblood", XP)],
               deps=[f"{k}/class"]),
         quest(f"{k}/tools", 4, 1, "Tools of the Trade",
-              ["Craft an iron pickaxe and a shield."],
-              [item_task(f"{k}/tools/pick", "minecraft:iron_pickaxe"),
+              ["Tamsin Kell keeps the forge by the south-east lane. \"Mind the anvil, it bites.\"",
+               "",
+               "Talk to Tamsin, then craft an iron pickaxe and a shield."],
+              [talk_task(f"{k}/tools/talk", "tamsin", "ch1"),
+               item_task(f"{k}/tools/pick", "minecraft:iron_pickaxe"),
                item_task(f"{k}/tools/shield", "minecraft:shield")],
               [item_reward(f"{k}/tools/helm", "minecraft:chainmail_helmet"),
                item_reward(f"{k}/tools/chest", "minecraft:chainmail_chestplate"),
@@ -166,20 +194,30 @@ def chapter_awakening():
                quest_xp(f"{k}/tools", XP)],
               deps=[f"{k}/class"]),
         quest(f"{k}/learn", 6, -1, "Learn Your Craft",
-              ["Casters: put your spellbook in its slot and cast a spell from it.",
+              ["Brother Fen keeps the Choir's tower in the west quarter, with its spellbooks and Inscription Table.",
+               "\"A book in your hand is a paperweight.\"",
+               "",
+               "Casters: put your spellbook in its slot and cast a spell from it.",
                "Warriors, Paladins and Rogues fight with Epic Fight's combos: land one. Rangers: hit something with an arrow.",
-               "Tick the box when you have, and claim gear for your class."],
-              [checkmark(f"{k}/learn/t")],
+               "Talk to Fen, then tick the box when you have, and claim gear for your class."],
+              [talk_task(f"{k}/learn/talk", "fen", "ch1"),
+               checkmark(f"{k}/learn/t")],
               [command_reward(f"{k}/learn/class", "/arpg questreward {p} learn", "Class reward: 2 scrolls or a weapon or armor piece"),
                quest_xp(f"{k}/learn", XP)],
               deps=[f"{k}/firstblood"]),
         quest(f"{k}/delve", 6, 1, "Delve",
-              ["Find a dungeon: a YUNG's Better Dungeons crypt, a mineshaft or trial chambers.",
-               "Dungeons Arise structures are bigger and tougher: save them for chapter 2."],
-              [structure_task(f"{k}/delve/t", "#arpg:dungeons")],
+              ["Harrow wants to know what Ilse Marrow was carrying when she went past the seals a year ago.",
+               "Her crew left supply caches in the old dungeons. Find a dungeon: a YUNG's Better Dungeons crypt, a mineshaft or trial chambers.",
+               "Dungeons Arise structures are bigger and tougher: save them for chapter 2.",
+               "",
+               "Reward: Marrow's own map. Read it, then show it to the people of Lanternfall."],
+              [talk_task(f"{k}/delve/talk", "harrow", "ch1"),
+               structure_task(f"{k}/delve/t", "#arpg:dungeons")],
               [item_reward(f"{k}/delve/xpbottle", "minecraft:experience_bottle", 8),
+               command_reward(f"{k}/delve/map", "/arpg lore {p} marrow_map", "Lore: Marrow's Map"),
+               command_reward(f"{k}/delve/story", "/arpg story {p} ch1", "Chapter 2 begins"),
                quest_xp(f"{k}/delve", FINALE_XP)],
-              deps=[f"{k}/tools"], shape="hexagon", size=1.25),
+              deps=[f"{k}/tools", f"{k}/watch"], shape="hexagon", size=1.25),
     ]
     return {
         "id": qid(f"chapter/{k}"),
@@ -187,7 +225,7 @@ def chapter_awakening():
         "order_index": 0,
         "filename": k,
         "title": "1. Awakening",
-        "icon": {"id": "minecraft:writable_book"},
+        "icon": {"id": "minecraft:bell"},
         "default_quest_shape": "",
         "default_hide_dependency_lines": False,
         "quests": quests,
@@ -208,6 +246,9 @@ QUEST_BOSSES = [
     "minecraft:wither", "minecraft:ender_dragon", "minecraft:elder_guardian", "minecraft:warden",
 ]
 GATES = ["early", "mid", "late", "endgame"]
+# Must match ARPG_NPCS (with dialogue nodes) and ARPG_STORY_STAGES in kubejs/server_scripts/arpg_story*.js
+STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin"]
+STORY_STAGES = ["arrive", "ch1", "ch2", "later"]
 ADV_DIR = os.path.join(HERE, "..", "kubejs", "data", "arpg", "advancement")
 
 
@@ -218,7 +259,8 @@ def boss_adv(entity):
 def write_advancements():
     impossible = '{\n  "criteria": {\n    "done": { "trigger": "minecraft:impossible" }\n  }\n}\n'
     paths = [f"boss/{b.replace(':', '_')}" for b in QUEST_BOSSES] + [f"gate/{g}" for g in GATES] + ["elites_3"] \
-        + [f"trial/{s}_{l}" for s in ("challenge", "ascended") for l in (1, 2)]
+        + [f"trial/{s}_{l}" for s in ("challenge", "ascended") for l in (1, 2)] \
+        + [f"story/talk_{n}_{st}" for n in STORY_NPCS for st in STORY_STAGES] + ["story/surge"]
     for pth in paths:
         f = os.path.join(ADV_DIR, pth + ".json")
         os.makedirs(os.path.dirname(f), exist_ok=True)
@@ -251,8 +293,25 @@ def chapter_wilds():
     k = "wilds"
     prev = "awakening/delve"
     quests = [
-        quest(f"{k}/elites", 0, 0, "Elites",
-              ["Some monsters are stronger than the rest: Apotheosis elites and its named bosses, which drop affixed gear.",
+        quest(f"{k}/odile", -1, -2, "The Ledger's Offer",
+              ["Marrow's map marks three Sealkeepers in the wild country. Odile Venn of the Ledger wants one broken: whatever lies behind a seal hasn't been looted in a thousand years.",
+               "",
+               "Talk to Odile at the counting house on Ledger Row."],
+              [talk_task(f"{k}/odile/t", "odile", "ch2")],
+              [item_reward(f"{k}/odile/emerald", "minecraft:emerald", 16),
+               quest_xp(f"{k}/odile", XP)],
+              deps=[prev]),
+        quest(f"{k}/fen", -1, 2, "The Choir's Warning",
+              ["Brother Fen has read about the Sealkeepers. He would rather you left them alone.",
+               "\"Nobody builds a lock for an empty room.\"",
+               "",
+               "Talk to Fen in the Choir's tower."],
+              [talk_task(f"{k}/fen/t", "fen", "ch2")],
+              [item_reward(f"{k}/fen/lapis", "minecraft:lapis_lazuli", 16),
+               quest_xp(f"{k}/fen", XP)],
+              deps=[prev]),
+        quest(f"{k}/elites", 0, 0, "Storm-Touched",
+              ["Out in the wilds, the Storm's touch makes some monsters stronger than the rest: Apotheosis elites and named bosses. They drop affixed gear.",
                "Kill 3 of either. Kills by anyone within 100 blocks of you count."],
               [adv_done(f"{k}/elites/t", "arpg:elites_3")],
               [item_reward(f"{k}/elites/sigil", "apotheosis:sigil_of_socketing"),
@@ -260,31 +319,35 @@ def chapter_wilds():
                quest_xp(f"{k}/elites", XP)],
               deps=[prev]),
         quest(f"{k}/gem", 2, -1, "Gem Cutter",
-              ["Find an Apotheosis gem. Elites, bosses and dungeon chests drop them.",
+              ["Tamsin will trade gossip for gem dust. Find an Apotheosis gem: elites, bosses and dungeon chests drop them.",
                "To use it: put the gem and a socketed item in a smithing table. A Sigil of Socketing adds a socket."],
               [item_task(f"{k}/gem/t", "apotheosis:gem")],
               [item_reward(f"{k}/gem/sigil", "apotheosis:sigil_of_socketing", 2),
                item_reward(f"{k}/gem/dust", "apotheosis:gem_dust", 16),
                quest_xp(f"{k}/gem", XP)],
               deps=[f"{k}/elites"]),
-        quest(f"{k}/waystones", 2, 1, "Waystone Network",
-              ["Activate 3 waystones by right-clicking them. Villages often have one.",
+        quest(f"{k}/waystones", 2, 1, "The Old Roads",
+              ["Before the Storm, the old world walked between waystones. Some still work.",
+               "Activate 3 waystones by right-clicking them. Villages often have one.",
                "Activated waystones let you travel back from any other waystone."],
               [stat_task(f"{k}/waystones/t", "waystones:waystone_activated", 3)],
               [item_reward(f"{k}/waystones/scroll", "waystones:warp_scroll", 5),
                quest_xp(f"{k}/waystones", XP)],
               deps=[f"{k}/elites"]),
-        quest(f"{k}/boss", 4, 0, "Guardian of the Wilds",
-              ["Defeat one of the overworld's great beasts:",
+        quest(f"{k}/boss", 4, 0, "Break a Seal",
+              ["Defeat one of the three Sealkeepers on Marrow's map:",
                "the Ferrous Wroughtnaut (deep underground, in a stone hall),",
                "Frostmaw (snowy biomes) or Umvuthi (savanna, in a sun temple).",
+               "Marrow's crew got to one of them first. You may find it already wounded.",
                "",
-               "Victory opens the Twilight Forest: build a 2x2 pool of water ringed with flowers, then throw in a diamond."],
+               "Breaking a seal opens the Twilight Forest: build a 2x2 pool of water ringed with flowers, then throw in a diamond.",
+               "Then go home. Lanternfall will want to hear about it, and Fen will want what was written on the seal."],
               [adv_done(f"{k}/boss/t", "arpg:gate/early")],
               [item_reward(f"{k}/boss/respec", "kubejs:respec_scroll"),
                item_reward(f"{k}/boss/diamond", "minecraft:diamond", 2),
+               command_reward(f"{k}/boss/lore", "/arpg lore {p} sealkeeper", "Lore: Copied from a Seal"),
                quest_xp(f"{k}/boss", FINALE_XP)],
-              deps=[f"{k}/gem", f"{k}/waystones"], shape="hexagon", size=1.5),
+              deps=[f"{k}/gem", f"{k}/waystones", f"{k}/odile", f"{k}/fen"], shape="hexagon", size=1.5),
     ]
     return chapter(k, 1, "2. The Wilds", "minecraft:spyglass", quests)
 

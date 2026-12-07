@@ -106,6 +106,9 @@ const arpgStData = (st) => {
     if (id.startsWith('#')) return
     check('structure', id, arpgStHasIn(structures, id))
   })
+  // Lanternfall and its townsfolk (arpg_town.js, arpg_story.js)
+  arpgTownSelftest(st, check)
+  arpgStorySelftest(st, check)
   arpgStSay(st, `data: ${st.pass - before} ids found`, 'green')
 }
 

@@ -11,7 +11,16 @@
 
 ## Planned: after the skill tree, ascendancy and gear revamp — world building
 
-Story, towns, NPCs and the world itself: a starter town (structure file), Easy NPC characters (Guide, Quartermaster, Arcanist, Smith, Trialmaster, bounty board), a story thread through the quest chapters, and world details that tie the dimensions together. Details to be defined with Zach.
+Story, towns, NPCs and the world itself. Story bible: [docs/STORY.md](docs/STORY.md).
+
+| Step | Status |
+| --- | --- |
+| Story outline (*The Ninth Bell*), zone map, town plan | Done |
+| Lanternfall, generated version, with townsfolk and dialogue | Done |
+| Chapters 1 and 2 story text, Night Watch, lore books | Done |
+| Creative build pass on Lanternfall (Zach), then re-export | Next |
+| Chapters 3 to 7: text, outposts, set pieces (Dark Tower, Warden escape, sky-dock, siege), endings | Planned |
+| Tier 6 zone for the Forsaken Wastes | Planned |
 
 ## Planned: after Phase 5 — evaluate small custom mods
 
