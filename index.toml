@@ -734,7 +734,7 @@ hash = "7f02c5d2b0e662e3ca00f88348b27fd785c6ceb3ab82668f01d160de721f7165"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story.js"
-hash = "98a64631b4aa2c177bd4ce046a9e09f19ce43d6bd5d7c84e03abf0b6c2fec6f7"
+hash = "548a59cda2aabdbc957756771b9af57de8a2179483315939b624e068b2c9070a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story_data.js"
@@ -742,7 +742,7 @@ hash = "cdd84fe6e7cc13209782ea0fe264b20240695b468180d30f9ffc6d08cf1bec58"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town.js"
-hash = "a6fc57a4d32162c34d1d75d19ef7b4e4e1fc82b1ea519346c16d81346dc11878"
+hash = "8407b2212102b952cca63f371a4a9934e29c679ec79b1d2697c402d47b6bc005"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town_data.js"
