@@ -61,6 +61,26 @@ file = "kubejs/assets/arpg_curios/lang/en_us.json"
 hash = "2085450dddbbd4fe882e4afb56ec4f264356c578b635538df848cd563020d402"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/item/jewel.png"
+hash = "7b4a6cdc37b05e3feb7208a9bbfec2026270ce1e59b4ef55e2059dde1eae6867"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/respec_scroll.png"
+hash = "bb26dce913adf713223ca2b033916e90c6d2d9282b8180e86e47b2c05ed3a296"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/tome_of_rebirth.png"
+hash = "b8add62c02f9a52c550e8ff7f18f8665c37adf836468d988874a3e00132cacd3"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/trial_key_1.png"
+hash = "e38dc7adefcbb28fd88660aba65069ab34c4da22f20fbcc8b67754018d3519b9"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/trial_key_2.png"
+hash = "88bf43c29582250a74eed1b178674f2cd35780fcf4cca0eaa40a69ce6dc3542b"
+
+[[files]]
 file = "kubejs/client_scripts/arpg_keybinds.js"
 hash = "9bdfa9f5dd0753f2c0db60018f3ed4771a18c46a57e38f222a4136a58fb0be6b"
 
@@ -297,6 +317,14 @@ file = "kubejs/data/arpg/curios/slots/jewel.json"
 hash = "73211043b5e20ad33eeffa3093e28057930d2cb87828d4df9e9cb0df246eda3f"
 
 [[files]]
+file = "kubejs/data/arpg/function/jewel_socket_close.mcfunction"
+hash = "fee3e1daeb2bed5ac5dfa589e1395085320a85b6d9e73a80adccca0f69930cf0"
+
+[[files]]
+file = "kubejs/data/arpg/function/jewel_socket_open.mcfunction"
+hash = "714ec0d4cc773deb6047a14936e5a936e24da31a8c1bc0f2f83305f24694626c"
+
+[[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/asc_necromancer/category.json"
 hash = "f925aa2480d8e8e4439635da8f4f9f6729fc11cc3e76e4ccbb10f7ca358d9aec"
 
@@ -402,7 +430,7 @@ hash = "5863b64eaf455ee602a1983652bb0aa9e8943bde8a3541ab54b6cbf055227a9d"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/definitions.json"
-hash = "a93be599f6920910c96b930f03611865bac7c743ad26b81c48d5ff00e251f0a9"
+hash = "854dcb355b4294d546c16d247463db823bfc837ec98be594f7a7fad1fec5aed7"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/experience.json"
@@ -506,7 +534,7 @@ hash = "d95f5ba27a5b9458dfcc137e083bf9f86cb891c656dfd61ac89ab1c470f95c31"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_ascendancy_fx.js"
-hash = "b086d32c916bedcd11b1ab883d45d6d5ae4765c195dcb35a42d044401a4049f9"
+hash = "2503f4a4cf07c3e2c029c86739c58082b8f6c3358d8f57ff45da15c531d615da"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_bosses.js"
@@ -534,7 +562,7 @@ hash = "e2103070916639ec8eaabca50196cc47cf8f3145e19a6257232cd463844698cd"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_economy.js"
-hash = "0d96f14d0c894459a6cbff932f65ea0e2c2299c6a50d8a05b8f49b5b6491ac31"
+hash = "2160c0f60d116117f5e6fe0c74237a6c7176074dcc6b243a256f4b8281795123"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_hardcore.js"
@@ -550,7 +578,7 @@ hash = "b2d123da19dff257fcc2af4b5dac13ece97b5b23f3208fcc885500ea59531d00"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "4033e5913162b2ab2707836c0c164c89df2d47dd0473f772ad7bfbe9dba4985f"
+hash = "ff28d3764c92eb4239ad211c2bb2fb78ec01d2a5f69a4c4362ee70c6a46b4ed7"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
