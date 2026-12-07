@@ -271,36 +271,7 @@ const arpgTownBlockUse = (event, x, z) => {
 ItemEvents.rightClicked(event => arpgTownBlockUse(event, event.player.x, event.player.z))
 BlockEvents.rightClicked(event => arpgTownBlockUse(event, event.block.x, event.block.z))
 
-// Every second: hostile mobs that got inside the town square (through the gates, or chasing a player)
-// are put back outside, just past the nearest edge of the town. Nothing is killed. Tagged mobs
-// (Night Watch, self-test) and bosses are left alone.
-const arpgTownEject = (level, t, e) => {
-  const S = ARPG_TOWN.size, out = 3
-  const lx = e.x - t.x, lz = e.z - t.z
-  const d = [lx, S - lx, lz, S - lz]   // distance to the west, east, north and south edges
-  const side = d.indexOf(Math.min.apply(null, d))
-  var x = e.x, z = e.z
-  if (side === 0) x = t.x - out
-  else if (side === 1) x = t.x + S + out
-  else if (side === 2) z = t.z - out
-  else z = t.z + S + out
-  const y = level.getHeight(ArpgTownHm.MOTION_BLOCKING_NO_LEAVES, Math.floor(x), Math.floor(z))
-  e.teleportTo(x, y, z)
-}
-
-ServerEvents.tick(event => {
-  const server = event.server
-  if (server.tickCount % 20 !== 0) return
-  const t = arpgTownState(server)
-  if (!t) return
-  const level = server.overworld()
-  const box = new ArpgTownAABB(t.x, t.y - 8, t.z, t.x + ARPG_TOWN.size, t.y + ARPG_TOWN.height + 16, t.z + ARPG_TOWN.size)
-  level.getEntitiesWithin(box).forEach(e => {
-    if (!e.isMonster() || e.tags.size() > 0) return
-    if (ARPG.BOSSES[arpgTypeId(e)] !== undefined) return
-    arpgTownEject(level, t, e)
-  })
-})
+// Hostile mobs that reach the town are fought by the gate guards: see arpg_guards.js.
 
 EntityEvents.spawned(event => {
   const e = event.entity
