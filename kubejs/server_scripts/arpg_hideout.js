@@ -166,7 +166,7 @@ const arpgHoTeleport = (player, level, s) => {
   if (player.isPassenger()) player.stopRiding()
   player.fallDistance = 0
   const dim = String(level.dimension)
-  arpgRun(player.server, `execute in ${dim} run tp ${player.uuid} ${s.x.toFixed(2)} ${s.y.toFixed(2)} ${s.z.toFixed(2)} ${Number(s.yaw).toFixed(1)} 0`)
+  arpgRun(player.server, `execute in ${dim} run tp ${player.uuid} ${Number(s.x).toFixed(2)} ${Number(s.y).toFixed(2)} ${Number(s.z).toFixed(2)} ${Number(s.yaw).toFixed(1)} 0`)
   return String(player.level.dimension) === dim
 }
 
