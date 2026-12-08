@@ -27,7 +27,7 @@ const ARPG_COMPASS = {
     { g: 'seal', label: 'the Ferrous Wroughtnaut', done: 'gate:early', dim: 'minecraft:overworld',
       st: ['mowziesmobs:wrought_chamber'], hint: 'Marrow marked three Sealkeepers in the wild country.' },
     { g: 'seal', label: 'Umvuthi', done: 'gate:early', dim: 'minecraft:overworld', st: ['mowziesmobs:umvuthana_grove'] },
-    { g: 'seal', label: 'Frostmaw', done: 'gate:early', dim: 'minecraft:overworld', st: ['mowziesmobs:frostmaw'] },
+    { g: 'seal', label: 'Frostmaw', done: 'gate:early', dim: 'minecraft:overworld', st: ['mowziesmobs:frostmaw_spawn'] },
     { g: 'tf1', label: 'the Naga Courtyard', done: 'adv:arpg:boss/twilightforest_naga', dim: 'twilightforest:twilight_forest',
       st: ['twilightforest:naga_courtyard'], hint: 'Break a seal, then build the Twilight portal: a 2x2 pool ringed with flowers, and a diamond.' },
     { g: 'tf2', label: 'the Lich Tower', done: 'adv:arpg:boss/twilightforest_lich', dim: 'twilightforest:twilight_forest', st: ['twilightforest:lich_tower'] },
@@ -95,7 +95,7 @@ const arpgStructHolders = (server, ids) => {
 const arpgLocate = (level, ids, pos) => {
   const hs = arpgStructHolders(level.server, ids)
   if (hs.isEmpty()) return null
-  const res = level.getChunkSource().getGenerator().findNearestMapStructure(level, ArpgCmpHolderSet.direct(hs), pos, ARPG_COMPASS.RADIUS, false)
+  const res = level.getChunkSource().getGenerator().findNearestMapStructure(level, ArpgCmpHolderSet['direct(java.util.List)'](hs), pos, ARPG_COMPASS.RADIUS, false)
   if (!res) return null
   const p = res.getFirst()
   return { x: p.x, y: p.y, z: p.z }
