@@ -74,6 +74,8 @@ kill -9 $PID 2>/dev/null || true
 
 echo "== Self-test output (passes are in logs/kubejs/server.log)"
 grep -aE "selftest|ARPG SELFTEST|Unknown or incomplete" server.out | cut -c1-300 | tail -250 || true
+# A command that failed: the lines just before it usually say why
+grep -aE -B8 "unexpected error occurred trying to execute" server.out | cut -c1-400 | tail -60 || true
 grep -a "\[selftest\]" logs/kubejs/server.log 2>/dev/null | grep -av " PASS " | cut -c1-300 | tail -100 || true
 echo "== Last lines of the server output"
 tail -25 server.out | cut -c1-300
