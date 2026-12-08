@@ -36,7 +36,8 @@ const arpgGiveKit = (player, cls) => {
     arpgGive(player, 'irons_spellbooks:inscription_table')
     player.tell(Text.aqua('Your spells are inscribed in your spellbook. Equip it (it goes in the spellbook slot), then cast with the spell wheel.'))
   }
-  player.tell(Text.gold(`Your ${cls} starter kit has been added to your inventory.`))
+  if (!player.tags.contains('arpg_compass_given')) arpgGiveCompass(player)
+  player.tell(Text.gold(`Your ${cls} starter kit has been added to your inventory, with Marrow's Compass: right-click it to find your next objective.`))
 }
 
 // One-time fix for casters who got the old scroll kit: give the inscribed book and a table.
