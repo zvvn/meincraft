@@ -348,7 +348,9 @@ const arpgHollowSelftest = (st, check) => {
 // Live: all six summon with their names, health and tags.
 const arpgHollowSpawnTest = (ctx, done) => {
   const x = ctx.x + 0.5, y = ctx.y, z = ctx.z + 6.5
-  ARPG_HOLLOW_CREW.forEach((c, i) => arpgHollowSpawn(ctx.level, c.id, x + (i - 2.5) * 1.5, y, z, [ARPG_ST_TAG], 1))
+  // Not tagged arpg_selftest: the self-test removes those unless they carry the run id, which a summon
+  // command can't set. This test removes its own mobs below.
+  ARPG_HOLLOW_CREW.forEach((c, i) => arpgHollowSpawn(ctx.level, c.id, x + (i - 2.5) * 1.5, y, z, ['arpg_hollow_test'], 1))
   ctx.server.scheduleInTicks(3, () => {
     const found = {}
     var bad = ''
@@ -362,6 +364,7 @@ const arpgHollowSpawnTest = (ctx, done) => {
       })
       e.discard()
     })
+    arpgRun(ctx.server, 'kill @e[tag=arpg_hollow_test]')
     const missing = ARPG_HOLLOW_CREW.filter(c => !found[c.id]).map(c => c.id)
     if (missing.length) { done(['FAIL', `not summoned: ${missing.join(', ')}`]); return }
     done(bad ? ['FAIL', bad.trim()] : ['PASS', 'six crew members, named, with their health'])
