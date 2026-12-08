@@ -736,7 +736,7 @@ Everyone has a private **hideout**: a 64×64 grass island floating in its own vo
 Like Path of Exile's stash: storage that belongs to you and follows you between towns. Every **Stash** block opens the same tabs, so what you put in at home you take out in Lanternfall. There's one in your hideout (3 blocks in front of where you arrive) and one in Lanternfall's Gate Square.
 
 - **Right-click a Stash** to open the tab you used last. Your tabs are listed in chat: press T and click one to open it, or type `/stash <number>` while you stand at the Stash. **Sneak + right-click** only lists the tabs.
-- **Each tab is a big chest** (54 slots). You start with **2 tabs** and can buy up to 8 with gold: tab 3 costs 500, then 1,500, 3,000, 6,000, 10,000 and 15,000. `/stash buy` shows the price; click **[Buy]** to pay.
+- **Each tab is a big chest** (54 slots). You start with **1 tab** and can buy 8 more with gold, up to 9: tab 2 costs 2,000, then 5,000, 10,000, 50,000, 200,000, 500,000, 750,000 and 1,000,000 for tab 9. `/arpg info` shows your gold. `/stash buy` shows the price; click **[Buy]** to pay.
 - **Name your tabs** with `/stash rename <number> <name>` (use quotes for more than one word: `/stash rename 2 "Boss loot"`).
 - **It's yours alone.** Nobody else can see or take from your tabs, and guests in your hideout can't open your Stash.
 - The screen closes if you walk away or change realm. Stash blocks can't be broken, and nobody can place one. `/hideout movestash` moves yours inside your hideout.
@@ -998,6 +998,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-08:** New characters start with 1 stash tab and can buy up to 9: 2,000 gold for tab 2, then 5,000, 10,000, 50,000, 200,000, 500,000, 750,000 and 1,000,000. Tabs you already have (including the old 2 free ones) stay yours.
 - **2026-12-08:** Your Stash, like Path of Exile's: storage tabs that belong to you, opened at a Stash in your hideout or in Lanternfall's Gate Square. 2 tabs of 54 slots to start, up to 8 bought with gold (`/stash buy`). Existing hideouts get a Stash on your next visit; existing worlds get the town one if its spot is empty. See [Your Stash](#your-stash-). The Lost & Found command is now `/arpg lostfound`.
 - **2026-12-08:** Chapter 3, *Twilight*: Marrow's burned camp (with Wren and a waystone) near your first Twilight Forest arrival, new dialogue for every townsfolk at two new story stages, four lore books, the Hollow Crew (in the Labyrinth, a Dark Tower run, and rare elites after the chapter), their dog tags and a new unique, the Oath of the Ninth Crew. The chapter's quests are renamed and four story quests sit beside the boss chain; boss quest progress carries over. The smith is now called Talsin.
 - **2026-12-08:** Marrow's Compass points to your next story objective (right-click it; `/arpg compass` if lost). Lanternfall has a waystone inside the south gate, added to existing worlds too if that spot is empty.

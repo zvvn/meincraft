@@ -1,6 +1,6 @@
 name = "Meincraft"
 author = "zvvn"
-version = "0.4.8"
+version = "0.4.9"
 pack-format = "packwiz:1.1.0"
 
 [index]
