@@ -45,19 +45,53 @@ const arpgGuardIgnores = (e) => {
 
 const arpgGuardNear = (a, x, y, z, r) => Math.abs(a.y - y) <= r && Math.hypot(a.x - x, a.z - z) <= r
 
-// The guard NPC standing nearest each post (within 48 blocks), as [{ post, guard }].
+// Which guard holds which post, as [{ post, guard }] in the order of posts. Each post object has a name.
+// A guard keeps the post it was first given (stored on the guard as arpg_guard_post): matching by
+// distance every half second made two guards swap posts whenever a fight left each nearer the other's
+// post, so they crossed the gate and walked into each other. A guard with no post yet takes the nearest
+// free post within 48 blocks.
 const arpgGuardsFind = (level, posts, all) => {
-  const out = []
+  const guards = []
+  all.forEach(e => { if (e.tags.contains('arpg_npc_guard') && e.isAlive()) guards.push(e) })
+  const postOf = (e) => String(e.persistentData.getString('arpg_guard_post'))
+  const known = {}
+  ARPG_GUARD.POSTS.forEach(n => { known[n] = true })
+  const byPost = {}
   posts.forEach(p => {
+    guards.forEach(e => { if (!byPost[p.name] && postOf(e) === p.name) byPost[p.name] = e })
+  })
+  posts.forEach(p => {
+    if (byPost[p.name]) return
     var best = null, bd = 48
-    all.forEach(e => {
-      if (!e.tags.contains('arpg_npc_guard') || out.some(o => o.guard === e)) return
+    guards.forEach(e => {
+      var mine = postOf(e)
+      if (mine && known[mine]) return   // belongs to another post
       var d = Math.hypot(e.x - (p.x + 0.5), e.z - (p.z + 0.5))
       if (d < bd) { bd = d; best = e }
     })
-    if (best) out.push({ post: p, guard: best })
+    if (best) { best.persistentData.putString('arpg_guard_post', p.name); byPost[p.name] = best }
   })
+  const out = []
+  posts.forEach(p => { if (byPost[p.name]) out.push({ post: p, guard: byPost[p.name] }) })
   return out
+}
+
+// Is m a mob this guard should fight: near its post, or (hunt mode) anywhere in town?
+const arpgGuardWants = (level, t, p, m) => {
+  const S = ARPG_TOWN.size, L = ARPG_GUARD.LEASH
+  if (m.x < t.x - L || m.x > t.x + S + L || m.z < t.z - L || m.z > t.z + S + L) return false
+  if (arpgGuardNear(m, p.x + 0.5, p.y, p.z + 0.5, ARPG_GUARD.RADIUS)) return true
+  return ARPG_GUARD.MODE === 'hunt' && arpgInTown(level.server, m.x, m.z, 0)
+}
+
+// The guard's current target if it is still worth fighting, else null.
+const arpgGuardKeeps = (level, t, p, mem, mobs) => {
+  const m = mem.target
+  if (!m || !m.isAlive() || m.isRemoved() || mem.skip[String(m.uuid)]) return null
+  const id = String(m.uuid)
+  var listed = false
+  mobs.forEach(e => { if (String(e.uuid) === id) listed = true })
+  return listed && arpgGuardWants(level, t, p, m) ? m : null
 }
 
 // Hits land every tick they can, not only on thinking ticks.
@@ -98,33 +132,35 @@ const arpgGuardSettle = (g, p) => {
   g.persistentData.putBoolean('arpg_guard_home', true)
 }
 
-// One guard's turn. Returns the target or null.
+// One guard's turn. claimed holds the uuids of mobs other guards are on. Returns the target or null.
 const arpgGuardTick = (level, t, pair, mobs, claimed) => {
   const g = pair.guard, p = pair.post
   const mem = arpgGuardMem(g)
   const now = level.server.tickCount
-  const S = ARPG_TOWN.size, L = ARPG_GUARD.LEASH
 
   // the chase so far: give up on a mob the path can't reach
   if (mem.target) {
     var st = arpgNpcStatus(g)
     if (st === 'unreachable' || st === 'stuck') {
       mem.skip[String(mem.target.uuid)] = now + ARPG_GUARD.GIVE_UP
+      mem.target = null
       arpgNpcStop(g)
     }
   }
   Object.keys(mem.skip).forEach(k => { if (mem.skip[k] < now) delete mem.skip[k] })
 
-  var best = null, bd = 1e9
-  mobs.forEach(m => {
-    if (claimed.indexOf(m) >= 0 || mem.skip[String(m.uuid)]) return
-    if (m.x < t.x - L || m.x > t.x + S + L || m.z < t.z - L || m.z > t.z + S + L) return
-    var atPost = arpgGuardNear(m, p.x + 0.5, p.y, p.z + 0.5, ARPG_GUARD.RADIUS)
-    var inTown = ARPG_GUARD.MODE === 'hunt' && arpgInTown(level.server, m.x, m.z, 0)
-    if (!atPost && !inTown) return
-    var d = g.distanceToEntity(m)
-    if (d < bd) { bd = d; best = m }
-  })
+  // Stick with the current target until it is dead, gone or out of bounds (switching to whichever mob is
+  // nearest every half second sent guards criss-crossing between mobs, and into each other).
+  var best = arpgGuardKeeps(level, t, p, mem, mobs)
+  if (!best) {
+    var bd = 1e9
+    mobs.forEach(m => {
+      var id = String(m.uuid)
+      if (claimed.indexOf(id) >= 0 || mem.skip[id] || !arpgGuardWants(level, t, p, m)) return
+      var d = g.distanceToEntity(m)
+      if (d < bd) { bd = d; best = m }
+    })
+  }
   if (!best) {
     if (mem.target) arpgNpcStop(g)
     mem.target = null
@@ -132,8 +168,8 @@ const arpgGuardTick = (level, t, pair, mobs, claimed) => {
     return null
   }
   g.persistentData.putBoolean('arpg_guard_home', false)
-  claimed.push(best)
-  if (mem.target !== best) arpgNpcStop(g)
+  if (claimed.indexOf(String(best.uuid)) < 0) claimed.push(String(best.uuid))
+  if (!mem.target || String(mem.target.uuid) !== String(best.uuid)) arpgNpcStop(g)
   mem.target = best
   arpgNpcChase(g, best, { speed: 'run', range: ARPG_GUARD.REACH - 0.6 })
   return best
@@ -165,14 +201,21 @@ ServerEvents.tick(event => {
   const mobs = []
   all.forEach(e => { if (!arpgGuardIgnores(e)) mobs.push(e) })
   const posts = []
-  ARPG_GUARD.POSTS.forEach(n => { var s = arpgTownSpot(server, n); if (s) posts.push(s) })
+  ARPG_GUARD.POSTS.forEach(n => { var s = arpgTownSpot(server, n); if (s) { s.name = n; posts.push(s) } })
+  const pairs = arpgGuardsFind(level, posts, all)
+  // targets the guards are already on are taken first, so a later guard doesn't steal one
   const claimed = []
-  arpgGuardsFind(level, posts, all).forEach(pair => {
+  pairs.forEach(pair => {
+    var m = ARPG_GUARD_MEM[String(pair.guard.uuid)]
+    var keep = m ? arpgGuardKeeps(level, t, pair.post, m, mobs) : null
+    if (keep) claimed.push(String(keep.uuid))
+  })
+  pairs.forEach(pair => {
     try { arpgGuardTick(level, t, pair, mobs, claimed) } catch (e) { console.error(`[guards] ${e}`) }
   })
   if (ARPG_GUARD.MODE === 'push' && server.tickCount % 20 === 3) {
     mobs.forEach(m => {
-      if (claimed.indexOf(m) < 0 && arpgInTown(server, m.x, m.z, 0) && !posts.some(p => arpgGuardNear(m, p.x + 0.5, p.y, p.z + 0.5, ARPG_GUARD.RADIUS + 4))) arpgTownEject(level, t, m)
+      if (claimed.indexOf(String(m.uuid)) < 0 && arpgInTown(server, m.x, m.z, 0) && !posts.some(p => arpgGuardNear(m, p.x + 0.5, p.y, p.z + 0.5, ARPG_GUARD.RADIUS + 4))) arpgTownEject(level, t, m)
     })
   }
 })
@@ -181,6 +224,7 @@ ServerEvents.tick(event => {
 const arpgGuardTestPair = (server) => {
   const p = arpgTownSpot(server, 'guard_w')
   if (!p) return null
+  p.name = 'guard_w'
   const level = server.overworld()
   const near = level.getEntitiesWithin(new ArpgTownAABB(p.x - 48, p.y - 8, p.z - 48, p.x + 48, p.y + 64, p.z + 48))
   return arpgGuardsFind(level, [p], near)[0] || { post: p, guard: null }
@@ -245,4 +289,34 @@ const arpgGuardTrappedSelftest = (ctx, done) => {
     server.scheduleInTicks(1, watch)
   }
   server.scheduleInTicks(2, watch)
+}
+
+// Two guards that each end a fight nearer the other's post must still go back to their own post, not
+// swap (swapping is what walked them into each other across the gate).
+const arpgGuardPostsSelftest = (ctx, done) => {
+  const server = ctx.server
+  const level = server.overworld()
+  const posts = []
+  ARPG_GUARD.POSTS.forEach(n => { var s = arpgTownSpot(server, n); if (s) { s.name = n; posts.push(s) } })
+  if (posts.length < 2) { done(['SKIP', 'the town is not placed']); return }
+  const box = () => level.getEntitiesWithin(new ArpgTownAABB(posts[0].x - 48, posts[0].y - 8, posts[0].z - 48, posts[0].x + 48, posts[0].y + 64, posts[0].z + 48))
+  const before = arpgGuardsFind(level, posts, box())
+  if (before.length < 2) { done(['FAIL', `found ${before.length} gate guards, wanted 2`]); return }
+  const a = before[0], b = before[1]
+  const r = (c) => arpgRun(server, `execute in minecraft:overworld run ${c}`)
+  r(`tp ${a.guard.uuid} ${b.post.x + 0.5} ${b.post.y} ${b.post.z + 1.5}`)
+  r(`tp ${b.guard.uuid} ${a.post.x + 0.5} ${a.post.y} ${a.post.z + 1.5}`)
+  server.scheduleInTicks(2, () => {
+    var after = arpgGuardsFind(level, posts, box())
+    var kept = after.length === 2 && String(after[0].guard.uuid) === String(a.guard.uuid) && String(after[1].guard.uuid) === String(b.guard.uuid)
+    server.scheduleInTicks(85, () => {
+      var homeA = Math.hypot(a.guard.x - (a.post.x + 0.5), a.guard.z - (a.post.z + 0.5))
+      var homeB = Math.hypot(b.guard.x - (b.post.x + 0.5), b.guard.z - (b.post.z + 0.5))
+      if (homeA > 1) arpgGuardSettle(a.guard, a.post)
+      if (homeB > 1) arpgGuardSettle(b.guard, b.post)
+      if (!kept) { done(['FAIL', 'the guards swapped posts after standing at each other\'s post']); return }
+      done(homeA <= 1 && homeB <= 1 ? ['PASS', 'each guard walked back to its own post past the other']
+        : ['FAIL', `guards kept their posts but are ${homeA.toFixed(1)} and ${homeB.toFixed(1)} blocks from them after 4 s (${arpgNpcDescribe(a.guard)} | ${arpgNpcDescribe(b.guard)})`])
+    })
+  })
 }

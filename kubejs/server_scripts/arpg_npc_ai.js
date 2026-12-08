@@ -42,6 +42,11 @@ const ARPG_NPC_AI = {
   DRAG: 0.98,
   CLIMB: 0.42,           // lift per tick while stepping up a full block...
   CLIMB_TICKS: 5,        // ...for at most this many ticks
+  AVOID_AHEAD: 2.0,      // local avoidance: NPCs this far ahead...
+  AVOID_WIDTH: 0.9,      // ...and this close to our line are passed on one side
+  AVOID_STEER: 1.3,      // how hard to swerve (1 = 45 degrees at point blank)
+  SPACE: 0.9,            // NPCs closer than this push gently apart
+  SPACE_PUSH: 0.8,
   NATIVE_GRACE: 12,      // ticks a native mob gets to cover NATIVE_MIN blocks before it's scripted
   NATIVE_MIN: 0.6,
   SCRIPTED_TYPES: ['easy_npc:humanoid']  // known not to move under native navigation (skip the trial)
@@ -96,7 +101,7 @@ const arpgNpcOrder = (mob, goal, opts) => {
   const speed = o0.speed || 'walk'
   const range = o0.range !== undefined ? o0.range : 0.5
   var o = ARPG_NPC_ORDERS[k]
-  const same = o && (goal.target ? o.target === goal.target
+  const same = o && (goal.target ? !!o.target && String(o.target.uuid) === String(goal.target.uuid)
     : !o.target && Math.abs(o.x - goal.x) < 1 && Math.abs(o.y - goal.y) < 1 && Math.abs(o.z - goal.z) < 1)
   if (same) {
     o.speed = speed; o.range = range
@@ -224,7 +229,15 @@ const arpgNpcFollow = (o) => {
   var guard = 0
   while (!path.isDone() && guard++ < 4) {
     var n = path.getNextNode()
-    if (Math.hypot(n.x + 0.5 - mob.x, n.z + 0.5 - mob.z) < ARPG_NPC_AI.NODE_REACHED && Math.abs(n.y - mob.y) < 1.1) path.advance()
+    if (Math.abs(n.y - mob.y) >= 1.1) break
+    var reached = Math.hypot(n.x + 0.5 - mob.x, n.z + 0.5 - mob.z) < ARPG_NPC_AI.NODE_REACHED
+    // Already past it (sidestepped another NPC, or cut the corner): don't turn back for it. Like
+    // vanilla, a node counts as done when we are closer to the node after it than it is.
+    if (!reached && path.getNextNodeIndex() + 1 < path.getNodeCount()) {
+      var n2 = path.getNode(path.getNextNodeIndex() + 1)
+      reached = n2.y === n.y && Math.hypot(n2.x + 0.5 - mob.x, n2.z + 0.5 - mob.z) < Math.hypot(n2.x - n.x, n2.z - n.z)
+    }
+    if (reached) path.advance()
     else break
   }
   if (path.isDone()) { arpgNpcWalk(o, o.x, o.y, o.z); return }
@@ -241,7 +254,8 @@ const arpgNpcWalk = (o, x, y, z) => {
   const mob = o.mob
   const dx = x - mob.x, dz = z - mob.z, d = Math.hypot(dx, dz)
   const v = Math.min(ARPG_NPC_AI.SPEED[o.speed] || ARPG_NPC_AI.SPEED.walk, d)
-  const vx = d > 1e-3 ? dx / d * v : 0, vz = d > 1e-3 ? dz / d * v : 0
+  const steer = d > 1e-3 ? arpgNpcAvoid(o, dx / d, dz / d) : [0, 0]
+  const vx = steer[0] * v, vz = steer[1] * v
   const ground = arpgNpcOnGround(mob)
   const below = y - mob.y
   var climbing = false
@@ -256,7 +270,40 @@ const arpgNpcWalk = (o, x, y, z) => {
   }
   mob.move(ArpgNpcMover.SELF, new ArpgNpcVec3(vx, vy, vz))
   o.vy = arpgNpcOnGround(mob) ? 0 : Math.min(vy, 0)
-  if (d > 0.05) arpgNpcFace(mob, x, z)
+  if (d > 0.05 && (vx !== 0 || vz !== 0)) arpgNpcFace(mob, mob.x + vx, mob.z + vz)
+}
+
+// Local avoidance between NPCs (the A* path ignores other entities). Another NPC within AVOID_AHEAD
+// blocks in front, within AVOID_WIDTH of our line, is passed on one fixed side relative to our own heading
+// (so two NPCs meeting head-on both swerve the same way and slide past each other instead of shoving),
+// and NPCs closer than SPACE push gently apart. The swerve fades as the other falls behind. If the result
+// would point backwards, we wait a tick instead (the other one is already moving aside).
+// Returns the unit direction [x, z] to walk this tick, or [0, 0] to wait.
+const arpgNpcAvoid = (o, ux, uz) => {
+  const mob = o.mob, A = ARPG_NPC_AI
+  const me = String(mob.uuid), tgt = o.target ? String(o.target.uuid) : ''
+  const px = -uz, pz = ux   // our left/right axis
+  var sx = 0, sz = 0
+  mob.level.getEntitiesWithin(mob.getBoundingBox().inflate(A.AVOID_AHEAD, 1, A.AVOID_AHEAD)).forEach(b => {
+    var id = String(b.uuid)
+    if (id === me || id === tgt || !b.isAlive()) return
+    if (!b.tags.contains('arpg_npc') && !b.tags.contains(ARPG_NPC_TEST_TAG) && !ARPG_NPC_ORDERS[id]) return
+    var rx = b.x - mob.x, rz = b.z - mob.z, dist = Math.hypot(rx, rz)
+    var ahead = rx * ux + rz * uz, lat = rx * px + rz * pz
+    if (ahead > 0 && ahead < A.AVOID_AHEAD && Math.abs(lat) < A.AVOID_WIDTH) {
+      var side = lat > 0.15 ? -1 : 1           // away from it; dead ahead: always the same side
+      var w = (1 - ahead / A.AVOID_AHEAD) * A.AVOID_STEER
+      sx += side * px * w; sz += side * pz * w
+    }
+    if (dist < A.SPACE && dist > 1e-3) {
+      var k = (A.SPACE - dist) / A.SPACE * A.SPACE_PUSH
+      sx -= rx / dist * k; sz -= rz / dist * k
+    }
+  })
+  if (sx === 0 && sz === 0) return [ux, uz]
+  var nx = ux + sx, nz = uz + sz, n = Math.hypot(nx, nz)
+  if (n < 1e-3 || (nx * ux + nz * uz) / n < -0.2) return [0, 0]
+  return [nx / n, nz / n]
 }
 
 // Scripted mobs don't fall by themselves: finish any fall while standing still.
@@ -408,3 +455,40 @@ const arpgNpcTestSealed = (ctx, done) => arpgNpcTestRun(ctx,
     if (up > 1.4) return ['FAIL', `climbed ${up.toFixed(2)} blocks against the wall (${i.diag})`]
     return ['PASS', `gave up as ${i.status} without climbing`]
   }, done)
+
+// Two NPCs walk head-on along the same line, each to where the other started. Both must get there,
+// passing each other within a block or two of the line (not shoving each other off to the side).
+const arpgNpcTestPass = (ctx, done) => {
+  const s = arpgNpcTestSite(ctx)
+  arpgNpcTestCourse(ctx, s, null)
+  const a = arpgNpcTestSpawn(ctx, s.x - 4 + 0.5, s.y, s.z + 0.5)
+  const b = arpgNpcTestSpawn(ctx, s.x + 4 + 0.5, s.y, s.z + 0.5)
+  var t = 0, finished = false, side = 0
+  const finish = (res) => {
+    if (finished) return
+    finished = true
+    try { arpgNpcTestClear(ctx, s) } catch (e) { /* cleanup is best effort */ }
+    done(res)
+  }
+  const watch = () => {
+    if (finished) return
+    try {
+      if (t === 2) {
+        arpgNpcGoTo(a, s.x + 4 + 0.5, s.y, s.z + 0.5, { speed: 'walk', range: 0.6 })
+        arpgNpcGoTo(b, s.x - 4 + 0.5, s.y, s.z + 0.5, { speed: 'walk', range: 0.6 })
+      }
+      side = Math.max(side, Math.abs(a.z - (s.z + 0.5)), Math.abs(b.z - (s.z + 0.5)))
+      var sa = arpgNpcStatus(a), sb = arpgNpcStatus(b)
+      if (t > 2 && ((sa !== 'moving' && sb !== 'moving') || t >= 120)) {
+        var ok = sa === 'arrived' && sb === 'arrived'
+        if (!ok) finish(['FAIL', `ended ${sa} and ${sb} after ${t} ticks, wanted both arrived (${arpgNpcDescribe(a)} | ${arpgNpcDescribe(b)})`])
+        else if (side > 2) finish(['FAIL', `both arrived but strayed ${side.toFixed(2)} blocks off their line`])
+        else finish(['PASS', `passed each other in ${t} ticks, at most ${side.toFixed(2)} blocks off the line`])
+        return
+      }
+    } catch (e) { finish(['FAIL', `crashed: ${e}`]); return }
+    t++
+    ctx.server.scheduleInTicks(1, watch)
+  }
+  watch()
+}

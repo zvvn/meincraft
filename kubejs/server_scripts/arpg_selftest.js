@@ -783,11 +783,13 @@ const arpgStRun = (st, what) => {
     queue.push(['npc.path_around_wall', (done) => arpgNpcTestWall(ctx, done), 160])
     queue.push(['npc.step_up_no_fly', (done) => arpgNpcTestStep(ctx, done), 140])
     queue.push(['npc.unreachable_no_climb', (done) => arpgNpcTestSealed(ctx, done), 150])
+    queue.push(['npc.two_npcs_pass', (done) => arpgNpcTestPass(ctx, done), 160])
   }
   if ((what === 'all' || what === 'compass') && ctx.fake) queue.push(['compass.search', (done) => arpgCompassLiveTest(ctx, done)])
   if (what === 'all' || what === 'guards') {
     queue.push(['town.gate_guard_fights', (done) => arpgGuardSelftest(ctx, done), 120])
     queue.push(['town.gate_guard_unsticks', (done) => arpgGuardTrappedSelftest(ctx, done), 140])
+    queue.push(['town.gate_guards_keep_posts', (done) => arpgGuardPostsSelftest(ctx, done), 120])
   }
   if (what === 'all' || what === 'story') {
     queue.push(['story.hollow_crew_spawn', (done) => arpgHollowSpawnTest(ctx, done)])
