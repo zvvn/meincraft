@@ -415,14 +415,16 @@ const arpgStashSelftest = (st, check) => {
   if (!fp) return
   step('free tabs', () => check('stash', 'starts with the free tabs', arpgPsTabs(fp) === ARPG_PS.FREE_TABS))
   var unique = null
-  step('save and load', () => {
+  var a = null, b = null
+  step('new container', () => { a = new ArpgPsContainer(ARPG_PS.SLOTS); console.info(`[stash] container size ${a.getContainerSize()}`) })
+  step('fill', () => {
     unique = arpgStack(ARPG_UNIQUES[Object.keys(ARPG_UNIQUES)[0]].give)
-    var a = new ArpgPsContainer(ARPG_PS.SLOTS)
     a.setItem(0, Item.of('minecraft:diamond', 7))
     a.setItem(ARPG_PS.SLOTS - 1, unique.copy())
-    arpgPsSave(fp, 1, a)
-    var b = new ArpgPsContainer(ARPG_PS.SLOTS)
-    arpgPsLoad(fp, 1, b)
+  })
+  step('save', () => arpgPsSave(fp, 1, a))
+  step('load', () => { b = new ArpgPsContainer(ARPG_PS.SLOTS); arpgPsLoad(fp, 1, b) })
+  step('compare', () => {
     check('stash', 'round trip: first and last slot', String(b.getItem(0).id) === 'minecraft:diamond' && b.getItem(0).count === 7 &&
       ArpgPsItemStack.isSameItemSameComponents(b.getItem(ARPG_PS.SLOTS - 1), unique) && b.getItem(1).isEmpty())
     check('stash', 'tabs are separate', arpgPsUsed(fp, 0) === 0 && arpgPsUsed(fp, 1) === 2)
