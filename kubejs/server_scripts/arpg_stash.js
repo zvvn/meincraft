@@ -26,7 +26,11 @@
 const ArpgPsCompound = Java.loadClass('net.minecraft.nbt.CompoundTag')
 const ArpgPsListTag = Java.loadClass('net.minecraft.nbt.ListTag')
 const ArpgPsItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
-const ArpgPsContainer = Java.loadClass('net.minecraft.world.SimpleContainer')
+// A tab is two 27-slot halves joined, the way a double chest is. (In CI, new SimpleContainer(54) from a script
+// failed the whole command past every try/catch; SimpleContainer also has an ItemStack... constructor, which is
+// the likely reason. These two classes have plain constructors.)
+const ArpgPsHalf = Java.loadClass('net.minecraft.world.inventory.PlayerEnderChestContainer')
+const ArpgPsJoined = Java.loadClass('net.minecraft.world.CompoundContainer')
 const ArpgPsChestMenu = Java.loadClass('net.minecraft.world.inventory.ChestMenu')
 const ArpgPsMenuProvider = Java.loadClass('net.minecraft.world.SimpleMenuProvider')
 const ArpgPsBlockPos = Java.loadClass('net.minecraft.core.BlockPos')
@@ -46,6 +50,15 @@ const ARPG_PS = {
 // and uuid -> { dim, x, y, z } for the last Stash block the player used (for /stash <n>).
 const ARPG_PS_OPEN = arpgShared('stash_open', {})
 const ARPG_PS_NEAR = arpgShared('stash_near', {})
+
+// A new empty tab container: { box: the 54-slot container, listen(fn): fn runs after every change }.
+const arpgPsBox = () => {
+  const h1 = new ArpgPsHalf(), h2 = new ArpgPsHalf()
+  return {
+    box: new ArpgPsJoined(h1, h2),
+    listen: (fn) => { h1.addListener(changed => fn()); h2.addListener(changed => fn()) }
+  }
+}
 
 // ---------------------------------------------------------------- saved data
 const arpgPsData = (player) => {
@@ -135,9 +148,9 @@ const arpgPsOpen = (player, tab, at) => {
     player.tell(Text.red(`You have ${n} stash tabs. `).append(Text.yellow('[Buy another]').clickRunCommand('/stash buy')))
     return 0
   }
-  const c = new ArpgPsContainer(ARPG_PS.SLOTS)
+  const t = arpgPsBox(), c = t.box
   if (arpgPsLoad(player, tab, c) > 0) arpgPsSave(player, tab, c)
-  c.addListener(changed => arpgPsSave(player, tab, c))
+  t.listen(() => arpgPsSave(player, tab, c))
   const title = Text.of(`Stash: ${arpgPsTabName(player, tab)} (${tab + 1}/${n})`)
   player.openMenu(new ArpgPsMenuProvider((id, inv, who) => ArpgPsChestMenu.sixRows(id, inv, c), title))
   ARPG_PS_OPEN[String(player.uuid)] = { dim: at.dim, x: at.x, y: at.y, z: at.z, tab: tab, menu: player.containerMenu.containerId }
@@ -416,23 +429,26 @@ const arpgStashSelftest = (st, check) => {
   step('free tabs', () => check('stash', 'starts with the free tabs', arpgPsTabs(fp) === ARPG_PS.FREE_TABS))
   var unique = null
   var a = null, b = null
-  step('new container', () => { a = new ArpgPsContainer(ARPG_PS.SLOTS); console.info(`[stash] container size ${a.getContainerSize()}`) })
+  step('new container', () => {
+    a = arpgPsBox().box
+    check('stash', `a tab has ${ARPG_PS.SLOTS} slots (${a.getContainerSize()})`, a.getContainerSize() === ARPG_PS.SLOTS)
+  })
   step('fill', () => {
     unique = arpgStack(ARPG_UNIQUES[Object.keys(ARPG_UNIQUES)[0]].give)
     a.setItem(0, Item.of('minecraft:diamond', 7))
     a.setItem(ARPG_PS.SLOTS - 1, unique.copy())
   })
   step('save', () => arpgPsSave(fp, 1, a))
-  step('load', () => { b = new ArpgPsContainer(ARPG_PS.SLOTS); arpgPsLoad(fp, 1, b) })
+  step('load', () => { b = arpgPsBox().box; arpgPsLoad(fp, 1, b) })
   step('compare', () => {
     check('stash', 'round trip: first and last slot', String(b.getItem(0).id) === 'minecraft:diamond' && b.getItem(0).count === 7 &&
       ArpgPsItemStack.isSameItemSameComponents(b.getItem(ARPG_PS.SLOTS - 1), unique) && b.getItem(1).isEmpty())
     check('stash', 'tabs are separate', arpgPsUsed(fp, 0) === 0 && arpgPsUsed(fp, 1) === 2)
   })
   step('write-through', () => {
-    var c = new ArpgPsContainer(ARPG_PS.SLOTS)
+    var t = arpgPsBox(), c = t.box
     arpgPsLoad(fp, 1, c)
-    c.addListener(changed => arpgPsSave(fp, 1, c))
+    t.listen(() => arpgPsSave(fp, 1, c))
     c.setItem(5, Item.of('minecraft:emerald', 3))
     check('stash', 'a change is saved at once', arpgPsUsed(fp, 1) === 3)
   })
@@ -442,10 +458,10 @@ const arpgStashSelftest = (st, check) => {
     bad.putByte('Slot', 9); bad.putInt('count', 1)
     arpgPsData(fp).getList('t1', 10).add(bad)
     var before = arpgPsUsed(fp, 1)
-    var d1 = new ArpgPsContainer(ARPG_PS.SLOTS)
+    var d1 = arpgPsBox().box
     var moved = arpgPsLoad(fp, 1, d1)
     if (moved > 0) arpgPsSave(fp, 1, d1)
-    var d2 = new ArpgPsContainer(ARPG_PS.SLOTS)
+    var d2 = arpgPsBox().box
     var movedAgain = arpgPsLoad(fp, 1, d2)
     check('stash', `unreadable item kept in orphans once (moved ${moved}, then ${movedAgain}; slots ${before} -> ${arpgPsUsed(fp, 1)})`,
       moved === 1 && movedAgain === 0 && arpgPsData(fp).getList('orphans', 10).size() === 1 && arpgPsUsed(fp, 1) === before - 1)
