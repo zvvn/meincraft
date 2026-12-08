@@ -157,6 +157,55 @@ const arpgTypeId = (entity) => {
   return id ? String(id) : String(entity.type)
 }
 
+// The Aether's accessory slots (gloves, rings, pendants, capes, shields) belong to Accessories, which the Aether
+// bundles. They are a separate set of slots from Curios (charms, spellbooks), so anything that clears or checks
+// worn gear has to visit both. Accessories 1.1.0-beta (1.21.1) API: AccessoriesCapability.get(entity) is null
+// when the entity has no slots; getContainers() maps slot name -> AccessoriesContainer, whose getAccessories()
+// and getCosmeticAccessories() are SimpleContainers; markChanged(false) syncs a container after a change.
+const ArpgAccEmpty = Java.loadClass('net.minecraft.world.item.ItemStack')
+let ARPG_ACC_CAP = null
+const arpgAccessoriesApi = () => {
+  if (ARPG_ACC_CAP === null) {
+    try { ARPG_ACC_CAP = Java.loadClass('io.wispforest.accessories.api.AccessoriesCapability') }
+    catch (e) { ARPG_ACC_CAP = false; console.error(`[arpg] Accessories API not found, Aether accessory slots are not handled: ${e}`) }
+  }
+  return ARPG_ACC_CAP || null
+}
+
+// Calls fn(container, inventory, index, stack, cosmetic) for every filled Accessories slot of the entity
+// (cosmetic slots only when withCosmetic). Returns how many filled slots it saw.
+const arpgAccessoriesEach = (entity, withCosmetic, fn) => {
+  const api = arpgAccessoriesApi()
+  const cap = api ? api.get(entity) : null
+  if (!cap) return 0
+  var n = 0
+  cap.getContainers().values().forEach(c => {
+    var invs = withCosmetic ? [[c.getAccessories(), false], [c.getCosmeticAccessories(), true]] : [[c.getAccessories(), false]]
+    invs.forEach(pair => {
+      var inv = pair[0]
+      if (!inv) return
+      for (var i = 0; i < inv.getContainerSize(); i++) {
+        var st = inv.getItem(i)
+        if (st.isEmpty()) continue
+        n++
+        fn(c, inv, i, st, pair[1])
+      }
+    })
+  })
+  return n
+}
+
+// Empties every Accessories slot, cosmetic ones too. Returns how many stacks it removed.
+const arpgAccessoriesClear = (entity) => {
+  const touched = []
+  const n = arpgAccessoriesEach(entity, true, (c, inv, i) => {
+    inv.setItem(i, ArpgAccEmpty.EMPTY)
+    if (touched.indexOf(c) < 0) touched.push(c)
+  })
+  touched.forEach(c => c.markChanged(false))
+  return n
+}
+
 // Runtime state that commands and event handlers both use (NPC orders, hideout invites, ...) must be
 // declared with arpgShared, not as a plain top-level {}. On a new world the game loads these scripts twice
 // (a second time when it finds a new built-in data pack, e.g. the Aether's accessories pack): the commands
