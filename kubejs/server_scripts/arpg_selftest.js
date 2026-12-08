@@ -786,6 +786,7 @@ const arpgStRun = (st, what) => {
   }
   if (what === 'all' || what === 'safety') queue.push(['safety.loose_item_stays', (done) => arpgSafetyLooseItemTest(ctx, done)])
   if (what === 'all' || what === 'hideout') queue.push(['hideout.guest_cannot_break', (done) => arpgHideoutBreakTest(ctx, done)])
+  if (what === 'all' || what === 'hideout') queue.push(['hideout.command_steps', (done) => arpgHideoutCommandTest(ctx, done)])
   if (what === 'all' || what === 'jewels') queue.push(['jewel.sockets', (done) => { var r = arpgStJewels(ctx); if (typeof r === 'function') r(done); else done(r) }])
   if (what === 'all' || what === 'jewels') queue.push(['tree.level_health', (done) => done(arpgLevelHealthSelftest(ctx.player))])
   if (what === 'all' || what === 'cross') {

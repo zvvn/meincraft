@@ -160,10 +160,14 @@ const arpgHoSpawn = (level, slot, owner) => {
   return { x: c.x + 0.5, y: y, z: c.z + 0.5, yaw: 0 }
 }
 
+// Uses vanilla /tp (run as the server) rather than a Java teleportTo overload picked by the script engine.
+// Returns true when the player ended up in that level.
 const arpgHoTeleport = (player, level, s) => {
   if (player.isPassenger()) player.stopRiding()
-  player.resetFallDistance()
-  player.teleportTo(level, s.x, s.y, s.z, s.yaw, 0)
+  player.fallDistance = 0
+  const dim = String(level.dimension)
+  arpgRun(player.server, `execute in ${dim} run tp ${player.uuid} ${Number(s.x).toFixed(2)} ${Number(s.y).toFixed(2)} ${Number(s.z).toFixed(2)} ${Number(s.yaw).toFixed(1)} 0`)
+  return String(player.level.dimension) === dim
 }
 
 // Remembers where to send the player back to, unless they are already in a hideout.
@@ -317,23 +321,35 @@ const arpgHoSetSpawn = (player) => {
   return 1
 }
 
+// Runs a /hideout subcommand. A script error is logged with its stack and reported to the player in plain
+// words, instead of Brigadier's bare "An unexpected error occurred".
+const arpgHoSafe = (name, ctx, fn) => {
+  const player = ctx.source.playerOrException
+  try {
+    return fn(player)
+  } catch (e) {
+    console.error(`[hideout] /hideout ${name} failed for ${player.username}: ${e}${e && e.stack ? '\n' + e.stack : ''}`)
+    player.tell(Text.red(`/hideout ${name} hit a script error: ${e}. It is in the server log; please report it.`))
+    return 0
+  }
+}
+
 ServerEvents.commandRegistry(event => {
   const { commands: Commands, arguments: Arguments } = event
-  const who = (ctx) => ctx.source.playerOrException
   event.register(
     Commands.literal('hideout')
-      .executes(ctx => arpgHoGo(who(ctx)))
-      .then(Commands.literal('leave').executes(ctx => arpgHoLeave(who(ctx))))
-      .then(Commands.literal('accept').executes(ctx => arpgHoAccept(who(ctx))))
-      .then(Commands.literal('decline').executes(ctx => arpgHoDecline(who(ctx))))
-      .then(Commands.literal('setspawn').executes(ctx => arpgHoSetSpawn(who(ctx))))
+      .executes(ctx => arpgHoSafe('', ctx, arpgHoGo))
+      .then(Commands.literal('leave').executes(ctx => arpgHoSafe('leave', ctx, arpgHoLeave)))
+      .then(Commands.literal('accept').executes(ctx => arpgHoSafe('accept', ctx, arpgHoAccept)))
+      .then(Commands.literal('decline').executes(ctx => arpgHoSafe('decline', ctx, arpgHoDecline)))
+      .then(Commands.literal('setspawn').executes(ctx => arpgHoSafe('setspawn', ctx, arpgHoSetSpawn)))
       .then(Commands.literal('invite')
         .then(Commands.argument('target', Arguments.PLAYER.create(event))
-          .executes(ctx => arpgHoInvite(who(ctx), Arguments.PLAYER.getResult(ctx, 'target')))))
+          .executes(ctx => arpgHoSafe('invite', ctx, p => arpgHoInvite(p, Arguments.PLAYER.getResult(ctx, 'target'))))))
       .then(Commands.literal('kick')
-        .executes(ctx => arpgHoKick(who(ctx), null))
+        .executes(ctx => arpgHoSafe('kick', ctx, p => arpgHoKick(p, null)))
         .then(Commands.argument('target', Arguments.PLAYER.create(event))
-          .executes(ctx => arpgHoKick(who(ctx), Arguments.PLAYER.getResult(ctx, 'target')))))
+          .executes(ctx => arpgHoSafe('kick', ctx, p => arpgHoKick(p, Arguments.PLAYER.getResult(ctx, 'target'))))))
   )
 })
 
@@ -528,4 +544,36 @@ const arpgHideoutBreakTest = (ctx, done) => {
   ARPG_HO_CACHE.owner = null
   arpgRun(server, `execute in ${ARPG_HO.DIM} run fill ${c.x - 32} ${ARPG_HO.FLOOR_Y - 3} ${c.z - 32} ${c.x + 31} ${ARPG_HO.FLOOR_Y + 3} ${c.z + 31} minecraft:air`)
   done(res.length ? ['FAIL', res.join('; ')] : ['PASS', 'guest could not break a block or hurt an animal; owner could break it'])
+}
+
+// Live part: every step /hideout takes for a player, one at a time, so a script error names its step.
+// The overworld fake player stands in for the player (teleported in place, so it never changes dimension);
+// its plot assignment is removed afterwards.
+const arpgHideoutCommandTest = (ctx, done) => {
+  const server = ctx.server, p = ctx.player
+  const level = arpgHoLevel(server)
+  if (!level) { done(['FAIL', 'no hideout dimension']); return }
+  const me = String(p.uuid)
+  const slots = arpgHoSlots(server)
+  const had = slots.contains(me) ? slots.getInt(me) : null
+  const before = { x: p.x, y: p.y, z: p.z }
+  const steps = []
+  var slot = -1, spawn = null
+  const step = (name, fn) => {
+    try { fn() } catch (e) { steps.push(`${name}: ${e}`) }
+  }
+  step('blocked check', () => { arpgHoBlocked(p) })
+  step('plot', () => { slot = arpgHoEnsure(server, me, String(p.username)); if (slot < 0) throw `no plot (${slot})` })
+  step('return point', () => { arpgHoSaveReturn(p); if (!p.persistentData.contains('arpg_ho_ret')) throw 'not saved' })
+  step('spawn spot', () => { spawn = arpgHoSpawn(level, Math.max(slot, 0), p); if (!(spawn.y > ARPG_HO.FLOOR_Y)) throw `y ${spawn.y}` })
+  step('teleport', () => arpgHoTeleport(p, p.level, { x: before.x, y: before.y, z: before.z, yaw: 0 }))
+  step('welcome message', () => {
+    p.tell(Text.gold('Welcome to your hideout. ').append(Text.gray('Only you can build or open things here. '))
+      .append(Text.yellow('[Leave]').clickRunCommand('/hideout leave')).append(Text.gray(' or invite a friend with '))
+      .append(Text.yellow('/hideout invite <name>').clickSuggestCommand('/hideout invite ')))
+  })
+  p.persistentData.remove('arpg_ho_ret')
+  if (had != null) slots.putInt(me, had); else slots.remove(me)
+  ARPG_HO_CACHE.owner = null
+  done(steps.length ? ['FAIL', steps.join('; ')] : ['PASS', 'every step of /hideout ran'])
 }
