@@ -85,8 +85,8 @@ const arpgStructHolders = (server, ids) => {
   const reg = server.registryAccess().registryOrThrow(ArpgCmpRegistries.STRUCTURE)
   const out = new ArpgCmpList()
   ids.forEach(id => {
-    var h = reg.getHolder(ArpgCmpResourceKey.create(ArpgCmpRegistries.STRUCTURE, ArpgRL.parse(id)))
-    if (h.isPresent()) out.add(h.get())
+    var rl = ArpgRL.parse(id)
+    if (reg.containsKey(rl)) out.add(reg.getHolderOrThrow(ArpgCmpResourceKey.create(ArpgCmpRegistries.STRUCTURE, rl)))
   })
   return out
 }
@@ -189,8 +189,8 @@ const arpgCompassSelftest = (st, check) => {
   reg.keySet().forEach(k => all.push(String(k)))
   ARPG_COMPASS.GOALS.forEach(g => g.st.forEach(id => {
     var ok = all.indexOf(id) >= 0
-    var near = ok ? '' : ' (this game has: ' + all.filter(a => a.split(':')[0] === id.split(':')[0]).slice(0, 40).join(', ') + ')'
-    check('compass structure', id + near, ok)
+    if (!ok) console.error(`[compass] structure ${id} is missing; ${id.split(':')[0]} has: ` + all.filter(a => a.split(':')[0] === id.split(':')[0]).join(', '))
+    check('compass structure', id, ok)
   }))
   const s = arpgStack(arpgCompassSpec('a test', 'minecraft:overworld', { x: 1, y: 64, z: 2 }))
   check('compass', 'item parses with a target', s != null && arpgIsCompass(s))
