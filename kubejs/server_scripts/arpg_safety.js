@@ -9,7 +9,10 @@
 //                         the inventory as soon as there is room (checked every 5 seconds and on login), and
 //                         /arpg lostfound shows it or claims it by hand.
 // Protected regions       ARPG_PROTECTED below. Inside one, an item a (non-builder) player drops goes straight
-//                         back to their inventory (or the stash), and loose items there never despawn.
+//                         back to their inventory (or the stash), and loose items there last 30 minutes
+//                         instead of 5 (ARPG_KEPT_LIFESPAN). They used to never despawn, which let items pile
+//                         up in chunks that stay loaded; items kept that way by an older version are moved
+//                         onto the 30-minute clock the next time the check runs.
 //
 // /arpg lostfound             show what is waiting, and claim what fits
 
@@ -172,8 +175,25 @@ ItemEvents.dropped(event => {
   p.server.scheduleInTicks(1, () => arpgReturnDrop(p, ie))
 })
 
-// Every 5 seconds: loose items inside a protected region (mob loot from a fight in town, a death) never
-// despawn there.
+// Every 5 seconds: loose items inside a protected region (mob loot from a fight in town, a death) last
+// ARPG_KEPT_LIFESPAN ticks there, counted from when they dropped. NeoForge's ItemEntity.lifespan (6000 by
+// default) is the age at which an item despawns; it is set again on every pass, because a restart may reset it.
+const ARPG_KEPT_LIFESPAN = 36000   // 30 minutes
+const ARPG_ITEM_FROZEN_AGE = -32768  // ItemEntity.setUnlimitedLifetime(): the age never advances
+
+// Puts one item entity on the protected-region clock. Returns true when it changed anything.
+const arpgKeepItem = (e, dim) => {
+  var changed = false
+  if (e.getAge() === ARPG_ITEM_FROZEN_AGE) {
+    // kept forever by an older version: restart its clock (age is private; the save data key is Age)
+    arpgRun(e.server, `execute in ${dim} run data merge entity ${e.uuid} {Age:0s}`)
+    changed = true
+  }
+  if (e.lifespan !== ARPG_KEPT_LIFESPAN) { e.lifespan = ARPG_KEPT_LIFESPAN; changed = true }
+  if (!e.persistentData.getBoolean('arpg_kept')) { e.persistentData.putBoolean('arpg_kept', true); changed = true }
+  return changed
+}
+
 ServerEvents.tick(event => {
   const server = event.server
   if (server.tickCount % 100 !== 41) return
@@ -184,10 +204,8 @@ ServerEvents.tick(event => {
     server.getAllLevels().forEach(l => { if (String(l.dimension) === b.dim) level = l })
     if (!level) return
     level.getEntitiesWithin(new ArpgSafeAABB(b.x0, b.y0, b.z0, b.x1, b.y1, b.z1)).forEach(e => {
-      if (arpgTypeId(e) === 'minecraft:item' && !e.persistentData.getBoolean('arpg_kept')) {
-        e.setUnlimitedLifetime()
-        e.persistentData.putBoolean('arpg_kept', true)
-      }
+      if (arpgTypeId(e) !== 'minecraft:item') return
+      try { arpgKeepItem(e, b.dim) } catch (err) { console.error(`[safety] keeping an item in ${r.name} failed: ${err}`) }
     })
   })
 })
@@ -264,12 +282,22 @@ const arpgSafetyLooseItemTest = (ctx, done) => {
   ie.setItem(Item.of('minecraft:emerald'))
   ie.setPos(ctx.x, ctx.y + 2, ctx.z)
   ie.spawn()
+  // the 30-minute clock: an item kept forever by an older version is moved onto it too
+  ie.setUnlimitedLifetime()
+  var dim = String(ctx.level.dimension)
+  var keptErr = ''
+  try { arpgKeepItem(ie, dim) } catch (e) { keptErr = String(e) }
   ctx.server.scheduleInTicks(60, () => {
     var alive = !ie.isRemoved()
     var onGround = ie.onGround()
+    var life = alive ? ie.lifespan : -1, age = alive ? ie.getAge() : 0
     ie.discard()
-    if (alive) done(['PASS', 'the item is still there' + (onGround ? ', on the ground' : ' (it has not landed)')])
-    else done(['FAIL', 'a loose item in town was removed within 3 seconds'])
+    if (!alive) { done(['FAIL', 'a loose item in town was removed within 3 seconds']); return }
+    if (keptErr) { done(['FAIL', `the item is still there, but putting it on the 30-minute clock failed: ${keptErr}`]); return }
+    if (life !== ARPG_KEPT_LIFESPAN || age === ARPG_ITEM_FROZEN_AGE || age < 0) {
+      done(['FAIL', `the item is still there, but its despawn clock is wrong: lifespan ${life} (want ${ARPG_KEPT_LIFESPAN}), age ${age}`]); return
+    }
+    done(['PASS', `the item is still there${onGround ? ', on the ground' : ' (it has not landed)'}, despawning at age ${life} (now ${age})`])
   })
 }
 

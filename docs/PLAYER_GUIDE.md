@@ -138,7 +138,7 @@ At level 60 with the late gate, the Ascendancy Trials chapter opens trial 2. The
 
 ### Lanternfall
 
-Lanternfall is the starter town and your respawn point. It is built at world spawn the first time the server starts, on the flattest dry ground nearby. Inside its walls you can't break or place blocks, explosions do no damage and monsters don't spawn. The two **gate guards** fight any monster that comes within 6 blocks of their posts by the south gate, hunt down any that get inside the walls, then walk back to their posts. They find their way around walls and up steps; a monster they can't reach (up on a roof, say) is yours to deal with. They can't be killed, and they leave the Night Watch waves to you. Items can't be dropped there: anything you toss goes straight back into your inventory, and loot lying in town never despawns.
+Lanternfall is the starter town and your respawn point. It is built at world spawn the first time the server starts, on the flattest dry ground nearby. Inside its walls you can't break or place blocks, explosions do no damage and monsters don't spawn. The two **gate guards** fight any monster that comes within 6 blocks of their posts by the south gate, hunt down any that get inside the walls, then walk back to their posts. They find their way around walls and up steps; a monster they can't reach (up on a roof, say) is yours to deal with. They can't be killed, and they leave the Night Watch waves to you. Items can't be dropped there: anything you toss goes straight back into your inventory, and loot lying in town stays for 30 minutes instead of 5.
 
 **Marrow's Compass.** Every class starter kit includes it (older characters get one at their next login; `/arpg compass` replaces a lost one). Right-click it to find your next story objective: it searches for the nearest place that holds it (a Sealkeeper's lair, the next Twilight Forest boss, an Ancient City, an Aether dungeon, and so on) and points there like a lodestone compass. If the objective is in another realm, it tells you which. Searching can take a second.
 
@@ -588,7 +588,7 @@ Every weapon, armor piece, tool and spellbook belongs to a **gear tier**, and ea
 | T8 Pinnacle | 88 | After the story | Cursium armor, Soul Render, The Annihilator, Cursed Bow, Ceraunus, Astrape |
 
 **Under your level:**
-- **Armor, shields and spellbooks can't be worn.** They go back to your bags (or the Lost & Found if your bags are full) with a message.
+- **Armor, shields, spellbooks and Aether gloves can't be worn.** Aether gloves have the tier of the armor they match (iron gloves at level 6, diamond at 22, netherite, Zanite and Gravitite at 45, dungeon gloves at 60). They go back to your bags (or the Lost & Found if your bags are full) with a message.
 - **Weapons and staves still work, at half damage.** Holding an under-level item in either hand halves all damage you deal. Your summons aren't affected.
 - **Tools still work, 30% slower.** An under-level pickaxe, axe, shovel or hoe in your main hand mines 30% slower.
 
@@ -696,7 +696,7 @@ Two different rules decide who shares what:
 ### Hardcore (optional)
 - Accept with `/arpg hardcore accept`, **only up to level 5**. Everyone on the server sees that you did.
 - Bonus while hardcore: **+25% XP and +2 Luck**.
-- **On death:** everything in your inventory, your worn armor and your Curios slots (charms, spellbook, socketed jewels) is cleared, and the server announces it. You **keep your level and talents**, lose the bonus, and become a normal character. A fallen character can't take hardcore again.
+- **On death:** everything in your inventory, your worn armor, your Curios slots (charms, spellbook, socketed jewels) and your Aether accessory slots (gloves, rings, pendants, capes) is cleared, and the server announces it. You **keep your level and talents**, lose the bonus, and become a normal character. A fallen character can't take hardcore again.
 
 ## 13. Travel, maps and claims
 
@@ -982,7 +982,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 | --- | --- |
 | Level cap | 100 (about 290 hours) |
 | Gear tiers | Iron 6, Sealbreaker 14, Diamond 22, Twilight-forged 32, Netherite 45, Mythic 60, Void 75, Pinnacle 88 |
-| Under-level gear | Armor and spellbooks can't be worn; weapons deal 50% damage; tools mine 30% slower |
+| Under-level gear | Armor, spellbooks and Aether gloves can't be worn; weapons deal 50% damage; tools mine 30% slower |
 | Talent points | 1 per level, +1 at start for your class, +1 per first-time quest (+2 for a chapter finale) |
 | Keystones | Need 25 points spent, cost 2, one per region |
 | Party / boss range | 100 blocks, same dimension |

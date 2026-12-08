@@ -51,6 +51,7 @@ RULES = [
     (1, f"{ISS}wandering_magician_{A}", "Wandering Magician"),
     (1, f"{ISS}iron_spell_book", "iron spellbook"),
     (1, "mowziesmobs:(spear|naga_fang_dagger|blowgun)", "Mowzie's early weapons"),
+    (1, "aether:iron_gloves", "Aether iron gloves (Accessories slot)"),
     # T2 Sealbreaker (14): late chapter 2, Sealkeeper drops, first Twilight gear
     (2, "mowziesmobs:(wrought_axe|wrought_helmet|sol_visage|ice_crystal|earthrend_gauntlet)", "Mowzie's boss gear"),
     (2, f"{TF}naga_(chestplate|leggings)", "Naga Scale"),
@@ -65,6 +66,7 @@ RULES = [
     (3, f"{TF}(block_and_chain|gold_minotaur_axe|diamond_minotaur_axe|mazebreaker_pickaxe)", "Twilight boss weapons"),
     (3, f"{ISS}(pyromancer|cryomancer|electromancer|archevoker|cultist|priest|plagued|shadowwalker|pumpkin)_{A}", "school robes"),
     (3, f"{ISS}(gold_spell_book|graybeard_staff|artificer_cane)", "gold spellbook, early staves"),
+    (3, "aether:diamond_gloves", "Aether diamond gloves (Accessories slot)"),
     # T4 Twilight-forged (32): chapter 4
     (4, f"{TF}fiery_({A[1:-1]}|sword|pickaxe)", "Fiery"),
     (4, f"{TF}phantom_(helmet|chestplate)", "Phantom"),
@@ -79,6 +81,7 @@ RULES = [
     (5, f"{ISS}netherite_mage_{A}", "Netherite Battlemage"),
     (5, f"aether:(zanite|gravitite)_({A[1:-1]}|sword|pickaxe|axe)", "Zanite, Gravitite"),
     (5, "aether:(phoenix_bow|golden_dart_shooter|poison_dart_shooter|enchanted_dart_shooter)", "Aether ranged"),
+    (5, "aether:(netherite|zanite|gravitite)_gloves", "Aether netherite, Zanite, Gravitite gloves (Accessories slot)"),
     (5, f"{CAT}(monstrous_helm|infernal_forge)", "Netherite Monstrosity gear"),
     (5, f"{CAT}(meat_shredder|laser_gatling|wither_assault_shoulder_weapon)", "Harbinger gear"),
     # T6 Mythic (60): end of chapter 5, chapter 6
@@ -86,6 +89,7 @@ RULES = [
     (6, f"{ISS}(paladin_chestplate|infernal_sorcerer_chestplate|speed_boots)", "mithril robes"),
     (6, f"aether:(valkyrie|phoenix|obsidian|neptune)_{A}", "Aether dungeon armor"),
     (6, "aether:(valkyrie_lance|valkyrie_pickaxe|valkyrie_axe|flaming_sword|lightning_sword|holy_sword)", "Aether dungeon weapons"),
+    (6, "aether:(valkyrie|phoenix|obsidian|neptune)_gloves", "Aether dungeon gloves (Accessories slot)"),
     (6, f"{CAT}ignitium_{A}", "Ignitium"),
     (6, f"{CAT}bone_reptile_{A}", "Bone Reptile"),
     (6, f"{CAT}(the_incinerator|bulwark_of_the_flame)", "Ignis weapons"),
