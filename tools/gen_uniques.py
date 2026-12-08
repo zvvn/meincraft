@@ -51,6 +51,12 @@ UNIQUES = {
    "flavor": "Overdrive engaged.",
    "stats": [(MC + "armor", 3, "add_value"), (MC + "armor_toughness", 3, "add_value"), (MC + "movement_speed", 0.20, "add_multiplied_base")],
    "fx": [("splash", 0.4, 3, "sprinting")]},
+ "crew_oath": {
+   # Not a boss drop: Talsin forges it from the Hollow Crew's six dog tags (quest "Bring Them Home", chapter 3).
+   "name": "Oath of the Ninth Crew", "item": "minecraft:diamond_chestplate", "slot": "chest", "boss": None,
+   "flavor": "Six names, beaten into one plate.",
+   "stats": [(MC + "armor", 8, "add_value"), (MC + "armor_toughness", 2, "add_value"), (MC + "max_health", 4, "add_value")],
+   "fx": [("aura", "minecraft:resistance", 0, 8), ("kill_heal", 0.02)]},
  "leviathan_maw": {
    "name": "Maw of the Leviathan", "item": "minecraft:bow", "slot": "mainhand", "boss": "cataclysm:the_leviathan",
    "flavor": "What it catches, it does not let go.",

@@ -181,9 +181,9 @@ def chapter_awakening():
                quest_xp(f"{k}/firstblood", XP)],
               deps=[f"{k}/class"]),
         quest(f"{k}/tools", 4, 1, "Tools of the Trade",
-              ["Tamsin Kell keeps the forge by the south-east lane. \"Mind the anvil, it bites.\"",
+              ["Talsin Kell keeps the forge by the south-east lane. \"Mind the anvil, it bites.\"",
                "",
-               "Talk to Tamsin, then craft an iron pickaxe and a shield."],
+               "Talk to Talsin, then craft an iron pickaxe and a shield."],
               [talk_task(f"{k}/tools/talk", "tamsin", "ch1"),
                item_task(f"{k}/tools/pick", "minecraft:iron_pickaxe"),
                item_task(f"{k}/tools/shield", "minecraft:shield")],
@@ -247,8 +247,10 @@ QUEST_BOSSES = [
 ]
 GATES = ["early", "mid", "late", "endgame"]
 # Must match ARPG_NPCS (with dialogue nodes) and ARPG_STORY_STAGES in kubejs/server_scripts/arpg_story*.js
-STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin"]
-STORY_STAGES = ["arrive", "ch1", "ch2", "later"]
+STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin", "wren"]
+STORY_STAGES = ["arrive", "ch1", "ch2", "ch3", "ch3_end", "later"]
+# Story beats granted by arpg_story.js / arpg_hollow.js
+STORY_ADVS = ["surge", "roster", "names", "tower_run", "crew_home"]
 ADV_DIR = os.path.join(HERE, "..", "kubejs", "data", "arpg", "advancement")
 
 
@@ -260,7 +262,7 @@ def write_advancements():
     impossible = '{\n  "criteria": {\n    "done": { "trigger": "minecraft:impossible" }\n  }\n}\n'
     paths = [f"boss/{b.replace(':', '_')}" for b in QUEST_BOSSES] + [f"gate/{g}" for g in GATES] + ["elites_3"] \
         + [f"trial/{s}_{l}" for s in ("challenge", "ascended") for l in (1, 2)] \
-        + [f"story/talk_{n}_{st}" for n in STORY_NPCS for st in STORY_STAGES] + ["story/surge"]
+        + [f"story/talk_{n}_{st}" for n in STORY_NPCS for st in STORY_STAGES] + [f"story/{a}" for a in STORY_ADVS]
     for pth in paths:
         f = os.path.join(ADV_DIR, pth + ".json")
         os.makedirs(os.path.dirname(f), exist_ok=True)
@@ -319,7 +321,7 @@ def chapter_wilds():
                quest_xp(f"{k}/elites", XP)],
               deps=[prev]),
         quest(f"{k}/gem", 2, -1, "Gem Cutter",
-              ["Tamsin will trade gossip for gem dust. Find an Apotheosis gem: elites, bosses and dungeon chests drop them.",
+              ["Talsin will trade gossip for gem dust. Find an Apotheosis gem: elites, bosses and dungeon chests drop them.",
                "To use it: put the gem and a socketed item in a smithing table. A Sigil of Socketing adds a socket."],
               [item_task(f"{k}/gem/t", "apotheosis:gem")],
               [item_reward(f"{k}/gem/sigil", "apotheosis:sigil_of_socketing", 2),
@@ -353,43 +355,101 @@ def chapter_wilds():
 
 
 def chapter_twilight():
+    """Chapter 3 (docs/STORY.md): Marrow's crew in the Twilight Forest. The boss chain keeps its old keys,
+    tasks and rewards (so progress carries over); the story quests sit beside it and never block it."""
     k = "twilight"
+    lore = lambda key, book, title: command_reward(key, f"/arpg lore {{p}} {book}", f"Lore: {title}")
     steps = [
-        ("enter", None, "Into the Twilight", "minecraft:oak_sapling",
-         ["Step through the portal. The Twilight Forest's bosses unlock its regions one by one, in order."],
-         [("item", "minecraft:golden_apple", 2)]),
-        ("naga", "twilightforest:naga", "The Naga", None,
-         ["Its courtyard sits in the open forest, walled with mossy stone."],
-         [("item", "minecraft:diamond", 2)]),
-        ("lich", "twilightforest:lich", "The Lich", None,
-         ["The Lich Tower stands above the trees. Break its shields before you can hurt it."],
-         [("item", "minecraft:diamond", 3), ("item", "apotheosis:gem_dust", 16)]),
-        ("minoshroom", "twilightforest:minoshroom", "The Minoshroom", None,
-         ["Deep in the Labyrinth beneath the mushroom swamp."],
-         [("item", "apotheosis:sigil_of_socketing", 2)]),
-        ("hydra", "twilightforest:hydra", "The Hydra", None,
-         ["In the fire swamp. Strike its heads while they are open."],
-         [("item", "minecraft:diamond", 4), ("item", "minecraft:golden_apple", 4)]),
-        ("knight_phantom", "twilightforest:knight_phantom", "The Knight Phantoms", None,
-         ["Below the Goblin Knight Stronghold, behind the trophy pedestal."],
-         [("item", "minecraft:enchanted_golden_apple", 1)]),
+        ("enter", None, "Ashes at the Gate", "minecraft:oak_sapling",
+         ["Step through the portal. Somewhere near where you come out is what is left of Ilse Marrow's camp: burned tents, a cold fire, a post with names on it.",
+          "Somebody is still there.",
+          "",
+          "The Twilight Forest's bosses unlock its regions one by one, in order. Marrow's Compass points at the next one."],
+         [("item", "minecraft:golden_apple", 2)], []),
+        ("naga", "twilightforest:naga", "The Gardener", None,
+         ["The Naga is the court's gardener, still pruning hedges for a queen who is long gone. Its courtyard sits in the open forest, walled with mossy stone.",
+          "One of Marrow's crew made it that far. Corin, the cook."],
+         [("item", "minecraft:diamond", 2)], [("corin_map", "Corin's Half-Map")]),
+        ("lich", "twilightforest:lich", "The Last Library", None,
+         ["The Lich keeps the court's records, and its shields are the last pages of them. Break the shields before you can hurt it.",
+          "Odile wants anything written. Fen wants to read it first."],
+         [("item", "minecraft:diamond", 3), ("item", "apotheosis:gem_dust", 16)],
+         [("last_library", "Pages from the Last Library"), ("ilse_twilight", "Ilse's Journal, Twilight")]),
+        ("minoshroom", "twilightforest:minoshroom", "Grey Eyes", None,
+         ["Deep in the Labyrinth beneath the mushroom swamp, the Minoshroom is not alone.",
+          "Two of Marrow's crew walk the maze with it. They know your name. Their eyes are the colour of the Storm."],
+         [("item", "apotheosis:sigil_of_socketing", 2)], []),
+        ("hydra", "twilightforest:hydra", "The Tomb in the Swamp", None,
+         ["In the fire swamp. Strike its heads while they are open.",
+          "The Hydra lies across the door of a tomb. Look at the walls when it's dead."],
+         [("item", "minecraft:diamond", 4), ("item", "minecraft:golden_apple", 4)], [("tomb_marks", "Marks on the Tomb")]),
+        ("knight_phantom", "twilightforest:knight_phantom", "Writ of Passage", None,
+         ["The court's honour guard waits below the Goblin Knight Stronghold, behind the trophy pedestal.",
+          "Beat them and the Dark Tower will let you in."],
+         [("item", "minecraft:enchanted_golden_apple", 1)], []),
     ]
     quests, x, prev = [], 0, "wilds/boss"
-    for i, (sk, ent, title, icon, desc, rew) in enumerate(steps):
+    for i, (sk, ent, title, icon, desc, rew, books) in enumerate(steps):
         key = f"{k}/{sk}"
         task = (dimension_task(key + "/t", "twilightforest:twilight_forest") if ent is None
                 else adv_done(key + "/t", boss_adv(ent)))
-        rewards = [item_reward(f"{key}/r{j}", it, n) for j, (_, it, n) in enumerate(rew)] + [quest_xp(key, XP)]
+        rewards = [item_reward(f"{key}/r{j}", it, n) for j, (_, it, n) in enumerate(rew)]
+        rewards += [lore(f"{key}/lore_{b}", b, t) for b, t in books] + [quest_xp(key, XP)]
         quests.append(quest(key, x, 0 if i % 2 == 0 else -1, title, desc, [task], rewards, deps=[prev]))
         prev, x = key, x + 2
-    quests.append(quest(f"{k}/urghast", x, 0, "The Ur-Ghast",
-                        ["The Dark Tower stands in the Dark Forest. At its peak waits the Ur-Ghast.",
+    quests.append(quest(f"{k}/urghast", x, 0, "The Mourning Ghast",
+                        ["The Dark Tower stands in the Dark Forest. At its peak the Ur-Ghast weeps over an empty throne.",
+                         "Ilse came this way. Look for her mark.",
                          "Its fall opens the Otherside and your First Ascension trial (level 30)."],
                         [adv_done(f"{k}/urghast/t", "arpg:gate/mid")],
                         [item_reward(f"{k}/urghast/respec", "kubejs:respec_scroll"),
                          item_reward(f"{k}/urghast/totem", "minecraft:totem_of_undying"),
                          quest_xp(f"{k}/urghast", FINALE_XP)],
                         deps=[prev], shape="hexagon", size=1.5))
+    # Story quests beside the chain (row y=2 and y=-3)
+    quests += [
+        quest(f"{k}/wren", 1, 2, "The Last of the Crew",
+              ["A scout with a crossbow keeps Marrow's burned camp: Wren.",
+               "Talk to her, and ask who was in the crew."],
+              [talk_task(f"{k}/wren/talk", "wren", "ch3"),
+               adv_done(f"{k}/wren/t", "arpg:story/roster")],
+              [item_reward(f"{k}/wren/arrows", "minecraft:arrow", 32), quest_xp(f"{k}/wren", XP)],
+              deps=[f"{k}/enter"]),
+        quest(f"{k}/names", 3, 2, "Names for the Choir",
+              ["Brother Fen wants the crew's names, so the Choir can sing them.",
+               "Take Marrow's roster to Fen in Lanternfall."],
+              [adv_done(f"{k}/names/t", "arpg:story/names")],
+              [item_reward(f"{k}/names/lapis", "minecraft:lapis_lazuli", 16), quest_xp(f"{k}/names", XP)],
+              deps=[f"{k}/wren"]),
+        quest(f"{k}/callsigns", 5, 2, "Call Signs",
+              ["Sabeline trained most of Marrow's crew. Ask her who they were, so you know who you're fighting."],
+              [talk_task(f"{k}/callsigns/t", "sabeline", "ch3")],
+              [quest_xp(f"{k}/callsigns", XP)],
+              deps=[f"{k}/wren"]),
+        quest(f"{k}/oldnames", 8, 2, "Old Names",
+              ["You saw the mark on the tomb: a bell inside a circle, over every name.",
+               "Tell Harrow what you found. Then tell Fen."],
+              [talk_task(f"{k}/oldnames/harrow", "harrow", "ch3_end"),
+               talk_task(f"{k}/oldnames/fen", "fen", "ch3_end")],
+              [quest_xp(f"{k}/oldnames", XP)],
+              deps=[f"{k}/hydra"]),
+        quest(f"{k}/tower", 10, -3, "Up the Dark Tower",
+              ["Optional. When you walk into the Dark Tower, Marrow's turned crew comes down the stairs to meet you: three waves, two at a time.",
+               "Leave the tower or die and they melt back into the grey; come back later to try again.",
+               "Each of them drops a dog tag."],
+              [adv_done(f"{k}/tower/t", "arpg:story/tower_run")],
+              [item_reward(f"{k}/tower/dust", "apotheosis:gem_dust", 24),
+               item_reward(f"{k}/tower/apple", "minecraft:golden_apple", 3),
+               quest_xp(f"{k}/tower", XP)],
+              deps=[f"{k}/knight_phantom"]),
+        quest(f"{k}/home", 12, -3, "Bring Them Home",
+              ["Ash, Brannagh, Quell, Tobiah, Maren and Sefa each carried a dog tag. The Labyrinth, the Dark Tower or the forest after dark: find all six.",
+               "Give them to Brother Fen. Talsin has asked for the metal."],
+              [adv_done(f"{k}/home/t", "arpg:story/crew_home")],
+              [command_reward(f"{k}/home/oath", "/arpg unique {p} crew_oath", "Oath of the Ninth Crew (unique chestplate)"),
+               quest_xp(f"{k}/home", FINALE_XP)],
+              deps=[f"{k}/names"], shape="hexagon"),
+    ]
     return chapter(k, 2, "3. Twilight", "minecraft:fern", quests)
 
 

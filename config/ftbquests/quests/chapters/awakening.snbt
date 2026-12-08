@@ -225,9 +225,9 @@
 			y: 1.0d
 			title: "Tools of the Trade"
 			description: [
-				"Tamsin Kell keeps the forge by the south-east lane. \"Mind the anvil, it bites.\""
+				"Talsin Kell keeps the forge by the south-east lane. \"Mind the anvil, it bites.\""
 				""
-				"Talk to Tamsin, then craft an iron pickaxe and a shield."
+				"Talk to Talsin, then craft an iron pickaxe and a shield."
 			]
 			dependencies: [
 				"1545AE0C3AA212B8"
