@@ -335,7 +335,7 @@ const arpgNpcTestSpawn = (ctx, x, y, z) => {
   const e = ctx.level.createEntity(ent)
   e.setPos(x, y, z)
   e.addTag(ARPG_NPC_TEST_TAG)
-  e.addTag('arpg_selftest')
+  arpgStTrack(e)
   e.setInvulnerable(true)
   e.spawn()
   return e

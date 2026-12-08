@@ -199,6 +199,7 @@ const arpgGuardSelftest = (ctx, done) => {
   z.setPos(p.x + 0.5, p.y, p.z + 4.5)
   z.setNoAi(true)
   z.addTag('arpg_guard_test')
+  arpgStTrack(z, true)   // untagged: guards ignore arpg_selftest mobs
   z.spawn()
   const hp0 = z.health
   var diag = ''
