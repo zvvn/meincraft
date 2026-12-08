@@ -1,9 +1,13 @@
-// The Ninth Bell: NPC dialogue and lore books for Lanternfall (chapters 1 and 2).
+// The Ninth Bell: NPC dialogue and lore books (chapters 1 to 3).
 // Story outline: docs/STORY.md. Dialogue is picked by story stage (arpgStoryStage in arpg_story.js):
 //   arrive  no class yet
 //   ch1     class chosen, chapter 1 not finished
 //   ch2     chapter 1 finished (Delve), no Sealkeeper broken yet
-//   later   a Sealkeeper broken (early gate). Chapters 3-7 dialogue comes with those chapters.
+//   ch3     a Sealkeeper broken (early gate): the Twilight Forest is open
+//   ch3_end the Hydra is dead (its tomb seen), the Ur-Ghast not yet
+//   later   the Ur-Ghast is dead (mid gate). Chapter 4 dialogue comes with chapter 4.
+// A node can have an action (arpg_story.js, arpgTalkAction), a need (a check it requires, see arpgStoryCheck)
+// and opts that only show when a check passes: [label, node, check].
 // Each node: text (lines of speech; a line starting with '*' is narration), opts ([label, node] buttons).
 // Every NPC needs a 'hello' node per stage, written as '<stage>' (or a plain node name for follow-ups).
 
@@ -55,7 +59,7 @@ const ARPG_NPCS = {
         opts: [['What should I do?', 'task']]
       },
       task: {
-        text: ['Learn the ground. Kill what crawls out of the dark at night. Get Tamsin to put iron on you. Then go under.',
+        text: ['Learn the ground. Kill what crawls out of the dark at night. Get Talsin to put iron on you. Then go under.',
                'Marrow\'s crew left supply caches in the old dungeons. Odile pays for anything you bring back. I\'d like to know what Ilse was carrying.']
       },
       ch2: {
@@ -66,10 +70,28 @@ const ARPG_NPCS = {
       },
       want: { text: ['I want the bell to keep ringing for people who need it. That\'s all a bellwright is for.'] },
       fen: { text: ['Fen is usually right, and nobody likes him for it.'] },
-      later: {
+      ch3: {
         text: ['You broke a seal. I heard the forest open from up there. It sounds like a door in an empty house.',
                'The Storm moved closer that night. Two fields\' width. Nobody else will say it to you, so I will: that is not your fault.',
-               '*A pause.', 'Not yet.']
+               '*A pause.', 'Not yet.'],
+        opts: [['Marrow\'s crew?', 'h_crew']]
+      },
+      h_crew: {
+        text: ['The forest keeps what it takes. Bring back what you can of Ilse\'s people.',
+               'Names, if nothing else. The Choir will want names.']
+      },
+      ch3_end: {
+        text: ['Fen tells me you found a tomb in the swamp.',
+               '*He keeps his eyes on the bell rope.',
+               'Old marks repeat. Bells were common, once. Go to the tower.',
+               '*Above you, the great bell rings once. Nobody is touching it.'],
+        opts: [['The bell just rang.', 'h_rang']]
+      },
+      h_rang: { text: ['It does that near the end of a year. Wind in the tower.', '*There is no wind.'] },
+      later: {
+        text: ['The tower went quiet. I heard it from here, like a held breath let go.',
+               'Ilse went down, you say. Into the dark under the world.',
+               'Then the Otherside is next. Go quietly. Where she is going, noise is the enemy.']
       }
     }
   },
@@ -109,9 +131,20 @@ const ARPG_NPCS = {
         text: ['Ilse used to stand right where you\'re standing and ask the same questions, in a worse accent.',
                'She broke her first seal inside a week. You have no reason to be faster. Do it anyway.']
       },
-      later: {
+      ch3: {
         text: ['Trials, then. When you have the levels and the seals behind you, a Trial Key will find its way to you.',
-               'Come back alive. Or don\'t. I\'ll still be here.']
+               'Come back alive. Or don\'t. I\'ll still be here.'],
+        opts: [['Their call signs?', 's_signs']]
+      },
+      s_signs: {
+        text: ['Ash, the loud one. Brannagh, two axes, never blocks. Quell, bow, patient as winter. Tobiah, a shield wall of one. Maren, fire. Sefa, fast and mean.',
+               'Corin was the cook. Wren was the scout. If either of them is alive, bring them home.']
+      },
+      ch3_end: {
+        text: ['The tower, then. If you meet my students up there, don\'t hesitate. They won\'t.']
+      },
+      later: {
+        text: ['You came back down. Good. Ilse is ahead of you now, not behind. That is a different kind of hunt.']
       }
     }
   },
@@ -142,9 +175,22 @@ const ARPG_NPCS = {
         text: ['Then the world ends a little richer.',
                'Do you know what the Storm takes first? Towns that can\'t pay for walls.']
       },
-      later: {
+      ch3: {
         text: ['You broke it! And here you are: still standing, still solvent.',
-               'Twilight timber alone will pay for the east wall. Bring me more of everything.']
+               'Twilight timber alone will pay for the east wall. Bring me more of everything.'],
+        opts: [['A bounty?', 'o_library']]
+      },
+      o_library: {
+        text: ['The Lich keeps a library. Paper doesn\'t rot in there, and paper is worth more than gold if it says the right things.',
+               'Bring me anything written. Fen reads it first; I own it after. We have an arrangement.']
+      },
+      ch3_end: {
+        text: ['A throne room at the top of the Dark Tower. Thrones mean treasuries.',
+               'And the Ghast weeps, they say. Tears that burn. I already have a buyer.']
+      },
+      later: {
+        text: ['The court is broken, then. Do you know what a broken court is? An empty market.',
+               'I will have caravans in that forest by spring.']
       }
     }
   },
@@ -179,19 +225,50 @@ const ARPG_NPCS = {
         text: ['I would rather you didn\'t. But Harrow rang for you, and Odile pays you, and I only lecture.',
                'If you must, copy down whatever is written on the seal and bring it here.']
       },
-      later: {
+      ch3: {
         text: ['You broke it. Did the Storm move?',
-               'Harrow will tell you no. Ask him what he saw from the tower the next morning.']
+               'Harrow will tell you no. Ask him what he saw from the tower the next morning.'],
+        opts: [['Marrow\'s crew', 'f_names'], ['I have the roster.', 'f_roster', 'has_roster']]
+      },
+      f_names: {
+        text: ['Ilse took eight people past the seal. If they died in there, the Choir should sing their names.',
+               'If you find a roster, a list, anything with names, bring it to me.'],
+        opts: [['I have the roster.', 'f_roster', 'has_roster']]
+      },
+      f_roster: {
+        text: ['*Fen reads the roster twice, his lips moving.',
+               'Six crossed out, and "not dead, not them" beside them. I don\'t like that at all.',
+               'We will sing them anyway. Go with the Choir\'s blessing.'],
+        need: 'has_roster', action: 'names'
+      },
+      ch3_end: {
+        text: ['You saw the tomb. Describe the mark.',
+               '*You do. He goes very still.',
+               'A bell inside a circle. That is on the oldest page of our hymnbook, older than Lanternfall.',
+               'Do me a kindness. Don\'t mention it to Harrow. Not yet. I want to be wrong first.'],
+        opts: [['Why not tell Harrow?', 'f_why'], ['I have the roster.', 'f_roster', 'has_roster'], ['I brought the crew\'s tags.', 'f_tags', 'has_tags']]
+      },
+      f_why: { text: ['Because if I\'m right, he already knows.'] },
+      f_tags: {
+        text: ['*Fen takes the six tags and reads each name aloud, slowly.',
+               'Ash. Brannagh. Quell. Tobiah. Maren. Sefa.',
+               'They\'re home. Talsin asked for the metal. Let her make something of them.'],
+        need: 'has_tags', action: 'crew_home'
+      },
+      later: {
+        text: ['The tower is quiet, and you look like someone who heard something they can\'t put down.',
+               'Write it down. The Choir keeps what people can\'t carry.'],
+        opts: [['I brought the crew\'s tags.', 'f_tags', 'has_tags']]
       }
     }
   },
 
   tamsin: {
-    name: 'Tamsin Kell', title: 'the Smith', color: 'green',
+    name: 'Talsin Kell', title: 'the Smith', color: 'green',
     hand: 'minecraft:iron_axe',
     nodes: {
       arrive: {
-        text: ['Mind the anvil, it bites. Tamsin. I make the things that keep you un-dead for longer.',
+        text: ['Mind the anvil, it bites. Talsin. I make the things that keep you un-dead for longer.',
                'An iron pickaxe and a shield: you\'ll want both before you go underground. If you can\'t make them yet, I\'ll pretend not to watch you try.'],
         opts: [['Gems?', 'gems']]
       },
@@ -204,9 +281,63 @@ const ARPG_NPCS = {
         text: ['Sealkeeper iron, if you get any. I have never worked it. I\'d sell my good hammer to try.',
                'Don\'t tell Odile I said "sell".']
       },
-      later: {
+      ch3: {
         text: ['Realm metal! Bring me something from past the seals and I\'ll make you a thing nobody has worn in a thousand years.',
-               'Probably for a good reason. We\'ll find out.']
+               'Probably for a good reason. We\'ll find out.'],
+        opts: [['What do you need?', 't_scales']]
+      },
+      t_scales: {
+        text: ['Naga scale, Hydra blood, anything that doesn\'t burn right. Bring it.',
+               'And if you find Corin... he was my apprentice before Ilse took him on as a cook. Tell me.']
+      },
+      ch3_end: {
+        text: ['Corin, then. He mixed his own map ink from soot and fish oil, the idiot.',
+               '*She is quiet for a while.',
+               'When Fen is done with the crew\'s tags, I want the metal. I\'ll make something worth wearing out of them.']
+      },
+      later: {
+        text: ['Dark Tower stone. Heavy, cold, wants to be a wall. I\'ll find it a better job.']
+      }
+    }
+  },
+
+  // Wren stands at Marrow's burned camp in the Twilight Forest (arpg_camp.js), not in Lanternfall.
+  wren: {
+    name: 'Wren', title: 'of Marrow\'s crew', color: 'darkAqua',
+    hand: 'minecraft:crossbow',
+    nodes: {
+      arrive: { same: 'ch3' },
+      ch1: { same: 'ch3' },
+      ch2: { same: 'ch3' },
+      ch3: {
+        text: ['*A thin figure lowers a crossbow.',
+               'You\'re Stormborn. You have the look. Grey at the edges.',
+               'Wren. Scout. Ilse Marrow\'s crew, or what\'s left of it, which is me.'],
+        opts: [['What happened here?', 'w_what'], ['Where is Ilse?', 'w_ilse'], ['Who was in the crew?', 'w_roster']]
+      },
+      w_what: {
+        text: ['We died. That\'s not the bad part; we\'re Stormborn, we always die. The bad part is that in here, the bell doesn\'t reach.',
+               'Six of us came back anyway. Not through the bell. Through the grey. They walked out of the mist with our faces and the Storm\'s voice.',
+               'Ilse burned the camp so they couldn\'t use our things. Then she went on.'],
+        opts: [['Where is Ilse?', 'w_ilse'], ['Who was in the crew?', 'w_roster']]
+      },
+      w_ilse: {
+        text: ['Up the Dark Tower, then down. Past the Ghast. She said the answer is under the world, in the city that doesn\'t speak.',
+               'She told me to wait for the next one the bell sent. I suppose that\'s you.']
+      },
+      w_roster: {
+        text: ['*Wren pulls a charred sheet off the post and hands it to you.',
+               'Take it to the Choir. Fen will want the names. I can\'t carry them anymore.'],
+        action: 'roster'
+      },
+      ch3_end: {
+        text: ['You\'ve been to the swamp. You have the look of someone who read a wall.',
+               'Keep going. The tower is where they\'re strongest. Where she left them.'],
+        opts: [['Where is Ilse?', 'w_ilse'], ['Who was in the crew?', 'w_roster']]
+      },
+      later: {
+        text: ['She got past the Ghast, then. And so did you.',
+               'I\'ll stay. Someone should keep the camp, for when the others come back right.']
       }
     }
   },
@@ -220,7 +351,10 @@ const ARPG_NPCS = {
       'Storm\'s closer than last year. Don\'t tell Odile I said so.',
       'Going out? Use the gate, not the wall. The captain hates that.',
       'Eight Stormborn this year before you. Three still around. Good odds, for here.',
-      'If the bell rings twice, that\'s someone coming back. Three times, that\'s trouble.'
+      'If the bell rings twice, that\'s someone coming back. Three times, that\'s trouble.',
+      'There were lights in the forest portal last night. Grey ones. I didn\'t go and look.',
+      'Somebody walked out of that portal at dawn, stood there a while, and walked back in. Had a crossbow.',
+      'Fen says not to stare into the portal after dark. Fen says a lot of things. I stopped staring anyway.'
     ]
   }
 }
@@ -242,6 +376,46 @@ const ARPG_LORE = {
       'Words cut into the stone where the Sealkeeper stood, copied out for Brother Fen:',
       '"WE SET THIS ONE HERE TO HOLD THE DUSK. IF IT HAS FALLEN, THE DUSK IS OPEN, AND THE GREY WILL KNOW THE WAY.\n\nDO NOT RING."',
       'Fen\'s note in the margin, in a shakier hand:\n\n"Do not ring WHAT?"'
+    ]
+  },
+  roster: {
+    title: 'The Roster', author: 'Ilse Marrow',
+    pages: [
+      'Crew of the Marrow expedition, as signed at Lanternfall:\n\nIlse Marrow, captain\nWren, scout\nCorin, cook\nAsh\nBrannagh\nQuell\nTobiah\nMaren\nSefa',
+      'Six names are crossed out in charcoal: Ash, Brannagh, Quell, Tobiah, Maren, Sefa.\n\nBeside them, in Ilse\'s hand: "Not dead. Not them."',
+      'Corin\'s name has a small cross beside it, the kind you draw for the properly dead. Wren\'s is underlined twice.\n\nAt the bottom: "Wait for the Ninth."'
+    ]
+  },
+  corin_map: {
+    title: 'Corin\'s Half-Map', author: 'Corin',
+    pages: [
+      'Half a map, torn down the middle. The ink is brown and smells of fish oil and soot.\n\nA hedge maze, a tower with a skull drawn on it, and a swamp marked "HOT. DO NOT."',
+      'On the back, in a cook\'s careful hand:\n\nDay 29. Gardener let us pass if we didn\'t touch the roses. Ash touched the roses.\n\nDay 30. Ration the salt. Nobody listens.',
+      'At the bottom, smudged, as if written in a hurry:\n\n"If this gets home, tell Talsin I kept the knife sharp."'
+    ]
+  },
+  last_library: {
+    title: 'Pages from the Last Library', author: 'the Court Archivist',
+    pages: [
+      'Record of the Dusk Court, final entry.\n\nThe doors are cut. The keepers are set. The grey shall not find the way while no bell is rung.',
+      'The Queen has gone below to ring the last bell herself, that the grey may follow her down and not out.\n\nWe remain at our posts until relieved.',
+      'We remain at our posts until relieved.\nWe remain at our posts until relieved.\nWe remain at our posts until relieved.\nWe remain at our posts until rel'
+    ]
+  },
+  ilse_twilight: {
+    title: 'Ilse\'s Journal, Twilight', author: 'Ilse Marrow',
+    pages: [
+      'Day 31. Ash died at the gardener\'s hedge. The bell didn\'t answer. In here it can\'t. We buried him.\n\nDay 32. Ash came back.',
+      'He knew my name. He knew the songs. His eyes were the colour of the Storm, and he asked me, very politely, to ring him home.',
+      'By day 40 there were six of them. I burned the camp so they couldn\'t follow our things. Wren stays; someone has to wait for the next one.\n\nI go up. Then down.'
+    ]
+  },
+  tomb_marks: {
+    title: 'Marks on the Tomb', author: 'the Ninth',
+    pages: [
+      'A rubbing from the wall of a tomb in the fire swamp. Dozens of names, too worn to read, in an old script.',
+      'Above every name, the same mark: a bell inside a circle.\n\nEvery name has been crossed out, then written again underneath in a newer hand, then crossed out again.',
+      'At the bottom, freshly cut: the same mark, and no name yet.'
     ]
   }
 }

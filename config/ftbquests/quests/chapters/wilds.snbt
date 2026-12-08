@@ -159,7 +159,7 @@
 			y: -1.0d
 			title: "Gem Cutter"
 			description: [
-				"Tamsin will trade gossip for gem dust. Find an Apotheosis gem: elites, bosses and dungeon chests drop them."
+				"Talsin will trade gossip for gem dust. Find an Apotheosis gem: elites, bosses and dungeon chests drop them."
 				"To use it: put the gem and a socketed item in a smithing table. A Sigil of Socketing adds a socket."
 			]
 			dependencies: [

@@ -1760,6 +1760,18 @@ const ARPG_ASC_FX = {
    "sprinting"
   ]
  ],
+ "arpg_un_crew_oath": [
+  [
+   "aura",
+   "minecraft:resistance",
+   0,
+   8
+  ],
+  [
+   "kill_heal",
+   0.02
+  ]
+ ],
  "arpg_un_leviathan_maw": [
   [
    "hit_effect",

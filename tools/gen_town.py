@@ -360,7 +360,7 @@ def bounty_board(x, z):
 
 
 def smithy():
-    """Tamsin Kell's forge: half-open workshop with a big chimney, anvils and a quench trough."""
+    """Talsin Kell's forge: half-open workshop with a big chimney, anvils and a quench trough."""
     x0, z0, wd, dp = 84, 100, 15, 11
     f = frame(x0, z0, wd, dp, 0)
     f.fill(0, -1, 0, wd - 1, -1, dp - 1, "minecraft:cobblestone")

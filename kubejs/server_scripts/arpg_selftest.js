@@ -151,6 +151,8 @@ const arpgStData = (st) => {
   arpgCompassSelftest(st, check)
   arpgTownWaystoneSelftest(st, check)
   arpgHideoutSelftest(st, check)
+  arpgHollowSelftest(st, check)
+  arpgCampSelftest(st, check)
   arpgStSay(st, `data: ${st.pass - before} ids found`, 'green')
 }
 
@@ -787,6 +789,11 @@ const arpgStRun = (st, what) => {
     queue.push(['town.gate_guard_fights', (done) => arpgGuardSelftest(ctx, done), 120])
     queue.push(['town.gate_guard_unsticks', (done) => arpgGuardTrappedSelftest(ctx, done), 140])
   }
+  if (what === 'all' || what === 'story') {
+    queue.push(['story.hollow_crew_spawn', (done) => arpgHollowSpawnTest(ctx, done)])
+    queue.push(['story.camp_places', (done) => arpgCampPlaceTest(ctx, done)])
+    if (ctx.fake) queue.push(['story.crew_tags', (done) => arpgHollowTagsTest(ctx, done)])
+  }
   if (what === 'all' || what === 'safety') queue.push(['safety.loose_item_stays', (done) => arpgSafetyLooseItemTest(ctx, done)])
   if (what === 'all' || what === 'hideout') queue.push(['hideout.guest_cannot_break', (done) => arpgHideoutBreakTest(ctx, done)])
   if (what === 'all' || what === 'hideout') queue.push(['hideout.command_steps', (done) => arpgHideoutCommandTest(ctx, done)])
@@ -876,6 +883,7 @@ ServerEvents.commandRegistry(event => {
         .then(Commands.literal('compass').executes(run('compass')))
         .then(Commands.literal('npc').executes(run('npc')))
         .then(Commands.literal('hideout').executes(run('hideout')))
+        .then(Commands.literal('story').executes(run('story')))
         .then(Commands.literal('fx').executes(run('fx')))
         .then(Commands.literal('cross').executes(run('cross')))
         .then(Commands.literal('uniques').executes(run('uniques')))

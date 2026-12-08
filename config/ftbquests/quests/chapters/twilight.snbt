@@ -14,9 +14,12 @@
 			id: "143B7D493AC849EE"
 			x: 0.0d
 			y: 0.0d
-			title: "Into the Twilight"
+			title: "Ashes at the Gate"
 			description: [
-				"Step through the portal. The Twilight Forest's bosses unlock its regions one by one, in order."
+				"Step through the portal. Somewhere near where you come out is what is left of Ilse Marrow's camp: burned tents, a cold fire, a post with names on it."
+				"Somebody is still there."
+				""
+				"The Twilight Forest's bosses unlock its regions one by one, in order. Marrow's Compass points at the next one."
 			]
 			dependencies: [
 				"392DFE426FF15B68"
@@ -57,9 +60,10 @@
 			id: "55CBF3EEE1C73453"
 			x: 2.0d
 			y: -1.0d
-			title: "The Naga"
+			title: "The Gardener"
 			description: [
-				"Its courtyard sits in the open forest, walled with mossy stone."
+				"The Naga is the court's gardener, still pruning hedges for a queen who is long gone. Its courtyard sits in the open forest, walled with mossy stone."
+				"One of Marrow's crew made it that far. Corin, the cook."
 			]
 			dependencies: [
 				"143B7D493AC849EE"
@@ -78,6 +82,14 @@
 					type: "item"
 					item: "minecraft:diamond"
 					count: 2
+				}
+				{
+					id: "286E80B017DFDA4C"
+					type: "command"
+					command: "/arpg lore {p} corin_map"
+					permission_level: 2
+					silent: true
+					title: "Lore: Corin's Half-Map"
 				}
 				{
 					id: "1B62B5C84AF9E37B"
@@ -101,9 +113,10 @@
 			id: "0CF1DCB1CC1D0A6D"
 			x: 4.0d
 			y: 0.0d
-			title: "The Lich"
+			title: "The Last Library"
 			description: [
-				"The Lich Tower stands above the trees. Break its shields before you can hurt it."
+				"The Lich keeps the court's records, and its shields are the last pages of them. Break the shields before you can hurt it."
+				"Odile wants anything written. Fen wants to read it first."
 			]
 			dependencies: [
 				"55CBF3EEE1C73453"
@@ -130,6 +143,22 @@
 					count: 16
 				}
 				{
+					id: "54713838D59BB559"
+					type: "command"
+					command: "/arpg lore {p} last_library"
+					permission_level: 2
+					silent: true
+					title: "Lore: Pages from the Last Library"
+				}
+				{
+					id: "626454F321D2D432"
+					type: "command"
+					command: "/arpg lore {p} ilse_twilight"
+					permission_level: 2
+					silent: true
+					title: "Lore: Ilse's Journal, Twilight"
+				}
+				{
 					id: "40F9F4B895C4AB45"
 					type: "command"
 					command: "/arpg questxp {p} 20"
@@ -151,9 +180,10 @@
 			id: "105E9A0C2CEC95C4"
 			x: 6.0d
 			y: -1.0d
-			title: "The Minoshroom"
+			title: "Grey Eyes"
 			description: [
-				"Deep in the Labyrinth beneath the mushroom swamp."
+				"Deep in the Labyrinth beneath the mushroom swamp, the Minoshroom is not alone."
+				"Two of Marrow's crew walk the maze with it. They know your name. Their eyes are the colour of the Storm."
 			]
 			dependencies: [
 				"0CF1DCB1CC1D0A6D"
@@ -195,9 +225,10 @@
 			id: "075253F3A02AF69E"
 			x: 8.0d
 			y: 0.0d
-			title: "The Hydra"
+			title: "The Tomb in the Swamp"
 			description: [
 				"In the fire swamp. Strike its heads while they are open."
+				"The Hydra lies across the door of a tomb. Look at the walls when it's dead."
 			]
 			dependencies: [
 				"105E9A0C2CEC95C4"
@@ -224,6 +255,14 @@
 					count: 4
 				}
 				{
+					id: "1BCEFA3265554EF5"
+					type: "command"
+					command: "/arpg lore {p} tomb_marks"
+					permission_level: 2
+					silent: true
+					title: "Lore: Marks on the Tomb"
+				}
+				{
 					id: "19D090779B250228"
 					type: "command"
 					command: "/arpg questxp {p} 20"
@@ -245,9 +284,10 @@
 			id: "079B65A2CAEEA558"
 			x: 10.0d
 			y: -1.0d
-			title: "The Knight Phantoms"
+			title: "Writ of Passage"
 			description: [
-				"Below the Goblin Knight Stronghold, behind the trophy pedestal."
+				"The court's honour guard waits below the Goblin Knight Stronghold, behind the trophy pedestal."
+				"Beat them and the Dark Tower will let you in."
 			]
 			dependencies: [
 				"075253F3A02AF69E"
@@ -288,9 +328,10 @@
 			id: "493C01348F1C1D75"
 			x: 12.0d
 			y: 0.0d
-			title: "The Ur-Ghast"
+			title: "The Mourning Ghast"
 			description: [
-				"The Dark Tower stands in the Dark Forest. At its peak waits the Ur-Ghast."
+				"The Dark Tower stands in the Dark Forest. At its peak the Ur-Ghast weeps over an empty throne."
+				"Ilse came this way. Look for her mark."
 				"Its fall opens the Otherside and your First Ascension trial (level 30)."
 			]
 			dependencies: [
@@ -334,6 +375,285 @@
 			]
 			shape: "hexagon"
 			size: 1.5d
+		}
+		{
+			id: "40A4E62F4ACEB03C"
+			x: 1.0d
+			y: 2.0d
+			title: "The Last of the Crew"
+			description: [
+				"A scout with a crossbow keeps Marrow's burned camp: Wren."
+				"Talk to her, and ask who was in the crew."
+			]
+			dependencies: [
+				"143B7D493AC849EE"
+			]
+			tasks: [
+				{
+					id: "787008E11B6E8F01"
+					type: "advancement"
+					advancement: "arpg:story/talk_wren_ch3"
+					criterion: "done"
+				}
+				{
+					id: "256791B61A9F9C4D"
+					type: "advancement"
+					advancement: "arpg:story/roster"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "1A684FC123839F85"
+					type: "item"
+					item: "minecraft:arrow"
+					count: 32
+				}
+				{
+					id: "3B3BFE2E03B68845"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "1C781395C9245F75"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "72637573C06DC32B"
+			x: 3.0d
+			y: 2.0d
+			title: "Names for the Choir"
+			description: [
+				"Brother Fen wants the crew's names, so the Choir can sing them."
+				"Take Marrow's roster to Fen in Lanternfall."
+			]
+			dependencies: [
+				"40A4E62F4ACEB03C"
+			]
+			tasks: [
+				{
+					id: "211792098F55AA96"
+					type: "advancement"
+					advancement: "arpg:story/names"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "243AB6684C96AABF"
+					type: "item"
+					item: "minecraft:lapis_lazuli"
+					count: 16
+				}
+				{
+					id: "3F303F54DD557526"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "397016D45D9DD696"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "77B4FA8845A234A8"
+			x: 5.0d
+			y: 2.0d
+			title: "Call Signs"
+			description: [
+				"Sabeline trained most of Marrow's crew. Ask her who they were, so you know who you're fighting."
+			]
+			dependencies: [
+				"40A4E62F4ACEB03C"
+			]
+			tasks: [
+				{
+					id: "478A62625AB656B4"
+					type: "advancement"
+					advancement: "arpg:story/talk_sabeline_ch3"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "164ABABCD374C719"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "12BCA882A21C8F80"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "607FBDFE17DD47F2"
+			x: 8.0d
+			y: 2.0d
+			title: "Old Names"
+			description: [
+				"You saw the mark on the tomb: a bell inside a circle, over every name."
+				"Tell Harrow what you found. Then tell Fen."
+			]
+			dependencies: [
+				"075253F3A02AF69E"
+			]
+			tasks: [
+				{
+					id: "153FDE5AAE295029"
+					type: "advancement"
+					advancement: "arpg:story/talk_harrow_ch3_end"
+					criterion: "done"
+				}
+				{
+					id: "1F4A009EB023CECC"
+					type: "advancement"
+					advancement: "arpg:story/talk_fen_ch3_end"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "72EE494BC73A12FF"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "7580C8657E568843"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "62889C943B7B9622"
+			x: 10.0d
+			y: -3.0d
+			title: "Up the Dark Tower"
+			description: [
+				"Optional. When you walk into the Dark Tower, Marrow's turned crew comes down the stairs to meet you: three waves, two at a time."
+				"Leave the tower or die and they melt back into the grey; come back later to try again."
+				"Each of them drops a dog tag."
+			]
+			dependencies: [
+				"079B65A2CAEEA558"
+			]
+			tasks: [
+				{
+					id: "16141224ED8A2C66"
+					type: "advancement"
+					advancement: "arpg:story/tower_run"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "1C5ECBA0B13AFDF3"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 24
+				}
+				{
+					id: "1CDE059DDCD7A9B6"
+					type: "item"
+					item: "minecraft:golden_apple"
+					count: 3
+				}
+				{
+					id: "5EB8B609276BEA79"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "45CB7B7CC5410018"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "2091D65C8E45B0B9"
+			x: 12.0d
+			y: -3.0d
+			title: "Bring Them Home"
+			description: [
+				"Ash, Brannagh, Quell, Tobiah, Maren and Sefa each carried a dog tag. The Labyrinth, the Dark Tower or the forest after dark: find all six."
+				"Give them to Brother Fen. Talsin has asked for the metal."
+			]
+			dependencies: [
+				"72637573C06DC32B"
+			]
+			tasks: [
+				{
+					id: "2943150CF4C61E02"
+					type: "advancement"
+					advancement: "arpg:story/crew_home"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "00CEC0C31C776527"
+					type: "command"
+					command: "/arpg unique {p} crew_oath"
+					permission_level: 2
+					silent: true
+					title: "Oath of the Ninth Crew (unique chestplate)"
+				}
+				{
+					id: "72968752396D5ABB"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+				{
+					id: "46A1D06D7786FF9C"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 2"
+					permission_level: 2
+					silent: true
+					title: "+2 skill points"
+				}
+			]
+			shape: "hexagon"
 		}
 	]
 	quest_links: [ ]
