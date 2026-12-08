@@ -151,6 +151,7 @@ const arpgStData = (st) => {
   arpgCompassSelftest(st, check)
   arpgTownWaystoneSelftest(st, check)
   arpgHideoutSelftest(st, check)
+  arpgStashSelftest(st, check)
   arpgHollowSelftest(st, check)
   arpgCampSelftest(st, check)
   arpgStSay(st, `data: ${st.pass - before} ids found`, 'green')
@@ -748,7 +749,7 @@ const arpgStContext = (st) => {
 
 const arpgStRun = (st, what) => {
   if (what === 'all' || what === 'data') {
-    try { arpgStData(st) } catch (e) { arpgStResult(st, 'FAIL', 'data', `crashed: ${e}`) }
+    try { arpgStData(st) } catch (e) { arpgStResult(st, 'FAIL', 'data', `crashed: ${arpgPsErr(e)}`) }
   }
   if (what === 'data') { arpgStFinish(st, null); return }
 
@@ -860,7 +861,7 @@ ServerEvents.commandRegistry(event => {
   var { commands: Commands } = event
   var run = (what) => (ctx) => {
     var st = arpgStNew(ctx.source.server, ctx.source)
-    try { arpgStRun(st, what) } catch (e) { ARPG_ST_STATE.run = ''; arpgStResult(st, 'FAIL', 'selftest', `crashed: ${e}`); arpgStFinish(st, null) }
+    try { arpgStRun(st, what) } catch (e) { ARPG_ST_STATE.run = ''; arpgStResult(st, 'FAIL', 'selftest', `crashed: ${arpgPsErr(e)}`); arpgStFinish(st, null) }
     return 1
   }
   var cleanup = (ctx) => {

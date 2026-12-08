@@ -6,6 +6,7 @@
 // /hideout accept|decline   answers the latest invite
 // /hideout kick [player]    sends one guest (or all of them) home
 // /hideout setspawn         where you and your guests arrive (stand on it in your own hideout)
+// /hideout movestash        moves your Stash to the block in front of you (arpg_stash.js; it also puts one back)
 //
 // Where: the dimension is data/arpg/dimension/hideouts.json (flat generator with no layers in the_void biome:
 // nothing spawns, no weather, always noon). Plot n is centred on x = (n % 32) * 1024, z = floor(n / 32) * 1024,
@@ -142,6 +143,8 @@ const arpgHoEnsure = (server, uuid, name) => {
     if (!arpgHoBuildAt(server, level, c.x, c.z)) { console.error(`[hideout] plot ${slot} at ${c.x} ${c.z}: the island was not placed`); return -2 }
     built.putBoolean(String(slot), true)
   }
+  // every plot gets a Stash, older plots included (arpg_stash.js); a failure here never blocks the hideout
+  try { arpgPsHideoutEnsure(server, level, slot) } catch (e) { console.error(`[hideout] plot ${slot} stash: ${e}`) }
   return slot
 }
 
@@ -343,6 +346,7 @@ ServerEvents.commandRegistry(event => {
       .then(Commands.literal('accept').executes(ctx => arpgHoSafe('accept', ctx, arpgHoAccept)))
       .then(Commands.literal('decline').executes(ctx => arpgHoSafe('decline', ctx, arpgHoDecline)))
       .then(Commands.literal('setspawn').executes(ctx => arpgHoSafe('setspawn', ctx, arpgHoSetSpawn)))
+      .then(Commands.literal('movestash').executes(ctx => arpgHoSafe('movestash', ctx, arpgPsMoveHideoutStash)))
       .then(Commands.literal('invite')
         .then(Commands.argument('target', Arguments.PLAYER.create(event))
           .executes(ctx => arpgHoSafe('invite', ctx, p => arpgHoInvite(p, Arguments.PLAYER.getResult(ctx, 'target'))))))

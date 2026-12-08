@@ -148,6 +148,12 @@ const ARPG_TOWN = {
    "z": 76,
    "face": "south"
   },
+  "stash_spot": {
+   "x": 55,
+   "y": 5,
+   "z": 110,
+   "face": "north"
+  },
   "tamsin": {
    "x": 91,
    "y": 5,

@@ -7,11 +7,11 @@
 //                         (kits, quest rewards, boss drops, trial keys, jewels, uniques, lore books) uses it.
 // Lost & Found            a list of saved stacks in the player's persistent data. It is delivered back into
 //                         the inventory as soon as there is room (checked every 5 seconds and on login), and
-//                         /arpg stash shows it or claims it by hand.
+//                         /arpg lostfound shows it or claims it by hand.
 // Protected regions       ARPG_PROTECTED below. Inside one, an item a (non-builder) player drops goes straight
 //                         back to their inventory (or the stash), and loose items there never despawn.
 //
-// /arpg stash             show what is waiting, and claim what fits
+// /arpg lostfound             show what is waiting, and claim what fits
 
 const ArpgSafeItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
 const ArpgSafeListTag = Java.loadClass('net.minecraft.nbt.ListTag')
@@ -77,7 +77,7 @@ const arpgStashPut = (player, stack, quiet) => {
   if (!quiet) {
     player.tell(Text.gold(`Your inventory is full: ${stack.count}x `).append(stack.hoverName).append(Text.gold(
       ' is waiting in your Lost & Found. It comes back as soon as you have room, or use ')).append(
-      Text.yellow('/arpg stash').clickRunCommand('/arpg stash')))
+      Text.yellow('/arpg lostfound').clickRunCommand('/arpg lostfound')))
   }
 }
 
@@ -128,7 +128,7 @@ PlayerEvents.tick(event => {
 
 PlayerEvents.loggedIn(event => {
   const n = arpgStashCount(event.player)
-  if (n) event.player.tell(Text.gold(`${n} item stack(s) wait in your Lost & Found: `).append(Text.yellow('/arpg stash').clickRunCommand('/arpg stash')))
+  if (n) event.player.tell(Text.gold(`${n} item stack(s) wait in your Lost & Found: `).append(Text.yellow('/arpg lostfound').clickRunCommand('/arpg lostfound')))
 })
 
 const arpgStashCommand = (player) => {

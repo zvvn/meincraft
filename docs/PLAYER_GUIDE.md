@@ -144,7 +144,9 @@ Lanternfall is the starter town and your respawn point. It is built at world spa
 
 **The town waystone.** A waystone stands just inside the south gate. Activate it once, and you can warp home from any waystone you've found.
 
-**Lost & Found.** When a reward, kit or drop doesn't fit in your inventory, it isn't dropped on the ground: it waits in your Lost & Found and comes back by itself as soon as you have a free slot (checked every few seconds). `/arpg stash` shows what is waiting and claims what fits.
+**The town Stash.** A Stash (an iron-banded strongbox) stands in the Gate Square, across the fountain from the waystone. It opens your own stash tabs, the same ones as the Stash in your hideout. See [Your Stash](#your-stash-).
+
+**Lost & Found.** When a reward, kit or drop doesn't fit in your inventory, it isn't dropped on the ground: it waits in your Lost & Found and comes back by itself as soon as you have a free slot (checked every few seconds). `/arpg lostfound` shows what is waiting and claims what fits.
 
 **Talk to people** by right-clicking them. What they say changes as the story moves on. Click a reply in chat to ask about it (you need to stay within 8 blocks).
 
@@ -715,6 +717,7 @@ Everyone has a private **hideout**: a 64×64 grass island floating in its own vo
 | `/hideout accept` / `/hideout decline` | Answers the latest invite. Invites last 2 minutes |
 | `/hideout kick` / `/hideout kick <player>` | Sends all your guests (or one) back where they came from |
 | `/hideout setspawn` | Where you and your guests arrive: stand on the spot in your own hideout |
+| `/hideout movestash` | Moves your hideout's Stash to the block in front of you (also puts one back if it's missing) |
 
 **Only you can touch your hideout.** Guests can walk around and look, but can't break or place blocks, open chests or doors, press buttons, use crafting stations, use item frames or armor stands, hurt your animals, cast spells, or use buckets, fire or spawn eggs. Nobody can hurt another player in a hideout, and explosions do nothing. You can drop items for a guest to pick up, so trading works.
 
@@ -727,6 +730,23 @@ Everyone has a private **hideout**: a 64×64 grass island floating in its own vo
 - You can't use `/hideout` (or accept an invite) during an ascendancy trial or within about 5 seconds of a monster hitting you.
 - Going from your hideout to a friend's (or back) keeps your original way out: `/hideout leave` still takes you to where you first went in.
 - A bed in your hideout sets your respawn point there, like anywhere else.
+
+### Your Stash ✅
+
+Like Path of Exile's stash: storage that belongs to you and follows you between towns. Every **Stash** block opens the same tabs, so what you put in at home you take out in Lanternfall. There's one in your hideout (3 blocks in front of where you arrive) and one in Lanternfall's Gate Square.
+
+- **Right-click a Stash** to open the tab you used last. Your tabs are listed in chat: press T and click one to open it, or type `/stash <number>` while you stand at the Stash. **Sneak + right-click** only lists the tabs.
+- **Each tab is a big chest** (54 slots). You start with **2 tabs** and can buy up to 8 with gold: tab 3 costs 500, then 1,500, 3,000, 6,000, 10,000 and 15,000. `/stash buy` shows the price; click **[Buy]** to pay.
+- **Name your tabs** with `/stash rename <number> <name>` (use quotes for more than one word: `/stash rename 2 "Boss loot"`).
+- **It's yours alone.** Nobody else can see or take from your tabs, and guests in your hideout can't open your Stash.
+- The screen closes if you walk away or change realm. Stash blocks can't be broken, and nobody can place one. `/hideout movestash` moves yours inside your hideout.
+
+| Command | What it does |
+| --- | --- |
+| `/stash` | Lists your tabs and how full each one is |
+| `/stash <number>` | Opens that tab (stand at a Stash) |
+| `/stash buy` | Shows the price of your next tab; `/stash buy confirm` pays it |
+| `/stash rename <number> <name>` | Names a tab |
 
 ## 14. Coming soon
 
@@ -751,7 +771,7 @@ Everything here needs operator permission (op level 2), except where it says oth
 | --- | --- | --- |
 | `/arpg info` | Anyone | Prints your level, class, hardcore status, opened gates your active keystone and ascendancy mechanics, World Tier, gold and respec cost |
 | `/arpg compass` | Anyone | A new Marrow's Compass if you lost yours |
-| `/arpg stash` | Anyone | Your Lost & Found: claims items that didn't fit in your inventory |
+| `/arpg lostfound` | Anyone | Your Lost & Found: claims items that didn't fit in your inventory (`/arpg stash` still works for now) |
 | `/arpg respec` | Anyone | Shows the gold price of a talent reset; `/arpg respec confirm` pays it |
 | `/arpg gold <player> <amount>` | Op | Adds gold (a negative amount takes it away) |
 | `/arpg jewel <player> <tier>` | Op | Gives a random jewel rolled at that World Tier |
@@ -856,7 +876,7 @@ Three layers, from cheapest to most thorough. The first two run on GitHub by the
 | Command | What it checks |
 | --- | --- |
 | `/arpg selftest` | Everything below |
-| `/arpg selftest data` | Every id the pack uses exists: bosses, dimensions, kit and reward items and spells, keystone effects, skill tree attributes, quest items, entities and advancements |
+| `/arpg selftest data` | Every id the pack uses exists: bosses, dimensions, kit and reward items and spells, keystone effects, skill tree attributes, quest items, entities and advancements. Also the Stash: the block exists and stands in Lanternfall, a tab saves and loads every slot with its item data, a change is saved at once, an item from a missing mod is kept aside (once), and buying a tab takes the gold |
 | `/arpg selftest story` | Chapter 3: the six Hollow Crew summon with their names and health, Marrow's camp template places (in the sky above you, then cleared), and (fake player) Fen's dog tag check and hand-in |
 | `/arpg selftest hideout` | Hideouts: a fake player can't break a block or hurt a cow in a plot that isn't theirs, and can break the block in their own. (`data` also checks the hideout dimension exists, the plot edges, that an island builds, and that the attack and spell hooks are live) |
 | `/arpg selftest safety` | An item lying in town stays there; on a server console (fake player) also that an item dropped in town goes back to the inventory and that a refused block placement in town keeps the item |
@@ -935,12 +955,13 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 | Command | What it does |
 | --- | --- |
 | `/arpg info` | Shows your level, class, hardcore status, opened gates, active keystone and ascendancy mechanics, World Tier, gold and respec cost |
-| `/arpg stash` | Lost & Found: shows and claims items that didn't fit in your inventory |
+| `/arpg lostfound` | Lost & Found: shows and claims items that didn't fit in your inventory |
+| `/stash` | Your stash tabs. Open them at a Stash in your hideout or in Lanternfall (see [Your Stash](#your-stash-)) |
 | `/arpg respec` | Shows the gold price of a talent reset; `/arpg respec confirm` pays it |
 | `/arpg fxdebug` | Toggles a per-hit readout of which keystone and ascendancy mechanics fired. Handy if one seems not to work |
 | `/arpg hardcore accept` | Become hardcore (up to level 5 only) |
 | `/arpg ascend <player> <1\|2>` | Admin only. Grants an ascendancy trial without the challenge and arena, if the player meets the level and gate. All admin commands: [Admin and testing](#15-admin-and-testing) |
-| `/hideout` | Go to your private hideout. Also `leave`, `invite <player>`, `accept`, `decline`, `kick`, `setspawn` (see [Hideouts](#hideouts-)) |
+| `/hideout` | Go to your private hideout. Also `leave`, `invite <player>`, `accept`, `decline`, `kick`, `setspawn`, `movestash` (see [Hideouts](#hideouts-)) |
 | `/ftbteams party create <name>` | Make a party |
 | `/ftbteams party invite <player>` | Invite someone to your party |
 
@@ -977,6 +998,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-08:** Your Stash, like Path of Exile's: storage tabs that belong to you, opened at a Stash in your hideout or in Lanternfall's Gate Square. 2 tabs of 54 slots to start, up to 8 bought with gold (`/stash buy`). Existing hideouts get a Stash on your next visit; existing worlds get the town one if its spot is empty. See [Your Stash](#your-stash-). The Lost & Found command is now `/arpg lostfound`.
 - **2026-12-08:** Chapter 3, *Twilight*: Marrow's burned camp (with Wren and a waystone) near your first Twilight Forest arrival, new dialogue for every townsfolk at two new story stages, four lore books, the Hollow Crew (in the Labyrinth, a Dark Tower run, and rare elites after the chapter), their dog tags and a new unique, the Oath of the Ninth Crew. The chapter's quests are renamed and four story quests sit beside the boss chain; boss quest progress carries over. The smith is now called Talsin.
 - **2026-12-08:** Marrow's Compass points to your next story objective (right-click it; `/arpg compass` if lost). Lanternfall has a waystone inside the south gate, added to existing worlds too if that spot is empty.
 - **2026-12-07:** Talent tree rework, inspired by Path of Exile. One notable in each cluster pair is now a small rule (Kindling sets targets on fire, Ambush hits full-health enemies harder, and so on). Keystones cost 2 points with full-strength drawbacks, and you pick one per region. Every cluster has a pick-one mastery, links between regions give half of each region's stat, and you gain +1 Max Health every 5 levels. Conditional nodes now name the hits they cover (melee, arrows, projectiles, spells, summons); Sniper works with arrows and projectile spells. Two-handed, dual-wield and shield nodes give their bonus when you hold that setup. Talent and ascendancy points were refunded once.
