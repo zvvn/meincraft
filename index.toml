@@ -938,7 +938,7 @@ hash = "41d3448b48cf38600091dddb7d42201a0765bf9cb32d00856b4f878a1d1ebb9f"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_guards.js"
-hash = "fb01e3add771d0aa8e3708a002fcebce443cf4b85e02c2d67fb7805929c53f40"
+hash = "da7280431bce66e4f21bef08c9af83d9c25153250bde2140beedd1999af95e05"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_hardcore.js"
@@ -962,7 +962,7 @@ hash = "cbd4884dfe41dd8055b43ba8f5d89602e38432405b11f204b0de79bcf45a14d7"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_npc_ai.js"
-hash = "4e38efce2bdd70770989679709e0b46001305e4ae1317a03e823fc6e8180cb8c"
+hash = "e75fa17dab09ba529ceb43c62e155c4c623799a96dbf31eb5bb5b0926efc99bc"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_quests.js"
@@ -974,7 +974,7 @@ hash = "5648628f6a5e1ae86e9bfce54e0056c80e447320e1c805d38f53665a0c376bb1"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "a52bca72e68a332036817d3eccf0108e504342c0c99500a772f6ac027d01c085"
+hash = "f1b106bee3d8018baa6782f8a734dfb968cc7964c48c0a25e20d4da3097bd991"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
