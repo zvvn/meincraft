@@ -41,7 +41,7 @@ const ARPG_PS = {
   SLOTS: 54,                // a tab is one 6-row chest
   FREE_TABS: 2,             // everyone starts with this many
   // Gold price of each tab, by tab number - 1. Its length is the most tabs a player can own.
-  TAB_COST: [0, 0, 500, 1500, 3000, 6000, 10000, 15000],
+  TAB_COST: [0, 0, 2000, 5000, 10000, 50000, 200000, 500000, 750000, 1000000],
   REACH: 6,                 // blocks from the Stash you used: /stash <n> works and the screen stays open
   NAME_MAX: 20
 }
@@ -70,6 +70,9 @@ const arpgPsData = (player) => {
   }
   return pd.getCompound(ARPG_PS.KEY)
 }
+
+// 1000000 -> '1,000,000'
+const arpgPsNum = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 
 const arpgPsTabs = (player) => Math.min(ARPG_PS.TAB_COST.length, Math.max(ARPG_PS.FREE_TABS, arpgPsData(player).getInt('tabs')))
 
@@ -168,7 +171,7 @@ const arpgPsTabBar = (player) => {
       .hover(Text.gray(`${used}/${ARPG_PS.SLOTS} slots used. Click to open.`))).append(' ')
   }
   if (n < ARPG_PS.TAB_COST.length) {
-    msg = msg.append(Text.green(`[+ tab ${n + 1}: ${ARPG_PS.TAB_COST[n]} gold]`).clickRunCommand('/stash buy'))
+    msg = msg.append(Text.green(`[+ tab ${n + 1}: ${arpgPsNum(ARPG_PS.TAB_COST[n])} gold]`).clickRunCommand('/stash buy'))
   }
   player.tell(msg)
 }
@@ -242,15 +245,15 @@ const arpgPsBuy = (player, confirm) => {
   if (n >= ARPG_PS.TAB_COST.length) { player.tell(Text.gray(`You have every stash tab there is (${n}).`)); return 0 }
   const cost = ARPG_PS.TAB_COST[n], have = arpgGold(player)
   if (!confirm) {
-    player.tell(Text.gold(`Stash tab ${n + 1} costs ${cost} gold (you have ${have}). `)
+    player.tell(Text.gold(`Stash tab ${n + 1} costs ${arpgPsNum(cost)} gold (you have ${arpgPsNum(have)}). `)
       .append(Text.green('[Buy]').clickRunCommand('/stash buy confirm')))
     return 1
   }
-  if (have < cost) { player.tell(Text.red(`You need ${cost} gold and have ${have}.`)); return 0 }
+  if (have < cost) { player.tell(Text.red(`You need ${arpgPsNum(cost)} gold and have ${arpgPsNum(have)}.`)); return 0 }
   arpgAddGold(player, -cost)
   arpgPsData(player).putInt('tabs', n + 1)
   console.info(`[stash] ${player.username} bought tab ${n + 1} for ${cost} gold`)
-  player.tell(Text.green(`Paid ${cost} gold: you now have ${n + 1} stash tabs.`))
+  player.tell(Text.green(`Paid ${arpgPsNum(cost)} gold: you now have ${n + 1} stash tabs.`))
   return 1
 }
 
