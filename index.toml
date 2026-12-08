@@ -61,6 +61,18 @@ file = "kubejs/assets/arpg_curios/lang/en_us.json"
 hash = "2085450dddbbd4fe882e4afb56ec4f264356c578b635538df848cd563020d402"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/block/stash_bottom.png"
+hash = "0643ef6d8f9cf5766dd0cde37df563b9a5bedc5876ea867c577e6c022d53e7e8"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/stash_side.png"
+hash = "bb2fd9773328c297618f23d0e28d8c0f9638807edae3a4e93545bee416b9a17a"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/stash_top.png"
+hash = "5bc1655f090c7bcb831a1b010999c1f885d05199455ad07f9b17f19cf4ae7e7d"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/item/jewel.png"
 hash = "7b4a6cdc37b05e3feb7208a9bbfec2026270ce1e59b4ef55e2059dde1eae6867"
 
@@ -902,7 +914,7 @@ hash = "e127588c3663f02adbb3e1e1f295d565a75a2550e197a119519a2e97d9af2259"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_commands.js"
-hash = "f7c95c542848f8bb794cc621454ad1f64d2b55fd21195814113016d37f4f9a8e"
+hash = "e3496db5859c6c1b6f4c6f9fb92da731d107eb161a1df01e2945df93fc1796b8"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_compass.js"
@@ -934,7 +946,7 @@ hash = "10f6d47d7a11f38e5d099c0e93d7cfb7c92c51fb9a237086d7ad8920c0c7f16a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_hideout.js"
-hash = "5ca05fc689dbc07498b09291cc43ffe03feeb9346fc5d297efcd0f9151dae1c0"
+hash = "18ecefa8a43065de09e558483d10c61a7cfc9f814f08a582ab868c4c6f75521b"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_hollow.js"
@@ -958,15 +970,19 @@ hash = "0d5f1b9e128058ddaf07557530dac9c2e969a5ddce6fbeef27fe9127a60563e0"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_safety.js"
-hash = "c43b95d96279c6d25ecf2d735c0fd1543a8f04d03ccdf236729c605ac897e28b"
+hash = "5648628f6a5e1ae86e9bfce54e0056c80e447320e1c805d38f53665a0c376bb1"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "8faf414f272195caf318499cf23e9b72cb43c1ee851e85f61d9ff83baab9d2c5"
+hash = "a52bca72e68a332036817d3eccf0108e504342c0c99500a772f6ac027d01c085"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
 hash = "314e6422b8b48c9ed12b40776743868332c29449a6aded35cf75c60a4ea013b6"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_stash.js"
+hash = "756bfa5f67832849144728e6a5b863853d9b6de7fd9465aaf8ea79b1b4b08dd5"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story.js"
@@ -982,7 +998,7 @@ hash = "c73a1dced50d9c7a6d9846de43f88dbbd810d4dee5722d756ff6bd763376b97c"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town_data.js"
-hash = "ff047cd9a40de3b62b80937f514e2c96fa5da08fce47856bc8b75899d99a699a"
+hash = "fd2c20a518086336542bd3971fc571927820b255232b117a00d8c2c50bf7a834"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town_waystone.js"
@@ -1007,6 +1023,10 @@ hash = "3cf6cdef61402584fbd4d1aeb0bff06bfe762e3b63213195343612808eeeb99c"
 [[files]]
 file = "kubejs/startup_scripts/arpg_aether_stats.js"
 hash = "c502ac7b4dbd35d905b8fff597f4231ee46ffd8ef380bbe9ef21971bf7fe76c9"
+
+[[files]]
+file = "kubejs/startup_scripts/arpg_blocks.js"
+hash = "1c2e0a40e2a2db548630623f688cea27eeedec90d8a468b525d38ae8c902191a"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_items.js"
