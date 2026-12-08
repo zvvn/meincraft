@@ -39,9 +39,9 @@ const ARPG_PS = {
   BLOCK: 'kubejs:stash',
   KEY: 'arpg_stash_tabs',   // player persistentData: { tabs, last, t<i>: slots, n<i>: name, orphans }
   SLOTS: 54,                // a tab is one 6-row chest
-  FREE_TABS: 2,             // everyone starts with this many
+  FREE_TABS: 1,             // everyone starts with this many (players from before 0.4.9 keep the 2 they had)
   // Gold price of each tab, by tab number - 1. Its length is the most tabs a player can own.
-  TAB_COST: [0, 0, 2000, 5000, 10000, 50000, 200000, 500000, 750000, 1000000],
+  TAB_COST: [0, 2000, 5000, 10000, 50000, 200000, 500000, 750000, 1000000],
   REACH: 6,                 // blocks from the Stash you used: /stash <n> works and the screen stays open
   NAME_MAX: 20
 }
