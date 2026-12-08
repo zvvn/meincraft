@@ -2,7 +2,7 @@
 
 How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge). Read it top to bottom on your first day, then use the [Quick reference](#quick-reference) as a cheat sheet.
 
-> **Pack version:** 0.4.4 · **Guide last updated:** 2026-12-07
+> **Pack version:** 0.4.6 · **Guide last updated:** 2026-12-08
 >
 > **Status markers:** ✅ in the pack now · 🚧 being built, not playable yet · 💭 idea under discussion, may change
 
@@ -136,6 +136,10 @@ At level 60 with the late gate, the Ascendancy Trials chapter opens trial 2. The
 ### Lanternfall
 
 Lanternfall is the starter town and your respawn point. It is built at world spawn the first time the server starts, on the flattest dry ground nearby. Inside its walls you can't break or place blocks, explosions do no damage and monsters don't spawn. The two **gate guards** fight any monster that comes within 6 blocks of their posts by the south gate, hunt down any that get inside the walls, then walk back to their posts. They find their way around walls and up steps; a monster they can't reach (up on a roof, say) is yours to deal with. They can't be killed, and they leave the Night Watch waves to you. Items can't be dropped there: anything you toss goes straight back into your inventory, and loot lying in town never despawns.
+
+**Marrow's Compass.** Every class starter kit includes it (older characters get one at their next login; `/arpg compass` replaces a lost one). Right-click it to find your next story objective: it searches for the nearest place that holds it (a Sealkeeper's lair, the next Twilight Forest boss, an Ancient City, an Aether dungeon, and so on) and points there like a lodestone compass. If the objective is in another realm, it tells you which. Searching can take a second.
+
+**The town waystone.** A waystone stands just inside the south gate. Activate it once, and you can warp home from any waystone you've found.
 
 **Lost & Found.** When a reward, kit or drop doesn't fit in your inventory, it isn't dropped on the ground: it waits in your Lost & Found and comes back by itself as soon as you have a free slot (checked every few seconds). `/arpg stash` shows what is waiting and claims what fits.
 
@@ -743,6 +747,7 @@ Everything here needs operator permission (op level 2), except where it says oth
 | Command | Who | What it does |
 | --- | --- | --- |
 | `/arpg info` | Anyone | Prints your level, class, hardcore status, opened gates your active keystone and ascendancy mechanics, World Tier, gold and respec cost |
+| `/arpg compass` | Anyone | A new Marrow's Compass if you lost yours |
 | `/arpg stash` | Anyone | Your Lost & Found: claims items that didn't fit in your inventory |
 | `/arpg respec` | Anyone | Shows the gold price of a talent reset; `/arpg respec confirm` pays it |
 | `/arpg gold <player> <amount>` | Op | Adds gold (a negative amount takes it away) |
@@ -851,6 +856,7 @@ Three layers, from cheapest to most thorough. The first two run on GitHub by the
 | `/arpg selftest safety` | An item lying in town stays there; on a server console (fake player) also that an item dropped in town goes back to the inventory and that a refused block placement in town keeps the item |
 | `/arpg selftest guards` | A zombie appears 4 blocks from the west gate guard's post: the guard must hurt it, then walk back to its post. Then the guard is shut in a glass box in the sky: it must notice it can't walk home and be recalled to its post |
 | `/arpg selftest npc` | NPC pathfinding on glass courses in the sky above spawn: a test NPC must walk around a wall, step up a 1-block ledge without rising more than a jump, and give up on a goal sealed in glass without climbing the wall |
+| `/arpg selftest compass` | Console only (fake player): Marrow's Compass searches for the current objective without errors. (`data` also checks every structure it looks for exists, and the Lanternfall waystone) |
 | `/arpg selftest fire` | Rapid Fire end to end: a real arrow from you kills a 1 HP cow. With the keystone the cow must drop cooked beef; a control cow without it drops raw beef |
 | `/arpg selftest fx` | Every keystone and ascendancy mechanic, one at a time: it gives you that node's tag, makes the hit it needs (arrow, melee, spell, summon, kill, getting hit) on a test mob (a vindicator with no AI), and checks the result: damage ratio, effect applied, fire, heal, splash, thorns, aura |
 | `/arpg selftest cross` | Cross-class keystones and notables: every damage, fire, on-hit and leech mechanic is tried with a melee hit, an arrow, a fire spell, a holy spell, Iron's Magic Arrow and Firebolt projectiles and a pet hit, while the test player is a different class than the node's. It must fire for exactly the hits its text covers (e.g. a Sorcerer with Sniper gets the distance bonus on Firebolt but not on a fire spell cast at the target) |
@@ -965,6 +971,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-08:** Marrow's Compass points to your next story objective (right-click it; `/arpg compass` if lost). Lanternfall has a waystone inside the south gate, added to existing worlds too if that spot is empty.
 - **2026-12-07:** Talent tree rework, inspired by Path of Exile. One notable in each cluster pair is now a small rule (Kindling sets targets on fire, Ambush hits full-health enemies harder, and so on). Keystones cost 2 points with full-strength drawbacks, and you pick one per region. Every cluster has a pick-one mastery, links between regions give half of each region's stat, and you gain +1 Max Health every 5 levels. Conditional nodes now name the hits they cover (melee, arrows, projectiles, spells, summons); Sniper works with arrows and projectile spells. Two-handed, dual-wield and shield nodes give their bonus when you hold that setup. Talent and ascendancy points were refunded once.
 - **2026-12-07:** Gear is now level-locked by tier: iron at level 6, diamond at 22, netherite at 45, up to Pinnacle gear at 88 (see [Gear tiers and level locks](#gear-tiers-and-level-locks)). Under-level armor and spellbooks can't be worn, weapons deal half damage and tools mine 30% slower. Kill XP is doubled (level 100 in about 290 hours instead of 580). Starter kits now give stone weapons. Later class rewards are upgraded to match their chapter (Fiery, netherite, Valkyrie, Ignitium Elytra Chestplate). Aether armor and swords are boosted to their tier. New optional post-story bosses: Maledictus and Scylla.
 - **2026-12-07:** Fix: after a refused placement in Lanternfall, the item now shows in your hotbar right away instead of looking empty until clicked.

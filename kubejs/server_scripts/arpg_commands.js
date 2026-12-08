@@ -4,6 +4,7 @@
 // /arpg fxdebug              - toggles a hit-by-hit readout of which mechanics fired
 // /arpg respec [confirm]     - pay gold to reset your talents
 // /arpg gold <player> <n>    - op: add or take gold
+// /arpg compass              - a new Marrow's Compass if you lost yours
 // /arpg stash                - claim items from your Lost & Found (they didn't fit in your inventory)
 // /arpg jewel <player> <t>   - op: give a random jewel rolled at World Tier t
 // /arpg unique <player> <id> - op: give a unique item (ids in arpg_uniques_data.js)
@@ -49,6 +50,9 @@ ServerEvents.commandRegistry(event => {
           p.tell(`World Tier ${zt.tier} (${zt.name}) | Gold: ${arpgGold(p)} | Respec cost: ${arpgRespecCost(p)}`)
           return 1
         }))
+      // Marrow's Compass (arpg_compass.js): a new one if yours is lost
+      .then(Commands.literal('compass')
+        .executes(ctx => arpgCompassCommand(ctx.source.playerOrException)))
       // Lost & Found (arpg_safety.js): items that didn't fit in your inventory
       .then(Commands.literal('stash')
         .executes(ctx => arpgStashCommand(ctx.source.playerOrException)))
