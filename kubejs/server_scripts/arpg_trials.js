@@ -187,6 +187,35 @@ const arpgArenaLose = (player) => {
   arpgArenaExit(player, true)
 }
 
+// Sabeline's letter: the moment a player qualifies for a trial, wherever they are, a letter from her names
+// their class challenge and says where the key works. Nobody has to walk back to Lanternfall for it.
+const arpgTrialLetterSpec = (cls, layer) => {
+  const ch = ARPG_TRIAL_CHALLENGES[cls]
+  if (!ch) return null
+  const need = ch.need * layer
+  const what = ch.schools ? `${ch.text} (${need} of each)` : `${ch.text}: ${need}`
+  const pages = [
+    `Ninth,\n\nIf this found you, you are ready for your ${layer === 1 ? 'first' : 'second'} trial. I don't need you back in the Yard for it. The Storm is a better teacher than I am.`,
+    `Your challenge, as a ${cls}:\n\n${what}.\n\nIt counts wherever you are. When it's done, a Trial Key comes to you.`,
+    'The key only turns under the open sky of our world, not in the forest or the realms past it. Step back through your portal and use it there. It brings you back to the same spot.\n\n-S.'
+  ].map(t => arpgSnbtStr(JSON.stringify(t))).join(',')
+  return `minecraft:written_book[written_book_content={title:"Sabeline's Letter",author:"Sabeline",pages:[${pages}]}]`
+}
+
+PlayerEvents.tick(event => {
+  const player = event.player
+  if (player.tickCount % 100 !== 37) return
+  const layer = arpgActiveTrial(player)
+  if (!layer) return
+  const pd = player.persistentData
+  const flag = 'arpg_trial_letter_' + layer
+  if (pd.getBoolean(flag)) return
+  pd.putBoolean(flag, true)
+  const spec = arpgTrialLetterSpec(arpgClassOf(player), layer)
+  if (spec) arpgGive(player, spec)
+  player.tell(Text.gold(`A letter from Sabeline finds you: your ${layer === 1 ? 'First' : 'Second'} Ascension trial has begun. Read it for your challenge.`))
+})
+
 // Exit pad check
 PlayerEvents.tick(event => {
   const player = event.player

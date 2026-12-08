@@ -129,7 +129,15 @@ const arpgGiveCompass = (player) => {
 }
 
 // Searches and re-points the compass in `hand`. Returns a short result for messages and tests.
+const arpgHoldsTrialKey = (player) => {
+  const inv = player.inventory
+  for (var i = 0; i < inv.getContainerSize(); i++) if (String(inv.getItem(i).id).indexOf('kubejs:trial_key_') === 0) return true
+  return false
+}
+
 const arpgCompassUse = (player, hand) => {
+  if (arpgDim(player) !== 'minecraft:overworld' && arpgHoldsTrialKey(player))
+    player.tell(Text.gold('You carry a Trial Key. It only turns in the overworld: step back through your portal to use it.'))
   const goals = arpgCompassGoals(player)
   if (!goals.length) { player.tell(Text.gray('The needle spins. Marrow\'s map has nothing left on it.')); return 'none' }
   const dim = arpgDim(player)

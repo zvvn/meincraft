@@ -2,7 +2,7 @@
 
 How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge). Read it top to bottom on your first day, then use the [Quick reference](#quick-reference) as a cheat sheet.
 
-> **Pack version:** 0.4.7 · **Guide last updated:** 2026-12-08
+> **Pack version:** 0.4.8 · **Guide last updated:** 2026-12-08
 >
 > **Status markers:** ✅ in the pack now · 🚧 being built, not playable yet · 💭 idea under discussion, may change
 
@@ -91,7 +91,7 @@ Ascendancy trials (level 30 and 60) and bounties run alongside the chapters.
 
 ### First Ascension (level 30)
 
-Once you're level 30 with the mid gate, open the **Ascendancy Trials** chapter. Complete your class challenge to get a Trial Key, then right-click the key in the overworld and win the arena fight. Press **K** and spend your 5 ascendancy points. See [Ascendancies](#7-ascendancies) for the challenges and nodes.
+Once you're level 30 with the mid gate, a **letter from Sabeline** arrives in your inventory wherever you are, naming your class challenge (also in the **Ascendancy Trials** quest chapter). You don't need to go back to Lanternfall. Complete the challenge to get a Trial Key, then step back through your portal and right-click the key anywhere in the overworld; the arena returns you to the same spot after the fight. Press **K** and spend your 5 ascendancy points. See [Ascendancies](#7-ascendancies) for the challenges and nodes.
 
 ### Stage 4: The Otherside
 
@@ -977,6 +977,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-08:** When you qualify for an ascension trial, Sabeline sends a letter with your class challenge, so there's no trip back to town. Marrow's Compass reminds you that Trial Keys only work in the overworld.
 - **2026-12-08:** Chapter 3, *Twilight*: Marrow's burned camp (with Wren and a waystone) near your first Twilight Forest arrival, new dialogue for every townsfolk at two new story stages, four lore books, the Hollow Crew (in the Labyrinth, a Dark Tower run, and rare elites after the chapter), their dog tags and a new unique, the Oath of the Ninth Crew. The chapter's quests are renamed and four story quests sit beside the boss chain; boss quest progress carries over. The smith is now called Talsin.
 - **2026-12-08:** Marrow's Compass points to your next story objective (right-click it; `/arpg compass` if lost). Lanternfall has a waystone inside the south gate, added to existing worlds too if that spot is empty.
 - **2026-12-07:** Talent tree rework, inspired by Path of Exile. One notable in each cluster pair is now a small rule (Kindling sets targets on fire, Ambush hits full-health enemies harder, and so on). Keystones cost 2 points with full-strength drawbacks, and you pick one per region. Every cluster has a pick-one mastery, links between regions give half of each region's stat, and you gain +1 Max Health every 5 levels. Conditional nodes now name the hits they cover (melee, arrows, projectiles, spells, summons); Sniper works with arrows and projectile spells. Two-handed, dual-wield and shield nodes give their bonus when you hold that setup. Talent and ascendancy points were refunded once.

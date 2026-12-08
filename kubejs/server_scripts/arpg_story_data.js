@@ -144,7 +144,12 @@ const ARPG_NPCS = {
         text: ['The tower, then. If you meet my students up there, don\'t hesitate. They won\'t.']
       },
       later: {
-        text: ['You came back down. Good. Ilse is ahead of you now, not behind. That is a different kind of hunt.']
+        text: ['You came back down. Good. Ilse is ahead of you now, not behind. That is a different kind of hunt.'],
+        opts: [['About my trial', 's_trial']]
+      },
+      s_trial: {
+        text: ['You got my letter? Good. Then you know I don\'t need you here for it. Do the work out there, where it counts.',
+               'When the key comes, use it under our own sky. It takes you up, and it brings you back to where you stood.']
       }
     }
   },

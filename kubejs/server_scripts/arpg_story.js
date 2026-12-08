@@ -351,4 +351,6 @@ const arpgStorySelftest = (st, check) => {
     if (npc.hand) check('npc_item', `${key} ${npc.hand}`, ArpgStoryBuiltIn.ITEM.containsKey(ArpgRL.parse(npc.hand)))
   })
   Object.keys(ARPG_LORE).forEach(id => check('lore', id, ARPG_LORE[id].title.length <= 32))
+  Object.keys(ARPG_TRIAL_CHALLENGES).forEach(cls => [1, 2].forEach(layer =>
+    check('lore', `Sabeline's letter ${cls} ${layer}`, arpgStack(arpgTrialLetterSpec(cls, layer)) != null)))
 }
