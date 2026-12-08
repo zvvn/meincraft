@@ -384,24 +384,38 @@ ServerEvents.tick(event => {
 // The block exists and stands in Lanternfall; a tab round-trips every slot through the save, keeps item
 // components, moves an unreadable entry to the orphans list exactly once; buying a tab takes the gold.
 // Uses the overworld fake player and puts its data back afterwards.
+// Text of a caught error that never throws itself (some Java exceptions fail to print).
+const arpgPsErr = (e) => {
+  try { return String(e) } catch (x) { return 'an error that could not be printed' }
+}
+
 const arpgStashSelftest = (st, check) => {
   const server = st.server
-  check('stash', 'block ' + ARPG_PS.BLOCK, ArpgStBuiltIn.BLOCK.containsKey(ArpgRL.parse(ARPG_PS.BLOCK)))
-  const s = arpgTownSpot(server, 'stash_spot')
-  if (s) {
+  // Each step runs on its own, so an error names its step instead of stopping the whole data test.
+  const step = (name, fn) => {
+    try { fn() } catch (e) { check('stash', `${name} (crashed: ${arpgPsErr(e)})`, false) }
+  }
+  step('block', () => check('stash', 'block ' + ARPG_PS.BLOCK, ArpgStBuiltIn.BLOCK.containsKey(ArpgRL.parse(ARPG_PS.BLOCK))))
+  step('town', () => {
+    var s = arpgTownSpot(server, 'stash_spot')
+    if (!s) { check('stash', 'Lanternfall stash_spot (no town)', false); return }
     if (!server.persistentData.getBoolean('arpg_town_stash')) arpgPsTown(server)
     check('stash', `Lanternfall Stash on its spot (last try: ${server.persistentData.getString('arpg_town_stash_result')})`,
       arpgPsIsStash(server.overworld(), s.x, s.y, s.z))
-  } else check('stash', 'Lanternfall stash_spot (no town)', false)
-
-  const fp = ArpgStFakePlayers.getMinecraft(server.overworld())
-  const pd = fp.persistentData
-  const had = pd.contains(ARPG_PS.KEY) ? pd.getCompound(ARPG_PS.KEY).copy() : null
-  const gold = arpgGold(fp)
-  try {
+  })
+  var fp = null, pd = null, had = null, gold = 0
+  step('fake player', () => {
+    fp = ArpgStFakePlayers.getMinecraft(server.overworld())
+    pd = fp.persistentData
+    had = pd.contains(ARPG_PS.KEY) ? pd.getCompound(ARPG_PS.KEY).copy() : null
+    gold = arpgGold(fp)
     pd.remove(ARPG_PS.KEY)
-    check('stash', 'starts with the free tabs', arpgPsTabs(fp) === ARPG_PS.FREE_TABS)
-    var unique = arpgStack(ARPG_UNIQUES[Object.keys(ARPG_UNIQUES)[0]].give)
+  })
+  if (!fp) return
+  step('free tabs', () => check('stash', 'starts with the free tabs', arpgPsTabs(fp) === ARPG_PS.FREE_TABS))
+  var unique = null
+  step('save and load', () => {
+    unique = arpgStack(ARPG_UNIQUES[Object.keys(ARPG_UNIQUES)[0]].give)
     var a = new ArpgPsContainer(ARPG_PS.SLOTS)
     a.setItem(0, Item.of('minecraft:diamond', 7))
     a.setItem(ARPG_PS.SLOTS - 1, unique.copy())
@@ -411,33 +425,38 @@ const arpgStashSelftest = (st, check) => {
     check('stash', 'round trip: first and last slot', String(b.getItem(0).id) === 'minecraft:diamond' && b.getItem(0).count === 7 &&
       ArpgPsItemStack.isSameItemSameComponents(b.getItem(ARPG_PS.SLOTS - 1), unique) && b.getItem(1).isEmpty())
     check('stash', 'tabs are separate', arpgPsUsed(fp, 0) === 0 && arpgPsUsed(fp, 1) === 2)
-    // write-through: a change made through the container listener is saved at once
+  })
+  step('write-through', () => {
     var c = new ArpgPsContainer(ARPG_PS.SLOTS)
     arpgPsLoad(fp, 1, c)
     c.addListener(changed => arpgPsSave(fp, 1, c))
     c.setItem(5, Item.of('minecraft:emerald', 3))
     check('stash', 'a change is saved at once', arpgPsUsed(fp, 1) === 3)
-    // an entry that doesn't load goes to orphans, once
+  })
+  step('orphans', () => {
+    // an entry that doesn't load goes to orphans, once (an empty id parses as nothing, like a removed mod's item)
     var bad = new ArpgPsCompound()
-    bad.putByte('Slot', 9); bad.putString('id', 'arpg_selftest:missing_item'); bad.putInt('count', 1)
+    bad.putByte('Slot', 9); bad.putInt('count', 1)
     arpgPsData(fp).getList('t1', 10).add(bad)
+    var before = arpgPsUsed(fp, 1)
     var d1 = new ArpgPsContainer(ARPG_PS.SLOTS)
     var moved = arpgPsLoad(fp, 1, d1)
     if (moved > 0) arpgPsSave(fp, 1, d1)
     var d2 = new ArpgPsContainer(ARPG_PS.SLOTS)
     var movedAgain = arpgPsLoad(fp, 1, d2)
-    check('stash', 'unreadable item kept in orphans once', moved === 1 && movedAgain === 0 &&
-      arpgPsData(fp).getList('orphans', 10).size() === 1 && arpgPsUsed(fp, 1) === 3)
-    // buying
+    check('stash', `unreadable item kept in orphans once (moved ${moved}, then ${movedAgain}; slots ${before} -> ${arpgPsUsed(fp, 1)})`,
+      moved === 1 && movedAgain === 0 && arpgPsData(fp).getList('orphans', 10).size() === 1 && arpgPsUsed(fp, 1) === before - 1)
+  })
+  step('buying', () => {
     arpgAddGold(fp, ARPG_PS.TAB_COST[ARPG_PS.FREE_TABS] - arpgGold(fp))
     arpgPsBuy(fp, true)
     check('stash', 'buying a tab takes the gold', arpgPsTabs(fp) === ARPG_PS.FREE_TABS + 1 && arpgGold(fp) === 0)
     arpgPsBuy(fp, true)
     check('stash', 'no tab without the gold', arpgPsTabs(fp) === ARPG_PS.FREE_TABS + 1)
-  } catch (e) {
-    check('stash', 'fake player stash (' + e + ')', false)
-  }
-  pd.remove(ARPG_PS.KEY)
-  if (had) pd.put(ARPG_PS.KEY, had)
-  arpgAddGold(fp, gold - arpgGold(fp))
+  })
+  step('clean up', () => {
+    pd.remove(ARPG_PS.KEY)
+    if (had) pd.put(ARPG_PS.KEY, had)
+    arpgAddGold(fp, gold - arpgGold(fp))
+  })
 }
