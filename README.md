@@ -90,9 +90,9 @@ To change the mod list: edit `tools/modlist.txt` and push. To bump one mod, dele
 
 1. Build the pack from the Phase 2 list in your launcher (CurseForge app, Prism or Modrinth app), 1.21.1 NeoForge.
 2. Copy this repo's `kubejs/` folder into the instance root. Do the same on the server.
-3. Server: put the JVM flags from the Phase 2 doc in `user_jvm_args.txt`.
+3. Server: put the JVM flags from [docs/SERVER.md](docs/SERVER.md) in `user_jvm_args.txt`. That page also covers RAM, `server.properties`, pre-generation, spark, backups and crash triage.
 4. Start the server once, then run `/reload` after any change to `server_scripts/` or `data/`. Changes to `startup_scripts/` need a full restart.
-5. Pre-generate the world before players join (Chunky or Chunksmith, radius 5000 in the Overworld).
+5. Pre-generate the world before players join: Chunky, radius 5000 in the Overworld, then the other dimensions (radii and commands in [docs/SERVER.md](docs/SERVER.md#pre-generating-the-world)).
 
 ## Verify on first boot
 

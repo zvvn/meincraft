@@ -54,6 +54,29 @@ jobs:
             ${{ runner.temp }}/server/user_jvm_args.txt
           key: server-${{ hashFiles('pack.toml', 'mods/*.pw.toml') }}
           restore-keys: server-
+      # Mods just added to tools/modlist.txt or tools/curseforge.txt are only pinned by the build on main.
+      # Pin them here too (in this checkout only, nothing is committed) so the boot test covers them
+      # before they reach players.
+      - name: Check for mods that are listed but not pinned yet
+        id: unpinned
+        run: |
+          n=0
+          while read -r slug _; do
+            [[ -z "${slug:-}" || "$slug" == \#* ]] && continue
+            [[ -f "mods/$slug.pw.toml" ]] || grep -rqs "mod-id = \"$slug\"" mods/ || { echo "not pinned: $slug"; n=$((n+1)); }
+          done < <(cat tools/modlist.txt tools/curseforge.txt)
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-go@v5
+        if: steps.unpinned.outputs.count != '0'
+        with:
+          go-version: stable
+      - name: Pin the new mods for this test
+        if: steps.unpinned.outputs.count != '0'
+        run: |
+          go install github.com/packwiz/packwiz@latest
+          export PATH="$HOME/go/bin:$PATH"
+          tools/resolve_mods.sh
+          git status --short mods/
       - name: Boot the server and run /arpg selftest
         env:
           MOD_CACHE: ${{ runner.temp }}/mod-cache

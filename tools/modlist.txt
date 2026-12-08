@@ -31,6 +31,8 @@ spark
 chunky
 sodium                       mc1.21.1-0.8.12-neoforge   # stable release, not beta
 entityculling
+lithium                      # server tick optimisations (official NeoForge build); remove first if a mod misbehaves
+immediatelyfast              # client: faster HUD, text and entity rendering, less memory churn
 
 # Quality of life (picked by Player)
 jei                          # recipe and item viewer
