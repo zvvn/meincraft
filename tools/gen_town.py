@@ -793,6 +793,7 @@ def build():
                 used.add((x, z))
     fountain(C, 106)
     w.marks["waystone_spot"] = (73, G + 1, 110, "north")
+    w.marks["stash_spot"] = (55, G + 1, 110, "north")   # the Stash (arpg_stash.js), across the fountain
     well(40, 62 - 6)
     fields(12, 10, 40, 24)
     for name, m in list(w.marks.items()):

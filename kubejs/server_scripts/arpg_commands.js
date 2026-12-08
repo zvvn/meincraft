@@ -5,7 +5,8 @@
 // /arpg respec [confirm]     - pay gold to reset your talents
 // /arpg gold <player> <n>    - op: add or take gold
 // /arpg compass              - a new Marrow's Compass if you lost yours
-// /arpg stash                - claim items from your Lost & Found (they didn't fit in your inventory)
+// /arpg lostfound            - claim items from your Lost & Found (they didn't fit in your inventory)
+// /arpg stash                - old name of /arpg lostfound (your Stash tabs are /stash, arpg_stash.js)
 // /arpg jewel <player> <t>   - op: give a random jewel rolled at World Tier t
 // /arpg unique <player> <id> - op: give a unique item (ids in arpg_uniques_data.js)
 
@@ -54,8 +55,14 @@ ServerEvents.commandRegistry(event => {
       .then(Commands.literal('compass')
         .executes(ctx => arpgCompassCommand(ctx.source.playerOrException)))
       // Lost & Found (arpg_safety.js): items that didn't fit in your inventory
-      .then(Commands.literal('stash')
+      .then(Commands.literal('lostfound')
         .executes(ctx => arpgStashCommand(ctx.source.playerOrException)))
+      .then(Commands.literal('stash')
+        .executes(ctx => {
+          const p = ctx.source.playerOrException
+          p.tell(Text.gray('This is now /arpg lostfound. Your Stash tabs are /stash.'))
+          return arpgStashCommand(p)
+        }))
       // Pay gold to reset your talents (keeps class and level)
       .then(Commands.literal('respec')
         .executes(ctx => arpgRespec(ctx.source.playerOrException, false))

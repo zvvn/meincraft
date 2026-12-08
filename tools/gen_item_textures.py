@@ -5,6 +5,9 @@ KubeJS gives an item made with event.create('<id>') the model kubejs:item/<id>, 
 kubejs/assets/kubejs/textures/item/<id>.png. Without that file the item shows the purple/black missing texture.
 tools/ci/check_pack.py fails if a created item has no texture.
 
+Also draws the block textures in BLOCKS (kubejs/assets/kubejs/textures/block/), for blocks made in
+startup_scripts/arpg_blocks.js. Those name their textures with .texture(side, 'kubejs:block/<name>').
+
 Run: python3 -I tools/gen_item_textures.py
 """
 import os
@@ -12,6 +15,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "kubejs", "assets", "kubejs", "textures", "item")
+OUT_BLOCK = os.path.join(ROOT, "kubejs", "assets", "kubejs", "textures", "block")
 
 # Each sprite is 16 rows of 16 characters; '.' is transparent, other characters index the palette.
 GEM = [
@@ -107,6 +111,71 @@ ITEMS = {
 }
 
 
+# The Stash (startup_scripts/arpg_blocks.js): a dark-oak strongbox with iron bands and a gold lock.
+STASH_SIDE = [
+    "kkkkkkkkkkkkkkkk",
+    "kiiiiiiiiiiiiiik",
+    "kiwdwwdwwdwwdwik",
+    "kiddddddddddddik",
+    "kiwdwwdwwdwwdwik",
+    "kiiiiiiiiiiiiiik",
+    "kiwdwwdggdwwdwik",
+    "kiddddgGGgddddik",
+    "kiwdwwgkkgwwdwik",
+    "kiddddgGGgddddik",
+    "kiiiiiiggiiiiiik",
+    "kiwdwwdwwdwwdwik",
+    "kiddddddddddddik",
+    "kiwdwwdwwdwwdwik",
+    "kiiiiiiiiiiiiiik",
+    "kkkkkkkkkkkkkkkk",
+]
+STASH_TOP = [
+    "kkkkkkkkkkkkkkkk",
+    "kiiiiiiiiiiiiiik",
+    "kiwwwwdwwwwwdwik",
+    "kiddddddddddddik",
+    "kiwdwwwwwdwwwwik",
+    "kiddddddddddddik",
+    "kiwwwdwwwwwdwwik",
+    "kiiiiiiGGiiiiiik",
+    "kiiiiiiGGiiiiiik",
+    "kiwwwwdwwwwdwwik",
+    "kiddddddddddddik",
+    "kiwdwwwwdwwwwwik",
+    "kiddddddddddddik",
+    "kiwwwwwdwwwwdwik",
+    "kiiiiiiiiiiiiiik",
+    "kkkkkkkkkkkkkkkk",
+]
+STASH_BOTTOM = [
+    "kkkkkkkkkkkkkkkk",
+    "kiiiiiiiiiiiiiik",
+    "kiddddddddddddik",
+    "kiddddddddddddik",
+    "kiddddddddddddik",
+    "kiddddddddddddik",
+    "kiddddddddddddik",
+    "kiddddddddddddik",
+    "kiddddddddddddik",
+    "kiddddddddddddik",
+    "kiddddddddddddik",
+    "kiddddddddddddik",
+    "kiddddddddddddik",
+    "kiddddddddddddik",
+    "kiiiiiiiiiiiiiik",
+    "kkkkkkkkkkkkkkkk",
+]
+STASH_PAL = {"k": (28, 22, 18), "i": (120, 124, 132), "w": (92, 60, 34), "d": (64, 41, 24),
+             "g": (176, 126, 30), "G": (250, 210, 80)}
+
+BLOCKS = {
+    "stash_side": (STASH_SIDE, STASH_PAL),
+    "stash_top": (STASH_TOP, STASH_PAL),
+    "stash_bottom": (STASH_BOTTOM, STASH_PAL),
+}
+
+
 def draw(rows, pal):
     assert len(rows) == 16 and all(len(r) == 16 for r in rows), "sprites are 16x16"
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
@@ -122,6 +191,10 @@ def main():
     for name, (rows, pal) in ITEMS.items():
         draw(rows, pal).save(os.path.join(OUT, name + ".png"), optimize=True)
     print(f"wrote {len(ITEMS)} textures to {os.path.relpath(OUT, ROOT)}")
+    os.makedirs(OUT_BLOCK, exist_ok=True)
+    for name, (rows, pal) in BLOCKS.items():
+        draw(rows, pal).save(os.path.join(OUT_BLOCK, name + ".png"), optimize=True)
+    print(f"wrote {len(BLOCKS)} textures to {os.path.relpath(OUT_BLOCK, ROOT)}")
 
 
 if __name__ == "__main__":
