@@ -51,12 +51,19 @@ first added), so the foundation does what vanilla does, with the parts that stil
   automatically (logged once per entity type).
 - **Recovery**: chases re-plan when the target moves; no progress re-plans, and three failures report
   `stuck`; a goal the path can't reach reports `unreachable`.
+- **Local avoidance**: A* ignores other entities, so two NPCs on crossing paths would walk into each
+  other. Each scripted step checks for other NPCs up to 2 blocks ahead and passes them on one fixed side
+  relative to its own heading (two NPCs meeting head-on both swerve the same way and slide past), keeps
+  a little personal space, and waits a tick rather than walking backwards. Nodes it has already passed
+  while swerving count as done, so it doesn't turn back for them.
 - **Deciding** stays in the behaviour file, written as a small state machine like a goal selector.
 
 The guards' rules are unchanged: monsters within 6 blocks of a post, and with `MODE: 'hunt'` anywhere
 inside the walls, are fought by the nearest free guard; then the guard walks back to its post. New: a
 monster the guard can't reach is ignored for 5 seconds instead of the guard pushing into a wall, a guard
-only hits what it can see, and a guard whose way home is blocked is recalled to its post.
+only hits what it can see, and a guard whose way home is blocked is recalled to its post. Each guard
+keeps the post it was first given and sticks with its target until that target is dead or out of bounds
+(re-matching both every half second made guards swap posts and targets and cross paths).
 
 ## Options we didn't take
 
@@ -89,9 +96,9 @@ Tuning lives in `ARPG_NPC_AI` at the top of `arpg_npc_ai.js`.
 `/arpg selftest npc` builds glass courses in the sky above spawn and runs a test NPC through them:
 around a wall (`npc.path_around_wall`), up a 1-block ledge without rising more than a jump
 (`npc.step_up_no_fly`), and to a goal sealed in glass, which must end `unreachable` without climbing
-(`npc.unreachable_no_climb`). `/arpg selftest guards` checks that a guard fights a zombie near its post
+(`npc.unreachable_no_climb`), and two NPCs walking head-on must pass each other close to their line (`npc.two_npcs_pass`). `/arpg selftest guards` checks that a guard fights a zombie near its post
 and walks back (`town.gate_guard_fights`), and that a guard trapped in a box away from its post gets back
-to it (`town.gate_guard_unsticks`).
+to it (`town.gate_guard_unsticks`), and two guards placed at each other's posts must each walk back to their own (`town.gate_guards_keep_posts`).
 
 ## Sources
 
