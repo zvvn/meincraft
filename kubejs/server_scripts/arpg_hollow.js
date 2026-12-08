@@ -138,7 +138,7 @@ const arpgHollowSay = (level, x, z, text) => {
 // ---------------------------------------------------------------- dog tags on death
 EntityEvents.death(event => {
   const e = event.entity
-  if (!e.tags.contains('arpg_hollow')) return
+  if (!e.tags.contains('arpg_hollow') || e.tags.contains('arpg_hollow_test')) return
   var id = null
   ARPG_HOLLOW_CREW.forEach(c => { if (e.tags.contains('arpg_hollow_' + c.id)) id = c.id })
   if (!id) return
