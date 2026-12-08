@@ -13,8 +13,10 @@
 
 const ARPG_NPC_ENTITY = 'easy_npc:humanoid'
 const ARPG_NPC_FALLBACK = 'minecraft:villager'
-const ARPG_STORY_STAGES = ['arrive', 'ch1', 'ch2', 'later']
+const ARPG_STORY_STAGES = ['arrive', 'ch1', 'ch2', 'ch3', 'ch3_end', 'later']
 const ARPG_TALK_RANGE = 8
+const ARPG_STORY_CHECKS = ['has_roster', 'has_tags']
+const ARPG_STORY_ACTIONS = ['surge_ready', 'roster', 'names', 'crew_home']
 const ArpgStoryBuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 
 // Which NPC stands on which town spot (spots come from tools/gen_town.py)
@@ -24,7 +26,8 @@ const ARPG_NPC_SPOTS = {
 }
 
 const arpgStoryStage = (player) => {
-  if (player.tags.contains('arpg_gate_early')) return 'later'
+  if (player.tags.contains('arpg_gate_mid')) return 'later'
+  if (player.tags.contains('arpg_gate_early')) return arpgAdvDone(player, 'arpg:boss/twilightforest_hydra') ? 'ch3_end' : 'ch3'
   if (player.tags.contains('arpg_story_ch1')) return 'ch2'
   if (arpgClassOf(player)) return 'ch1'
   return 'arrive'
@@ -64,6 +67,41 @@ const arpgTownSpawnNpcs = (server) => {
 }
 
 // ---------------------------------------------------------------- dialogue
+// Checks for opts ([label, node, check]) and nodes with a need.
+//   has_roster  carries Marrow's roster (from Wren) and hasn't given the names to Fen yet
+//   has_tags    carries all six Hollow Crew dog tags (arpg_hollow.js)
+const arpgStoryCheck = (player, check) => {
+  if (!check) return true
+  if (check === 'has_roster') return player.tags.contains('arpg_roster') && !arpgAdvDone(player, 'arpg:story/names')
+  if (check === 'has_tags') return arpgCrewTagsHeld(player).length >= ARPG_HOLLOW_CREW.length
+  return false
+}
+
+// What a node does once its text is shown.
+const arpgTalkAction = (player, action) => {
+  const server = player.server
+  const grant = (id) => arpgRun(server, `advancement grant ${player.username} only arpg:story/${id}`)
+  if (action === 'surge_ready') {
+    player.tags.add('arpg_surge_ready')
+    player.tell(Text.yellow('Quest: go to the south gate of Lanternfall and stand in the arch.'))
+  } else if (action === 'roster') {
+    if (!player.tags.contains('arpg_roster')) {
+      arpgGiveLore(player, 'roster')
+      player.tags.add('arpg_roster')
+    }
+    grant('roster')
+    player.tell(Text.yellow('Quest: take the roster to Brother Fen in Lanternfall.'))
+  } else if (action === 'names') {
+    grant('names')
+    arpgRun(server, `effect give ${player.username} minecraft:regeneration 600 0 true`)
+    player.tell(Text.aqua('The Choir sings six names, and two more. You feel lighter. (Regeneration, 10 minutes)'))
+  } else if (action === 'crew_home') {
+    arpgCrewTagsTake(player)
+    grant('crew_home')
+    player.tell(Text.yellow('Quest: Bring Them Home is done. Talsin will make something of the tags.'))
+  }
+}
+
 const arpgNode = (npc, id) => {
   let node = npc.nodes ? npc.nodes[id] : null
   let guard = 0
@@ -85,12 +123,17 @@ const arpgTalk = (player, key, nodeId) => {
   const id = nodeId || stage
   const node = arpgNode(npc, id)
   if (!node) return 0
+  if (node.need && !arpgStoryCheck(player, node.need)) {
+    player.tell(Text.gray(`${npc.name} waits. You don't have what this needs yet.`))
+    return 0
+  }
   player.tell(npc.title ? Text.of('').append(header).append(Text.gray(`, ${npc.title}`)) : header)
   node.text.forEach(line => {
     if (line.startsWith('*')) player.tell(Text.gray(line.substring(1)).italic())
     else player.tell(Text.white(`"${line}"`))
   })
   ;(node.opts || []).forEach(o => {
+    if (!arpgStoryCheck(player, o[2])) return
     player.tell(Text.of(`  > ${o[0]}`)[npc.color]()
       .clickRunCommand(`/arpg talk ${key} ${o[1]}`)
       .hover(Text.gray('Click to ask')))
@@ -99,10 +142,7 @@ const arpgTalk = (player, key, nodeId) => {
   // can't get stuck when the player moved on first.
   if (!nodeId) ARPG_STORY_STAGES.slice(0, ARPG_STORY_STAGES.indexOf(stage) + 1)
     .forEach(st => arpgRun(server, `advancement grant ${player.username} only arpg:story/talk_${key}_${st}`))
-  if (node.action === 'surge_ready') {
-    player.tags.add('arpg_surge_ready')
-    player.tell(Text.yellow('Quest: go to the south gate of Lanternfall and stand in the arch.'))
-  }
+  if (node.action) arpgTalkAction(player, node.action)
   return 1
 }
 
@@ -301,7 +341,13 @@ const arpgStorySelftest = (st, check) => {
     Object.keys(npc.nodes).forEach(id => {
       const n = arpgNode(npc, id)
       ;((n && n.opts) || []).forEach(o => check('dialogue', `${key}.${id} -> ${o[1]}`, npc.nodes[o[1]] != null))
+      ;((n && n.opts) || []).forEach(o => { if (o[2]) check('dialogue', `${key}.${id} check ${o[2]}`, ARPG_STORY_CHECKS.indexOf(o[2]) >= 0) })
+      if (n && n.need) check('dialogue', `${key}.${id} need ${n.need}`, ARPG_STORY_CHECKS.indexOf(n.need) >= 0)
+      if (n && n.action) check('dialogue', `${key}.${id} action ${n.action}`, ARPG_STORY_ACTIONS.indexOf(n.action) >= 0)
     })
+    var colorOk = false
+    try { colorOk = Text.of('x')[npc.color]() != null } catch (e) { colorOk = false }
+    check('npc_color', `${key} ${npc.color}`, colorOk)
     if (npc.hand) check('npc_item', `${key} ${npc.hand}`, ArpgStoryBuiltIn.ITEM.containsKey(ArpgRL.parse(npc.hand)))
   })
   Object.keys(ARPG_LORE).forEach(id => check('lore', id, ARPG_LORE[id].title.length <= 32))

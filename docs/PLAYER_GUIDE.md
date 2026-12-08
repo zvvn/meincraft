@@ -2,7 +2,7 @@
 
 How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge). Read it top to bottom on your first day, then use the [Quick reference](#quick-reference) as a cheat sheet.
 
-> **Pack version:** 0.4.6 · **Guide last updated:** 2026-12-08
+> **Pack version:** 0.4.7 · **Guide last updated:** 2026-12-08
 >
 > **Status markers:** ✅ in the pack now · 🚧 being built, not playable yet · 💭 idea under discussion, may change
 
@@ -61,7 +61,7 @@ Ascendancy trials (level 30 and 60) and bounties run alongside the chapters.
 6. **Casters: equip your spellbook.** It goes in the spellbook slot in your inventory, not in your hand. Hold **R** for the spell wheel, press **V** to cast.
 7. ***Night Watch:*** talk to Sabeline again, then stand in the arch of the south gate and hold it against three waves until the bell rings. If you walk away, the fight is called off. Talk to her to try again.
 8. ***First Blood:*** kill 10 hostile monsters outside the walls.
-9. ***Tools of the Trade:*** talk to **Tamsin Kell** at the forge (south-east), then craft an iron pickaxe and a shield. Reward: a full chainmail set.
+9. ***Tools of the Trade:*** talk to **Talsin Kell** at the forge (south-east), then craft an iron pickaxe and a shield. Reward: a full chainmail set.
 10. ***Learn Your Craft:*** talk to **Brother Fen** in the Choir's tower (west). Land a combo (Warrior, Paladin, Rogue), hit something with an arrow (Ranger) or cast a spell (casters), tick the box, and claim your class reward.
 11. ***Delve:*** find a dungeon: a YUNG's Better Dungeons crypt, a mineshaft or trial chambers. You get **Marrow's map**, a lore book. Read it and show it around town: the townsfolk have new things to say.
 
@@ -81,8 +81,11 @@ Ascendancy trials (level 30 and 60) and bounties run alongside the chapters.
 ### Stage 3: Twilight
 
 1. Build a 2×2 pool of water ringed with flowers and throw in a diamond to open the Twilight Forest portal.
-2. Kill its bosses in order, because each one unlocks the next region: the **Naga**, the **Lich**, the **Minoshroom**, the **Hydra** and the **Knight Phantoms**.
-3. Climb the Dark Tower in the Dark Forest and kill the **Ur-Ghast**. This is the **mid gate**. It opens the Otherside and the First Ascension.
+2. Near where you come out is **Marrow's burned camp** (placed the first time anyone with a broken seal enters the forest). It has a waystone by the fire. **Wren**, the last of Ilse Marrow's crew, waits there: ask her who was in the crew and she gives you the roster for Brother Fen.
+3. Kill the forest's bosses in order, because each one unlocks the next region: the **Naga**, the **Lich**, the **Minoshroom**, the **Hydra** and the **Knight Phantoms**. The Naga and Lich quests give lore books; the Hydra guards a tomb with a mark on every name. Talk to Harrow and Fen when you've seen it.
+4. Six of Marrow's crew came back wrong: the **Hollow Crew** (Ash, Brannagh, Quell, Tobiah, Maren, Sefa). Two of them fight beside the Minoshroom. The rest meet you in the **Dark Tower**: walking in starts three waves of them (the optional quest *Up the Dark Tower*; leave or die and they reset, try again 10 minutes later). Each drops its **dog tag** to everyone fighting nearby.
+5. Climb the Dark Tower and kill the **Ur-Ghast**. This is the **mid gate**. It opens the Otherside and the First Ascension.
+6. Give all six dog tags to Fen for *Bring Them Home*: Talsin makes the **Oath of the Ninth Crew** out of them, a unique chestplate whose Resistance aura covers your party. After the chapter, crew members you missed sometimes hunt the forest as elites carrying a jewel.
 
 **Uniques to hunt here:** Naga Scale Girdle (Naga), Crown of the Twilight Lich (Lich), Ghastflame Crown (Ur-Ghast). Each has a 25% chance per player.
 
@@ -153,7 +156,7 @@ Lanternfall is the starter town and your respawn point. It is built at world spa
 | **Sabeline**, the Trialmaster | Wake Yard, north | Classes, the chapter 1 gate defense, ascendancy trials |
 | **Odile Venn** of the Ledger | Counting house, Ledger Row (east) | Gold, bounties (the board is next to her) |
 | **Brother Fen** of the Choir | Round tower, west | Spells and the Inscription Table |
-| **Tamsin Kell**, the Smith | Forge, south-east | Gear and gems |
+| **Talsin Kell**, the Smith | Forge, south-east | Gear and gems |
 | Gate guards | South gate | Local gossip |
 
 The story so far is told in the quest book, in what the townsfolk say, and in lore books that quests give you. *Night Watch* (chapter 1) is a fight: stand in the south gate's arch and hold it against three waves.
@@ -601,7 +604,7 @@ The quest book follows your whole journey and hands out XP, gear, gems and respe
 
 | Chapter | Status | What it covers |
 | --- | --- | --- |
-| 1. Awakening | ✅ | *The Ninth Bell* (meet Harrow), *Choose Your Path* (Sabeline, pick a class), *Night Watch* (hold the south gate), first kills, tools (Tamsin), *Learn Your Craft* (Fen, class reward), *Delve* (first dungeon, Marrow's map) |
+| 1. Awakening | ✅ | *The Ninth Bell* (meet Harrow), *Choose Your Path* (Sabeline, pick a class), *Night Watch* (hold the south gate), first kills, tools (Talsin), *Learn Your Craft* (Fen, class reward), *Delve* (first dungeon, Marrow's map) |
 | 2. The Wilds | ✅ | *The Ledger's Offer* (Odile), *The Choir's Warning* (Fen), kill 3 elites, find a gem, activate 3 waystones, *Break a Seal* (a Sealkeeper boss, early gate, lore book) |
 | 3. Twilight | ✅ | Enter the Twilight Forest and beat its bosses in order: Naga, Lich, Minoshroom, Hydra, Knight Phantoms, then the Ur-Ghast (mid gate) |
 | 4. The Otherside | ✅ | Find an Ancient City, kill the Warden, enter the Otherside (class reward), enter the Nether, then beat the Netherite Monstrosity or The Harbinger (late gate) |
@@ -752,7 +755,7 @@ These are planned or undecided. They are **not** in the game yet.
 | Item | Status | Notes |
 | --- | --- | --- |
 | Exploration quests | 🚧 | One quest per structure mod |
-| Story for chapters 3 to 7 | 🚧 | Chapters 1 and 2 are written. The rest, outposts in each realm, and the siege of Lanternfall come one chapter at a time |
+| Story for chapters 4 to 7 | 🚧 | Chapters 1 to 3 are written. The rest, outposts in each realm, and the siege of Lanternfall come one chapter at a time |
 | Lanternfall's look | 🚧 | The first hand-built pass is in. NPCs still use the default Easy NPC skin |
 | Custom party mod | 💭 | Would replace FTB Teams parties and the 100-block sharing |
 | Class, level and ascendancy HUD | 💭 | Today: skill screen (K) and `/arpg info` |
@@ -780,6 +783,8 @@ Everything here needs operator permission (op level 2), except where it says oth
 | `/arpg town npcs` | Op | Respawns the townsfolk at their spots |
 | `/arpg town build` | Op | Builds Lanternfall centred on you, only in a world that has none yet |
 | `/arpg town rebuild` | Op | Places the town's tiles again at the same spot: undoes every change inside the town |
+| `/arpg camp info` / `here` / `wren` | Op | Where Marrow's camp is / place it on you (only if the world has none; stand in the Twilight Forest) / respawn Wren |
+| `/arpg hollow spawn <id>` / `tags` / `tower` | Op | Summon a Hollow Crew member (ash, brannagh, quell, tobiah, maren, sefa) / give yourself all six dog tags / start a Dark Tower run where you stand |
 | `/arpg town export` | Op | Saves the town as it stands into `<world>/generated/arpg/structures/lanternfall/` (for the build pass) |
 | `/arpg lore <player> <id>` / `/arpg story <player> <flag>` | Op | Gives a lore book / sets a story flag. Quest rewards use these |
 | `/arpg ascend <player> <1\|2>` | Op | Grants ascendancy trial 1 or 2 with no challenge or arena. Still checks class, level (30 / 60) and gate (mid / late). Granting 2 directly also gives trial 1's points. |
@@ -872,6 +877,7 @@ Three layers, from cheapest to most thorough. The first two run on GitHub by the
 | --- | --- |
 | `/arpg selftest` | Everything below |
 | `/arpg selftest data` | Every id the pack uses exists: bosses, dimensions, kit and reward items and spells, keystone effects, skill tree attributes, quest items, entities and advancements. Also the Stash: the block exists and stands in Lanternfall, a tab saves and loads every slot with its item data, a change is saved at once, an item from a missing mod is kept aside (once), and buying a tab takes the gold |
+| `/arpg selftest story` | Chapter 3: the six Hollow Crew summon with their names and health, Marrow's camp template places (in the sky above you, then cleared), and (fake player) Fen's dog tag check and hand-in |
 | `/arpg selftest hideout` | Hideouts: a fake player can't break a block or hurt a cow in a plot that isn't theirs, and can break the block in their own. (`data` also checks the hideout dimension exists, the plot edges, that an island builds, and that the attack and spell hooks are live) |
 | `/arpg selftest safety` | An item lying in town stays there; on a server console (fake player) also that an item dropped in town goes back to the inventory and that a refused block placement in town keeps the item |
 | `/arpg selftest guards` | A zombie appears 4 blocks from the west gate guard's post: the guard must hurt it, then walk back to its post. Then the guard is shut in a glass box in the sky: it must notice it can't walk home and be recalled to its post |
@@ -993,6 +999,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 Newest first. One line per pack update that changes how the game plays.
 
 - **2026-12-08:** Your Stash, like Path of Exile's: storage tabs that belong to you, opened at a Stash in your hideout or in Lanternfall's Gate Square. 2 tabs of 54 slots to start, up to 8 bought with gold (`/stash buy`). Existing hideouts get a Stash on your next visit; existing worlds get the town one if its spot is empty. See [Your Stash](#your-stash-). The Lost & Found command is now `/arpg lostfound`.
+- **2026-12-08:** Chapter 3, *Twilight*: Marrow's burned camp (with Wren and a waystone) near your first Twilight Forest arrival, new dialogue for every townsfolk at two new story stages, four lore books, the Hollow Crew (in the Labyrinth, a Dark Tower run, and rare elites after the chapter), their dog tags and a new unique, the Oath of the Ninth Crew. The chapter's quests are renamed and four story quests sit beside the boss chain; boss quest progress carries over. The smith is now called Talsin.
 - **2026-12-08:** Marrow's Compass points to your next story objective (right-click it; `/arpg compass` if lost). Lanternfall has a waystone inside the south gate, added to existing worlds too if that spot is empty.
 - **2026-12-07:** Talent tree rework, inspired by Path of Exile. One notable in each cluster pair is now a small rule (Kindling sets targets on fire, Ambush hits full-health enemies harder, and so on). Keystones cost 2 points with full-strength drawbacks, and you pick one per region. Every cluster has a pick-one mastery, links between regions give half of each region's stat, and you gain +1 Max Health every 5 levels. Conditional nodes now name the hits they cover (melee, arrows, projectiles, spells, summons); Sniper works with arrows and projectile spells. Two-handed, dual-wield and shield nodes give their bonus when you hold that setup. Talent and ascendancy points were refunded once.
 - **2026-12-07:** Gear is now level-locked by tier: iron at level 6, diamond at 22, netherite at 45, up to Pinnacle gear at 88 (see [Gear tiers and level locks](#gear-tiers-and-level-locks)). Under-level armor and spellbooks can't be worn, weapons deal half damage and tools mine 30% slower. Kill XP is doubled (level 100 in about 290 hours instead of 580). Starter kits now give stone weapons. Later class rewards are upgraded to match their chapter (Fiery, netherite, Valkyrie, Ignitium Elytra Chestplate). Aether armor and swords are boosted to their tier. New optional post-story bosses: Maledictus and Scylla.
