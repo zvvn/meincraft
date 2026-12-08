@@ -982,7 +982,7 @@ hash = "314e6422b8b48c9ed12b40776743868332c29449a6aded35cf75c60a4ea013b6"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_stash.js"
-hash = "756bfa5f67832849144728e6a5b863853d9b6de7fd9465aaf8ea79b1b4b08dd5"
+hash = "33c0bffc14797578f2b79e1f220ad6fe7bf43f6d8dc46e5d09254cb77eb0240a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story.js"
@@ -1043,6 +1043,11 @@ hash = "b16fc7a605bb5051e87358221a576c3d12664d4dc8563e8cc669b94e504f9893"
 [[files]]
 file = "mods/aether.pw.toml"
 hash = "5e62bb12eb55e4575d1ca5e3570b5cc18473138973c80ac7093e61e459339db1"
+metafile = true
+
+[[files]]
+file = "mods/alltheleaks.pw.toml"
+hash = "086cb09b402389a49e01f984e1898dd688b490fba4c42fef9ca274b5dc5f648a"
 metafile = true
 
 [[files]]
@@ -1166,6 +1171,11 @@ hash = "496f96a4d4ed8abaf356094ca3622022c1666453c32248262d7ef79973b10329"
 metafile = true
 
 [[files]]
+file = "mods/immediatelyfast.pw.toml"
+hash = "4601b9be31b6e131dca8a148c974d015444bcac7c82fcb66fbd8751a67933a5d"
+metafile = true
+
+[[files]]
 file = "mods/irons-lib.pw.toml"
 hash = "7b2a2b43fe954008be6c638acb6c10586af817fa56b124b407dc23563b9675c1"
 metafile = true
@@ -1198,6 +1208,11 @@ metafile = true
 [[files]]
 file = "mods/lionfish-api.pw.toml"
 hash = "64acab1580ca6edd8b1dd185e914aeee7aa551a88a7cd7f0f9370a82aaadfef6"
+metafile = true
+
+[[files]]
+file = "mods/lithium.pw.toml"
+hash = "51e129832b04acd57da470fc41725bad5e101b6a6b1d4901fd8ea7a92b14e13d"
 metafile = true
 
 [[files]]
