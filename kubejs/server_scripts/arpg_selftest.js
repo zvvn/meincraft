@@ -1,4 +1,4 @@
-// /arpg selftest [all|data|fx|cross|fire|uniques|safety|hideout|jewels]   (op level 2; also runs from the server console, which is how CI uses it)
+// /arpg selftest [all|data|fx|cross|fire|uniques|safety|hideout|jewels|npc|guards|cleanup]   (op level 2; also runs from the server console, which is how CI uses it)
 //
 //   data  Checks that every id the pack refers to exists in the running game: bosses, dimensions, items and
 //         spells in kits and quest rewards, keystone effect ids, and everything listed in arpg_selftest_ids.js
@@ -18,6 +18,10 @@
 // server stops mid-test). From the console the tests use a NeoForge fake player at world spawn; checks that
 // need a real player (effects given by command, ticking auras, damage taken) are then reported as SKIP.
 // Test mobs are vindicators (no AI) and cows tagged arpg_selftest, spawned 4 blocks east of you and removed afterwards.
+// Every test entity is also remembered by reference and stamped with the run's id, so it is removed after its
+// test even when it was moved away from the test spot, and a leftover from an earlier or aborted run is removed
+// as soon as its chunk loads. The run ends with a sweep of every loaded dimension (check cleanup.leftovers).
+// /arpg selftest cleanup removes every loaded test entity by hand.
 // Results: one line per check, then "ARPG SELFTEST RESULT: passed=X failed=Y skipped=Z" (CI greps this).
 // Unique items: their mechanics (arpg_un_ tags) are tested the same way; 'uniques' gives each item and checks
 // that wearing or holding it adds its tag. 'jewels' opens a socket with the skill node's function, sockets a
@@ -32,6 +36,9 @@ const ArpgStFakePlayers = Java.loadClass('net.neoforged.neoforge.common.util.Fak
 const ArpgStSlot = Java.loadClass('net.minecraft.world.entity.EquipmentSlot')
 
 const ARPG_ST_TAG = 'arpg_selftest'
+const ARPG_ST_RUN_KEY = 'arpg_st_run'
+// run: id of the live run in progress ('' when none); spawned: the entities it made that are still to be removed.
+const ARPG_ST_STATE = arpgShared('selftest', { run: '', spawned: [] })
 // Test target: a monster that is not undead (undead ignore poison and wither) and doesn't burn in daylight.
 const ARPG_ST_MOB = 'minecraft:vindicator'
 const arpgStType = (e) => arpgTypeId(e)
@@ -152,11 +159,22 @@ const arpgStDamageSource = (server, typeId, direct, causing) => {
   return new ArpgStDamageSource(holder, direct, causing)
 }
 
+// Marks an entity as made by the self-test. Call it before entity.spawn(): the run id must be on the entity
+// when it joins the world, or the join check below removes it as a leftover. untagged: only remember it for
+// removal after the test (for a mob that must not carry the tag, e.g. one the gate guards should fight;
+// the guards ignore tagged mobs).
+const arpgStTrack = (e, untagged) => {
+  if (!untagged) e.addTag(ARPG_ST_TAG)
+  e.persistentData.putString(ARPG_ST_RUN_KEY, ARPG_ST_STATE.run)
+  ARPG_ST_STATE.spawned.push(e)
+  return e
+}
+
 const arpgStSpawn = (ctx, type, dx, dz, maxHealth) => {
   var e = ctx.level.createEntity(type)
   e.setPos(ctx.x + dx, ctx.y, ctx.z + dz)
   if (e.setNoAi) e.setNoAi(true)
-  e.addTag(ARPG_ST_TAG)
+  arpgStTrack(e)
   e.spawn()
   if (maxHealth) {
     arpgRun(ctx.server, `attribute ${e.uuid} minecraft:generic.max_health base set ${maxHealth}`)
@@ -165,16 +183,51 @@ const arpgStSpawn = (ctx, type, dx, dz, maxHealth) => {
   return e
 }
 
+const arpgStIsTest = (e) => !e.isPlayer() && e.tags.contains(ARPG_ST_TAG)
+
 const arpgStCleanup = (ctx) => {
-  // Test mobs, their drops and arrows around the test spot
+  // Every entity the tests made, wherever it is now ('near' and 'far' place mobs next to where you stand,
+  // which is not the test spot once you walk away).
+  var list = ARPG_ST_STATE.spawned.splice(0)
+  list.forEach(e => { try { if (!e.isRemoved()) e.discard() } catch (err) { /* already gone */ } })
+  // Then tagged entities around the test spot and around you, plus drops and arrows at the test spot
   // (drops only within 5 blocks of the test spot, so nothing of yours lying around is touched)
-  ctx.level.getEntitiesWithin(ctx.box).forEach(e => {
-    if (e.isPlayer()) return
+  var sweep = (box) => ctx.level.getEntitiesWithin(box).forEach(e => {
+    if (e.isPlayer() || e.isRemoved()) return
     var t = arpgStType(e)
     var close = Math.abs(e.x - ctx.x) <= 5 && Math.abs(e.y - ctx.y) <= 5 && Math.abs(e.z - ctx.z) <= 5
     if (e.tags.contains(ARPG_ST_TAG) || (close && (t === 'minecraft:item' || t === 'minecraft:arrow' || t === 'minecraft:experience_orb'))) e.discard()
   })
+  sweep(ctx.box)
+  try { if (!ctx.fake) sweep(ctx.player.getBoundingBox().inflate(24)) } catch (err) { /* player gone */ }
 }
+
+// Every loaded test entity in every dimension. Returns how many by type, e.g. { 'minecraft:vindicator': 3 }.
+const arpgStSweepAll = (server, remove) => {
+  var found = []
+  server.getAllLevels().forEach(level => {
+    level.getAllEntities().forEach(e => { if (e != null && !e.isRemoved() && arpgStIsTest(e)) found.push(e) })
+  })
+  var byType = {}
+  found.forEach(e => {
+    var t = arpgStType(e)
+    byType[t] = (byType[t] || 0) + 1
+    if (remove) e.discard()
+  })
+  return byType
+}
+const arpgStCountText = (byType) => Object.keys(byType).map(t => `${byType[t]} ${t}`).join(', ')
+
+// A test entity from an earlier run (the server stopped mid-test, a chunk unloaded under a test mob, or an
+// older pack version that missed it) is removed when it is loaded again. Entities of the run in progress
+// carry its id and stay.
+EntityEvents.spawned(event => {
+  var e = event.entity
+  if (!arpgStIsTest(e)) return
+  var run = e.persistentData.getString(ARPG_ST_RUN_KEY)
+  if (ARPG_ST_STATE.run && run === ARPG_ST_STATE.run) return
+  event.server.scheduleInTicks(1, () => { if (!e.isRemoved()) e.discard() })
+})
 
 const arpgStEffectOn = (entity, id) => arpgHasEffect(entity, [id])
 
@@ -697,11 +750,14 @@ const arpgStRun = (st, what) => {
 
   var ctx
   try {
+    ARPG_ST_STATE.run = `${Date.now()}`
+    ARPG_ST_STATE.spawned.splice(0)
     ctx = arpgStContext(st)
     if (!ctx.fake) { arpgStSaveTags(ctx.player); ctx.player.addTag('arpg_selftest_running') }
     arpgStSay(st, ctx.fake ? 'live tests: fake player at world spawn' : 'live tests: next to you (your keystone tags are back when it ends)', 'gold')
   } catch (e) {
     arpgStResult(st, 'FAIL', 'live.setup', `crashed: ${e}`)
+    ARPG_ST_STATE.run = ''
     arpgStFinish(st, null)
     return
   }
@@ -756,7 +812,7 @@ const arpgStRun = (st, what) => {
   }
 
   var next = (i) => {
-    if (i >= queue.length) { arpgStCleanup(ctx); arpgStFinish(st, ctx); return }
+    if (i >= queue.length) { arpgStCleanup(ctx); arpgStEndSweep(st); arpgStFinish(st, ctx); return }
     var [name, fn, limit] = queue[i]
     var finished = false
     var done = (res) => {
@@ -772,6 +828,17 @@ const arpgStRun = (st, what) => {
   next(0)
 }
 
+// After the last test: anything tagged still loaded anywhere was missed by its test's cleanup. That is a
+// failure (so CI notices), and the entities are removed here either way.
+const arpgStEndSweep = (st) => {
+  ARPG_ST_STATE.run = ''
+  try {
+    var left = arpgStSweepAll(st.server, true)
+    var text = arpgStCountText(left)
+    arpgStResult(st, text ? 'FAIL' : 'PASS', 'cleanup.leftovers', text ? `outlived their test, removed now: ${text}` : 'no test entities left')
+  } catch (e) { arpgStResult(st, 'FAIL', 'cleanup.leftovers', `sweep crashed: ${e}`) }
+}
+
 const arpgStFinish = (st, ctx) => {
   if (ctx && !ctx.fake) { ctx.player.removeTag('arpg_selftest_running'); arpgStRestoreTags(ctx.player); ctx.player.setHealth(ctx.player.maxHealth) }
   arpgStSay(st, `ARPG SELFTEST RESULT: passed=${st.pass} failed=${st.fail} skipped=${st.skip}`, st.fail ? 'red' : 'green')
@@ -782,7 +849,15 @@ ServerEvents.commandRegistry(event => {
   var { commands: Commands } = event
   var run = (what) => (ctx) => {
     var st = arpgStNew(ctx.source.server, ctx.source)
-    try { arpgStRun(st, what) } catch (e) { arpgStResult(st, 'FAIL', 'selftest', `crashed: ${e}`); arpgStFinish(st, null) }
+    try { arpgStRun(st, what) } catch (e) { ARPG_ST_STATE.run = ''; arpgStResult(st, 'FAIL', 'selftest', `crashed: ${e}`); arpgStFinish(st, null) }
+    return 1
+  }
+  var cleanup = (ctx) => {
+    if (ARPG_ST_STATE.run) { ctx.source.sendSystemMessage(Text.red('A self-test is running: wait for its result line first.')); return 0 }
+    var removed = arpgStSweepAll(ctx.source.server, true)
+    var text = arpgStCountText(removed)
+    ctx.source.sendSystemMessage(Text.green(text ? `Removed self-test entities: ${text}` : 'No self-test entities are loaded.'))
+    ctx.source.sendSystemMessage(Text.gray('Only loaded chunks are searched; test mobs in other chunks are removed when those load.'))
     return 1
   }
   event.register(
@@ -800,6 +875,7 @@ ServerEvents.commandRegistry(event => {
         .then(Commands.literal('cross').executes(run('cross')))
         .then(Commands.literal('uniques').executes(run('uniques')))
         .then(Commands.literal('jewels').executes(run('jewels')))
+        .then(Commands.literal('cleanup').executes(cleanup))
         .then(Commands.literal('all').executes(run('all'))))
   )
 })

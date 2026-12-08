@@ -508,7 +508,7 @@ const arpgHideoutBreakTest = (ctx, done) => {
     var cow = level.createEntity('minecraft:cow')
     cow.setPos(c.x + 3.5, y, c.z + 0.5)
     cow.setNoAi(true)
-    cow.addTag(ARPG_ST_TAG)
+    arpgStTrack(cow)
     cow.spawn()
     cow.invulnerableTime = 0
     cow.attack(arpgStDamageSource(server, 'minecraft:player_attack', fp, fp), 4)
