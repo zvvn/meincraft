@@ -95,9 +95,9 @@ const arpgPsSave = (player, tab, container) => {
   for (var i = 0; i < ARPG_PS.SLOTS; i++) {
     var st = container.getItem(i)
     if (st.isEmpty()) continue
-    var t = new ArpgPsCompound()
+    var t = st.save(reg)
     t.putByte('Slot', i)
-    list.add(st.save(reg, t))
+    list.add(t)
   }
   arpgPsData(player).put('t' + tab, list)
 }
@@ -393,6 +393,7 @@ const arpgStashSelftest = (st, check) => {
   const server = st.server
   // Each step runs on its own, so an error names its step instead of stopping the whole data test.
   const step = (name, fn) => {
+    console.info(`[stash] self-test step: ${name}`)
     try { fn() } catch (e) { check('stash', `${name} (crashed: ${arpgPsErr(e)})`, false) }
   }
   step('block', () => check('stash', 'block ' + ARPG_PS.BLOCK, ArpgStBuiltIn.BLOCK.containsKey(ArpgRL.parse(ARPG_PS.BLOCK))))
