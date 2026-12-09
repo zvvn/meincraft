@@ -1,6 +1,6 @@
 // Death rules.
 // Normal mode: keep inventory, lose 15% of the XP needed for your current level (never lose a level).
-// Hardcore: lose equipped and carried items and the hardcore bonuses, keep your level, become a normal character.
+// Hardcore: lose equipped and carried items (inventory, Curios and the Aether's accessory slots) and the hardcore bonuses, keep your level, become a normal character.
 
 ServerEvents.loaded(event => {
   arpgRun(event.server, 'gamerule keepInventory true')
@@ -15,6 +15,12 @@ EntityEvents.death(event => {
   if (player.tags.contains('arpg_hardcore')) {
     arpgRun(server, `clear ${name}`)
     arpgRun(server, `curios clear ${name}`)   // VERIFY: Curios clear command syntax
+    try {
+      var acc = arpgAccessoriesClear(player)   // the Aether's gloves, rings, pendants and capes
+      if (acc) console.info(`[arpg] hardcore death: ${name} lost ${acc} accessory stack(s)`)
+    } catch (e) {
+      console.error(`[arpg] hardcore death: clearing ${name}'s accessory slots failed: ${e}`)
+    }
     arpgRun(server, `attribute ${name} minecraft:generic.luck modifier remove arpg:hardcore_luck`)
     player.tags.remove('arpg_hardcore')
     player.tags.add('arpg_hardcore_fallen')

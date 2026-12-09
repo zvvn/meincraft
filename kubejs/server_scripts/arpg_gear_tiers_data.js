@@ -79,6 +79,11 @@ const ARPG_GEAR_RULES = [
   "Mowzie's early weapons"
  ],
  [
+  1,
+  "aether:iron_gloves",
+  "Aether iron gloves (Accessories slot)"
+ ],
+ [
   2,
   "mowziesmobs:(wrought_axe|wrought_helmet|sol_visage|ice_crystal|earthrend_gauntlet)",
   "Mowzie's boss gear"
@@ -137,6 +142,11 @@ const ARPG_GEAR_RULES = [
   3,
   "irons_spellbooks:(gold_spell_book|graybeard_staff|artificer_cane)",
   "gold spellbook, early staves"
+ ],
+ [
+  3,
+  "aether:diamond_gloves",
+  "Aether diamond gloves (Accessories slot)"
  ],
  [
   4,
@@ -200,6 +210,11 @@ const ARPG_GEAR_RULES = [
  ],
  [
   5,
+  "aether:(netherite|zanite|gravitite)_gloves",
+  "Aether netherite, Zanite, Gravitite gloves (Accessories slot)"
+ ],
+ [
+  5,
   "cataclysm:(monstrous_helm|infernal_forge)",
   "Netherite Monstrosity gear"
  ],
@@ -227,6 +242,11 @@ const ARPG_GEAR_RULES = [
   6,
   "aether:(valkyrie_lance|valkyrie_pickaxe|valkyrie_axe|flaming_sword|lightning_sword|holy_sword)",
   "Aether dungeon weapons"
+ ],
+ [
+  6,
+  "aether:(valkyrie|phoenix|obsidian|neptune)_gloves",
+  "Aether dungeon gloves (Accessories slot)"
  ],
  [
   6,
