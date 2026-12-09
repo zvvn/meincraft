@@ -100,12 +100,13 @@ const arpgTownBuild = (server, site) => {
   const o = 'execute in minecraft:overworld run '
   const t0 = Date.now()
 
-  // 1. chunks: generate everything the town and its blend ring touch, and keep them loaded meanwhile
+  // 1. chunks: generate everything the town and its blend ring touch, and keep them loaded meanwhile.
+  //    Force every chunk first and only then wait for them, so the world generator works on all of
+  //    them in parallel instead of one at a time (most of the first-load wait at 100%).
   const c0x = (ox - B) >> 4, c1x = (ox + S + B) >> 4, c0z = (oz - B) >> 4, c1z = (oz + S + B) >> 4
-  for (let cx = c0x; cx <= c1x; cx++) for (let cz = c0z; cz <= c1z; cz++) {
-    level.setChunkForced(cx, cz, true)
-    level.getChunk(cx, cz)
-  }
+  for (let cx = c0x; cx <= c1x; cx++) for (let cz = c0z; cz <= c1z; cz++) level.setChunkForced(cx, cz, true)
+  for (let cx = c0x; cx <= c1x; cx++) for (let cz = c0z; cz <= c1z; cz++) level.getChunk(cx, cz)
+  const tChunks = Date.now()
 
   // 2. fill gaps under the town down to the natural ground
   for (let x = ox; x < ox + S; x++) {
@@ -131,6 +132,7 @@ const arpgTownBuild = (server, site) => {
   ARPG_TOWN.tiles.forEach(t => {
     arpgRun(server, `${o}place template ${t.id} ${ox + t.dx} ${oy} ${oz + t.dz}`)
   })
+  const tTiles = Date.now()
 
   // 4. blend the surrounding terrain toward the town's ground level
   for (let x = ox - B; x < ox + S + B; x++) {
@@ -171,6 +173,7 @@ const arpgTownBuild = (server, site) => {
   arpgRun(server, 'gamerule spawnRadius 0')
   const ok = arpgTownCheck(server)
   console.info(`[town] Lanternfall placed at ${ox} ${oy} ${oz} (ground ${groundY}, site score ${site.score.toFixed(1)}) in ${Date.now() - t0} ms; bell ${ok ? 'found' : 'MISSING'}`)
+  console.info(`[town] build time: chunks ${tChunks - t0} ms, fill and tiles ${tTiles - tChunks} ms, blend and cleanup ${Date.now() - tTiles} ms`)
   return ok
 }
 
@@ -184,7 +187,9 @@ const arpgTownCheck = (server) => {
 ServerEvents.loaded(event => {
   const server = event.server
   if (arpgTownState(server)) return
+  const tSearch = Date.now()
   const site = arpgTownFindSite(server.overworld())
+  console.info(`[town] site search took ${Date.now() - tSearch} ms`)
   if (!site) {
     console.warn('[town] No dry, flat site found near spawn; Lanternfall was not placed. Use /arpg town build here as an op.')
     return
