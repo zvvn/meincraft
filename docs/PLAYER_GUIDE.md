@@ -205,7 +205,23 @@ Spells come from **Iron's Spells 'n Spellbooks**. Sorcerers and Necromancers liv
 - **Cast:** **V** casts the selected spell.
 - **Cycle spells:** hold Left Alt and scroll.
 - **Mana** refills over time. Talents, ascendancies and gear raise max mana, mana regen, spell power per school, cooldown reduction and cast speed.
-- **Adding spells.** Quest rewards and loot give **scrolls**. Put the scroll and your spellbook in the **Inscription Table** to write the spell into a free slot. The starter copper spellbook has 5 slots. Recast spells such as *Raise Dead* only work from a book, never from a scroll.
+- **Adding spells.** Every spell is now a **skill gem** (see below). Quest rewards and loot still show spell scrolls, but a scroll turns into a gem as soon as it lands in your inventory. The starter copper spellbook has 5 slots.
+
+### Skill gems
+
+Every active skill is a gem, like in Path of Exile. A gem is one spell at one level (*Fireball Gem, level 3*). Socket it into a weapon or a spellbook and the skill shows up on your spell wheel.
+
+- **Where:** at a **Gemcutter's Bench**. One stands next to every Stash: in your hideout and in Lanternfall's Gate Square.
+- **Socket:** hold the weapon or spellbook in your main hand and the gem in your off hand (F swaps hands), then right-click the Bench.
+- **Take out:** hold the weapon or book with an empty off hand and right-click the Bench. Your gems are listed in chat; click **[Take out]** (or type `/gems take <n>` while at the Bench). You always get the gem back at its level.
+- **Weapons** (swords, axes, Epic Fight weapons, bows, crossbows, tridents, shields, staves) hold **1 skill**, cast while you hold the weapon in either hand. A new gem pushes the old one back into your inventory.
+- **Spellbooks** hold one skill per slot (copper 5, gold 8, netherite 12). Equip the book in its slot to use them.
+- **Level requirement:** a gem needs your character to be at least the level on its tooltip: level 1 gems at 1, level 2 at 8, then 16, 24, 34, 45, 56, 68, 80 and 92.
+- **Levelling a gem:** at the Bench, hold two identical gems (same skill, same level), one in each hand, and right-click: they combine into one gem a level higher, up to the skill's maximum.
+- **Class gems:** each gem's tooltip names the class it belongs to and its tags (Attack, Projectile, Area, Minion and so on). Any class can socket any gem. Teleport, Recall, Counterspell, Summon Horse, Planar Sight and Cleanse belong to every class.
+- Built-in skills on Iron's own magic weapons and unique items can't be changed. A skill can't be in your equipped spellbook and on your weapon at the same time.
+
+Coming next: support gems that link to a weapon's skill, talents and ascendancies that scale skills, and gem drops replacing scrolls in loot.
 
 > Iron's Spells' key names can differ between versions. If R and V don't do the above, look under **Options > Controls > Iron's Spellbooks**.
 
@@ -957,6 +973,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 | `/arpg info` | Shows your level, class, hardcore status, opened gates, active keystone and ascendancy mechanics, World Tier, gold and respec cost |
 | `/arpg lostfound` | Lost & Found: shows and claims items that didn't fit in your inventory |
 | `/stash` | Your stash tabs. Open them at a Stash in your hideout or in Lanternfall (see [Your Stash](#your-stash-)) |
+| `/gems` | How skill gems work. `/gems take <n>` takes gem n out of the held weapon or spellbook (stand at a Gemcutter's Bench; see [Skill gems](#skill-gems)) |
 | `/arpg respec` | Shows the gold price of a talent reset; `/arpg respec confirm` pays it |
 | `/arpg fxdebug` | Toggles a per-hit readout of which keystone and ascendancy mechanics fired. Handy if one seems not to work |
 | `/arpg hardcore accept` | Become hardcore (up to level 5 only) |
@@ -998,6 +1015,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-09:** Skill gems: every spell is now a gem you socket into a weapon (1 skill) or a spellbook at a Gemcutter's Bench, which stands next to every Stash. Spell scrolls you pick up turn into gems; two identical gems combine into one a level higher. Caster kits no longer include an Inscription Table. See [Skill gems](#skill-gems).
 - **2026-12-08:** New characters start with 1 stash tab and can buy up to 9: 2,000 gold for tab 2, then 5,000, 10,000, 50,000, 200,000, 500,000, 750,000 and 1,000,000. Tabs you already have (including the old 2 free ones) stay yours.
 - **2026-12-08:** Your Stash, like Path of Exile's: storage tabs that belong to you, opened at a Stash in your hideout or in Lanternfall's Gate Square. 2 tabs of 54 slots to start, up to 8 bought with gold (`/stash buy`). Existing hideouts get a Stash on your next visit; existing worlds get the town one if its spot is empty. See [Your Stash](#your-stash-). The Lost & Found command is now `/arpg lostfound`.
 - **2026-12-08:** Chapter 3, *Twilight*: Marrow's burned camp (with Wren and a waystone) near your first Twilight Forest arrival, new dialogue for every townsfolk at two new story stages, four lore books, the Hollow Crew (in the Labyrinth, a Dark Tower run, and rare elites after the chapter), their dog tags and a new unique, the Oath of the Ninth Crew. The chapter's quests are renamed and four story quests sit beside the boss chain; boss quest progress carries over. The smith is now called Talsin.

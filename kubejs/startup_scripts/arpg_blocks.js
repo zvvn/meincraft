@@ -14,4 +14,18 @@ StartupEvents.registry('block', event => {
     .texture('south', 'kubejs:block/stash_side')
     .texture('east', 'kubejs:block/stash_side')
     .texture('west', 'kubejs:block/stash_side')
+
+  // The Gemcutter's Bench (server_scripts/arpg_gems.js): socket skill gems into weapons and spellbooks.
+  // One stands next to every Stash (hideouts and Lanternfall). Same rules as the Stash: unbreakable, no drops.
+  event.create('gem_bench')
+    .displayName("Gemcutter's Bench")
+    .soundType('wood')
+    .unbreakable()
+    .noDrops()
+    .texture('up', 'kubejs:block/gem_bench_top')
+    .texture('down', 'kubejs:block/stash_bottom')
+    .texture('north', 'kubejs:block/gem_bench_side')
+    .texture('south', 'kubejs:block/gem_bench_side')
+    .texture('east', 'kubejs:block/gem_bench_side')
+    .texture('west', 'kubejs:block/gem_bench_side')
 })
