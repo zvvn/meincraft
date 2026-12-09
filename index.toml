@@ -94,7 +94,7 @@ hash = "88bf43c29582250a74eed1b178674f2cd35780fcf4cca0eaa40a69ce6dc3542b"
 
 [[files]]
 file = "kubejs/client_scripts/arpg_gear_tiers_data.js"
-hash = "08c89903620323508d04e28ed72c81557fb4032cbed0d774ef73b6acf8f614dc"
+hash = "561a4a1de06fee9792589f0f8b238f229a673d7034fccb0be509c64f7f080e88"
 
 [[files]]
 file = "kubejs/client_scripts/arpg_gear_tooltip.js"
@@ -878,7 +878,7 @@ hash = "da9e70f123e5d224bdc2ee753913fd459ef94d79fcc9ad4dc4ccff07a2862e94"
 
 [[files]]
 file = "kubejs/server_scripts/00_arpg_config.js"
-hash = "e0b4f55b37e863bea159a8dbdabd34ae4e42b131a3b17292e43382b9fe892eba"
+hash = "e1282b70a22e0fa1447c46cf338fe31f307cefd0277320ba6c95f173fbcb26aa"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_ascendancy_data.js"
@@ -922,7 +922,7 @@ hash = "577d1efd4c57d7850ef5a5787245d4907b859abd85dc64fd2dc57964168e69b9"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_death.js"
-hash = "e2103070916639ec8eaabca50196cc47cf8f3145e19a6257232cd463844698cd"
+hash = "3d0455e8b8829582a1e2eef3c25f9c326e4fdb5ced3b115b6dbf85f92b21b4ba"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_economy.js"
@@ -930,11 +930,11 @@ hash = "59427b2621b4431a6d8064d6dc831da59ad407a468ee78ab550961016d1fa7ce"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gear_lock.js"
-hash = "34cefc6f45b7f87e373bc898b2d83a352f923c101ae1516d808801c5536a6143"
+hash = "4a4503bafaab6f0192cc43f825f7fb8b705018fad2fb31b05767ecec7f2157bd"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gear_tiers_data.js"
-hash = "41d3448b48cf38600091dddb7d42201a0765bf9cb32d00856b4f878a1d1ebb9f"
+hash = "32624258b5f2c7723445c303087fb65bac14fc3c9b8de9a4f47ba6f290eebe67"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_guards.js"
@@ -970,11 +970,11 @@ hash = "0d5f1b9e128058ddaf07557530dac9c2e969a5ddce6fbeef27fe9127a60563e0"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_safety.js"
-hash = "5648628f6a5e1ae86e9bfce54e0056c80e447320e1c805d38f53665a0c376bb1"
+hash = "d043525d42882ef9113f01e64ba0f88eddef6fcf673a44a269eb2c05dfcb22fe"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "f1b106bee3d8018baa6782f8a734dfb968cc7964c48c0a25e20d4da3097bd991"
+hash = "ecb711e9ceb8b46adaf89fa55c45027e84eec7ddef5afb86e4de16e2eb005a49"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"

@@ -1,10 +1,14 @@
 # Dependency audit
 
-Minecraft 1.21.1, NeoForge 21.1.268, 100 mod ids found in 49 jars (nested jars included).
+Minecraft 1.21.1, NeoForge 21.1.268, 103 mod ids found in 52 jars (nested jars included).
 
 ## Result
 
-PASS: every required dependency is present and in range.
+FAIL: 1 problem(s).
+
+| Problem | Mod (jar) | Needs | Range | Pack has |
+| --- | --- | --- | --- | --- |
+| incompatible | `alltheleaks` (alltheleaks-1.1.16-1.21.1-neoforge.jar) | `irons_spellbooks` | `(,1.21-3.4.4]` | 1.21.1-3.16.4 (irons_spellbooks-1.21.1-3.16.4.jar) |
 
 ## Hand-installed dependencies (not checked)
 
@@ -22,6 +26,7 @@ These come from CurseForge and are added in Prism by hand, so their versions and
 | --- | --- | --- |
 | `accessories` | 1.1.0-beta.34+1.21.1 | aether-1.21.1-1.5.8-neoforge.jar > accessories-neoforge-1.1.0-beta.34+1.21.1.jar |
 | `aether` | 1.5.8 | aether-1.21.1-1.5.8-neoforge.jar |
+| `alltheleaks` | 1.1.16+1.21.1-neoforge | alltheleaks-1.1.16-1.21.1-neoforge.jar |
 | `apotheosis` | 8.9.0 | Apotheosis-1.21.1-8.9.0.jar |
 | `apothic_attributes` | 2.11.0 | ApothicAttributes-1.21.1-2.11.0.jar |
 | `apothic_enchanting` | 1.6.4 | ApothicEnchanting-1.21.1-1.6.4.jar |
@@ -95,6 +100,7 @@ These come from CurseForge and are added in Prism by hand, so their versions and
 | `ftbquests` | 2101.1.39 | ftb-quests-neoforge-2101.1.39.jar |
 | `ftbteams` | 2101.1.12 | ftb-teams-neoforge-2101.1.12.jar |
 | `geckolib` | 4.9.6 | geckolib-neoforge-1.21.1-4.9.6.jar |
+| `immediatelyfast` | 1.6.15+1.21.1 | ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar |
 | `irons_apothic` | 2.2.8 | irons_apothic-2.2.8.jar |
 | `irons_lib` | 1.21.1-2.4.0 | irons_lib-1.21.1-2.4.0.jar |
 | `irons_spellbooks` | 1.21.1-3.16.4 | irons_spellbooks-1.21.1-3.16.4.jar |
@@ -103,6 +109,7 @@ These come from CurseForge and are added in Prism by hand, so their versions and
 | `kubejs` | 2101.7.2-build.381 | kubejs-neoforge-2101.7.2-build.381.jar |
 | `kuma_api` | 21.0.8 | balm-neoforge-1.21.1-21.0.68.jar > kuma-api-neoforge-21.0.8+1.21.jar |
 | `lionfishapi` | 3.1 | lionfishapi-3.1.jar |
+| `lithium` | 0.15.4+mc1.21.1 | lithium-neoforge-0.15.4+mc1.21.1.jar |
 | `mezz_config` | 0.7.1 | mezz_config-1.21.1-neoforge-0.7.1-standalone.jar > mezz_config-1.21.1-neoforge-0.7.1.jar |
 | `modernfix` | 5.22.0+mc1.21.1 | modernfix-neoforge-5.22.0+mc1.21.1.jar |
 | `mowziesmobs` | 1.8.2 | mowziesmobs-1.21.1-1.8.2.jar |
