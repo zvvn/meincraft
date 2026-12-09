@@ -910,7 +910,7 @@ hash = "bbba0b9dd29aa4fbbb74f18995834944abee86760242ff3fcc9f53d69e29506e"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_combat_mode.js"
-hash = "e127588c3663f02adbb3e1e1f295d565a75a2550e197a119519a2e97d9af2259"
+hash = "986025ccc8d4a40ba87f048fd37be6d9bc41e68d2ae0252f2b288a365981976f"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_commands.js"
