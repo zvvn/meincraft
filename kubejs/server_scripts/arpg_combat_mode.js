@@ -6,7 +6,11 @@
 
 const ARPG_EPICFIGHT_CLASSES = ['warrior', 'paladin', 'rogue']
 
+// Creative and spectator players are always kept in vanilla mode: Epic Fight's battle mode turns left click
+// into attacks and blocks mining, so ops building in creative could place blocks but not break them.
+// Switching back to survival puts the class's mode back on the next check (within a second).
 const arpgWantedMode = (player) => {
+  if (player.isCreative() || player.isSpectator()) return 'vanilla'
   const cls = arpgClassOf(player)
   return cls && ARPG_EPICFIGHT_CLASSES.indexOf(cls) >= 0 ? 'epicfight' : 'vanilla'
 }
@@ -21,7 +25,7 @@ PlayerEvents.loggedIn(event => {
   event.player.persistentData.remove('arpg_efmode')
 })
 
-// Applied only when the wanted mode changes (class picked, class changed, or after login),
+// Applied only when the wanted mode changes (class picked, class changed, game mode changed, or after login),
 // so the command does not run every tick.
 PlayerEvents.tick(event => {
   const player = event.player

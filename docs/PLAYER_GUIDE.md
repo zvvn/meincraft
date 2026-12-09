@@ -182,7 +182,7 @@ Kits are starter (T0) gear, so nothing in them is level-locked. Iron opens at le
 
 ## 4. Combat
 
-The pack sets your combat mode from your class and checks it every second. The Epic Fight "switch mode" key is turned off, and the pack unbinds it from **R** so it doesn't clash with the spell wheel.
+The pack sets your combat mode from your class and checks it every second. The Epic Fight "switch mode" key is turned off, and the pack unbinds it from **R** so it doesn't clash with the spell wheel. In creative or spectator mode you are always in vanilla mode, so building works normally.
 
 ### Melee classes (Warrior, Paladin, Rogue): Epic Fight battle mode
 
