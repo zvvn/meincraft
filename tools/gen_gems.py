@@ -7,7 +7,8 @@ Edit the tables below and run:  python3 -I tools/gen_gems.py
 Any Iron's spell can be a gem (old scrolls turn into gems of their spell). The table only adds what the
 pack knows about a gem: the classes it belongs to, its tags (supports and talents use them later) and its
 tier (S starter, E early, M mid, L late; loot uses it later). A spell missing here is a gem with no class.
-Spell ids checked against Iron's Spells 1.21.1-3.16.4 (src/main/java/io/redspace/ironsspellbooks/spells).
+Spell ids checked against Iron's Spells 1.21.1-3.16.4: each must be registered in SpellRegistry (some spell
+classes exist but are commented out there, e.g. Thunder Step, Frostbite, Soulfire Ray).
 """
 import json
 import os
@@ -55,7 +56,7 @@ GEMS = {
         "ice": [("icicle", "projectile", "S"), ("ray_of_frost", "spell", "E"), ("cone_of_cold", "area", "M"), ("ice_spikes", "area", "M"),
                 ("frostwave", "area", "M"), ("blizzard", "area", "L"), ("ice_block", "buff", "L")],
         "storm": [("electrocute", "spell", "E"), ("lightning_bolt", "area", "E"), ("chain_lightning", "spell", "M"), ("ball_lightning", "projectile", "M"),
-                  ("thunder_step", "movement", "M"), ("thunderstorm", "area", "L")],
+                  ("ascension", "movement", "M"), ("thunderstorm", "area", "L")],
     },
     "necromancer": {
         "bone": [("raise_dead", "minion", "S"), ("summon_vex", "minion", "M"), ("sacrifice", "area", "M"), ("sculk_tentacles", "area", "L")],

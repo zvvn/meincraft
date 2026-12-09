@@ -444,7 +444,9 @@ const arpgGemsSelftest = (st, check) => {
     var r1 = arpgGmSocket(w, { spell: 'irons_spellbooks:flaming_strike', level: 2 })
     var r2 = arpgGmSocket(w, { spell: 'irons_spellbooks:shadow_slash', level: 1 })
     var l = arpgGmList(w)
-    check('gems', 'a weapon holds one skill and gives back the old gem', r1.ok && r2.ok && l.length === 1 &&
+    var got = `first ${r1.ok ? 'ok' : r1.msg}, second ${r2.ok ? 'ok' : r2.msg}, holds ${l.map(g => g.spell + ' ' + g.level).join(', ')}, ` +
+      `gave back ${r2.ok ? r2.popped.map(g => g.spell + ' ' + g.level).join(', ') : '-'}`
+    check('gems', `a weapon holds one skill and gives back the old gem (${got})`, r1.ok && r2.ok && l.length === 1 &&
       l[0].spell === 'irons_spellbooks:shadow_slash' && r2.popped.length === 1 && r2.popped[0].level === 2)
     var c = ArpgGmContainer.get(w)
     check('gems', 'a weapon skill shows on the spell bar from the hand', c.isSpellWheel() && !c.mustEquip())
