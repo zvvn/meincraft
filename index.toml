@@ -994,7 +994,7 @@ hash = "58d4f79b947d0799a9b6ef66148dd9b1de5c1835901c2dc67004f140f4c7e57c"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town.js"
-hash = "171b6229a86717d615bb440d7ec3c86e1a22eb5427361cd87068bb236761b147"
+hash = "c73a1dced50d9c7a6d9846de43f88dbbd810d4dee5722d756ff6bd763376b97c"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town_data.js"
