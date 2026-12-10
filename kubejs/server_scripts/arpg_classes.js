@@ -63,7 +63,7 @@ PlayerEvents.tick(event => {
 
 // One-time refund when the Character tree layout changes (skill ids change, so old picks no longer fit).
 // Bump ARPG_TREE_VERSION whenever tools/gen_skill_trees.py moves or renames character skills.
-const ARPG_TREE_VERSION = 5   // 2: web tree, 3: ascendancy mechanics, 4: jewel sockets, 5: notable rules, 2-point keystones, masteries
+const ARPG_TREE_VERSION = 6   // 2: web tree, 3: ascendancy mechanics, 4: jewel sockets, 5: notable rules, 2-point keystones, masteries, 6: fourth ring, links only at ring 2
 PlayerEvents.loggedIn(event => {
   const player = event.player
   const pd = player.persistentData

@@ -514,10 +514,107 @@
       }
     ]
   },
+  "warrior_defense_notable_7": {
+    "title": "Warded Plate",
+    "description": "8% less damage taken from magic. +3 Armor.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 3,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_warrior_defense_notable_7",
+          "lock_command": "tag @s remove arpg_nt_warrior_defense_notable_7"
+        }
+      }
+    ]
+  },
+  "warrior_defense_notable_8": {
+    "title": "Living Wall",
+    "description": "+6% Max Health, +3 Armor.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 3,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "warrior_defense_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage with Area skills",
+    "description": "Warrior - Defense mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_warrior_defense_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_warrior_defense_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "warrior_defense_keystone": {
     "title": "Keystone: Unbreakable",
     "description": "25% less damage taken. -20% Movement Speed.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -532,7 +629,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -554,7 +651,7 @@
   "warrior_defense_keystone_2": {
     "title": "Keystone: Thornmail",
     "description": "Reflect 40% of melee damage taken back at the attacker. +50% Knockback Resistance, -15% Attack Speed.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -569,7 +666,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -599,7 +696,7 @@
   "warrior_defense_keystone_3": {
     "title": "Keystone: Bloodwall",
     "description": "On kill: Absorption 2 for 8 s. Heal 3% of max health on kill. -15% Melee Damage.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -614,7 +711,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1062,10 +1159,107 @@
       }
     ]
   },
+  "warrior_twohanded_notable_7": {
+    "title": "Crushing Weight",
+    "description": "30% chance on hit with melee attacks and Attack skills while wielding a weapon with your off-hand empty to apply Slowness 1 for 2 s. +3% Melee Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 0.03,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_warrior_twohanded_notable_7",
+          "lock_command": "tag @s remove arpg_nt_warrior_twohanded_notable_7"
+        }
+      }
+    ]
+  },
+  "warrior_twohanded_notable_8": {
+    "title": "Warmonger",
+    "description": "+6% Melee Damage, +10% Crit Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_damage",
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "warrior_twohanded_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage with Attack skills",
+    "description": "Warrior - Two-Handed mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_warrior_twohanded_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_warrior_twohanded_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "warrior_twohanded_keystone": {
     "title": "Keystone: Titan's Grip",
     "description": "50% more damage with melee attacks and Attack skills while wielding a weapon with your off-hand empty. -20% Attack Speed.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -1080,7 +1274,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1102,7 +1296,7 @@
   "warrior_twohanded_keystone_2": {
     "title": "Keystone: Executioner's Oath",
     "description": "Enemies left below 15% health are executed (not bosses, elites or monsters over 150 max health). 15% less damage against enemies at full health.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -1117,7 +1311,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -1131,7 +1325,7 @@
   "warrior_twohanded_keystone_3": {
     "title": "Keystone: Cleave",
     "description": "Hits with melee attacks and Attack skills also deal 35% of their damage to other enemies within 3 blocks. -20% Armor.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -1146,7 +1340,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1634,10 +1828,107 @@
       }
     ]
   },
+  "warrior_command_notable_7": {
+    "title": "Second Wind",
+    "description": "Heal 2% of max health on kill. +2 Max Health.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_warrior_command_notable_7",
+          "lock_command": "tag @s remove arpg_nt_warrior_command_notable_7"
+        }
+      }
+    ]
+  },
+  "warrior_command_notable_8": {
+    "title": "Field Marshal",
+    "description": "+4 Max Health, +5% Attack Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "warrior_command_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage with Movement skills",
+    "description": "Warrior - Command mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_warrior_command_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_warrior_command_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "warrior_command_keystone": {
     "title": "Keystone: Warbanner",
     "description": "Aura: you and allies within 8 blocks have Strength 1. 10% more damage taken.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -1652,7 +1943,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -1666,7 +1957,7 @@
   "warrior_command_keystone_2": {
     "title": "Keystone: Vanguard",
     "description": "30% more damage with your own hits (not summons) while sprinting. -20% Armor.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -1681,7 +1972,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -1703,7 +1994,7 @@
   "warrior_command_keystone_3": {
     "title": "Keystone: Iron Banner",
     "description": "Aura: you and allies within 8 blocks have Resistance 1. 15% less damage.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -1718,7 +2009,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -2209,10 +2500,107 @@
       }
     ]
   },
+  "paladin_holy_notable_7": {
+    "title": "Sunburst",
+    "description": "Hits with holy spells also deal 15% of their damage to other enemies within 2 blocks. +5% Holy Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:holy_spell_power",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_paladin_holy_notable_7",
+          "lock_command": "tag @s remove arpg_nt_paladin_holy_notable_7"
+        }
+      }
+    ]
+  },
+  "paladin_holy_notable_8": {
+    "title": "Hallowed Font",
+    "description": "+60 Max Mana, +5% Holy Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 60,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:holy_spell_power",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "paladin_holy_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage with Projectile skills",
+    "description": "Paladin - Holy mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_paladin_holy_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_paladin_holy_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "paladin_holy_keystone": {
     "title": "Keystone: Avatar of Light",
     "description": "25% more damage with holy spells. Heal 8% of damage dealt with holy spells. -25% Melee Damage.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -2227,7 +2615,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2249,7 +2637,7 @@
   "paladin_holy_keystone_2": {
     "title": "Keystone: Sanctified",
     "description": "Aura: you and allies within 8 blocks have Regeneration 1. -25% Max Mana.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -2264,7 +2652,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2286,7 +2674,7 @@
   "paladin_holy_keystone_3": {
     "title": "Keystone: Lightbringer",
     "description": "Kills explode, dealing 30% of the victim's max health (up to 50) to enemies within 5 blocks. -15% Max Health.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -2301,7 +2689,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2781,10 +3169,107 @@
       }
     ]
   },
+  "paladin_bulwark_notable_7": {
+    "title": "Reprisal",
+    "description": "Enemies that hit you in melee get Slowness 1 for 2 s. +2 Armor.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_paladin_bulwark_notable_7",
+          "lock_command": "tag @s remove arpg_nt_paladin_bulwark_notable_7"
+        }
+      }
+    ]
+  },
+  "paladin_bulwark_notable_8": {
+    "title": "Aegis of Faith",
+    "description": "+8% Spell Resistance, +4 Max Health.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_resist",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 4,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "paladin_bulwark_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills while holding a shield",
+    "description": "Paladin - Bulwark mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_paladin_bulwark_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_paladin_bulwark_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "paladin_bulwark_keystone": {
     "title": "Keystone: Aegis",
     "description": "25% less damage taken while holding a shield. 15% less damage.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -2799,7 +3284,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -2813,7 +3298,7 @@
   "paladin_bulwark_keystone_2": {
     "title": "Keystone: Rampart",
     "description": "25% chance when hit to gain Absorption 2 for 6 s. -15% Movement Speed.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -2828,7 +3313,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -2850,7 +3335,7 @@
   "paladin_bulwark_keystone_3": {
     "title": "Keystone: Martyr",
     "description": "30% chance when hit to gain Regeneration 2 for 4 s. -20% Melee Damage.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -2865,7 +3350,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3337,10 +3822,107 @@
       }
     ]
   },
+  "paladin_zeal_notable_7": {
+    "title": "Fervent Strikes",
+    "description": "Heal 3% of damage dealt with melee attacks and Attack skills. +3% Attack Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.03,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_paladin_zeal_notable_7",
+          "lock_command": "tag @s remove arpg_nt_paladin_zeal_notable_7"
+        }
+      }
+    ]
+  },
+  "paladin_zeal_notable_8": {
+    "title": "Crusader's Vigor",
+    "description": "+6% Melee Damage, +5% Holy Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:holy_spell_power",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "paladin_zeal_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage with Attack skills",
+    "description": "Paladin - Zeal mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_paladin_zeal_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_paladin_zeal_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "paladin_zeal_keystone": {
     "title": "Keystone: Holy Wrath",
     "description": "50% chance on hit with melee attacks and Attack skills to set the target on fire for 3 s. -20% Max Mana.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -3355,7 +3937,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3377,7 +3959,7 @@
   "paladin_zeal_keystone_2": {
     "title": "Keystone: Zealot",
     "description": "Hits with melee attacks and Attack skills grant you Haste 2 for 4 s. -20% Armor.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -3392,7 +3974,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3414,7 +3996,7 @@
   "paladin_zeal_keystone_3": {
     "title": "Keystone: Final Verdict",
     "description": "50% more damage against enemies below 35% health. 15% less damage against enemies at full health.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -3429,7 +4011,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -3912,10 +4494,107 @@
       }
     ]
   },
+  "rogue_shadow_notable_7": {
+    "title": "Exploit",
+    "description": "15% more damage with melee attacks and Attack skills against enemies below 35% health. +2% Crit Chance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.02,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_rogue_shadow_notable_7",
+          "lock_command": "tag @s remove arpg_nt_rogue_shadow_notable_7"
+        }
+      }
+    ]
+  },
+  "rogue_shadow_notable_8": {
+    "title": "Shadow Veil",
+    "description": "+4% Dodge Chance, +4% Movement Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.04,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "rogue_shadow_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills against enemies at full health",
+    "description": "Rogue - Shadow mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_rogue_shadow_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_rogue_shadow_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "rogue_shadow_keystone": {
     "title": "Keystone: Death Mark",
     "description": "80% more damage with melee attacks and Attack skills against enemies at full health. -15% Max Health.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -3930,7 +4609,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3952,7 +4631,7 @@
   "rogue_shadow_keystone_2": {
     "title": "Keystone: Phantom",
     "description": "25% chance when hit to gain Invisibility 1 for 3 s. -30% Armor.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -3967,7 +4646,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -3989,7 +4668,7 @@
   "rogue_shadow_keystone_3": {
     "title": "Keystone: Withering Blade",
     "description": "35% chance on hit with melee attacks and Attack skills to apply Wither 2 for 3 s. -10% Max Health.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -4004,7 +4683,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -4460,10 +5139,107 @@
       }
     ]
   },
+  "rogue_blades_notable_7": {
+    "title": "Riposte",
+    "description": "20% chance when hit to gain Strength 1 for 3 s. +3% Attack Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.03,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_rogue_blades_notable_7",
+          "lock_command": "tag @s remove arpg_nt_rogue_blades_notable_7"
+        }
+      }
+    ]
+  },
+  "rogue_blades_notable_8": {
+    "title": "Twin Fangs",
+    "description": "+6% Melee Damage, +5% Attack Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "rogue_blades_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage with Attack skills",
+    "description": "Rogue - Blades mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_rogue_blades_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_rogue_blades_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "rogue_blades_keystone": {
     "title": "Keystone: Thousand Cuts",
     "description": "20% less damage with melee attacks and Attack skills. +30% Attack Speed.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -4478,7 +5254,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -4500,7 +5276,7 @@
   "rogue_blades_keystone_2": {
     "title": "Keystone: Whirlwind",
     "description": "Hits with melee attacks and Attack skills while holding a weapon in each hand also deal 30% of their damage to other enemies within 3 blocks. -20% Armor.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -4515,7 +5291,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -4537,7 +5313,7 @@
   "rogue_blades_keystone_3": {
     "title": "Keystone: Duelist",
     "description": "Hits with melee attacks and Attack skills grant you Speed 2 for 3 s. 30% chance when hit to gain Strength 1 for 4 s. -15% Max Health.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -4552,7 +5328,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -5008,10 +5784,107 @@
       }
     ]
   },
+  "rogue_venom_notable_7": {
+    "title": "Septic Wounds",
+    "description": "Kills spread Poison 1 (3 s) to enemies within 3 blocks. +5% Nature Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:nature_spell_power",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_rogue_venom_notable_7",
+          "lock_command": "tag @s remove arpg_nt_rogue_venom_notable_7"
+        }
+      }
+    ]
+  },
+  "rogue_venom_notable_8": {
+    "title": "Venom Glands",
+    "description": "+12% Crit Damage, +1.5 Armor Pierce.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_damage",
+          "value": 0.12,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:armor_pierce",
+          "value": 1.5,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "rogue_venom_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills against poisoned, withered, slowed or weakened enemies",
+    "description": "Rogue - Venom mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_rogue_venom_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_rogue_venom_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "rogue_venom_keystone": {
     "title": "Keystone: Blight",
     "description": "Hits with melee attacks and Attack skills apply Poison 2 for 4 s. 15% less damage with melee attacks and Attack skills.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -5026,7 +5899,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -5040,7 +5913,7 @@
   "rogue_venom_keystone_2": {
     "title": "Keystone: Toxic Blood",
     "description": "Enemies that hit you in melee get Poison 2 for 4 s. -15% Armor.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -5055,7 +5928,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -5077,7 +5950,7 @@
   "rogue_venom_keystone_3": {
     "title": "Keystone: Plaguebearer",
     "description": "Kills spread Poison 2 (5 s) to enemies within 4 blocks. -10% Attack Speed.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -5092,7 +5965,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -5583,10 +6456,107 @@
       }
     ]
   },
+  "ranger_marksman_notable_7": {
+    "title": "Called Shot",
+    "description": "30% chance on hit with projectiles (arrows and projectile spells) to apply Weakness 1 for 3 s. +5% Arrow Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:arrow_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_ranger_marksman_notable_7",
+          "lock_command": "tag @s remove arpg_nt_ranger_marksman_notable_7"
+        }
+      }
+    ]
+  },
+  "ranger_marksman_notable_8": {
+    "title": "Sharp Eyes",
+    "description": "+3% Crit Chance, +8% Arrow Velocity.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:arrow_velocity",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranger_marksman_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage with Projectile skills",
+    "description": "Ranger - Marksman mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_ranger_marksman_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_ranger_marksman_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "ranger_marksman_keystone": {
     "title": "Keystone: Sniper",
     "description": "40% more damage with projectiles (arrows and projectile spells) against enemies 15 or more blocks away. 20% less damage with projectiles (arrows and projectile spells) against enemies within 5 blocks.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -5601,7 +6571,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -5615,7 +6585,7 @@
   "ranger_marksman_keystone_2": {
     "title": "Keystone: Longshot",
     "description": "30% more damage with projectiles (arrows and projectile spells) while you are in the air. -10% Max Health.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -5630,7 +6600,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -5652,7 +6622,7 @@
   "ranger_marksman_keystone_3": {
     "title": "Keystone: Ricochet",
     "description": "Hits with projectiles (arrows and projectile spells) also deal 30% of their damage to other enemies within 3 blocks. -15% Draw Speed.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -5667,7 +6637,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -6131,10 +7101,107 @@
       }
     ]
   },
+  "ranger_hunter_notable_7": {
+    "title": "Hunter's Mark",
+    "description": "15% more damage with arrows and Bow skills against enemies below 35% health. +5% Draw Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:draw_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_ranger_hunter_notable_7",
+          "lock_command": "tag @s remove arpg_nt_ranger_hunter_notable_7"
+        }
+      }
+    ]
+  },
+  "ranger_hunter_notable_8": {
+    "title": "Stalker",
+    "description": "+8% Arrow Damage, +4% Movement Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:arrow_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranger_hunter_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage with Bow skills",
+    "description": "Ranger - Hunter mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_ranger_hunter_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_ranger_hunter_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "ranger_hunter_keystone": {
     "title": "Keystone: Rapid Fire",
     "description": "Hits with arrows and Bow skills set the target on fire for 4 s. +15% Draw Speed, -15% Arrow Damage.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -6149,7 +7216,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -6179,7 +7246,7 @@
   "ranger_hunter_keystone_2": {
     "title": "Keystone: Apex Predator",
     "description": "Heal 5% of max health on kill. On kill: Speed 2 for 4 s. -20% Armor.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -6194,7 +7261,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -6216,7 +7283,7 @@
   "ranger_hunter_keystone_3": {
     "title": "Keystone: Pinning Shot",
     "description": "Hits with arrows and Bow skills apply Slowness 2 for 2 s. 10% less damage with arrows and Bow skills.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -6231,7 +7298,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -6687,10 +7754,107 @@
       }
     ]
   },
+  "ranger_survival_notable_7": {
+    "title": "Second Skin",
+    "description": "15% chance when hit to gain Regeneration 1 for 3 s. +2 Armor.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 2,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_ranger_survival_notable_7",
+          "lock_command": "tag @s remove arpg_nt_ranger_survival_notable_7"
+        }
+      }
+    ]
+  },
+  "ranger_survival_notable_8": {
+    "title": "Ranger's Endurance",
+    "description": "+6 Max Health, +2% Dodge Chance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 6,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.02,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_survival_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills against slowed enemies",
+    "description": "Ranger - Survival mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_ranger_survival_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_ranger_survival_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "ranger_survival_keystone": {
     "title": "Keystone: One With Nature",
     "description": "Permanent Regeneration 1. -15% Arrow Damage.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -6705,7 +7869,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -6727,7 +7891,7 @@
   "ranger_survival_keystone_2": {
     "title": "Keystone: Wild Heart",
     "description": "Heal 8% of damage dealt with arrows and Bow skills. -10% Max Health.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -6742,7 +7906,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -6764,7 +7928,7 @@
   "ranger_survival_keystone_3": {
     "title": "Keystone: Trailblazer",
     "description": "Permanent Speed 1. Permanent Jump Boost 1. -20% Armor.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -6779,7 +7943,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -7262,10 +8426,107 @@
       }
     ]
   },
+  "sorcerer_fire_notable_7": {
+    "title": "Fire Nova",
+    "description": "Hits with fire spells also deal 15% of their damage to other enemies within 2 blocks. +5% Fire Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:fire_spell_power",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_sorcerer_fire_notable_7",
+          "lock_command": "tag @s remove arpg_nt_sorcerer_fire_notable_7"
+        }
+      }
+    ]
+  },
+  "sorcerer_fire_notable_8": {
+    "title": "Searing Focus",
+    "description": "+8% Fire Spell Power, +5% Cast Time Reduction.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:fire_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "sorcerer_fire_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage with Projectile skills",
+    "description": "Sorcerer - Fire mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_sorcerer_fire_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_sorcerer_fire_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "sorcerer_fire_keystone": {
     "title": "Keystone: Pyre Heart",
     "description": "Hits with fire spells set the target on fire for 5 s. You are always on fire.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -7280,7 +8541,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -7294,7 +8555,7 @@
   "sorcerer_fire_keystone_2": {
     "title": "Keystone: Wildfire",
     "description": "30% more damage against burning enemies. -20% Max Mana.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -7309,7 +8570,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -7331,7 +8592,7 @@
   "sorcerer_fire_keystone_3": {
     "title": "Keystone: Phoenix",
     "description": "Survive a killing blow at 1 health and regenerate (once every 4 min). -15% Fire Spell Power.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -7346,7 +8607,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -7802,10 +9063,107 @@
       }
     ]
   },
+  "sorcerer_ice_notable_7": {
+    "title": "Shatterpoint",
+    "description": "15% more damage with ice spells against enemies below 35% health. +5% Ice Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:ice_spell_power",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_sorcerer_ice_notable_7",
+          "lock_command": "tag @s remove arpg_nt_sorcerer_ice_notable_7"
+        }
+      }
+    ]
+  },
+  "sorcerer_ice_notable_8": {
+    "title": "Frozen Heart",
+    "description": "+8% Ice Spell Power, +8% Mana Regen.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:ice_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:mana_regen",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "sorcerer_ice_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage with Area skills",
+    "description": "Sorcerer - Ice mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_sorcerer_ice_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_sorcerer_ice_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "sorcerer_ice_keystone": {
     "title": "Keystone: Absolute Zero",
     "description": "Hits with spells apply Slowness 3 for 3 s. -15% Cast Time Reduction.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -7820,7 +9178,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -7842,7 +9200,7 @@
   "sorcerer_ice_keystone_2": {
     "title": "Keystone: Glacial Shell",
     "description": "Enemies that hit you in melee get Slowness 3 for 3 s. -10% Movement Speed.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -7857,7 +9215,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -7879,7 +9237,7 @@
   "sorcerer_ice_keystone_3": {
     "title": "Keystone: Shatter",
     "description": "35% more damage against slowed enemies. -10% Max Health.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -7894,7 +9252,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -8350,10 +9708,107 @@
       }
     ]
   },
+  "sorcerer_storm_notable_7": {
+    "title": "Siphoning Storm",
+    "description": "Heal 3% of damage dealt with lightning spells. +5% Lightning Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:lightning_spell_power",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_sorcerer_storm_notable_7",
+          "lock_command": "tag @s remove arpg_nt_sorcerer_storm_notable_7"
+        }
+      }
+    ]
+  },
+  "sorcerer_storm_notable_8": {
+    "title": "Storm Mind",
+    "description": "+5% Spell Power, +5% Cooldown Reduction.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "sorcerer_storm_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage with Spell skills",
+    "description": "Sorcerer - Storm mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_sorcerer_storm_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_sorcerer_storm_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "sorcerer_storm_keystone": {
     "title": "Keystone: Eye of the Storm",
     "description": "Hits with lightning spells also deal 35% of their damage to other enemies within 4 blocks. -20% Mana Regen.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -8368,7 +9823,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -8390,7 +9845,7 @@
   "sorcerer_storm_keystone_2": {
     "title": "Keystone: Supercell",
     "description": "35% more damage with spells while you are at full health. -15% Max Health.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -8405,7 +9860,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -8427,7 +9882,7 @@
   "sorcerer_storm_keystone_3": {
     "title": "Keystone: Tempest",
     "description": "25% chance on hit with spells to apply Levitation 2 for 1 s. -10% Spell Power.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -8442,7 +9897,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -8925,10 +10380,107 @@
       }
     ]
   },
+  "necromancer_bone_notable_7": {
+    "title": "Bone Spikes",
+    "description": "Hits from your summons also deal 15% of their damage to other enemies within 2 blocks. +5% Summon Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_necromancer_bone_notable_7",
+          "lock_command": "tag @s remove arpg_nt_necromancer_bone_notable_7"
+        }
+      }
+    ]
+  },
+  "necromancer_bone_notable_8": {
+    "title": "Marrow Lord",
+    "description": "+10% Summon Damage, +3 Armor.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 3,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "necromancer_bone_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage from your summons",
+    "description": "Necromancer - Bone mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_necromancer_bone_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_necromancer_bone_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "necromancer_bone_keystone": {
     "title": "Keystone: Army of the Dead",
     "description": "50% more damage from your summons. 50% less damage with your own hits (not summons).",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -8943,7 +10495,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:command",
@@ -8957,7 +10509,7 @@
   "necromancer_bone_keystone_2": {
     "title": "Keystone: Bone King",
     "description": "Heal 5% of damage dealt from your summons. -15% Armor.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -8972,7 +10524,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -8994,7 +10546,7 @@
   "necromancer_bone_keystone_3": {
     "title": "Keystone: Ossuary",
     "description": "25% less damage taken from arrows. -10% Summon Damage.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -9009,7 +10561,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -9465,10 +11017,107 @@
       }
     ]
   },
+  "necromancer_blood_notable_7": {
+    "title": "Bloodbath",
+    "description": "Heal 2% of max health on kill. +5% Blood Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:blood_spell_power",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_necromancer_blood_notable_7",
+          "lock_command": "tag @s remove arpg_nt_necromancer_blood_notable_7"
+        }
+      }
+    ]
+  },
+  "necromancer_blood_notable_8": {
+    "title": "Crimson Reserves",
+    "description": "+8 Max Health, +5% Blood Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 8,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:blood_spell_power",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "necromancer_blood_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage with Projectile skills",
+    "description": "Necromancer - Blood mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_necromancer_blood_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_necromancer_blood_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "necromancer_blood_keystone": {
     "title": "Keystone: Crimson Pact",
     "description": "Heal 12% of damage dealt with blood spells. -30% Max Mana.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -9483,7 +11132,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -9505,7 +11154,7 @@
   "necromancer_blood_keystone_2": {
     "title": "Keystone: Bloodbound",
     "description": "35% more damage while you are below 50% health. -10% Max Health.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -9520,7 +11169,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -9542,7 +11191,7 @@
   "necromancer_blood_keystone_3": {
     "title": "Keystone: Hemorrhage",
     "description": "50% chance on hit with spells to apply Wither 2 for 4 s. -20% Armor.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -9557,7 +11206,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -10013,10 +11662,107 @@
       }
     ]
   },
+  "necromancer_curse_notable_7": {
+    "title": "Creeping Dread",
+    "description": "30% chance on hit with eldritch spells to apply Slowness 1 for 2 s. +5% Eldritch Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:eldritch_spell_power",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_nt_necromancer_curse_notable_7",
+          "lock_command": "tag @s remove arpg_nt_necromancer_curse_notable_7"
+        }
+      }
+    ]
+  },
+  "necromancer_curse_notable_8": {
+    "title": "Abyssal Mind",
+    "description": "+5% Spell Power, +50 Max Mana.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 50,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "necromancer_curse_w4_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills against poisoned, withered, slowed or weakened enemies",
+    "description": "Necromancer - Curse mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_necromancer_curse_w4_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_necromancer_curse_w4_mastery_skill"
+        }
+      }
+    ]
+  },
   "necromancer_curse_keystone": {
     "title": "Keystone: Void Touched",
     "description": "Hits with spells apply Weakness 2 for 5 s. -15% Max Health.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -10031,7 +11777,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -10053,7 +11799,7 @@
   "necromancer_curse_keystone_2": {
     "title": "Keystone: Harbinger of Doom",
     "description": "Kills spread Wither 2 (5 s) to enemies within 5 blocks. -10% Cast Time Reduction.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -10068,7 +11814,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -10090,7 +11836,7 @@
   "necromancer_curse_keystone_3": {
     "title": "Keystone: Hex Master",
     "description": "35% more damage with spells against poisoned, withered, slowed or weakened enemies. -15% Spell Resistance.",
-    "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
+    "extra_description": "Costs 2 points. Needs 34 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
       "data": {
@@ -10105,7 +11851,7 @@
     },
     "size": 1.5,
     "cost": 2,
-    "required_spent_points": 25,
+    "required_spent_points": 34,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
