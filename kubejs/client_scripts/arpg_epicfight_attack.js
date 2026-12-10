@@ -36,9 +36,9 @@ const ARPG_EF_NOT_MELEE = [
 const arpgEfIsMelee = (item) => {
   if (item instanceof $EFSwordItem || item instanceof $EFAxeItem || item instanceof $EFTridentItem || item instanceof $EFMaceItem) return true
   try {
-    const cap = $EFCaps.getItemStackCapability(new $EFItemStack(item))
+    var cap = $EFCaps.getItemStackCapability(new $EFItemStack(item))
     if (!cap || cap.isEmpty()) return false
-    const cat = cap.getWeaponCategory()
+    var cat = cap.getWeaponCategory()
     return !ARPG_EF_NOT_MELEE.some(c => c.equals(cat))
   } catch (err) {
     return false
