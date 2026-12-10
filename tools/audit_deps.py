@@ -14,6 +14,7 @@ newest 21.1.x from the NeoForge maven and re-checks.
 
 Writes AUDIT.md and exits 1 if anything is still broken.
 """
+import functools
 import io
 import re
 import sys
@@ -48,25 +49,110 @@ MC_SUPPORT_MATRIX = {"1.21.1": ["1.21"]}
 
 
 # ---------------------------------------------------------------- versions
-def _tokens(v):
-    v = v.split("+")[0]  # build metadata never affects ordering
-    out = []
-    for part in re.split(r"[.\-_]", v.lower()):
-        for t in re.findall(r"\d+|[a-z]+", part):
-            out.append((0, int(t), "") if t.isdigit() else (-1, 0, t))
-    while out and out[-1] == (0, 0, ""):
-        out.pop()
-    return out
+# NeoForge compares versions with Maven's ComparableVersion, so this follows its rules:
+#   - '.' separates items, '-' starts a sub-list, and a switch between digits and letters acts like '-'
+#   - trailing zeros and release words (final, ga, release) are dropped from each list
+#   - a number beats a sub-list, and a sub-list beats a word: 1.21.1-3.16.4 > 1.21-3.4.4
+#   - known words order alpha < beta < milestone < rc < snapshot < release < sp; other words come after sp
+_QUALIFIERS = ["alpha", "beta", "milestone", "rc", "snapshot", "", "sp"]
+_ALIASES = {"a": "alpha", "b": "beta", "m": "milestone", "cr": "rc", "ga": "", "final": "", "release": ""}
+
+
+def _qkey(word):
+    word = _ALIASES.get(word, word)
+    if word in _QUALIFIERS:
+        return (_QUALIFIERS.index(word), "")
+    return (len(_QUALIFIERS), word)
+
+
+def _is_null(item):
+    if isinstance(item, list):
+        return not item
+    if isinstance(item, str):
+        return _ALIASES.get(item, item) == ""
+    return item == 0
+
+
+def _trim(items):
+    """Maven's ListItem.normalize: drop trailing null items, looking past non-empty sub-lists."""
+    for i in range(len(items) - 1, -1, -1):
+        if _is_null(items[i]):
+            del items[i]
+        elif not isinstance(items[i], list):
+            break
+    return items
+
+
+def _parse(v):
+    """'1.21.1-3.16.4' -> [1, 21, 1, [3, 16, 4]]. Ints, words and nested lists."""
+    v = v.split("+")[0].lower()  # build metadata never affects ordering
+    root = []
+    lst = root
+    stack = [root]
+    prev_sep = True
+    for tok in re.findall(r"\d+|[a-z]+|[.\-_]|[^\da-z.\-_]+", v):
+        if tok in "._":
+            prev_sep = True
+            continue
+        if tok == "-":
+            sub = []
+            lst.append(sub)
+            lst = sub
+            stack.append(sub)
+            prev_sep = True
+            continue
+        if not (tok[0].isdigit() or tok[0].isalpha()):
+            continue  # stray characters are ignored
+        item = int(tok) if tok.isdigit() else tok
+        if not prev_sep:
+            # a switch between digits and letters inside one item ("1.0beta2") starts a sub-list, like '-'
+            sub = []
+            lst.append(sub)
+            lst = sub
+            stack.append(sub)
+        lst.append(item)
+        prev_sep = False
+    for l in reversed(stack):
+        _trim(l)
+    return root
+
+
+def _cmp_item(a, b):
+    """Compare two items; None means 'missing' (shorter list)."""
+    if a is None and b is None:
+        return 0
+    if a is None:
+        return -_cmp_item(b, None)
+    if isinstance(a, int):
+        if b is None:
+            return 0 if a == 0 else 1
+        if isinstance(b, int):
+            return (a > b) - (a < b)
+        return 1  # a number beats a word or a sub-list
+    if isinstance(a, str):
+        if b is None:
+            ka, kb = _qkey(a), _qkey("")
+            return (ka > kb) - (ka < kb)
+        if isinstance(b, str):
+            ka, kb = _qkey(a), _qkey(b)
+            return (ka > kb) - (ka < kb)
+        return -1  # a word loses to a number or a sub-list
+    # a is a list
+    if b is None:
+        return _cmp_item(a[0], None) if a else 0
+    if isinstance(b, int):
+        return -1
+    if isinstance(b, str):
+        return 1
+    for i in range(max(len(a), len(b))):
+        c = _cmp_item(a[i] if i < len(a) else None, b[i] if i < len(b) else None)
+        if c:
+            return c
+    return 0
 
 
 def vcmp(a, b):
-    ta, tb = _tokens(a), _tokens(b)
-    for i in range(max(len(ta), len(tb))):
-        x = ta[i] if i < len(ta) else (0, 0, "")
-        y = tb[i] if i < len(tb) else (0, 0, "")
-        if x != y:
-            return -1 if x < y else 1
-    return 0
+    return _cmp_item(_parse(a), _parse(b))
 
 
 def in_range(version, spec):
@@ -172,7 +258,7 @@ def newest_neoforge(mc_minor="21.1."):
     xml = fetch(NEOFORGE_MAVEN).decode()
     vs = [v for v in re.findall(r"<version>([^<]+)</version>", xml)
           if v.startswith(mc_minor) and "beta" not in v]
-    vs.sort(key=lambda v: _tokens(v))
+    vs.sort(key=functools.cmp_to_key(vcmp))
     return vs[-1] if vs else None
 
 
