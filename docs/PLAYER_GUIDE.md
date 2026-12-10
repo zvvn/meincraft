@@ -895,7 +895,8 @@ Everyone has a private **hideout**: a 64×64 grass island floating in its own vo
 
 Like Path of Exile's stash: storage that belongs to you and follows you between towns. Every **Stash** block opens the same tabs, so what you put in at home you take out in Lanternfall. There's one in your hideout (3 blocks in front of where you arrive) and one in Lanternfall's Gate Square.
 
-- **Right-click a Stash** to open the tab you used last. Your tabs are listed in chat: press T and click one to open it, or type `/stash <number>` while you stand at the Stash. **Sneak + right-click** only lists the tabs.
+- **Right-click a Stash** to open the tab you used last. **Numbered buttons above the stash screen switch tabs**; the open tab's button is greyed out. You can also type `/stash <number>` while you stand at the Stash, or **sneak + right-click** to list your tabs in chat.
+- Tabs are named 1, 2, 3 and so on.
 - **Each tab is a big chest** (54 slots). You start with **1 tab** and can buy 8 more with gold, up to 9: tab 2 costs 2,000, then 5,000, 10,000, 50,000, 200,000, 500,000, 750,000 and 1,000,000 for tab 9. `/arpg info` shows your gold. `/stash buy` shows the price; click **[Buy]** to pay.
 - **Name your tabs** with `/stash rename <number> <name>` (use quotes for more than one word: `/stash rename 2 "Boss loot"`).
 - **It's yours alone.** Nobody else can see or take from your tabs, and guests in your hideout can't open your Stash.
@@ -1237,6 +1238,7 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-10:** The stash screen has numbered tab buttons along its top: click one to switch tabs. Tabs are now named 1, 2, 3 (a name you gave a tab stays). Sneak + right-click a Stash still lists your tabs in chat.
 - **2026-12-10:** The story is finished. Chapter 6: Ilse leaves, Fen rings, the siege of Lanternfall, Last Light. Chapter 7: the first bell in the End, Lanternfall rebuilt when the Dragon falls, and a choice of two endings, *Silence* or *Toll*, with epilogues for everyone.
 
 - **2026-12-10:** Walkthrough covers the chapter 4 and 5 story (Ilse Marrow, the Warden escape, the Listening Post, the sky-dock raid). New section [15. Commands](#15-commands): every pack command for players and ops, plus useful vanilla and mod admin commands. Testing moved to [16. Admin and testing](#16-admin-and-testing).

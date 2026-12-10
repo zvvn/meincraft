@@ -2,8 +2,9 @@
 // every hideout and one in Lanternfall's Gate Square (across the fountain from the waystone). Every Stash
 // block opens the same per-player tabs, so what you put in at home you take out in town.
 //
-// Right-click a Stash        open the tab you used last, and list your tabs in chat (click one to open it)
-// Sneak + right-click        just list the tabs
+// Right-click a Stash        open the tab you used last; numbered buttons above the screen switch tabs
+//                            (startup_scripts/arpg_stash_tabs_client.js)
+// Sneak + right-click        list the tabs in chat instead (click one to open it)
 // /stash <n>                 open tab n (only while you stand at a Stash)
 // /stash buy [confirm]       buy the next tab with gold (prices in ARPG_PS.TAB_COST)
 // /stash rename <n> <name>   name a tab (one word, or "quoted words")
@@ -78,7 +79,7 @@ const arpgPsTabs = (player) => Math.min(ARPG_PS.TAB_COST.length, Math.max(ARPG_P
 
 const arpgPsTabName = (player, tab) => {
   const n = String(arpgPsData(player).getString('n' + tab))
-  return n ? n : `Tab ${tab + 1}`
+  return n ? n : String(tab + 1)
 }
 
 // Fills `container` with tab `tab`. Entries that don't load (or collide) go to the orphans list.
@@ -154,7 +155,10 @@ const arpgPsOpen = (player, tab, at) => {
   const t = arpgPsBox(), c = t.box
   if (arpgPsLoad(player, tab, c) > 0) arpgPsSave(player, tab, c)
   t.listen(() => arpgPsSave(player, tab, c))
-  const title = Text.of(`Stash: ${arpgPsTabName(player, tab)} (${tab + 1}/${n})`)
+  // The title starts 'Stash <tab>/<tabs>': the tab buttons above the screen read it
+  // (startup_scripts/arpg_stash_tabs_client.js). A named tab adds ': <name>'.
+  const named = String(arpgPsData(player).getString('n' + tab))
+  const title = Text.of(`Stash ${tab + 1}/${n}${named ? ': ' + named : ''}`)
   player.openMenu(new ArpgPsMenuProvider((id, inv, who) => ArpgPsChestMenu.sixRows(id, inv, c), title))
   ARPG_PS_OPEN[String(player.uuid)] = { dim: at.dim, x: at.x, y: at.y, z: at.z, tab: tab, menu: player.containerMenu.containerId }
   arpgPsData(player).putInt('last', tab)
@@ -167,7 +171,8 @@ const arpgPsTabBar = (player) => {
   var msg = Text.gold('Stash tabs: ')
   for (var i = 0; i < n; i++) {
     var used = arpgPsUsed(player, i)
-    msg = msg.append(Text.yellow(`[${i + 1} ${arpgPsTabName(player, i)}]`).clickRunCommand(`/stash ${i + 1}`)
+    var nm = arpgPsTabName(player, i)
+    msg = msg.append(Text.yellow(nm === String(i + 1) ? `[${nm}]` : `[${i + 1}: ${nm}]`).clickRunCommand(`/stash ${i + 1}`)
       .hover(Text.gray(`${used}/${ARPG_PS.SLOTS} slots used. Click to open.`))).append(' ')
   }
   if (n < ARPG_PS.TAB_COST.length) {
@@ -187,8 +192,8 @@ BlockEvents.rightClicked(ARPG_PS.BLOCK, event => {
       var at = { dim: String(b.level.dimension), x: b.x, y: b.y, z: b.z }
       ARPG_PS_NEAR[String(p.uuid)] = at
       try {
-        if (!p.isShiftKeyDown()) arpgPsOpen(p, Math.min(arpgPsData(p).getInt('last'), arpgPsTabs(p) - 1), at)
-        arpgPsTabBar(p)
+        if (p.isShiftKeyDown()) arpgPsTabBar(p)
+        else arpgPsOpen(p, Math.min(arpgPsData(p).getInt('last'), arpgPsTabs(p) - 1), at)
       } catch (e) {
         console.error(`[stash] opening for ${p.username} failed: ${e}${e && e.stack ? '\n' + e.stack : ''}`)
         p.tell(Text.red(`The stash hit a script error: ${e}. It is in the server log; please report it.`))
