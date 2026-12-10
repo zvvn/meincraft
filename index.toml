@@ -954,7 +954,7 @@ hash = "32624258b5f2c7723445c303087fb65bac14fc3c9b8de9a4f47ba6f290eebe67"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gems.js"
-hash = "eef523830ec751c1651e8599d29398be536bb2545a263e30d90818244ed378a5"
+hash = "db18be7f68e65e560cb2dc36f28a93782c23fe13aa8e425b5ffe3fc7bf151667"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gems_data.js"
@@ -1010,7 +1010,7 @@ hash = "314e6422b8b48c9ed12b40776743868332c29449a6aded35cf75c60a4ea013b6"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_skills.js"
-hash = "703360be74aee494fc61e0b8fa5c6d0d78dea121d966a93a0f60476c15d2505e"
+hash = "44c67fb842e43e56e463fb7d6b5a4762292acf676b34dcf4bdb8bac75316fa66"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_stash.js"
