@@ -63,7 +63,8 @@ const arpgGmSpell = (spellId) => {
   } catch (e) { return null }
 }
 
-// A gem level as a plain number between 1 and the spell's max level (Iron's data-driven MAX_LEVEL).
+// A gem level as a plain number between 1 and the spell's max level (Iron's data-driven MAX_LEVEL, built on the
+// first datapack sync to a player, which has always happened by the time a player uses a Bench).
 const arpgGmMaxLevel = (spell) => {
   var m = Number(spell.getMaxLevel())
   return m > 0 ? m : 10
@@ -447,14 +448,17 @@ const arpgGemsSelftest = (st, check) => {
     Object.keys(kinds).forEach(id => check('gems', `${id} is ${kinds[id] || 'not a holder'}`, arpgGmKind(Item.of(id)) === kinds[id]))
   })
   step('weapon socket', () => {
+    // Iron's builds its spell configs (max levels) on the first datapack sync to a player, so with no player
+    // online (CI) every max level reads 1. Socket at the max level the game reports, whatever it is.
+    var top = arpgGmMaxLevel(arpgGmSpell('flaming_strike'))
     var w = Item.of('minecraft:iron_sword')
-    var r1 = arpgGmSocket(w, { spell: 'irons_spellbooks:flaming_strike', level: 2 })
+    var r1 = arpgGmSocket(w, { spell: 'irons_spellbooks:flaming_strike', level: top })
     var r2 = arpgGmSocket(w, { spell: 'irons_spellbooks:shadow_slash', level: 1 })
     var l = arpgGmList(w)
     var got = `first ${r1.ok ? 'ok' : r1.msg}, second ${r2.ok ? 'ok' : r2.msg}, holds ${l.map(g => g.spell + ' ' + g.level).join(', ')}, ` +
-      `gave back ${r2.ok ? r2.popped.map(g => g.spell + ' ' + g.level).join(', ') : '-'}, flaming_strike max level ${arpgGmSpell('flaming_strike').getMaxLevel()}`
-    check('gems', `a weapon holds one skill and gives back the old gem (${got})`, r1.ok && r2.ok && l.length === 1 &&
-      l[0].spell === 'irons_spellbooks:shadow_slash' && r2.popped.length === 1 && r2.popped[0].level === 2)
+      `gave back ${r2.ok ? r2.popped.map(g => g.spell + ' ' + g.level).join(', ') : '-'}, flaming_strike max level ${top}`
+    check('gems', `a weapon holds one skill and gives back the old gem at its level (${got})`, r1.ok && r2.ok && l.length === 1 &&
+      l[0].spell === 'irons_spellbooks:shadow_slash' && r2.popped.length === 1 && r2.popped[0].level === top)
     var c = ArpgGmContainer.get(w)
     check('gems', 'a weapon skill shows on the spell bar from the hand', c.isSpellWheel() && !c.mustEquip())
     var t = arpgGmTake(w, 0)
