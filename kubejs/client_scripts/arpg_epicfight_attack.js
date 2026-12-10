@@ -8,8 +8,9 @@
 //
 // Items in "combat_preferred_items" attack when pointed at a block, unless the item is the right tool for that
 // block (an axe on a log still chops it). This script adds every melee weapon to that list in memory, on the
-// client, after login. Pickaxes, shovels, hoes, bows, crossbows and shields are left out, so they keep mining
-// and using normally. A player's own entries in the Epic Fight config are kept.
+// client, after login, while a melee weapon (or nothing) is in the main hand. Pickaxes, shovels, hoes, bows,
+// crossbows and shields are left out, so they keep mining and using normally. A player's own entries in the
+// Epic Fight config are kept.
 //
 // Field and class names checked against Epic Fight's 1.21.1 source: ClientConfig.combatCategorizedItems
 // (public static Set<Item>), EpicFightCapabilities.getItemStackCapability, CapabilityItem.getWeaponCategory,
@@ -24,6 +25,7 @@ const $EFSwordItem = Java.loadClass('net.minecraft.world.item.SwordItem')
 const $EFAxeItem = Java.loadClass('net.minecraft.world.item.AxeItem')
 const $EFTridentItem = Java.loadClass('net.minecraft.world.item.TridentItem')
 const $EFMaceItem = Java.loadClass('net.minecraft.world.item.MaceItem')
+const $EFHashSet = Java.loadClass('java.util.HashSet')
 
 // Epic Fight categories that are not melee weapons, so they keep mining or using.
 const ARPG_EF_NOT_MELEE = [
@@ -44,34 +46,48 @@ const arpgEfIsMelee = (item) => {
 }
 
 let arpgEfMeleeItems = null   // the list built after login; null until then
+let arpgEfMeleeSet = null     // the same items as a Java-side lookup
 let arpgEfLoginTick = -1
+let arpgEfAdded = false       // whether the weapons are in Epic Fight's list right now
 
-const arpgEfApply = () => {
+const arpgEfBuild = () => {
+  arpgEfMeleeItems = []
+  $EFItems.ITEM.forEach(item => { if (arpgEfIsMelee(item)) arpgEfMeleeItems.push(item) })
+  arpgEfMeleeSet = new $EFHashSet()
+  arpgEfMeleeItems.forEach(item => arpgEfMeleeSet.add(item))
+  console.info(`[arpg] Epic Fight: ${arpgEfMeleeItems.length} melee weapons attack when aimed at blocks`)
+}
+
+// Epic Fight checks the offhand too, so a dagger in the offhand would make a pickaxe in the main hand swing
+// at stone instead of mining it. The weapons are only listed while the main hand holds a melee weapon or
+// nothing; holding a tool, a block or anything else takes them out until a weapon is back in hand.
+const arpgEfSync = (player) => {
   const set = $EFClientConfig.combatCategorizedItems
-  if (set == null) return false
-  if (arpgEfMeleeItems == null) {
-    arpgEfMeleeItems = []
-    $EFItems.ITEM.forEach(item => { if (arpgEfIsMelee(item)) arpgEfMeleeItems.push(item) })
-    console.info(`[arpg] Epic Fight: ${arpgEfMeleeItems.length} melee weapons attack when aimed at blocks`)
-  }
-  arpgEfMeleeItems.forEach(item => set.add(item))
-  return true
+  if (set == null || arpgEfMeleeSet == null) return
+  const main = player.getMainHandItem()
+  const want = main.isEmpty() || arpgEfMeleeSet.contains(main.getItem())
+  // Saving Epic Fight's config screen reloads the list from the file, which drops the added weapons.
+  if (want && arpgEfAdded && arpgEfMeleeItems.length > 0 && !set.contains(arpgEfMeleeItems[0])) arpgEfAdded = false
+  if (want === arpgEfAdded) return
+  if (want) set.addAll(arpgEfMeleeSet)
+  else set.removeAll(arpgEfMeleeSet)
+  arpgEfAdded = want
 }
 
 ClientEvents.loggedIn(event => {
   arpgEfMeleeItems = null   // rebuilt for each server, its datapacks can give other items a moveset
+  arpgEfMeleeSet = null
+  arpgEfAdded = false
   arpgEfLoginTick = 0
 })
 
 // Built 2 seconds after login, so Epic Fight's item capabilities from the server's datapacks are in.
-// Checked again every 10 seconds: saving Epic Fight's config screen reloads the list from the file and
-// would drop the added weapons.
 ClientEvents.tick(event => {
-  if (arpgEfLoginTick < 0) return
-  arpgEfLoginTick++
-  if (arpgEfLoginTick < 40) return
-  if (arpgEfLoginTick % 200 !== 40) return
-  if (arpgEfMeleeItems != null && $EFClientConfig.combatCategorizedItems != null &&
-      $EFClientConfig.combatCategorizedItems.contains(arpgEfMeleeItems[0])) return
-  arpgEfApply()
+  if (arpgEfLoginTick < 0 || !Client.player) return
+  if (arpgEfLoginTick < 40) {
+    arpgEfLoginTick++
+    if (arpgEfLoginTick === 40) arpgEfBuild()
+    return
+  }
+  arpgEfSync(Client.player)
 })
