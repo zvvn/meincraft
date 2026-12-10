@@ -16,6 +16,7 @@
 			y: 0.0d
 			title: "Skyward"
 			description: [
+				"The murals point up: at the end, the old world's people climbed."
 				"Build a glowstone portal frame and light it with a bucket of water to reach the Aether."
 			]
 			dependencies: [
@@ -59,7 +60,8 @@
 			y: 0.0d
 			title: "The Slider"
 			description: [
-				"Defeat the Slider in the Bronze Dungeon. Rewards a rare spell scroll or weapon for your class."
+				"The Bronze Dungeon's guardian is a block of stone that wakes up angry, the way the old world's things do."
+				"Defeat the Slider. Rewards a rare spell scroll or weapon for your class."
 			]
 			dependencies: [
 				"02DC68063FA92E14"
@@ -105,7 +107,9 @@
 			y: 0.0d
 			title: "The Valkyrie Queen"
 			description: [
-				"Defeat the Valkyrie Queen in the Silver Dungeon. Rewards a rare spell scroll or weapon for your class."
+				"The Queen in the Silver Dungeon will only fight someone who has earned ten Victory Medals from her Valkyries."
+				"Beat her. She will tell you what you are."
+				"Rewards a rare spell scroll or weapon for your class."
 			]
 			dependencies: [
 				"02814565217A47AD"
@@ -126,6 +130,14 @@
 					permission_level: 2
 					silent: true
 					title: "Class reward: rare scroll or weapon"
+				}
+				{
+					id: "394BC6701632B233"
+					type: "command"
+					command: "/arpg lore {p} queen_words"
+					permission_level: 2
+					silent: true
+					title: "Lore: What the Queen Said"
 				}
 				{
 					id: "005207E56B0B8DC6"
@@ -151,7 +163,9 @@
 			y: 0.0d
 			title: "The Sun Spirit"
 			description: [
-				"Defeat the Sun Spirit in the Gold Dungeon. Rewards a rare spell scroll or weapon for your class."
+				"The Sun Spirit keeps the grey below the clouds. The Ledger has a buyer for its heart, and the way on runs through it."
+				"Defeat it in the Gold Dungeon. The envoy asks one thing: don't stand on her pier when you do."
+				"Rewards a rare spell scroll or weapon for your class."
 			]
 			dependencies: [
 				"05727FB192286394"
@@ -192,6 +206,219 @@
 			]
 			shape: "hexagon"
 			size: 1.5d
+		}
+		{
+			id: "7C503A66E681B284"
+			x: 1.0d
+			y: 2.0d
+			title: "The Sky-Dock"
+			description: [
+				"Somewhere on the Aether's islands, a pier runs off the edge into open sky, where the old world's lifeboats tied up."
+				"A Valkyrie envoy keeps it. Find her and talk to her. Ask about the dock."
+			]
+			dependencies: [
+				"02DC68063FA92E14"
+			]
+			tasks: [
+				{
+					id: "31B85EA01C5E42E0"
+					type: "advancement"
+					advancement: "arpg:story/talk_envoy_ch5"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "1123C66E5D014164"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "069CBEF78BFD9DC3"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "491F37D3305FAAC5"
+			x: 3.0d
+			y: 2.0d
+			title: "Hold the Dock"
+			description: [
+				"The Ledger wants the Aether, and has sent a crew to take it. Ask the envoy about the Ledger ship."
+				"Then stand on the shore end of the pier. Three waves come over the far rail, the last led by Factor Brask."
+				"Anyone past the same point in the story who stands with you joins in. If everyone falls or leaves, the crew sails off until next time."
+			]
+			dependencies: [
+				"7C503A66E681B284"
+			]
+			tasks: [
+				{
+					id: "3DF4CB1CC68E1D09"
+					type: "advancement"
+					advancement: "arpg:story/dock"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "43E769C5048A0CCC"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+				{
+					id: "525384047BCC79A3"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 2"
+					permission_level: 2
+					silent: true
+					title: "+2 skill points"
+				}
+			]
+			shape: "hexagon"
+		}
+		{
+			id: "20A3ADF7119E1684"
+			x: 5.0d
+			y: 3.0d
+			title: "The Ledger's Price"
+			description: [
+				"Odile sent that crew. Tell her how it went."
+			]
+			dependencies: [
+				"491F37D3305FAAC5"
+			]
+			tasks: [
+				{
+					id: "72D6A6FB21EBD3B8"
+					type: "advancement"
+					advancement: "arpg:story/ledger"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "7BD05ADFEC90244C"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "347ABDC98D8E2038"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "79577D6713C771F6"
+			x: 5.0d
+			y: -2.0d
+			title: "The Bellwright's Answer"
+			description: [
+				"The Queen told you what Stormborn are, and who rang for you."
+				"Go home. Ask Harrow if he knew."
+			]
+			dependencies: [
+				"05727FB192286394"
+			]
+			tasks: [
+				{
+					id: "3F6590D1D03453CC"
+					type: "advancement"
+					advancement: "arpg:story/talk_harrow_ch5_truth"
+					criterion: "done"
+				}
+				{
+					id: "1DCA7DC6E7F050F8"
+					type: "advancement"
+					advancement: "arpg:story/harrow_truth"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "03F3B27EE8B521D9"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "695406A5633D36C9"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "45A95AAC19E3AB9A"
+			x: 7.0d
+			y: -2.0d
+			title: "The First Page"
+			description: [
+				"Everyone in Lanternfall is taking the news differently. Talk to Sabeline, Brother Fen and Ilse."
+			]
+			dependencies: [
+				"79577D6713C771F6"
+			]
+			tasks: [
+				{
+					id: "516D14E3F34A5A87"
+					type: "advancement"
+					advancement: "arpg:story/talk_sabeline_ch5_truth"
+					criterion: "done"
+				}
+				{
+					id: "419FCB6E6E333A27"
+					type: "advancement"
+					advancement: "arpg:story/talk_fen_ch5_truth"
+					criterion: "done"
+				}
+				{
+					id: "15AC00C2F098A329"
+					type: "advancement"
+					advancement: "arpg:story/talk_ilse_ch5_truth"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "3B1206382C9FABE7"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "3EAF13089AF1FCE6"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
 		}
 	]
 	quest_links: [ ]

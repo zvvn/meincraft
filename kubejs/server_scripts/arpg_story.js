@@ -13,10 +13,10 @@
 
 const ARPG_NPC_ENTITY = 'easy_npc:humanoid'
 const ARPG_NPC_FALLBACK = 'minecraft:villager'
-const ARPG_STORY_STAGES = ['arrive', 'ch1', 'ch2', 'ch3', 'ch3_end', 'later', 'ch4_ilse']
+const ARPG_STORY_STAGES = ['arrive', 'ch1', 'ch2', 'ch3', 'ch3_end', 'later', 'ch4_ilse', 'ch5', 'ch5_truth']
 const ARPG_TALK_RANGE = 8
-const ARPG_STORY_CHECKS = ['has_roster', 'has_tags', 'has_murals', 'has_knife', 'told_wren', 'escape_ready']
-const ARPG_STORY_ACTIONS = ['surge_ready', 'roster', 'names', 'crew_home', 'murals', 'escape', 'waited', 'knife', 'knife_home', 'harbinger_spec']
+const ARPG_STORY_CHECKS = ['has_roster', 'has_tags', 'has_murals', 'has_knife', 'told_wren', 'escape_ready', 'dock_done']
+const ARPG_STORY_ACTIONS = ['surge_ready', 'roster', 'names', 'crew_home', 'murals', 'escape', 'waited', 'knife', 'knife_home', 'harbinger_spec', 'lifeboat', 'dock_ready', 'ledger_price', 'harrow_truth']
 const ArpgStoryBuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 
 // Which NPC stands on which town spot (spots come from tools/gen_town.py)
@@ -26,6 +26,7 @@ const ARPG_NPC_SPOTS = {
 }
 
 const arpgStoryStage = (player) => {
+  if (player.tags.contains('arpg_gate_late')) return arpgAdvDone(player, 'arpg:boss/aether_valkyrie_queen') ? 'ch5_truth' : 'ch5'
   if (player.tags.contains('arpg_gate_mid')) return arpgAdvDone(player, 'arpg:story/escape') ? 'ch4_ilse' : 'later'
   if (player.tags.contains('arpg_gate_early')) return arpgAdvDone(player, 'arpg:boss/twilightforest_hydra') ? 'ch3_end' : 'ch3'
   if (player.tags.contains('arpg_story_ch1')) return 'ch2'
@@ -73,6 +74,7 @@ const arpgTownSpawnNpcs = (server) => {
 //   has_murals  copied the murals in the Ancient City (Ilse, chapter 4)
 //   has_knife   carries Corin's knife (from Ilse in the Wake Yard)
 //   told_wren   talked to Wren after getting Ilse out
+//   dock_done   held the sky-dock against the Ledger and hasn't told Odile yet (chapter 5)
 //   escape_ready  next to city Ilse, not out yet and not already running (arpg_otherside.js)
 const arpgStoryCheck = (player, check) => {
   if (!check) return true
@@ -82,6 +84,7 @@ const arpgStoryCheck = (player, check) => {
   if (check === 'has_knife') return arpgStoryItemSlot(player, 'corin_knife') >= 0
   if (check === 'told_wren') return arpgAdvDone(player, 'arpg:story/talk_wren_ch4_ilse')
   if (check === 'escape_ready') return arpgEscapeReady(player)
+  if (check === 'dock_done') return arpgAdvDone(player, 'arpg:story/dock') && !arpgAdvDone(player, 'arpg:story/ledger')
   return false
 }
 
@@ -131,6 +134,21 @@ const arpgTalkAction = (player, action) => {
       player.tags.add('arpg_harbinger_spec')
     }
     grant('harbinger_spec')
+  } else if (action === 'lifeboat') {
+    if (!player.tags.contains('arpg_lifeboat')) {
+      arpgGiveLore(player, 'lifeboat_log')
+      player.tags.add('arpg_lifeboat')
+      player.tell(Text.gray('Under a loose board of the lifeboat\'s deck, something wrapped in oilcloth.').italic())
+    }
+  } else if (action === 'dock_ready') {
+    if (!arpgAdvDone(player, 'arpg:story/dock')) {
+      player.tags.add('arpg_dock_ready')
+      player.tell(Text.yellow('Quest: stand on the shore end of the pier and hold the sky-dock.'))
+    }
+  } else if (action === 'ledger_price') {
+    grant('ledger')
+  } else if (action === 'harrow_truth') {
+    grant('harrow_truth')
   }
 }
 

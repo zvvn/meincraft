@@ -1,4 +1,4 @@
-// The Ninth Bell: NPC dialogue and lore books (chapters 1 to 4).
+// The Ninth Bell: NPC dialogue and lore books (chapters 1 to 5).
 // Story outline: docs/STORY.md. Dialogue is picked by story stage (arpgStoryStage in arpg_story.js):
 //   arrive  no class yet
 //   ch1     class chosen, chapter 1 not finished
@@ -7,7 +7,9 @@
 //   ch3_end the Hydra is dead (its tomb seen), the Ur-Ghast not yet
 //   later   the Ur-Ghast is dead (mid gate): chapter 4 opens, Ilse is somewhere in an Ancient City
 //   ch4_ilse out of the Ancient City with Ilse (arpg:story/escape); she is in the Wake Yard
-// Chapter 5 dialogue comes with chapter 5. An NPC with whisper: true speaks in grey (Ilse in the city).
+//   ch5     past the Netherite Monstrosity or the Harbinger (late gate): the Aether is open
+//   ch5_truth the Valkyrie Queen is dead: you know what Stormborn are
+// Chapter 6 dialogue comes with chapter 6. An NPC with whisper: true speaks in grey (Ilse in the city).
 // A node can have an action (arpg_story.js, arpgTalkAction), a need (a check it requires, see arpgStoryCheck)
 // and opts that only show when a check passes: [label, node, check].
 // Each node: text (lines of speech; a line starting with '*' is narration), opts ([label, node] buttons).
@@ -110,6 +112,32 @@ const ARPG_NPCS = {
       h_harbinger: {
         text: ['A machine under the hills that wakes up angry. The old world built a lot of things that wake up angry.',
                'Whatever it was built for, it has been waiting a long time to do it. Don\'t let it.']
+      },
+      ch5: {
+        text: ['The sky. Ilse said the murals point up.',
+               '*He has been on the rope all night. You can see it in his hands.',
+               'Go and see. Come back and tell me what they say up there. I would rather hear it from you than from her.']
+      },
+      ch5_truth: {
+        text: ['*Harrow is sitting on the tower steps, not holding the rope. You have never seen him not holding the rope.',
+               'You\'ve been to see the Queen.'],
+        opts: [['You knew.', 'h_knew'], ['Why ring at all?', 'h_why'], ['The tomb in the swamp.', 'h_tomb']]
+      },
+      h_knew: {
+        text: ['Yes.',
+               'My father told me on his last night, the way his father told him. The bell doesn\'t save anyone. It opens a door, and something comes through wearing a face, and it fights for us because it thinks it\'s us.',
+               'And every ring, the Storm comes a little nearer. Two fields a year. I measure it. Forty years of measurements, in a box under these stairs.'],
+        action: 'harrow_truth',
+        opts: [['Why ring at all?', 'h_why'], ['The tomb in the swamp.', 'h_tomb']]
+      },
+      h_why: {
+        text: ['Because without you, Lanternfall falls in a season. With you, it falls in a hundred years.',
+               'I chose a hundred years. I chose it every morning. I would choose it again, and I don\'t ask you to forgive me for it.',
+               '*His voice cracks on "forgive", and he pretends it didn\'t.']
+      },
+      h_tomb: {
+        text: ['The names under the mark in the swamp are Stormborn from the first bell. Each one crossed out and written again, because they came back, and came back, until there was nothing left of them to come.',
+               'That mark is ours. It will be over your name one day. Over mine too, if I\'m lucky enough to have earned it.']
       }
     }
   },
@@ -177,6 +205,21 @@ const ARPG_NPCS = {
       s_knew: {
         text: ['I hoped. Hoping is cheap; I\'ve had two hundred lives to save up for it.',
                'She calls the Harbinger "the thing they built for us". I\'d like to know how she knows that. I\'d like to know a lot of things she won\'t say near the bell.']
+      },
+      ch5: {
+        text: ['Up, then. Wings, lances, women who fight each other for medals. You\'ll like them. They hit honestly.',
+               'Their Queen won\'t see you until you\'ve beaten ten of her sisters. Good. Practice.']
+      },
+      ch5_truth: {
+        text: ['So it\'s true.',
+               '*She sits down on the base of a training dummy, which you have never once seen her do.',
+               'You die two hundred times, you start to hear it. In the moment before the bell pulls you back there\'s a crowd, all talking at once, all wanting in.',
+               'I told myself it was the bell. I suppose it was.'],
+        opts: [['What now?', 's_now']]
+      },
+      s_now: {
+        text: ['Now you train. Knowing what you\'re made of doesn\'t change what your hands can do.',
+               'And I watch Ilse. She has the face she had the day before she left last time.']
       }
     }
   },
@@ -233,6 +276,29 @@ const ARPG_NPCS = {
       o_echo: {
         text: ['Echo shards, sculk, anything that hums. And their silence, if you can bottle it. A wall that doesn\'t ring when the Storm hits it is worth a fortune.',
                '*She makes a note.', 'I am only half joking. Ask Talsin.']
+      },
+      ch5: {
+        text: ['The sky! Islands of gold, floating about unguarded except for a woman with a stick.',
+               'I\'ll be honest with you, since nobody else in this town is. I\'ve sent a crew up. A good one. If the Valkyries won\'t sell, the Ledger will make its offer at the end of a crossbow.',
+               'Don\'t look at me like that. You know what the Storm takes first.'],
+        opts: [['Call them off.', 'o_off'], ['I fought your crew.', 'o_fought', 'dock_done']]
+      },
+      o_off: {
+        text: ['Call them off? And pay for the walls with what, exactly?',
+               'If you want them gone, stop them. I\'ll even pay you for it. I\'m not sentimental about employees.']
+      },
+      o_fought: {
+        text: ['*Odile reads a report while you talk. She doesn\'t put it down.',
+               'Brask, dead. Eleven hands, dead or falling through cloud. An expensive afternoon.',
+               '*She signs something and slides it across the counter.',
+               'Your fee, for showing me which investment was bad. I always pay my debts, Ninth. It\'s the only thing that makes me different from the Storm.'],
+        need: 'dock_done', action: 'ledger_price'
+      },
+      ch5_truth: {
+        text: ['Harrow told you, then. Or the Valkyrie did. You have the look.',
+               'Do you want to know what the Ledger knew? Nothing. We knew the bell worked and the walls held. That is all a ledger is: what worked, and what it cost.',
+               'Now we know what it cost. I\'m not sure we can pay it. I\'m not sure we can stop.'],
+        opts: [['I fought your crew.', 'o_fought', 'dock_done']]
       }
     }
   },
@@ -318,6 +384,22 @@ const ARPG_NPCS = {
                'A bell the size of a hill, ringing in every panel while the grey comes in.',
                'The first page of our hymnbook has a line we sing every night and never explain: "Ring once for the lost, and the lost will know the way."',
                'I always thought it meant the lost would find their way home. I never asked whose home.']
+      },
+      ch5: {
+        text: ['Above the clouds. The oldest hymns mention "the ones who went up". I always thought that meant heaven.',
+               'Bring back anything written. And see whether Ilse goes with you. Tell me if she does. Don\'t tell her I asked.']
+      },
+      ch5_truth: {
+        text: ['*The hymnbook is open on Fen\'s desk at the first page. He hasn\'t turned it.',
+               '"Ring once for the lost, and the lost will know the way." We have been singing instructions.'],
+        opts: [['Will you tell the Choir?', 'f_choir'], ['You care about Ilse.', 'f_ilse']]
+      },
+      f_choir: {
+        text: ['The Choir knows. The elders have always known. They call it "the burden". I asked once what the burden was, and they gave me a bigger desk.',
+               'I\'m going to read the whole book again, every hymn. If there is a way to unring a bell, someone before us wrote it down.']
+      },
+      f_ilse: {
+        text: ['*He closes the book.', 'Ask me after. Please.']
       }
     }
   },
@@ -368,6 +450,17 @@ const ARPG_NPCS = {
                'He kept it sharp. The idiot kept it sharp.',
                '*She doesn\'t look up.', 'Leave it with me. I\'ll put it into something that cuts the right things.'],
         need: 'has_knife', action: 'knife_home'
+      },
+      ch5: {
+        text: ['Gravitite! Rock that falls up! Bring me some and I\'ll make you something that refuses to stay down.'],
+        opts: [['I have Corin\'s knife.', 't_knife', 'has_knife']]
+      },
+      ch5_truth: {
+        text: ['*Talsin is working faster than usual, and worse.',
+               'Corin was one of you, then. A bit of Storm wearing a cook. He made soup.',
+               '*She brings the hammer down hard enough to make the anvil ring.',
+               'I don\'t care what you\'re made of. You\'re what you do. Go and do something.'],
+        opts: [['I have Corin\'s knife.', 't_knife', 'has_knife']]
       }
     }
   },
@@ -418,6 +511,12 @@ const ARPG_NPCS = {
         text: ['*Wren doesn\'t say anything. Then she sits down on the log bench, all at once, like someone cut her strings.',
                'Herself. Good. Good.',
                'Tell her I waited. Don\'t tell her I minded.']
+      },
+      ch5: { same: 'ch4_ilse' },
+      ch5_truth: {
+        text: ['*Wren is sharpening crossbow bolts.',
+               'Grey at the edges. I said that to you, the first day. I didn\'t know I was describing all of us.',
+               'Doesn\'t matter. I\'m still waiting for her.']
       }
     }
   },
@@ -469,7 +568,9 @@ const ARPG_NPCS = {
       },
       ch4_ilse: {
         text: ['*She shakes her head and points up, toward the surface and Lanternfall.']
-      }
+      },
+      ch5: { same: 'ch4_ilse' },
+      ch5_truth: { same: 'ch4_ilse' }
     }
   },
 
@@ -517,6 +618,26 @@ const ARPG_NPCS = {
                '*She holds out a short kitchen knife with a worn wooden grip, sharp enough to shave with.',
                'He wanted Talsin to have this. I couldn\'t make myself walk into her forge. You do it.'],
         action: 'knife'
+      },
+      ch5: {
+        text: ['Up. I knew it. The people at the end of the murals were climbing.',
+               'I\'m not coming. I\'m watching Harrow. Every time someone goes up, he rings a little louder, and I want to know why.'],
+        opts: [['Why won\'t Fen look at you?', 'il_fen'], ['About Corin.', 'il_corin']]
+      },
+      il_fen: {
+        text: ['Fen? I don\'t know. I\'ve never known. He\'s been like that since the day I walked out of the fields.',
+               '*She shrugs, but she is still looking at the Choir tower.',
+               'Some people just don\'t like Stormborn.']
+      },
+      ch5_truth: {
+        text: ['*Ilse has her coat on and a pack at her feet.',
+               'So that\'s what we are. Pieces of the drowned, in borrowed faces.',
+               'It doesn\'t change what I wanted. It only tells me why. A bell can\'t be unrung from here. Someone has to walk into the Storm and find where it starts.'],
+        opts: [['Don\'t go alone.', 'il_alone']]
+      },
+      il_alone: {
+        text: ['Alone is the only way it works. If I take you, the bell follows you, and the Storm follows the bell.',
+               'Kill the Sun if you have to. The Ledger will make you, one way or another. When the grey rises, I\'ll already be ahead of it.']
       }
     }
   },
@@ -537,6 +658,8 @@ const ARPG_NPCS = {
         opts: [['Point at her.', 'a_who'], ['Point out into the dark.', 'a_out'], ['Point at the mural outside.', 'a_mural'], ['Mime something huge, with guns.', 'a_harbinger']]
       },
       ch4_ilse: { same: 'later' },
+      ch5: { same: 'later' },
+      ch5_truth: { same: 'later' },
       a_who: {
         text: ['*ARCHIVIST. THE LAST ONE. THE CITY ABOVE WAS OURS.',
                '*She wipes the slate and writes again: WE CAME THROUGH THE MIRROR WHEN IT GOT TOO LOUD UP THERE. THEN IT GOT LOUD HERE TOO.'],
@@ -561,6 +684,65 @@ const ARPG_NPCS = {
     }
   },
 
+  // The Valkyrie envoy at the sky-dock in the Aether (chapter 5, an outpost; the raid is arpg_skyward.js).
+  envoy: {
+    name: 'Ysolde', title: 'Envoy of the Valkyries', color: 'white',
+    hand: 'aether:valkyrie_lance',
+    nodes: {
+      arrive: { same: 'ch5' },
+      ch1: { same: 'ch5' },
+      ch2: { same: 'ch5' },
+      ch3: { same: 'ch5' },
+      ch3_end: { same: 'ch5' },
+      later: { same: 'ch5' },
+      ch4_ilse: { same: 'ch5' },
+      ch5: {
+        text: ['*A tall woman in silver armour leans on a lance at the end of the pier, watching the clouds below as if they might try something.',
+               'Stormborn. We felt you come up through the floor of the sky. It feels like a draught.',
+               'I am Ysolde. I keep the dock for the Queen. Nothing has tied up here in nine hundred years. Then this month, two things: you, and a Ledger ship.'],
+        opts: [['What is this place?', 'e_dock'], ['A Ledger ship?', 'e_ledger'], ['Your Queen?', 'e_queen']]
+      },
+      e_dock: {
+        text: ['The lifeboats came in here. Your old world built them when the grey reached its walls. Some of them even made it.',
+               '*She nods at the hull moored below the pier, its sail in rags.',
+               'That one carried the Queen\'s grandmother. The Sun keeps the grey below the clouds, and we keep the Sun. That is the whole arrangement.'],
+        action: 'lifeboat',
+        opts: [['A Ledger ship?', 'e_ledger'], ['Your Queen?', 'e_queen']]
+      },
+      e_ledger: {
+        text: ['A trade ship with your town\'s mark on its sail. They asked, very politely, to buy the Sun.',
+               'When I said no, they asked how much for the islands instead. Then they sailed off to fetch more crew.',
+               'They come back over the far rail. I can hold a pier, or an argument, but not both. Stand with me.'],
+        opts: [['I\'ll hold the dock.', 'e_hold']]
+      },
+      e_hold: {
+        text: ['Good. Stand on the pier, at the shore end, when you\'re ready. They\'ll come over the far rail. Don\'t let them push you off; it is a long way down.'],
+        action: 'dock_ready'
+      },
+      e_queen: {
+        text: ['Her Majesty sits in the silver halls and will only speak with someone who has earned ten medals from her sisters. It is a rule. It is a stupid rule.',
+               'She will tell you what you are, if you win.',
+               '*Ysolde looks at you sideways.', 'I would rather she told you. I\'d get it wrong, and you\'d hate me for it.']
+      },
+      ch5_truth: {
+        text: ['So now you know.',
+               '*She doesn\'t look away from you, which is its own kindness.',
+               'For what it\'s worth, the things that come up through the floor of the sky usually howl. You talked. Whatever you\'re made of, it isn\'t only the grey.'],
+        opts: [['Tell me again. Slowly.', 'e_again'], ['What happens if the Sun falls?', 'e_sun'], ['I\'ll hold the dock.', 'e_hold']]
+      },
+      e_again: {
+        text: ['Your old world rang a bell to call its dead home. The dead came. All of them, at once, and kept coming, because the bell kept ringing. That is the Storm: every dead thing that ever answered.',
+               'A Stormborn is a handful of it that got through the door first, wearing a person it found inside.',
+               'Your Lanternfall has been ringing that door open, one Stormborn at a time, and every ring teaches the rest of it the road. The seals starved it. You have been breaking the seals.']
+      },
+      e_sun: {
+        text: ['The grey comes up through the clouds, and this lifeboat sinks like the others did.',
+               '*She grips the lance.',
+               'You\'ll go and kill it anyway, I think. Your Ledger has a buyer for its heart. Do me one courtesy: when you do, don\'t stand on my pier.']
+      }
+    }
+  },
+
   guard: {
     name: 'Gate Guard', title: '', color: 'gray',
     hand: 'minecraft:iron_sword',
@@ -575,6 +757,8 @@ const ARPG_NPCS = {
       'Somebody walked out of that portal at dawn, stood there a while, and walked back in. Had a crossbow.',
       'Fen says not to stare into the portal after dark. Fen says a lot of things. I stopped staring anyway.',
       'That woman in the Wake Yard came in through the north gate without the bell ringing. I checked the log twice.',
+      'A Ledger crew went out last week with crossbows and climbing hooks. Odile said "survey". Nobody surveys with crossbows.',
+      'The bellwright\'s sitting on the tower steps. Forty years I\'ve been on this gate, never seen him sit.',
       'Captain Marrow told me to oil the gate hinges. Said a squeaky gate is a dinner bell. Then she laughed. I didn\'t.'
     ]
   }
@@ -656,6 +840,24 @@ const ARPG_LORE = {
       '"WORK ORDER, FOR THE CHOIR OF THE GREAT BELL. One hunter, to find and end those who walk back out of the grey. It is to listen for the bell, and go where it rings."',
       '"Its frame and its heart to be cast at the forge beneath the fire, by the Smith of Souls, who does not sleep."\n\n(The Netherite Monstrosity. The Harbinger\'s maker.)',
       'At the bottom, in the Archivist\'s chalk:\n\nTHEY RANG. THE BELL-WALKERS CAME. THE GREY CAME AFTER. THEY BUILT THIS TO UNDO IT.\n\nIT DID NOT UNDO IT.'
+    ]
+  },
+  lifeboat_log: {
+    title: 'Log of a Lifeboat', author: 'a ship\'s boy',
+    pages: [
+      'Found under the rotted deck boards of the old lifeboat at the sky-dock, wrapped in oilcloth.\n\nDay 1. The grey is at the walls. The Choir is still ringing. Mother says we are going up.',
+      'Day 2. Below us the city is very small. You can still hear the bell. Everyone on deck is crying except the Choir woman, who is ringing a hand-bell, and Captain told her to stop.',
+      'Day 3. She did not stop. Captain put her over the side.\n\nDay 4. The grey turned and went back down toward the sound of the big bell. We are higher than birds.',
+      'Day 9. Islands! A woman with wings says we may stay if we never ring anything ever again. Mother says that is an easy promise.\n\nI keep hearing the bell.'
+    ]
+  },
+  queen_words: {
+    title: 'What the Queen Said', author: 'the Ninth',
+    pages: [
+      'Written down after the fight in the silver halls, while it was still fresh.\n\nThe Valkyrie Queen yielded with her lance across her knees, and asked if I knew what I was. I said Stormborn.',
+      '"That is your town\'s word. Ours is older. You are the drowned, come home early. Your bell opened the door, and a handful of the dead came through it first, and put on a person."',
+      '"Every time it rings, the rest of them learn the road. Your old world rang until the road was all there was. We sealed the realms so the grey would forget the way."',
+      '"You have been breaking our seals, little drowned one. I do not blame you. Somebody rang for you. Go home and ask him why."'
     ]
   },
   tomb_marks: {

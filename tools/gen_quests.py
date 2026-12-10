@@ -247,10 +247,10 @@ QUEST_BOSSES = [
 ]
 GATES = ["early", "mid", "late", "endgame"]
 # Must match ARPG_NPCS (with dialogue nodes) and ARPG_STORY_STAGES in kubejs/server_scripts/arpg_story*.js
-STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin", "wren", "ilse_city", "ilse", "archivist"]
-STORY_STAGES = ["arrive", "ch1", "ch2", "ch3", "ch3_end", "later", "ch4_ilse"]
+STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin", "wren", "ilse_city", "ilse", "archivist", "envoy"]
+STORY_STAGES = ["arrive", "ch1", "ch2", "ch3", "ch3_end", "later", "ch4_ilse", "ch5", "ch5_truth"]
 # Story beats granted by arpg_story.js / arpg_hollow.js / arpg_otherside.js
-STORY_ADVS = ["surge", "roster", "names", "tower_run", "crew_home", "murals", "escape", "waited", "knife", "harbinger_spec"]
+STORY_ADVS = ["surge", "roster", "names", "tower_run", "crew_home", "murals", "escape", "waited", "knife", "harbinger_spec", "dock", "ledger", "harrow_truth"]
 ADV_DIR = os.path.join(HERE, "..", "kubejs", "data", "arpg", "advancement")
 
 
@@ -552,32 +552,79 @@ def chapter_otherside():
 
 
 def chapter_skyward():
+    """Chapter 5 (docs/STORY.md): the sky-dock, the Ledger's raid, the Queen's truth. The boss chain keeps its
+    old keys and class rewards; story quests sit beside it and never block it. Story quest rewards are
+    placeholders (bonus XP only) until the systems are balanced."""
     k = "skyward"
+    lore = lambda key, book, title: command_reward(key, f"/arpg lore {{p}} {book}", f"Lore: {title}")
     bosses = [
-        ("slider", "aether:slider", "The Slider", "the Bronze Dungeon", "sky1"),
-        ("valkyrie", "aether:valkyrie_queen", "The Valkyrie Queen", "the Silver Dungeon", "sky2"),
-        ("sunspirit", "aether:sun_spirit", "The Sun Spirit", "the Gold Dungeon", "sky3"),
+        ("slider", "aether:slider", "The Slider", "sky1",
+         ["The Bronze Dungeon's guardian is a block of stone that wakes up angry, the way the old world's things do.",
+          "Defeat the Slider. Rewards a rare spell scroll or weapon for your class."], []),
+        ("valkyrie", "aether:valkyrie_queen", "The Valkyrie Queen", "sky2",
+         ["The Queen in the Silver Dungeon will only fight someone who has earned ten Victory Medals from her Valkyries.",
+          "Beat her. She will tell you what you are.",
+          "Rewards a rare spell scroll or weapon for your class."], [("queen_words", "What the Queen Said")]),
+        ("sunspirit", "aether:sun_spirit", "The Sun Spirit", "sky3",
+         ["The Sun Spirit keeps the grey below the clouds. The Ledger has a buyer for its heart, and the way on runs through it.",
+          "Defeat it in the Gold Dungeon. The envoy asks one thing: don't stand on her pier when you do.",
+          "Rewards a rare spell scroll or weapon for your class."], []),
     ]
     quests = [
         quest(f"{k}/enter", 0, 0, "Skyward",
-              ["Build a glowstone portal frame and light it with a bucket of water to reach the Aether."],
+              ["The murals point up: at the end, the old world's people climbed.",
+               "Build a glowstone portal frame and light it with a bucket of water to reach the Aether."],
               [dimension_task(f"{k}/enter/t", "aether:the_aether")],
               [item_reward(f"{k}/enter/feather", "minecraft:feather", 16),
                quest_xp(f"{k}/enter", XP)],
               deps=["otherside/boss"]),
     ]
     prev, x = f"{k}/enter", 2
-    for i, (sk, ent, title, where, rew) in enumerate(bosses):
+    for i, (sk, ent, title, rew, desc, books) in enumerate(bosses):
         last = i == len(bosses) - 1
         key = f"{k}/{sk}"
-        quests.append(quest(key, x, 0, title,
-                            [f"Defeat {title[0].lower() + title[1:]} in {where}. "
-                             f"Rewards a rare spell scroll or weapon for your class."],
+        quests.append(quest(key, x, 0, title, desc,
                             [adv_done(key + "/t", boss_adv(ent))],
-                            [command_reward(key + "/class", f"/arpg questreward {{p}} {rew}", "Class reward: rare scroll or weapon"),
-                             quest_xp(key, FINALE_XP if last else XP)],
+                            [command_reward(key + "/class", f"/arpg questreward {{p}} {rew}", "Class reward: rare scroll or weapon")]
+                            + [lore(f"{key}/lore_{b}", b, t) for b, t in books]
+                            + [quest_xp(key, FINALE_XP if last else XP)],
                             deps=[prev], shape="hexagon" if last else None, size=1.5 if last else None))
         prev, x = key, x + 2
+    # Story quests beside the chain (rows y=2..3 and y=-2)
+    quests += [
+        quest(f"{k}/envoy", 1, 2, "The Sky-Dock",
+              ["Somewhere on the Aether's islands, a pier runs off the edge into open sky, where the old world's lifeboats tied up.",
+               "A Valkyrie envoy keeps it. Find her and talk to her. Ask about the dock."],
+              [talk_task(f"{k}/envoy/t", "envoy", "ch5")],
+              [quest_xp(f"{k}/envoy", XP)],
+              deps=[f"{k}/enter"]),
+        quest(f"{k}/dock", 3, 2, "Hold the Dock",
+              ["The Ledger wants the Aether, and has sent a crew to take it. Ask the envoy about the Ledger ship.",
+               "Then stand on the shore end of the pier. Three waves come over the far rail, the last led by Factor Brask.",
+               "Anyone past the same point in the story who stands with you joins in. If everyone falls or leaves, the crew sails off until next time."],
+              [adv_done(f"{k}/dock/t", "arpg:story/dock")],
+              [quest_xp(f"{k}/dock", FINALE_XP)],
+              deps=[f"{k}/envoy"], shape="hexagon"),
+        quest(f"{k}/ledger", 5, 3, "The Ledger's Price",
+              ["Odile sent that crew. Tell her how it went."],
+              [adv_done(f"{k}/ledger/t", "arpg:story/ledger")],
+              [quest_xp(f"{k}/ledger", XP)],
+              deps=[f"{k}/dock"]),
+        quest(f"{k}/answer", 5, -2, "The Bellwright's Answer",
+              ["The Queen told you what Stormborn are, and who rang for you.",
+               "Go home. Ask Harrow if he knew."],
+              [talk_task(f"{k}/answer/talk", "harrow", "ch5_truth"),
+               adv_done(f"{k}/answer/t", "arpg:story/harrow_truth")],
+              [quest_xp(f"{k}/answer", XP)],
+              deps=[f"{k}/valkyrie"]),
+        quest(f"{k}/firstpage", 7, -2, "The First Page",
+              ["Everyone in Lanternfall is taking the news differently. Talk to Sabeline, Brother Fen and Ilse."],
+              [talk_task(f"{k}/firstpage/sabeline", "sabeline", "ch5_truth"),
+               talk_task(f"{k}/firstpage/fen", "fen", "ch5_truth"),
+               talk_task(f"{k}/firstpage/ilse", "ilse", "ch5_truth")],
+              [quest_xp(f"{k}/firstpage", XP)],
+              deps=[f"{k}/answer"]),
+    ]
     return chapter(k, 4, "5. Skyward", "minecraft:feather", quests)
 
 
