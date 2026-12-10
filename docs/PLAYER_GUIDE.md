@@ -212,6 +212,7 @@ The pack sets your combat mode from your class and checks it every second. The E
 ### Melee classes (Warrior, Paladin, Rogue): Epic Fight battle mode
 
 - **Attack (left click)** chains into combos. Each weapon type has its own moveset: greatswords are slow and wide, daggers are fast, longswords sit between.
+- **A melee weapon always swings**, even when the crosshair is on the ground or a wall. It only mines a block it is the right tool for (an axe still chops logs). To dig, switch to a pickaxe or shovel: those mine as normal.
 - **Dodge:** Left Alt by default. Dodging costs stamina.
 - **Guard:** hold right click with a weapon that can block.
 - **Weapon skill:** most Epic Fight weapons have a special move. Check **Options > Controls > Epic Fight** for your key.
