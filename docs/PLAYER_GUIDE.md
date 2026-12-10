@@ -308,7 +308,7 @@ The extra level applies when you cast (damage, duration and mana cost); the gem'
 **Where gems come from.**
 
 - **Starter kit:** melee and ranger kits come with the first gem already in the weapon. Characters from before skill gems get their class's starter gem once, to socket at a Bench.
-- **Monsters:** now and then a skill gem (6 in 10 from your own class) or a support gem drops straight into your inventory, more often in higher World Tiers and from elites. Spell scrolls still drop and turn into gems of any class. Spawner mobs drop none.
+- **Monsters:** now and then a skill gem (6 in 10 from your own class) or a support gem drops straight into your inventory, more often in higher World Tiers and from elites. Spell scrolls from loot tables show up as gems of any class, already converted on the ground and in chests. Spawner mobs drop none.
 - **Bosses:** every player in range gets a skill gem one level higher than usual, and often a support one grade higher.
 - **Gem shop:** at any Gemcutter's Bench, `/gems shop` (or the **[Gem shop]** button) sells level-1 starter and early gems of your class for 250 gold, mid-tier ones for 1,500 gold from character level 24, Lesser supports for 400 gold, and Linking Sigils for 5,000 gold.
 - **Quests:** class spell rewards arrive as scrolls and become gems.
@@ -1241,6 +1241,7 @@ Newest first. One line per pack update that changes how the game plays.
 
 - **2026-12-10:** Walkthrough covers the chapter 4 and 5 story (Ilse Marrow, the Warden escape, the Listening Post, the sky-dock raid). New section [15. Commands](#15-commands): every pack command for players and ops, plus useful vanilla and mod admin commands. Testing moved to [16. Admin and testing](#16-admin-and-testing).
 
+- **2026-12-10:** Scrolls in loot now show up as skill gems already: on the ground (mob drops) and in chests and barrels as you open them.
 - **2026-12-10:** Gems level up from 10% of your kill XP. Linking Sigils add support links (up to 5 per weapon). Ten new supports: Chill, Arc, Venom, Culling Strike, Executioner, Detonate, Minion Vigor, Swift Minions, Lifetap and Rallying. See [Skill gems](#skill-gems).
 - **2026-12-10:** The skill tree scales skill gems: Attack skills count as melee and Bow skills as arrows for every tree node, each mastery ring has a new "10% more damage with <region> skills" option, and ascendancy capstones give +1 level to themed gems. See [Skill gems](#skill-gems).
 - **2026-12-10:** Fix: spell scrolls could still be cast (free and endless in creative). No spell casts from a scroll any more, in any game mode; right-clicking a scroll turns it into its gem.

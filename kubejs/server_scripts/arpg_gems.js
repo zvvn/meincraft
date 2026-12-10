@@ -612,6 +612,48 @@ const arpgGmConvertScrolls = (player, force) => {
   return n
 }
 
+// Loot shows gems from the start: a scroll lying on the ground (mob drops, Iron's and the zone loot tables) or
+// in a container someone opens (chest and barrel loot, unpacked as it opens) is turned into its gem right
+// there. The player inventory itself is handled by the conversion above, so creative players keep theirs.
+const ArpgGmItemEntity = Java.loadClass('net.minecraft.world.entity.item.ItemEntity')
+const ArpgGmInventory = Java.loadClass('net.minecraft.world.entity.player.Inventory')
+const ARPG_GM_HOOKS = arpgShared('gem_hooks', {})
+// The gem stack for a scroll stack, or null if it is not a scroll with a known spell.
+const arpgGmScrollGem = (st) => {
+  if (!st || st.isEmpty() || String(st.id) !== ARPG_GM.SCROLL) return null
+  const spec = arpgGmFromScroll(st)
+  return spec ? arpgStack(spec) : null
+}
+// Converts every scroll in a menu's container slots (not the player's own inventory). Returns how many stacks.
+const arpgGmConvertMenu = (menu) => {
+  var n = 0
+  menu.slots.forEach(slot => {
+    if (slot.container instanceof ArpgGmInventory) return
+    var gem = arpgGmScrollGem(slot.getItem())
+    if (gem) { slot.set(gem); n++ }
+  })
+  return n
+}
+if (typeof NativeEvents !== 'undefined') {
+  try {
+    NativeEvents.onEvent('net.neoforged.neoforge.event.entity.EntityJoinLevelEvent', e => {
+      const ent = e.entity
+      if (!(ent instanceof ArpgGmItemEntity)) return
+      try {
+        var gem = arpgGmScrollGem(ent.getItem())
+        if (gem) ent.setItem(gem)
+      } catch (err) { console.error(`[gems] ground scroll conversion failed: ${err}`) }
+    })
+    ARPG_GM_HOOKS.ground = true
+  } catch (err) { console.warn(`[gems] could not hook EntityJoinLevelEvent: ${err}`) }
+  try {
+    NativeEvents.onEvent('net.neoforged.neoforge.event.entity.player.PlayerContainerEvent$Open', e => {
+      try { arpgGmConvertMenu(e.getContainer()) } catch (err) { console.error(`[gems] container scroll conversion failed: ${err}`) }
+    })
+    ARPG_GM_HOOKS.container = true
+  } catch (err) { console.warn(`[gems] could not hook PlayerContainerEvent.Open: ${err}`) }
+}
+
 PlayerEvents.inventoryChanged(ARPG_GM.SCROLL, event => { ARPG_GM_SCAN[String(event.player.uuid)] = true })
 PlayerEvents.loggedIn(event => { ARPG_GM_SCAN[String(event.player.uuid)] = true })
 
@@ -786,6 +828,16 @@ const arpgGemsSelftest = (st, check) => {
     arpgGmSetLevel(w, 0, arpgGmSpell('stomp'), 2)
     var l = arpgGmList(w)[0]
     check('gems', 'setting a socketed gem level keeps the skill', !!l && l.spell === 'irons_spellbooks:stomp' && l.level === 2)
+  })
+  step('loot scrolls', () => {
+    check('gems', 'hook: scrolls on the ground become gems', !!ARPG_GM_HOOKS.ground)
+    check('gems', 'hook: scrolls in opened containers become gems', !!ARPG_GM_HOOKS.container)
+    var sc = Item.of('irons_spellbooks:scroll')
+    ArpgGmContainer.createScrollContainer(arpgGmSpell('icicle'), 2, sc)
+    var g = arpgGemOf(arpgGmScrollGem(sc))
+    check('gems', 'a loot scroll becomes the same gem', !!g && g.spell === 'irons_spellbooks:icicle' && g.level === 2)
+    check('gems', 'a blank scroll is left alone', arpgGmScrollGem(Item.of('irons_spellbooks:scroll')) === null)
+    check('gems', 'other items are left alone', arpgGmScrollGem(Item.of('minecraft:paper')) === null)
   })
   step('scroll conversion', () => {
     var s = Item.of('irons_spellbooks:scroll')
