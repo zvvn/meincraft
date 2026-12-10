@@ -662,12 +662,24 @@ const arpgStCross = (ctx, tag, e, kind) => {
         : ['FAIL', as + `damage x${(got / base).toFixed(2)}, the text promises x${want}`]
     }
     if (e[0] === 'leech') {
-      p.setHealth(p.maxHealth * 0.5)
-      var h = p.health
-      arpgStHit(victim, src, 4)
-      var healed = p.health - h > 0.01
-      p.setHealth(p.maxHealth)
-      return healed === promised ? ['PASS', as + (healed ? 'healed' : 'no heal')] : ['FAIL', as + (healed ? 'healed, but the text does not cover this hit' : 'no heal')]
+      // Healing per point of damage dealt, with and without the node. A real player can heal from their own
+      // gear or tree too (Apothic life steal on melee hits), so only the extra healing counts as the node's.
+      var ratio = () => {
+        p.setHealth(p.maxHealth * 0.5)
+        var h = p.health
+        var dealt = arpgStHit(victim, src, 4)
+        var gain = p.health - h
+        p.setHealth(p.maxHealth)
+        return dealt > 0 ? gain / dealt : 0
+      }
+      p.removeTag(tag)
+      var own = ratio()
+      p.addTag(tag)
+      var extra = ratio() - own
+      var healed = extra > e[1] * 0.5
+      var note = own > 0.001 ? ` (you also heal ${(own * 100).toFixed(1)}% of damage from your own gear or tree; not counted)` : ''
+      return healed === promised ? ['PASS', as + (healed ? 'healed' : 'no heal') + note]
+        : ['FAIL', as + (healed ? 'healed, but the text does not cover this hit' : 'no heal') + note]
     }
     victim.setRemainingFireTicks(0)
     arpgStHit(victim, src, 1)
