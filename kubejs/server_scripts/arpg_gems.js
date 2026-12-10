@@ -63,6 +63,13 @@ const arpgGmSpell = (spellId) => {
   } catch (e) { return null }
 }
 
+// A gem level as a plain number between 1 and the spell's max level (Iron's data-driven MAX_LEVEL).
+const arpgGmMaxLevel = (spell) => {
+  var m = Number(spell.getMaxLevel())
+  return m > 0 ? m : 10
+}
+const arpgGmClamp = (spell, level) => Math.max(1, Math.min(Math.floor(Number(level)), arpgGmMaxLevel(spell)))
+
 // Character level needed to socket a gem of this level.
 const arpgGmReq = (level) => ARPG_GEM_LEVELS[Math.max(1, Math.min(level, ARPG_GEM_LEVELS.length)) - 1]
 
@@ -134,7 +141,7 @@ const arpgGmSocket = (holder, gem) => {
   if (!kind) return { ok: false, msg: 'Only weapons (swords, axes, Epic Fight weapons, bows, crossbows, tridents, shields, staves) and spellbooks take skill gems.' }
   const spell = arpgGmSpell(gem.spell)
   if (!spell) return { ok: false, msg: `Unknown skill ${gem.spell}.` }
-  const level = Math.min(gem.level, spell.getMaxLevel())
+  const level = arpgGmClamp(spell, gem.level)
   const old = arpgGmList(holder)
   if (old.some(g => g.locked)) return { ok: false, msg: 'This item’s skill is built in and cannot be changed.' }
   if (kind === 'weapon') {
@@ -199,7 +206,7 @@ const arpgGmCombine = (player, main, off) => {
     return 0
   }
   const spell = arpgGmSpell(a.spell)
-  if (a.level >= spell.getMaxLevel()) { player.tell(Text.yellow(`That gem is already at its highest level (${spell.getMaxLevel()}).`)); return 0 }
+  if (a.level >= arpgGmMaxLevel(spell)) { player.tell(Text.yellow(`That gem is already at its highest level (${arpgGmMaxLevel(spell)}).`)); return 0 }
   main.shrink(1)
   off.shrink(1)
   arpgGive(player, arpgGemSpec(a.spell, a.level + 1))
@@ -445,7 +452,7 @@ const arpgGemsSelftest = (st, check) => {
     var r2 = arpgGmSocket(w, { spell: 'irons_spellbooks:shadow_slash', level: 1 })
     var l = arpgGmList(w)
     var got = `first ${r1.ok ? 'ok' : r1.msg}, second ${r2.ok ? 'ok' : r2.msg}, holds ${l.map(g => g.spell + ' ' + g.level).join(', ')}, ` +
-      `gave back ${r2.ok ? r2.popped.map(g => g.spell + ' ' + g.level).join(', ') : '-'}`
+      `gave back ${r2.ok ? r2.popped.map(g => g.spell + ' ' + g.level).join(', ') : '-'}, flaming_strike max level ${arpgGmSpell('flaming_strike').getMaxLevel()}`
     check('gems', `a weapon holds one skill and gives back the old gem (${got})`, r1.ok && r2.ok && l.length === 1 &&
       l[0].spell === 'irons_spellbooks:shadow_slash' && r2.popped.length === 1 && r2.popped[0].level === 2)
     var c = ArpgGmContainer.get(w)
