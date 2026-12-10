@@ -247,10 +247,10 @@ QUEST_BOSSES = [
 ]
 GATES = ["early", "mid", "late", "endgame"]
 # Must match ARPG_NPCS (with dialogue nodes) and ARPG_STORY_STAGES in kubejs/server_scripts/arpg_story*.js
-STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin", "wren", "ilse_city", "ilse", "archivist", "envoy", "marshal"]
-STORY_STAGES = ["arrive", "ch1", "ch2", "ch3", "ch3_end", "later", "ch4_ilse", "ch5", "ch5_truth", "ch6", "ch6_after"]
+STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin", "wren", "ilse_city", "ilse", "archivist", "envoy", "marshal", "ilse_end"]
+STORY_STAGES = ["arrive", "ch1", "ch2", "ch3", "ch3_end", "later", "ch4_ilse", "ch5", "ch5_truth", "ch6", "ch6_after", "ch7", "ch7_bell", "end_silence", "end_toll"]
 # Story beats granted by arpg_story.js / arpg_hollow.js / arpg_otherside.js
-STORY_ADVS = ["surge", "roster", "names", "tower_run", "crew_home", "murals", "escape", "waited", "knife", "harbinger_spec", "dock", "ledger", "harrow_truth", "ilse_note", "fen_rang", "siege", "ilse_told", "wool"]
+STORY_ADVS = ["surge", "roster", "names", "tower_run", "crew_home", "murals", "escape", "waited", "knife", "harbinger_spec", "dock", "ledger", "harrow_truth", "ilse_note", "fen_rang", "siege", "ilse_told", "wool", "end_silence", "end_toll"]
 ADV_DIR = os.path.join(HERE, "..", "kubejs", "data", "arpg", "advancement")
 
 
@@ -728,6 +728,9 @@ def chapter_wastes():
 
 
 def chapter_end():
+    """Chapter 7 (docs/STORY.md): the first bell in the End, the old Choir, and the choice: Silence or Toll
+    (two exclusive finales, chosen with Ilse at the bell; arpg_end.js). The boss chain keeps its old keys and
+    rewards. Story quest rewards are placeholders (bonus XP only) until the systems are balanced."""
     k = "end"
     quests = [quest(f"{k}/enter", 0, 0, "The End of All Things",
                     ["Fill an End Portal with Eyes of Ender. A stronghold lies where they lead."],
@@ -735,27 +738,66 @@ def chapter_end():
                     [item_reward(f"{k}/enter/pearls", "minecraft:ender_pearl", 16), quest_xp(f"{k}/enter", XP)],
                     deps=["wastes/leviathan"])]
     chain, prev, x = boss_chain(k, [f"{k}/enter"], [
-        ("dragon", "minecraft:ender_dragon", "The Ender Dragon",
-         ["Destroy the crystals on the obsidian pillars, then bring the dragon down."],
+        ("dragon", "minecraft:ender_dragon", "The Last Ringer",
+         ["The old world's bellwright stayed when everyone else ran, and kept ringing. She is still ringing.",
+          "Destroy the crystals on the obsidian pillars, then bring the dragon down.",
+          "When she falls, the grey leaves Lanternfall's fields, and the town can finally rebuild."],
          [("minecraft:elytra", 1), ("minecraft:diamond", 8)]),
         ("guardian", "cataclysm:ender_guardian", "The Ender Guardian",
-         ["In the outer End islands, the Ender Guardian holds the Ruined Citadel."],
+         ["In the outer End islands, the Ender Guardian holds the Ruined Citadel, the old world's door."],
          [("minecraft:netherite_ingot", 2), ("apotheosis:gem_dust", 32)]),
     ], x0=2)
     quests += chain
-    quests.append(quest(f"{k}/wither", x, 0, "The Last Storm",
-                        ["Summon the Wither with soul sand and three wither skeleton skulls, and end it.",
-                         "The whole server hears of it."],
+    quests.append(quest(f"{k}/wither", x, 0, "What the Choir Became",
+                        ["The old Choir sang over the first bell to keep it from ringing, until nothing was left of them but the song.",
+                         "Build the song a body with soul sand and three wither skeleton skulls, and end the hymn.",
+                         "Then go back to Ilse at the bell."],
                         [adv_done(f"{k}/wither/t", boss_adv("minecraft:wither"))],
                         [command_reward(f"{k}/wither/class", "/arpg questreward {p} final", "Class reward: a legendary item for your class"),
                          command_reward(f"{k}/wither/broadcast",
-                                        '/tellraw @a {"text":"{p} has ended all things.","color":"gold","bold":true}',
+                                        '/tellraw @a {"text":"{p} has ended the old Choir\'s hymn. Only the bell is left.","color":"gold","bold":true}',
                                         "Your name, announced to the server"),
                          item_reward(f"{k}/wither/star", "minecraft:nether_star"),
                          quest_xp(f"{k}/wither", FINALE_XP)],
                         deps=prev, shape="hexagon", size=2.0))
+    # Story quests beside the chain
+    quests += [
+        quest(f"{k}/oldbell", 1, 2, "The First Bell",
+              ["Out on the End's main island, beyond the obsidian pillars, the old world's bell hangs between two pillars.",
+               "Ilse said she'd be there first. Find her."],
+              [talk_task(f"{k}/oldbell/t", "ilse_end", "ch7")],
+              [quest_xp(f"{k}/oldbell", XP)],
+              deps=[f"{k}/enter"]),
+        # Exclusive: Ilse offers both, and a player can only ever take one
+        quest(f"{k}/silence", x + 2, -1, "Silence",
+              ["Crack the first bell. The road closes, the Storm stops where it stands, and nobody walks out of it again.",
+               "Choose it with Ilse at the bell. Silence and Toll are exclusive: you only get one, and it can't be undone."],
+              [adv_done(f"{k}/silence/t", "arpg:story/end_silence")],
+              [quest_xp(f"{k}/silence", FINALE_XP)],
+              deps=[f"{k}/wither"], shape="hexagon", size=1.5),
+        quest(f"{k}/toll", x + 2, 1, "Toll",
+              ["Ring the first bell all the way. Every drowned soul in the Storm comes home at once, as themselves.",
+               "Choose it with Ilse at the bell. Silence and Toll are exclusive: you only get one, and it can't be undone."],
+              [adv_done(f"{k}/toll/t", "arpg:story/end_toll")],
+              [quest_xp(f"{k}/toll", FINALE_XP)],
+              deps=[f"{k}/wither"], shape="hexagon", size=1.5),
+        quest(f"{k}/quiet", x + 4, -1, "A Quiet Town",
+              ["Go home to Lanternfall. The bell on the hill swings, and nothing comes out.",
+               "Talk to Brother Fen and to Ilse."],
+              [talk_task(f"{k}/quiet/fen", "fen", "end_silence"),
+               talk_task(f"{k}/quiet/ilse", "ilse", "end_silence")],
+              [quest_xp(f"{k}/quiet", XP)],
+              deps=[f"{k}/silence"]),
+        quest(f"{k}/home", x + 4, 1, "Homecoming",
+              ["Go home to Lanternfall. The fields are full of people walking in, and they know their own names.",
+               "Talk to Brother Fen and to Talsin."],
+              [talk_task(f"{k}/home/fen", "fen", "end_toll"),
+               talk_task(f"{k}/home/talsin", "tamsin", "end_toll")],
+              [quest_xp(f"{k}/home", XP)],
+              deps=[f"{k}/toll"]),
+    ]
     # After the story: two optional Cataclysm bosses for levels 88 to 100 (Pinnacle gear, tier T8)
-    quests.append(quest(f"{k}/maledictus", x + 2, -1, "The Cursed Tombstone",
+    quests.append(quest(f"{k}/maledictus", x + 2, -3, "The Cursed Tombstone",
                         ["After the story (level 88 and up). Maledictus sleeps in a Cursed Tombstone deep in the Frosted Prison,",
                          "out in the snowy plains. Aptrgangr there drop the Strange Key to its sealed door.",
                          "Its Cursium makes the strongest gear in the pack."],
@@ -764,7 +806,7 @@ def chapter_end():
                          item_reward(f"{k}/maledictus/sigil", "apotheosis:sigil_of_socketing", 2),
                          quest_xp(f"{k}/maledictus", FINALE_XP)],
                         deps=[f"{k}/wither"]))
-    quests.append(quest(f"{k}/scylla", x + 2, 1, "Eye of the Storm",
+    quests.append(quest(f"{k}/scylla", x + 2, 3, "Eye of the Storm",
                         ["After the story (level 88 and up). Scylla sleeps in the Acropolis, a temple high above a warm ocean.",
                          "Wake her and survive the storm she brings. Her Lacrima and Essence of the Storm forge Ceraunus and Astrape."],
                         [adv_done(f"{k}/scylla/t", boss_adv("cataclysm:scylla"))],

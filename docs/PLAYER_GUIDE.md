@@ -144,13 +144,28 @@ At level 60 with the late gate, the Ascendancy Trials chapter opens trial 2. The
 3. Kill **Ignis** in the Burning Arena (Nether).
 4. Kill the **Leviathan** in the Sunken City (deep ocean). This is the **endgame gate**. It opens the End.
 
+The story (*the siege*), alongside it:
+
+1. ***Into the Grey:*** the first time anyone on the server kills the Sun Spirit, Ilse walks out of Lanternfall into the Storm. Sabeline has a note from her.
+2. ***Ring Once for the Lost:*** talk to Brother Fen in the Choir tower. He has something to tell you, and then he rings the great bell.
+3. ***The Siege of Lanternfall:*** the Storm follows the sound. Five waves come out of the east and south fields for Bell Hill; everyone in town fights, and dying just sends you back to the bell. If the town empties, the grey waits: Harrow's "Man the walls" brings it on again. If the town already fell before you got there, Harrow lets you hold the breach yourself. The first siege won leaves the east wall broken and Ledger Row burned until chapter 7.
+4. ***A Stranger Who Knows Me:*** Ilse comes back without her memory. Tell her what she knew. ***Ash on Ledger Row:*** talk to Fen and Odile.
+5. ***Last Light:*** far out in the Wastes (well over a thousand blocks from Lanternfall), living refugees keep a fort around a bell they will never ring. Find Marshal Ardith. ***Muffled:*** bring her 32 wool.
+
 **Uniques:** Penance of Ignis (Ignis), Maw of the Leviathan (Leviathan).
 
 ### Stage 7: The End of All Things
 
 1. Find a stronghold with Eyes of Ender and enter the End.
 2. Kill the **Ender Dragon**, then the **Ender Guardian** in the Ruined Citadel (outer islands).
-3. ***The Last Storm:*** summon and kill the **Wither**. Your class's final reward arrives (an Ignitium Elytra Chestplate with a netherite weapon, or a 12-slot netherite spellbook plus a level 5 scroll), and the whole server hears about it.
+3. ***What the Choir Became:*** summon and kill the **Wither**. Your class's final reward arrives (an Ignitium Elytra Chestplate with a netherite weapon, or a 12-slot netherite spellbook plus a level 5 scroll), and the whole server hears about it.
+
+The story (*the first bell*), alongside it:
+
+1. ***The First Bell:*** on the End's main island, outside the ring of obsidian pillars, the old world's bell hangs between two pillars (built the first time someone past the endgame gate stands in the End). Ilse is waiting under it. Ask her about the Dragon and about what to do: she gives you two lore books.
+2. When the Ender Dragon dies (the first time, for anyone on the server), the grey leaves Lanternfall's fields and the town is rebuilt: the siege damage is gone.
+3. After the Wither, go back to Ilse and choose: ***Silence*** (crack the bell: the Storm stops, nobody comes back out of it) or ***Toll*** (ring it all the way: everyone in the Storm comes home). **You only get one, and it can't be undone.** Both give the same rewards.
+4. ***A Quiet Town*** or ***Homecoming:*** go home. Everyone in Lanternfall, and the people you met in the realms, has something to say about what you chose.
 
 ### After the story
 
@@ -159,7 +174,6 @@ At level 60 with the late gate, the Ascendancy Trials chapter opens trial 2. The
 - **Bounties** keep giving XP, gems, sigils, scrolls and Scrolls of Unlearning (see [The quest book](#9-the-quest-book)).
 - **World Tier 7** (the End) drops the best rarities and the biggest jewels and gives the most gold. Farm it for Legendary gear.
 - Fill out your tree: about 150 points by level 100. Keystones cost 2 points but you can take only one per region.
-- 🚧 The story runs through chapter 5 so far. Chapters 6 and 7 have quests but no story yet (see [Coming soon](#14-coming-soon)).
 
 ### Lanternfall
 
@@ -329,7 +343,7 @@ Damage from Arc and Detonate is never boosted again by supports or tree nodes, s
 
 The gold spellbook has 8 slots. Swap it into your spellbook slot. Chapter 5 scrolls are level 3.
 
-**Chapter 7 finale (*The Last Storm*):**
+**Chapter 7 finale (*What the Choir Became*):**
 
 | Class | Reward |
 | --- | --- |
@@ -706,8 +720,8 @@ The quest book follows your whole journey and hands out XP, gear, gems and respe
 | 4. The Otherside | ✅ | Ancient City, the Warden, the Otherside (class reward), the Nether, the Netherite Monstrosity or The Harbinger (late gate). Story: find Ilse Marrow, *Out of the Quiet* (Warden escape), the Listening Post |
 | 5. Skyward | ✅ | The Aether's Slider, Valkyrie Queen and Sun Spirit, each with a class reward. Story: the sky-dock, *Hold the Dock* (the Ledger's raid), what the Queen said |
 | Ascendancy Trials | ✅ | Both trials: get ready, class challenge, arena (see [Ascendancies](#7-ascendancies)) |
-| 6. The Forsaken Wastes | ✅ | Elder Guardian, the Ancient Remnant (Cursed Pyramid, desert), Ignis (Burning Arena, Nether), then the Leviathan (Sunken City, deep ocean; endgame gate) |
-| 7. The End of All Things | ✅ | Enter the End, the Ender Dragon, the Ender Guardian (Ruined Citadel), then the Wither: class legendary reward and your name announced to the server |
+| 6. The Forsaken Wastes | ✅ | Elder Guardian, the Ancient Remnant (Cursed Pyramid, desert), Ignis (Burning Arena, Nether), then the Leviathan (Sunken City, deep ocean; endgame gate). Story: Ilse leaves, Fen rings, the siege of Lanternfall, Ilse comes back, Last Light |
+| 7. The End of All Things | ✅ | Enter the End, the Ender Dragon, the Ender Guardian (Ruined Citadel), then the Wither: class legendary reward and your name announced to the server. Story: Ilse at the first bell, then Silence or Toll (pick one) and the epilogue |
 | Bounty Board | ✅ | Repeatable bounties, below |
 | Exploration quests | 🚧 | One quest per structure mod |
 
@@ -851,7 +865,7 @@ These are planned or undecided. They are **not** in the game yet.
 | Item | Status | Notes |
 | --- | --- | --- |
 | Exploration quests | 🚧 | One quest per structure mod |
-| Story for chapters 6 and 7 | 🚧 | Chapters 1 to 5 are written. Chapters 6 and 7, their outposts and the siege of Lanternfall come one chapter at a time |
+| Story rewards and epilogue looks | 🚧 | The whole story is in. Story quests from chapter 4 on give bonus XP only until the RPG systems are balanced. Lanternfall doesn't look different after Silence or Toll yet (a build pass) |
 | Lanternfall's look | 🚧 | The first hand-built pass is in. NPCs still use the default Easy NPC skin |
 | Custom party mod | 💭 | Would replace FTB Teams parties and the 100-block sharing |
 | Class, level and ascendancy HUD | 💭 | Today: skill screen (K) and `/arpg info` |
@@ -912,10 +926,12 @@ Every command the pack adds, then the vanilla and mod commands an op needs most.
 | `/arpg hollow tower` | Starts a Dark Tower wave run where you stand |
 | `/arpg ilse city` / `town` / `escape` | Summons Ilse next to you as in the Ancient City / places her in the Wake Yard / starts the Warden escape where you stand |
 | `/arpg outpost info` | Where each realm outpost is |
-| `/arpg outpost here <key>` / `npc <key>` | Builds an outpost on you (stand in its realm, only if the world has none) / respawns its NPC. Keys: `listening_post` (Otherside), `sky_dock` (Aether), `last_light` (overworld, 1,500+ blocks from Lanternfall) |
+| `/arpg outpost here <key>` / `npc <key>` | Builds an outpost on you (stand in its realm, only if the world has none) / respawns its NPC. Keys: `listening_post` (Otherside), `sky_dock` (Aether), `last_light` (overworld, 1,500+ blocks from Lanternfall), `old_bell` (the End) |
 | `/arpg dock start` / `stop` | Starts the Ledger's raid on the sky-dock now / ends it |
 | `/arpg siege start` / `stop` | Starts a siege of Lanternfall now (a drill: never adds damage) / ends it |
 | `/arpg siege damage` / `repair` | Places the siege damage on the east wall and Ledger Row / puts the original blocks back |
+| `/arpg end silence` / `toll` / `reset` | Gives you that ending now (no Wither needed) / forgets your ending so you can choose again |
+| `/arpg end rebuild` | Rebuilds Lanternfall after the siege now, with the message (as when the Dragon dies) |
 | `/arpg selftest [part]` | Runs the in-game self-test. Parts: `all`, `data`, `story`, `hideout`, `safety`, `guards`, `npc`, `compass`, `fire`, `fx`, `cross`, `uniques`, `jewels`, `cleanup`. See [Admin and testing](#16-admin-and-testing) |
 
 The FTB Quests rewards run `/arpg questxp`, `/arpg questreward`, `/arpg lore`, `/arpg story` and `/puffish_skills points add` for you. You only need them by hand to fix or test something.
@@ -1167,6 +1183,8 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 ## Guide changelog
 
 Newest first. One line per pack update that changes how the game plays.
+
+- **2026-12-10:** The story is finished. Chapter 6: Ilse leaves, Fen rings, the siege of Lanternfall, Last Light. Chapter 7: the first bell in the End, Lanternfall rebuilt when the Dragon falls, and a choice of two endings, *Silence* or *Toll*, with epilogues for everyone.
 
 - **2026-12-10:** Walkthrough covers the chapter 4 and 5 story (Ilse Marrow, the Warden escape, the Listening Post, the sky-dock raid). New section [15. Commands](#15-commands): every pack command for players and ops, plus useful vanilla and mod admin commands. Testing moved to [16. Admin and testing](#16-admin-and-testing).
 

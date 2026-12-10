@@ -19,7 +19,12 @@ const ARPG_OUTPOSTS = {
   // chapter 6: Last Light, the refugee fort out in the Wastes (the overworld far from Lanternfall), under open sky
   last_light: { dim: 'minecraft:overworld', npc: 'marshal', fill: 'minecraft:coarse_dirt',
     when: (p) => arpgAdvDone(p, 'arpg:boss/aether_sun_spirit') && arpgOutpostFarFromTown(p, ARPG_OUTPOST_CFG.WASTES_DIST) &&
-      p.level.canSeeSky(p.blockPosition()) }
+      p.level.canSeeSky(p.blockPosition()) },
+  // chapter 7: the old world's bell on the End's main island, a ring round the exit portal outside the pillars.
+  // The island's edges slope, so it may sit on rougher ground (slope); the gaps under it get end stone.
+  // Ilse waits there ('ilse_end'); the ending is chosen with her (arpg_end.js).
+  old_bell: { dim: 'minecraft:the_end', npc: 'ilse_end', fill: 'minecraft:end_stone', ring: [58, 72], slope: 6,
+    when: (p) => p.tags.contains('arpg_gate_endgame') }
 }
 const ARPG_OUTPOST_CFG = {
   MIN_DIST: 12, MAX_DIST: 28,   // from the player who triggers it
@@ -67,7 +72,7 @@ const arpgOutpostGround = (level, x, y0, z) => {
 }
 
 // Only the outpost's land box (d.land: x0, z0, x1, z1 in template coordinates) needs ground under it.
-const arpgOutpostFits = (level, d, x0, y0, z0) => {
+const arpgOutpostFits = (level, d, x0, y0, z0, slope) => {
   var lo = 9999, hi = -9999
   const L = d.land || [0, 0, d.size - 1, d.size - 1]
   for (var dx = L[0]; dx <= L[2]; dx += 3) {
@@ -77,7 +82,7 @@ const arpgOutpostFits = (level, d, x0, y0, z0) => {
       lo = Math.min(lo, g); hi = Math.max(hi, g)
     }
   }
-  if (hi - lo > ARPG_OUTPOST_CFG.MAX_SLOPE) return null
+  if (hi - lo > (slope || ARPG_OUTPOST_CFG.MAX_SLOPE)) return null
   return Math.round((lo + hi) / 2)
 }
 
@@ -131,13 +136,26 @@ const arpgOutpostTryPlace = (player, key) => {
   const server = player.server
   if (arpgOutpostState(server, key)) return true
   const d = ARPG_OUTPOST_DATA[key]
+  const def = ARPG_OUTPOSTS[key]
   const level = player.level
   const n = d.size
   for (var i = 0; i < 12; i++) {
     var a = Math.random() * Math.PI * 2
-    var r = ARPG_OUTPOST_CFG.MIN_DIST + Math.random() * (ARPG_OUTPOST_CFG.MAX_DIST - ARPG_OUTPOST_CFG.MIN_DIST)
-    var x0 = Math.floor(player.x + Math.cos(a) * r - n / 2), z0 = Math.floor(player.z + Math.sin(a) * r - n / 2)
-    var y = arpgOutpostFits(level, d, x0, Math.floor(player.y) - 1, z0)
+    var x0, z0, y0
+    if (def.ring) {
+      // A fixed ring round the dimension's origin (the End's main island), not round the player
+      var rr = def.ring[0] + Math.random() * (def.ring[1] - def.ring[0])
+      var cx = Math.floor(Math.cos(a) * rr), cz = Math.floor(Math.sin(a) * rr)
+      level.getChunk(cx >> 4, cz >> 4)
+      x0 = cx - Math.floor(n / 2); z0 = cz - Math.floor(n / 2)
+      y0 = level.getHeight(ArpgTownHm.MOTION_BLOCKING_NO_LEAVES, cx, cz) - 1
+      if (y0 <= level.minBuildHeight + 1) continue
+    } else {
+      var r = ARPG_OUTPOST_CFG.MIN_DIST + Math.random() * (ARPG_OUTPOST_CFG.MAX_DIST - ARPG_OUTPOST_CFG.MIN_DIST)
+      x0 = Math.floor(player.x + Math.cos(a) * r - n / 2); z0 = Math.floor(player.z + Math.sin(a) * r - n / 2)
+      y0 = Math.floor(player.y) - 1
+    }
+    var y = arpgOutpostFits(level, d, x0, y0, z0, def.slope)
     if (y != null) return arpgOutpostBuild(server, key, level, x0, y, z0)
   }
   return false
