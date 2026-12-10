@@ -38,7 +38,7 @@ hash = "2566a83da1d4044e6ba16e38430a24f9b411b1b3adeeaa8e4cbbb2e3c0f688cb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/wastes.snbt"
-hash = "4b8bbc295f893097510bcd3944f1b3196da8962baf1daab77adb451433cafc86"
+hash = "6c33946f1331682752a07523dbe82249ad046f3b440c0a105386e631499974b9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/wilds.snbt"
@@ -289,11 +289,23 @@ file = "kubejs/data/arpg/advancement/story/escape.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
+file = "kubejs/data/arpg/advancement/story/fen_rang.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
 file = "kubejs/data/arpg/advancement/story/harbinger_spec.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/story/harrow_truth.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/ilse_note.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/ilse_told.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
@@ -314,6 +326,10 @@ hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/story/roster.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/siege.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
@@ -353,6 +369,14 @@ file = "kubejs/data/arpg/advancement/story/talk_archivist_ch5_truth.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
+file = "kubejs/data/arpg/advancement/story/talk_archivist_ch6.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_archivist_ch6_after.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
 file = "kubejs/data/arpg/advancement/story/talk_archivist_later.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
@@ -386,6 +410,14 @@ hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/story/talk_envoy_ch5_truth.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_envoy_ch6.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_envoy_ch6_after.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
@@ -425,6 +457,14 @@ file = "kubejs/data/arpg/advancement/story/talk_fen_ch5_truth.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
+file = "kubejs/data/arpg/advancement/story/talk_fen_ch6.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_fen_ch6_after.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
 file = "kubejs/data/arpg/advancement/story/talk_fen_later.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
@@ -458,6 +498,14 @@ hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/story/talk_harrow_ch5_truth.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_harrow_ch6.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_harrow_ch6_after.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
@@ -497,6 +545,14 @@ file = "kubejs/data/arpg/advancement/story/talk_ilse_ch5_truth.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
+file = "kubejs/data/arpg/advancement/story/talk_ilse_ch6.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_ilse_ch6_after.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
 file = "kubejs/data/arpg/advancement/story/talk_ilse_city_arrive.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
@@ -529,11 +585,63 @@ file = "kubejs/data/arpg/advancement/story/talk_ilse_city_ch5_truth.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
+file = "kubejs/data/arpg/advancement/story/talk_ilse_city_ch6.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_ilse_city_ch6_after.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
 file = "kubejs/data/arpg/advancement/story/talk_ilse_city_later.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/story/talk_ilse_later.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_marshal_arrive.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_marshal_ch1.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_marshal_ch2.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_marshal_ch3.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_marshal_ch3_end.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_marshal_ch4_ilse.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_marshal_ch5.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_marshal_ch5_truth.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_marshal_ch6.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_marshal_ch6_after.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_marshal_later.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
@@ -566,6 +674,14 @@ hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/story/talk_odile_ch5_truth.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_odile_ch6.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_odile_ch6_after.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
@@ -605,6 +721,14 @@ file = "kubejs/data/arpg/advancement/story/talk_sabeline_ch5_truth.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
+file = "kubejs/data/arpg/advancement/story/talk_sabeline_ch6.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_sabeline_ch6_after.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
 file = "kubejs/data/arpg/advancement/story/talk_sabeline_later.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
@@ -638,6 +762,14 @@ hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/story/talk_tamsin_ch5_truth.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_tamsin_ch6.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_tamsin_ch6_after.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
@@ -677,6 +809,14 @@ file = "kubejs/data/arpg/advancement/story/talk_wren_ch5_truth.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
+file = "kubejs/data/arpg/advancement/story/talk_wren_ch6.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_wren_ch6_after.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
 file = "kubejs/data/arpg/advancement/story/talk_wren_later.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
@@ -686,6 +826,10 @@ hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/story/waited.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/wool.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
@@ -1057,8 +1201,44 @@ file = "kubejs/data/arpg/structure/lanternfall/t_3_3.nbt"
 hash = "00ef5125c247c5cb66c8e8de159ba53216766fba8415312260bacf118cf56255"
 
 [[files]]
+file = "kubejs/data/arpg/structure/lanternfall_siege/damage_2_1.nbt"
+hash = "3f27923fa0eaea4edda3dfad2a611b9c4516dcd5bcd6177a5a8d998f7e5e9596"
+
+[[files]]
+file = "kubejs/data/arpg/structure/lanternfall_siege/damage_2_2.nbt"
+hash = "0cd151fee65c4872ab8242b7b54731444af0d31bab161349563ef97110b9949f"
+
+[[files]]
+file = "kubejs/data/arpg/structure/lanternfall_siege/damage_3_1.nbt"
+hash = "f3bc29e2a11a1c906cf636add6ab0441747f065fb3a4c556b271ed1e3d360c6d"
+
+[[files]]
+file = "kubejs/data/arpg/structure/lanternfall_siege/damage_3_2.nbt"
+hash = "a037570df19a5a617da12067b87f2a63c43937ae5e224f028c13f3be3a620f70"
+
+[[files]]
+file = "kubejs/data/arpg/structure/lanternfall_siege/repair_2_1.nbt"
+hash = "3e94df96492a2be9909ccc66ff6863ff5372a3058c36e1c1fe390b1874b48e79"
+
+[[files]]
+file = "kubejs/data/arpg/structure/lanternfall_siege/repair_2_2.nbt"
+hash = "11f1b8787c7a0b2788655ea67838733b3c55c078ae6609cc79d0a21e00728710"
+
+[[files]]
+file = "kubejs/data/arpg/structure/lanternfall_siege/repair_3_1.nbt"
+hash = "915f8c399bd7a37f97497b824a56edb84effac71420ad56a2be188cc9c07befe"
+
+[[files]]
+file = "kubejs/data/arpg/structure/lanternfall_siege/repair_3_2.nbt"
+hash = "6209fe68e42d810cd2efb37199c3b66608e895cbb0070a15897f8997541161c1"
+
+[[files]]
 file = "kubejs/data/arpg/structure/marrow_camp.nbt"
 hash = "974ad9465dceb78c6b0dd19748cb9ca5ddc6824f3535fe74ce4de920d4431d27"
+
+[[files]]
+file = "kubejs/data/arpg/structure/outpost/last_light.nbt"
+hash = "f3ba905e656631a6d78b1f380a4b0bb94d902c7c0d36ce5945bb4dd8ff4aac6b"
 
 [[files]]
 file = "kubejs/data/arpg/structure/outpost/listening_post.nbt"
@@ -1258,15 +1438,15 @@ hash = "e75fa17dab09ba529ceb43c62e155c4c623799a96dbf31eb5bb5b0926efc99bc"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_otherside.js"
-hash = "e3d777ccbc7eeeac942de75c10be264b39610a06d4f188b3694f10563294d95e"
+hash = "2342174e258aa87efa5d35f0d148af91dc0fd77bf2fc50b86addd19c41a7c2ef"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_outposts.js"
-hash = "b45f461d7a449a03199bc351f375783278a3b6340c5e20705588d53b97fa6a42"
+hash = "25540541655d5f034553cc58e0deeaafa439c4e57df63d3cbddbbecc03810bc0"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_outposts_data.js"
-hash = "e557b48dc6ee749a115315ee78624585e7292d685f1be93e7801f3e0a2b7358e"
+hash = "8384ddaa5ca5456c1089e51284045a417f9889fcf60c0a9a20b1498fd8a3334a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_quests.js"
@@ -1278,11 +1458,19 @@ hash = "d043525d42882ef9113f01e64ba0f88eddef6fcf673a44a269eb2c05dfcb22fe"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "ee50480c92f74e1d0d57361bcadd6520a334385b86d5ed4c7eed45a8306678df"
+hash = "de1d3f1a7889f59bc42bdf82d190adb679fee50c6ab1fd3ae6991a1513775e8a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
-hash = "e19cfc167c056d0feecf4f4d650e384ef44006a655a9d9def03f19b07d8db123"
+hash = "8eb43c497a78a61d5725ea6f327683e8fdec93c57b5ff398ca964a1653129f92"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_siege.js"
+hash = "47a8d230cb68372405d35ee24cae222d69e10154b454d3e4230a7ac8611d059d"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_siege_data.js"
+hash = "707f543196ed300c0b0c5f7ae55ff61e9ca30a719b1680931b896da90cf7a2e5"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_skills.js"
@@ -1298,11 +1486,11 @@ hash = "33c0bffc14797578f2b79e1f220ad6fe7bf43f6d8dc46e5d09254cb77eb0240a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story.js"
-hash = "2881bb6707d3099180ac14b5695810ea51ea935b821adad12816c6cc48a89a91"
+hash = "ed5fb2a7986223c7ec2d82a8e9dbab0756a35e201e2a47ec795a670c7fb95d6b"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story_data.js"
-hash = "a628e8d83f0bc2f5658ee1938163cd68c28ee2c271764bec52bfc2b4d4685aaf"
+hash = "b0f1caf5cfb3e9d70cf404cd8010930ee087ce529b93d9ffec2a5bfa69dde6b7"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town.js"
