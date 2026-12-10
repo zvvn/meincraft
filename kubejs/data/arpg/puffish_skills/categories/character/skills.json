@@ -51,19 +51,24 @@
     "definition": "warrior_defense_minor_2"
   },
   "warrior_defense_w1_m1": {
-    "x": 195,
-    "y": -479,
+    "x": 191,
+    "y": -474,
     "definition": "warrior_defense_mastery_1"
   },
   "warrior_defense_w1_m2": {
-    "x": 188,
-    "y": -517,
+    "x": 203,
+    "y": -507,
     "definition": "warrior_defense_mastery_2"
   },
   "warrior_defense_w1_m3": {
-    "x": 159,
-    "y": -492,
+    "x": 170,
+    "y": -518,
     "definition": "warrior_defense_mastery_3"
+  },
+  "warrior_defense_w1_m4": {
+    "x": 158,
+    "y": -486,
+    "definition": "warrior_defense_w1_mastery_skill"
   },
   "warrior_defense_p1_1": {
     "x": 146,
@@ -121,19 +126,24 @@
     "definition": "warrior_defense_minor"
   },
   "warrior_defense_w2_m1": {
-    "x": 292,
-    "y": -730,
+    "x": 287,
+    "y": -723,
     "definition": "warrior_defense_mastery_1"
   },
   "warrior_defense_w2_m2": {
-    "x": 283,
-    "y": -778,
+    "x": 302,
+    "y": -765,
     "definition": "warrior_defense_mastery_2"
   },
   "warrior_defense_w2_m3": {
-    "x": 246,
-    "y": -747,
+    "x": 260,
+    "y": -780,
     "definition": "warrior_defense_mastery_3"
+  },
+  "warrior_defense_w2_m4": {
+    "x": 245,
+    "y": -738,
+    "definition": "warrior_defense_w2_mastery_skill"
   },
   "warrior_defense_p2_1": {
     "x": 216,
@@ -206,19 +216,24 @@
     "definition": "warrior_defense_minor_3"
   },
   "warrior_defense_w3_m1": {
-    "x": 400,
-    "y": -1011,
+    "x": 394,
+    "y": -1002,
     "definition": "warrior_defense_mastery_1"
   },
   "warrior_defense_w3_m2": {
-    "x": 389,
-    "y": -1070,
+    "x": 413,
+    "y": -1054,
     "definition": "warrior_defense_mastery_2"
   },
   "warrior_defense_w3_m3": {
-    "x": 344,
-    "y": -1031,
+    "x": 361,
+    "y": -1073,
     "definition": "warrior_defense_mastery_3"
+  },
+  "warrior_defense_w3_m4": {
+    "x": 342,
+    "y": -1021,
+    "definition": "warrior_defense_w3_mastery_skill"
   },
   "warrior_defense_p3_1": {
     "x": 314,
@@ -291,19 +306,24 @@
     "definition": "warrior_twohanded_minor_2"
   },
   "warrior_twohanded_w1_m1": {
-    "x": 19,
-    "y": -517,
+    "x": 17,
+    "y": -511,
     "definition": "warrior_twohanded_mastery_1"
   },
   "warrior_twohanded_w1_m2": {
-    "x": 0,
-    "y": -550,
+    "x": 17,
+    "y": -545,
     "definition": "warrior_twohanded_mastery_2"
   },
   "warrior_twohanded_w1_m3": {
-    "x": -19,
-    "y": -517,
+    "x": -17,
+    "y": -545,
     "definition": "warrior_twohanded_mastery_3"
+  },
+  "warrior_twohanded_w1_m4": {
+    "x": -17,
+    "y": -511,
+    "definition": "warrior_twohanded_w1_mastery_skill"
   },
   "warrior_twohanded_p1_1": {
     "x": 0,
@@ -361,19 +381,24 @@
     "definition": "warrior_twohanded_minor"
   },
   "warrior_twohanded_w2_m1": {
-    "x": 24,
-    "y": -786,
+    "x": 22,
+    "y": -778,
     "definition": "warrior_twohanded_mastery_1"
   },
   "warrior_twohanded_w2_m2": {
-    "x": 0,
-    "y": -828,
+    "x": 22,
+    "y": -822,
     "definition": "warrior_twohanded_mastery_2"
   },
   "warrior_twohanded_w2_m3": {
-    "x": -24,
-    "y": -786,
+    "x": -22,
+    "y": -822,
     "definition": "warrior_twohanded_mastery_3"
+  },
+  "warrior_twohanded_w2_m4": {
+    "x": -22,
+    "y": -778,
+    "definition": "warrior_twohanded_w2_mastery_skill"
   },
   "warrior_twohanded_p2_1": {
     "x": 0,
@@ -446,19 +471,24 @@
     "definition": "warrior_twohanded_minor_3"
   },
   "warrior_twohanded_w3_m1": {
-    "x": 30,
-    "y": -1087,
+    "x": 27,
+    "y": -1077,
     "definition": "warrior_twohanded_mastery_1"
   },
   "warrior_twohanded_w3_m2": {
-    "x": 0,
-    "y": -1139,
+    "x": 27,
+    "y": -1131,
     "definition": "warrior_twohanded_mastery_2"
   },
   "warrior_twohanded_w3_m3": {
-    "x": -30,
-    "y": -1087,
+    "x": -27,
+    "y": -1131,
     "definition": "warrior_twohanded_mastery_3"
+  },
+  "warrior_twohanded_w3_m4": {
+    "x": -27,
+    "y": -1077,
+    "definition": "warrior_twohanded_w3_mastery_skill"
   },
   "warrior_twohanded_p3_1": {
     "x": 0,
@@ -531,19 +561,24 @@
     "definition": "warrior_command_minor_2"
   },
   "warrior_command_w1_m1": {
-    "x": -159,
-    "y": -492,
+    "x": -158,
+    "y": -486,
     "definition": "warrior_command_mastery_1"
   },
   "warrior_command_w1_m2": {
-    "x": -188,
-    "y": -517,
+    "x": -170,
+    "y": -518,
     "definition": "warrior_command_mastery_2"
   },
   "warrior_command_w1_m3": {
-    "x": -195,
-    "y": -479,
+    "x": -203,
+    "y": -507,
     "definition": "warrior_command_mastery_3"
+  },
+  "warrior_command_w1_m4": {
+    "x": -191,
+    "y": -474,
+    "definition": "warrior_command_w1_mastery_skill"
   },
   "warrior_command_p1_1": {
     "x": -146,
@@ -601,19 +636,24 @@
     "definition": "warrior_command_minor"
   },
   "warrior_command_w2_m1": {
-    "x": -246,
-    "y": -747,
+    "x": -245,
+    "y": -738,
     "definition": "warrior_command_mastery_1"
   },
   "warrior_command_w2_m2": {
-    "x": -283,
-    "y": -778,
+    "x": -260,
+    "y": -780,
     "definition": "warrior_command_mastery_2"
   },
   "warrior_command_w2_m3": {
-    "x": -292,
-    "y": -730,
+    "x": -302,
+    "y": -765,
     "definition": "warrior_command_mastery_3"
+  },
+  "warrior_command_w2_m4": {
+    "x": -287,
+    "y": -723,
+    "definition": "warrior_command_w2_mastery_skill"
   },
   "warrior_command_p2_1": {
     "x": -216,
@@ -686,19 +726,24 @@
     "definition": "warrior_command_minor_3"
   },
   "warrior_command_w3_m1": {
-    "x": -344,
-    "y": -1031,
+    "x": -342,
+    "y": -1021,
     "definition": "warrior_command_mastery_1"
   },
   "warrior_command_w3_m2": {
-    "x": -389,
-    "y": -1070,
+    "x": -361,
+    "y": -1073,
     "definition": "warrior_command_mastery_2"
   },
   "warrior_command_w3_m3": {
-    "x": -400,
-    "y": -1011,
+    "x": -413,
+    "y": -1054,
     "definition": "warrior_command_mastery_3"
+  },
+  "warrior_command_w3_m4": {
+    "x": -394,
+    "y": -1002,
+    "definition": "warrior_command_w3_mastery_skill"
   },
   "warrior_command_p3_1": {
     "x": -314,
@@ -777,19 +822,24 @@
     "definition": "paladin_holy_minor_2"
   },
   "paladin_holy_w1_m1": {
-    "x": 513,
-    "y": -71,
+    "x": 506,
+    "y": -72,
     "definition": "paladin_holy_mastery_1"
   },
   "paladin_holy_w1_m2": {
-    "x": 541,
-    "y": -95,
+    "x": 540,
+    "y": -78,
     "definition": "paladin_holy_mastery_2"
   },
   "paladin_holy_w1_m3": {
-    "x": 506,
-    "y": -108,
+    "x": 534,
+    "y": -112,
     "definition": "paladin_holy_mastery_3"
+  },
+  "paladin_holy_w1_m4": {
+    "x": 500,
+    "y": -106,
+    "definition": "paladin_holy_w1_mastery_skill"
   },
   "paladin_holy_p1_1": {
     "x": 419,
@@ -847,19 +897,24 @@
     "definition": "paladin_holy_minor"
   },
   "paladin_holy_w2_m1": {
-    "x": 778,
-    "y": -112,
+    "x": 770,
+    "y": -113,
     "definition": "paladin_holy_mastery_1"
   },
   "paladin_holy_w2_m2": {
-    "x": 816,
-    "y": -144,
+    "x": 814,
+    "y": -121,
     "definition": "paladin_holy_mastery_2"
   },
   "paladin_holy_w2_m3": {
-    "x": 770,
-    "y": -160,
+    "x": 806,
+    "y": -165,
     "definition": "paladin_holy_mastery_3"
+  },
+  "paladin_holy_w2_m4": {
+    "x": 762,
+    "y": -157,
+    "definition": "paladin_holy_w2_mastery_skill"
   },
   "paladin_holy_p2_1": {
     "x": 622,
@@ -932,19 +987,24 @@
     "definition": "paladin_holy_minor_3"
   },
   "paladin_holy_w3_m1": {
-    "x": 1075,
-    "y": -159,
+    "x": 1065,
+    "y": -160,
     "definition": "paladin_holy_mastery_1"
   },
   "paladin_holy_w3_m2": {
-    "x": 1121,
-    "y": -198,
+    "x": 1119,
+    "y": -169,
     "definition": "paladin_holy_mastery_2"
   },
   "paladin_holy_w3_m3": {
-    "x": 1065,
-    "y": -218,
+    "x": 1110,
+    "y": -224,
     "definition": "paladin_holy_mastery_3"
+  },
+  "paladin_holy_w3_m4": {
+    "x": 1055,
+    "y": -214,
+    "definition": "paladin_holy_w3_mastery_skill"
   },
   "paladin_holy_p3_1": {
     "x": 905,
@@ -1017,19 +1077,24 @@
     "definition": "paladin_bulwark_minor_2"
   },
   "paladin_bulwark_w1_m1": {
-    "x": 457,
-    "y": -242,
+    "x": 451,
+    "y": -240,
     "definition": "paladin_bulwark_mastery_1"
   },
   "paladin_bulwark_w1_m2": {
-    "x": 476,
-    "y": -275,
+    "x": 481,
+    "y": -258,
     "definition": "paladin_bulwark_mastery_2"
   },
   "paladin_bulwark_w1_m3": {
-    "x": 438,
-    "y": -275,
+    "x": 464,
+    "y": -288,
     "definition": "paladin_bulwark_mastery_3"
+  },
+  "paladin_bulwark_w1_m4": {
+    "x": 434,
+    "y": -270,
+    "definition": "paladin_bulwark_w1_mastery_skill"
   },
   "paladin_bulwark_p1_1": {
     "x": 369,
@@ -1087,19 +1152,24 @@
     "definition": "paladin_bulwark_minor"
   },
   "paladin_bulwark_w2_m1": {
-    "x": 693,
-    "y": -372,
+    "x": 685,
+    "y": -369,
     "definition": "paladin_bulwark_mastery_1"
   },
   "paladin_bulwark_w2_m2": {
-    "x": 717,
-    "y": -414,
+    "x": 723,
+    "y": -392,
     "definition": "paladin_bulwark_mastery_2"
   },
   "paladin_bulwark_w2_m3": {
-    "x": 668,
-    "y": -414,
+    "x": 701,
+    "y": -431,
     "definition": "paladin_bulwark_mastery_3"
+  },
+  "paladin_bulwark_w2_m4": {
+    "x": 662,
+    "y": -408,
+    "definition": "paladin_bulwark_w2_mastery_skill"
   },
   "paladin_bulwark_p2_1": {
     "x": 547,
@@ -1172,19 +1242,24 @@
     "definition": "paladin_bulwark_minor_3"
   },
   "paladin_bulwark_w3_m1": {
-    "x": 956,
-    "y": -517,
+    "x": 946,
+    "y": -514,
     "definition": "paladin_bulwark_mastery_1"
   },
   "paladin_bulwark_w3_m2": {
-    "x": 986,
-    "y": -569,
+    "x": 994,
+    "y": -542,
     "definition": "paladin_bulwark_mastery_2"
   },
   "paladin_bulwark_w3_m3": {
-    "x": 926,
-    "y": -569,
+    "x": 966,
+    "y": -590,
     "definition": "paladin_bulwark_mastery_3"
+  },
+  "paladin_bulwark_w3_m4": {
+    "x": 919,
+    "y": -562,
+    "definition": "paladin_bulwark_w3_mastery_skill"
   },
   "paladin_bulwark_p3_1": {
     "x": 796,
@@ -1257,19 +1332,24 @@
     "definition": "paladin_zeal_minor_2"
   },
   "paladin_zeal_w1_m1": {
-    "x": 347,
-    "y": -384,
+    "x": 342,
+    "y": -380,
     "definition": "paladin_zeal_mastery_1"
   },
   "paladin_zeal_w1_m2": {
-    "x": 353,
-    "y": -421,
+    "x": 364,
+    "y": -407,
     "definition": "paladin_zeal_mastery_2"
   },
   "paladin_zeal_w1_m3": {
-    "x": 318,
-    "y": -408,
+    "x": 337,
+    "y": -429,
     "definition": "paladin_zeal_mastery_3"
+  },
+  "paladin_zeal_w1_m4": {
+    "x": 315,
+    "y": -402,
+    "definition": "paladin_zeal_w1_mastery_skill"
   },
   "paladin_zeal_p1_1": {
     "x": 274,
@@ -1327,19 +1407,24 @@
     "definition": "paladin_zeal_minor"
   },
   "paladin_zeal_w2_m1": {
-    "x": 524,
-    "y": -586,
+    "x": 517,
+    "y": -581,
     "definition": "paladin_zeal_mastery_1"
   },
   "paladin_zeal_w2_m2": {
-    "x": 532,
-    "y": -634,
+    "x": 546,
+    "y": -616,
     "definition": "paladin_zeal_mastery_2"
   },
   "paladin_zeal_w2_m3": {
-    "x": 486,
-    "y": -618,
+    "x": 511,
+    "y": -644,
     "definition": "paladin_zeal_mastery_3"
+  },
+  "paladin_zeal_w2_m4": {
+    "x": 483,
+    "y": -610,
+    "definition": "paladin_zeal_w2_mastery_skill"
   },
   "paladin_zeal_p2_1": {
     "x": 406,
@@ -1412,19 +1497,24 @@
     "definition": "paladin_zeal_minor_3"
   },
   "paladin_zeal_w3_m1": {
-    "x": 721,
-    "y": -813,
+    "x": 713,
+    "y": -807,
     "definition": "paladin_zeal_mastery_1"
   },
   "paladin_zeal_w3_m2": {
-    "x": 732,
-    "y": -872,
+    "x": 748,
+    "y": -849,
     "definition": "paladin_zeal_mastery_2"
   },
   "paladin_zeal_w3_m3": {
-    "x": 676,
-    "y": -852,
+    "x": 706,
+    "y": -884,
     "definition": "paladin_zeal_mastery_3"
+  },
+  "paladin_zeal_w3_m4": {
+    "x": 671,
+    "y": -842,
+    "definition": "paladin_zeal_w3_mastery_skill"
   },
   "paladin_zeal_p3_1": {
     "x": 591,
@@ -1503,19 +1593,24 @@
     "definition": "rogue_shadow_minor_2"
   },
   "rogue_shadow_w1_m1": {
-    "x": 318,
-    "y": 408,
+    "x": 315,
+    "y": 402,
     "definition": "rogue_shadow_mastery_1"
   },
   "rogue_shadow_w1_m2": {
-    "x": 353,
-    "y": 421,
+    "x": 337,
+    "y": 429,
     "definition": "rogue_shadow_mastery_2"
   },
   "rogue_shadow_w1_m3": {
-    "x": 347,
-    "y": 384,
+    "x": 364,
+    "y": 407,
     "definition": "rogue_shadow_mastery_3"
+  },
+  "rogue_shadow_w1_m4": {
+    "x": 342,
+    "y": 380,
+    "definition": "rogue_shadow_w1_mastery_skill"
   },
   "rogue_shadow_p1_1": {
     "x": 274,
@@ -1573,19 +1668,24 @@
     "definition": "rogue_shadow_minor"
   },
   "rogue_shadow_w2_m1": {
-    "x": 486,
-    "y": 618,
+    "x": 483,
+    "y": 610,
     "definition": "rogue_shadow_mastery_1"
   },
   "rogue_shadow_w2_m2": {
-    "x": 532,
-    "y": 634,
+    "x": 511,
+    "y": 644,
     "definition": "rogue_shadow_mastery_2"
   },
   "rogue_shadow_w2_m3": {
-    "x": 524,
-    "y": 586,
+    "x": 546,
+    "y": 616,
     "definition": "rogue_shadow_mastery_3"
+  },
+  "rogue_shadow_w2_m4": {
+    "x": 517,
+    "y": 581,
+    "definition": "rogue_shadow_w2_mastery_skill"
   },
   "rogue_shadow_p2_1": {
     "x": 406,
@@ -1658,19 +1758,24 @@
     "definition": "rogue_shadow_minor_3"
   },
   "rogue_shadow_w3_m1": {
-    "x": 676,
-    "y": 852,
+    "x": 671,
+    "y": 842,
     "definition": "rogue_shadow_mastery_1"
   },
   "rogue_shadow_w3_m2": {
-    "x": 732,
-    "y": 872,
+    "x": 706,
+    "y": 884,
     "definition": "rogue_shadow_mastery_2"
   },
   "rogue_shadow_w3_m3": {
-    "x": 721,
-    "y": 813,
+    "x": 748,
+    "y": 849,
     "definition": "rogue_shadow_mastery_3"
+  },
+  "rogue_shadow_w3_m4": {
+    "x": 713,
+    "y": 807,
+    "definition": "rogue_shadow_w3_mastery_skill"
   },
   "rogue_shadow_p3_1": {
     "x": 591,
@@ -1743,19 +1848,24 @@
     "definition": "rogue_blades_minor_2"
   },
   "rogue_blades_w1_m1": {
-    "x": 438,
-    "y": 275,
+    "x": 434,
+    "y": 270,
     "definition": "rogue_blades_mastery_1"
   },
   "rogue_blades_w1_m2": {
-    "x": 476,
-    "y": 275,
+    "x": 464,
+    "y": 288,
     "definition": "rogue_blades_mastery_2"
   },
   "rogue_blades_w1_m3": {
-    "x": 457,
-    "y": 242,
+    "x": 481,
+    "y": 258,
     "definition": "rogue_blades_mastery_3"
+  },
+  "rogue_blades_w1_m4": {
+    "x": 451,
+    "y": 240,
+    "definition": "rogue_blades_w1_mastery_skill"
   },
   "rogue_blades_p1_1": {
     "x": 369,
@@ -1813,19 +1923,24 @@
     "definition": "rogue_blades_minor"
   },
   "rogue_blades_w2_m1": {
-    "x": 668,
-    "y": 414,
+    "x": 662,
+    "y": 408,
     "definition": "rogue_blades_mastery_1"
   },
   "rogue_blades_w2_m2": {
-    "x": 717,
-    "y": 414,
+    "x": 701,
+    "y": 431,
     "definition": "rogue_blades_mastery_2"
   },
   "rogue_blades_w2_m3": {
-    "x": 693,
-    "y": 372,
+    "x": 723,
+    "y": 392,
     "definition": "rogue_blades_mastery_3"
+  },
+  "rogue_blades_w2_m4": {
+    "x": 685,
+    "y": 369,
+    "definition": "rogue_blades_w2_mastery_skill"
   },
   "rogue_blades_p2_1": {
     "x": 547,
@@ -1898,19 +2013,24 @@
     "definition": "rogue_blades_minor_3"
   },
   "rogue_blades_w3_m1": {
-    "x": 926,
-    "y": 569,
+    "x": 919,
+    "y": 562,
     "definition": "rogue_blades_mastery_1"
   },
   "rogue_blades_w3_m2": {
-    "x": 986,
-    "y": 569,
+    "x": 966,
+    "y": 590,
     "definition": "rogue_blades_mastery_2"
   },
   "rogue_blades_w3_m3": {
-    "x": 956,
-    "y": 517,
+    "x": 994,
+    "y": 542,
     "definition": "rogue_blades_mastery_3"
+  },
+  "rogue_blades_w3_m4": {
+    "x": 946,
+    "y": 514,
+    "definition": "rogue_blades_w3_mastery_skill"
   },
   "rogue_blades_p3_1": {
     "x": 796,
@@ -1983,19 +2103,24 @@
     "definition": "rogue_venom_minor_2"
   },
   "rogue_venom_w1_m1": {
-    "x": 506,
-    "y": 108,
+    "x": 500,
+    "y": 106,
     "definition": "rogue_venom_mastery_1"
   },
   "rogue_venom_w1_m2": {
-    "x": 541,
-    "y": 95,
+    "x": 534,
+    "y": 112,
     "definition": "rogue_venom_mastery_2"
   },
   "rogue_venom_w1_m3": {
-    "x": 513,
-    "y": 71,
+    "x": 540,
+    "y": 78,
     "definition": "rogue_venom_mastery_3"
+  },
+  "rogue_venom_w1_m4": {
+    "x": 506,
+    "y": 72,
+    "definition": "rogue_venom_w1_mastery_skill"
   },
   "rogue_venom_p1_1": {
     "x": 419,
@@ -2053,19 +2178,24 @@
     "definition": "rogue_venom_minor"
   },
   "rogue_venom_w2_m1": {
-    "x": 770,
-    "y": 160,
+    "x": 762,
+    "y": 157,
     "definition": "rogue_venom_mastery_1"
   },
   "rogue_venom_w2_m2": {
-    "x": 816,
-    "y": 144,
+    "x": 806,
+    "y": 165,
     "definition": "rogue_venom_mastery_2"
   },
   "rogue_venom_w2_m3": {
-    "x": 778,
-    "y": 112,
+    "x": 814,
+    "y": 121,
     "definition": "rogue_venom_mastery_3"
+  },
+  "rogue_venom_w2_m4": {
+    "x": 770,
+    "y": 113,
+    "definition": "rogue_venom_w2_mastery_skill"
   },
   "rogue_venom_p2_1": {
     "x": 622,
@@ -2138,19 +2268,24 @@
     "definition": "rogue_venom_minor_3"
   },
   "rogue_venom_w3_m1": {
-    "x": 1065,
-    "y": 218,
+    "x": 1055,
+    "y": 214,
     "definition": "rogue_venom_mastery_1"
   },
   "rogue_venom_w3_m2": {
-    "x": 1121,
-    "y": 198,
+    "x": 1110,
+    "y": 224,
     "definition": "rogue_venom_mastery_2"
   },
   "rogue_venom_w3_m3": {
-    "x": 1075,
-    "y": 159,
+    "x": 1119,
+    "y": 169,
     "definition": "rogue_venom_mastery_3"
+  },
+  "rogue_venom_w3_m4": {
+    "x": 1065,
+    "y": 160,
+    "definition": "rogue_venom_w3_mastery_skill"
   },
   "rogue_venom_p3_1": {
     "x": 905,
@@ -2229,19 +2364,24 @@
     "definition": "ranger_marksman_minor_2"
   },
   "ranger_marksman_w1_m1": {
-    "x": -195,
-    "y": 479,
+    "x": -191,
+    "y": 474,
     "definition": "ranger_marksman_mastery_1"
   },
   "ranger_marksman_w1_m2": {
-    "x": -188,
-    "y": 517,
+    "x": -203,
+    "y": 507,
     "definition": "ranger_marksman_mastery_2"
   },
   "ranger_marksman_w1_m3": {
-    "x": -159,
-    "y": 492,
+    "x": -170,
+    "y": 518,
     "definition": "ranger_marksman_mastery_3"
+  },
+  "ranger_marksman_w1_m4": {
+    "x": -158,
+    "y": 486,
+    "definition": "ranger_marksman_w1_mastery_skill"
   },
   "ranger_marksman_p1_1": {
     "x": -146,
@@ -2299,19 +2439,24 @@
     "definition": "ranger_marksman_minor"
   },
   "ranger_marksman_w2_m1": {
-    "x": -292,
-    "y": 730,
+    "x": -287,
+    "y": 723,
     "definition": "ranger_marksman_mastery_1"
   },
   "ranger_marksman_w2_m2": {
-    "x": -283,
-    "y": 778,
+    "x": -302,
+    "y": 765,
     "definition": "ranger_marksman_mastery_2"
   },
   "ranger_marksman_w2_m3": {
-    "x": -246,
-    "y": 747,
+    "x": -260,
+    "y": 780,
     "definition": "ranger_marksman_mastery_3"
+  },
+  "ranger_marksman_w2_m4": {
+    "x": -245,
+    "y": 738,
+    "definition": "ranger_marksman_w2_mastery_skill"
   },
   "ranger_marksman_p2_1": {
     "x": -216,
@@ -2384,19 +2529,24 @@
     "definition": "ranger_marksman_minor_3"
   },
   "ranger_marksman_w3_m1": {
-    "x": -400,
-    "y": 1011,
+    "x": -394,
+    "y": 1002,
     "definition": "ranger_marksman_mastery_1"
   },
   "ranger_marksman_w3_m2": {
-    "x": -389,
-    "y": 1070,
+    "x": -413,
+    "y": 1054,
     "definition": "ranger_marksman_mastery_2"
   },
   "ranger_marksman_w3_m3": {
-    "x": -344,
-    "y": 1031,
+    "x": -361,
+    "y": 1073,
     "definition": "ranger_marksman_mastery_3"
+  },
+  "ranger_marksman_w3_m4": {
+    "x": -342,
+    "y": 1021,
+    "definition": "ranger_marksman_w3_mastery_skill"
   },
   "ranger_marksman_p3_1": {
     "x": -314,
@@ -2469,19 +2619,24 @@
     "definition": "ranger_hunter_minor_2"
   },
   "ranger_hunter_w1_m1": {
-    "x": -19,
-    "y": 517,
+    "x": -17,
+    "y": 511,
     "definition": "ranger_hunter_mastery_1"
   },
   "ranger_hunter_w1_m2": {
-    "x": 0,
-    "y": 550,
+    "x": -17,
+    "y": 545,
     "definition": "ranger_hunter_mastery_2"
   },
   "ranger_hunter_w1_m3": {
-    "x": 19,
-    "y": 517,
+    "x": 17,
+    "y": 545,
     "definition": "ranger_hunter_mastery_3"
+  },
+  "ranger_hunter_w1_m4": {
+    "x": 17,
+    "y": 511,
+    "definition": "ranger_hunter_w1_mastery_skill"
   },
   "ranger_hunter_p1_1": {
     "x": 0,
@@ -2539,19 +2694,24 @@
     "definition": "ranger_hunter_minor"
   },
   "ranger_hunter_w2_m1": {
-    "x": -24,
-    "y": 786,
+    "x": -22,
+    "y": 778,
     "definition": "ranger_hunter_mastery_1"
   },
   "ranger_hunter_w2_m2": {
-    "x": 0,
-    "y": 828,
+    "x": -22,
+    "y": 822,
     "definition": "ranger_hunter_mastery_2"
   },
   "ranger_hunter_w2_m3": {
-    "x": 24,
-    "y": 786,
+    "x": 22,
+    "y": 822,
     "definition": "ranger_hunter_mastery_3"
+  },
+  "ranger_hunter_w2_m4": {
+    "x": 22,
+    "y": 778,
+    "definition": "ranger_hunter_w2_mastery_skill"
   },
   "ranger_hunter_p2_1": {
     "x": 0,
@@ -2624,19 +2784,24 @@
     "definition": "ranger_hunter_minor_3"
   },
   "ranger_hunter_w3_m1": {
-    "x": -30,
-    "y": 1087,
+    "x": -27,
+    "y": 1077,
     "definition": "ranger_hunter_mastery_1"
   },
   "ranger_hunter_w3_m2": {
-    "x": 0,
-    "y": 1139,
+    "x": -27,
+    "y": 1131,
     "definition": "ranger_hunter_mastery_2"
   },
   "ranger_hunter_w3_m3": {
-    "x": 30,
-    "y": 1087,
+    "x": 27,
+    "y": 1131,
     "definition": "ranger_hunter_mastery_3"
+  },
+  "ranger_hunter_w3_m4": {
+    "x": 27,
+    "y": 1077,
+    "definition": "ranger_hunter_w3_mastery_skill"
   },
   "ranger_hunter_p3_1": {
     "x": 0,
@@ -2709,19 +2874,24 @@
     "definition": "ranger_survival_minor_2"
   },
   "ranger_survival_w1_m1": {
-    "x": 159,
-    "y": 492,
+    "x": 158,
+    "y": 486,
     "definition": "ranger_survival_mastery_1"
   },
   "ranger_survival_w1_m2": {
-    "x": 188,
-    "y": 517,
+    "x": 170,
+    "y": 518,
     "definition": "ranger_survival_mastery_2"
   },
   "ranger_survival_w1_m3": {
-    "x": 195,
-    "y": 479,
+    "x": 203,
+    "y": 507,
     "definition": "ranger_survival_mastery_3"
+  },
+  "ranger_survival_w1_m4": {
+    "x": 191,
+    "y": 474,
+    "definition": "ranger_survival_w1_mastery_skill"
   },
   "ranger_survival_p1_1": {
     "x": 146,
@@ -2779,19 +2949,24 @@
     "definition": "ranger_survival_minor"
   },
   "ranger_survival_w2_m1": {
-    "x": 246,
-    "y": 747,
+    "x": 245,
+    "y": 738,
     "definition": "ranger_survival_mastery_1"
   },
   "ranger_survival_w2_m2": {
-    "x": 283,
-    "y": 778,
+    "x": 260,
+    "y": 780,
     "definition": "ranger_survival_mastery_2"
   },
   "ranger_survival_w2_m3": {
-    "x": 292,
-    "y": 730,
+    "x": 302,
+    "y": 765,
     "definition": "ranger_survival_mastery_3"
+  },
+  "ranger_survival_w2_m4": {
+    "x": 287,
+    "y": 723,
+    "definition": "ranger_survival_w2_mastery_skill"
   },
   "ranger_survival_p2_1": {
     "x": 216,
@@ -2864,19 +3039,24 @@
     "definition": "ranger_survival_minor_3"
   },
   "ranger_survival_w3_m1": {
-    "x": 344,
-    "y": 1031,
+    "x": 342,
+    "y": 1021,
     "definition": "ranger_survival_mastery_1"
   },
   "ranger_survival_w3_m2": {
-    "x": 389,
-    "y": 1070,
+    "x": 361,
+    "y": 1073,
     "definition": "ranger_survival_mastery_2"
   },
   "ranger_survival_w3_m3": {
-    "x": 400,
-    "y": 1011,
+    "x": 413,
+    "y": 1054,
     "definition": "ranger_survival_mastery_3"
+  },
+  "ranger_survival_w3_m4": {
+    "x": 394,
+    "y": 1002,
+    "definition": "ranger_survival_w3_mastery_skill"
   },
   "ranger_survival_p3_1": {
     "x": 314,
@@ -2955,19 +3135,24 @@
     "definition": "sorcerer_fire_minor_2"
   },
   "sorcerer_fire_w1_m1": {
-    "x": -513,
-    "y": 71,
+    "x": -506,
+    "y": 72,
     "definition": "sorcerer_fire_mastery_1"
   },
   "sorcerer_fire_w1_m2": {
-    "x": -541,
-    "y": 95,
+    "x": -540,
+    "y": 78,
     "definition": "sorcerer_fire_mastery_2"
   },
   "sorcerer_fire_w1_m3": {
-    "x": -506,
-    "y": 108,
+    "x": -534,
+    "y": 112,
     "definition": "sorcerer_fire_mastery_3"
+  },
+  "sorcerer_fire_w1_m4": {
+    "x": -500,
+    "y": 106,
+    "definition": "sorcerer_fire_w1_mastery_skill"
   },
   "sorcerer_fire_p1_1": {
     "x": -419,
@@ -3025,19 +3210,24 @@
     "definition": "sorcerer_fire_minor"
   },
   "sorcerer_fire_w2_m1": {
-    "x": -778,
-    "y": 112,
+    "x": -770,
+    "y": 113,
     "definition": "sorcerer_fire_mastery_1"
   },
   "sorcerer_fire_w2_m2": {
-    "x": -816,
-    "y": 144,
+    "x": -814,
+    "y": 121,
     "definition": "sorcerer_fire_mastery_2"
   },
   "sorcerer_fire_w2_m3": {
-    "x": -770,
-    "y": 160,
+    "x": -806,
+    "y": 165,
     "definition": "sorcerer_fire_mastery_3"
+  },
+  "sorcerer_fire_w2_m4": {
+    "x": -762,
+    "y": 157,
+    "definition": "sorcerer_fire_w2_mastery_skill"
   },
   "sorcerer_fire_p2_1": {
     "x": -622,
@@ -3110,19 +3300,24 @@
     "definition": "sorcerer_fire_minor_3"
   },
   "sorcerer_fire_w3_m1": {
-    "x": -1075,
-    "y": 159,
+    "x": -1065,
+    "y": 160,
     "definition": "sorcerer_fire_mastery_1"
   },
   "sorcerer_fire_w3_m2": {
-    "x": -1121,
-    "y": 198,
+    "x": -1119,
+    "y": 169,
     "definition": "sorcerer_fire_mastery_2"
   },
   "sorcerer_fire_w3_m3": {
-    "x": -1065,
-    "y": 218,
+    "x": -1110,
+    "y": 224,
     "definition": "sorcerer_fire_mastery_3"
+  },
+  "sorcerer_fire_w3_m4": {
+    "x": -1055,
+    "y": 214,
+    "definition": "sorcerer_fire_w3_mastery_skill"
   },
   "sorcerer_fire_p3_1": {
     "x": -905,
@@ -3195,19 +3390,24 @@
     "definition": "sorcerer_ice_minor_2"
   },
   "sorcerer_ice_w1_m1": {
-    "x": -457,
-    "y": 242,
+    "x": -451,
+    "y": 240,
     "definition": "sorcerer_ice_mastery_1"
   },
   "sorcerer_ice_w1_m2": {
-    "x": -476,
-    "y": 275,
+    "x": -481,
+    "y": 258,
     "definition": "sorcerer_ice_mastery_2"
   },
   "sorcerer_ice_w1_m3": {
-    "x": -438,
-    "y": 275,
+    "x": -464,
+    "y": 288,
     "definition": "sorcerer_ice_mastery_3"
+  },
+  "sorcerer_ice_w1_m4": {
+    "x": -434,
+    "y": 270,
+    "definition": "sorcerer_ice_w1_mastery_skill"
   },
   "sorcerer_ice_p1_1": {
     "x": -369,
@@ -3265,19 +3465,24 @@
     "definition": "sorcerer_ice_minor"
   },
   "sorcerer_ice_w2_m1": {
-    "x": -693,
-    "y": 372,
+    "x": -685,
+    "y": 369,
     "definition": "sorcerer_ice_mastery_1"
   },
   "sorcerer_ice_w2_m2": {
-    "x": -717,
-    "y": 414,
+    "x": -723,
+    "y": 392,
     "definition": "sorcerer_ice_mastery_2"
   },
   "sorcerer_ice_w2_m3": {
-    "x": -668,
-    "y": 414,
+    "x": -701,
+    "y": 431,
     "definition": "sorcerer_ice_mastery_3"
+  },
+  "sorcerer_ice_w2_m4": {
+    "x": -662,
+    "y": 408,
+    "definition": "sorcerer_ice_w2_mastery_skill"
   },
   "sorcerer_ice_p2_1": {
     "x": -547,
@@ -3350,19 +3555,24 @@
     "definition": "sorcerer_ice_minor_3"
   },
   "sorcerer_ice_w3_m1": {
-    "x": -956,
-    "y": 517,
+    "x": -946,
+    "y": 514,
     "definition": "sorcerer_ice_mastery_1"
   },
   "sorcerer_ice_w3_m2": {
-    "x": -986,
-    "y": 569,
+    "x": -994,
+    "y": 542,
     "definition": "sorcerer_ice_mastery_2"
   },
   "sorcerer_ice_w3_m3": {
-    "x": -926,
-    "y": 569,
+    "x": -966,
+    "y": 590,
     "definition": "sorcerer_ice_mastery_3"
+  },
+  "sorcerer_ice_w3_m4": {
+    "x": -919,
+    "y": 562,
+    "definition": "sorcerer_ice_w3_mastery_skill"
   },
   "sorcerer_ice_p3_1": {
     "x": -796,
@@ -3435,19 +3645,24 @@
     "definition": "sorcerer_storm_minor_2"
   },
   "sorcerer_storm_w1_m1": {
-    "x": -347,
-    "y": 384,
+    "x": -342,
+    "y": 380,
     "definition": "sorcerer_storm_mastery_1"
   },
   "sorcerer_storm_w1_m2": {
-    "x": -353,
-    "y": 421,
+    "x": -364,
+    "y": 407,
     "definition": "sorcerer_storm_mastery_2"
   },
   "sorcerer_storm_w1_m3": {
-    "x": -318,
-    "y": 408,
+    "x": -337,
+    "y": 429,
     "definition": "sorcerer_storm_mastery_3"
+  },
+  "sorcerer_storm_w1_m4": {
+    "x": -315,
+    "y": 402,
+    "definition": "sorcerer_storm_w1_mastery_skill"
   },
   "sorcerer_storm_p1_1": {
     "x": -274,
@@ -3505,19 +3720,24 @@
     "definition": "sorcerer_storm_minor"
   },
   "sorcerer_storm_w2_m1": {
-    "x": -524,
-    "y": 586,
+    "x": -517,
+    "y": 581,
     "definition": "sorcerer_storm_mastery_1"
   },
   "sorcerer_storm_w2_m2": {
-    "x": -532,
-    "y": 634,
+    "x": -546,
+    "y": 616,
     "definition": "sorcerer_storm_mastery_2"
   },
   "sorcerer_storm_w2_m3": {
-    "x": -486,
-    "y": 618,
+    "x": -511,
+    "y": 644,
     "definition": "sorcerer_storm_mastery_3"
+  },
+  "sorcerer_storm_w2_m4": {
+    "x": -483,
+    "y": 610,
+    "definition": "sorcerer_storm_w2_mastery_skill"
   },
   "sorcerer_storm_p2_1": {
     "x": -406,
@@ -3590,19 +3810,24 @@
     "definition": "sorcerer_storm_minor_3"
   },
   "sorcerer_storm_w3_m1": {
-    "x": -721,
-    "y": 813,
+    "x": -713,
+    "y": 807,
     "definition": "sorcerer_storm_mastery_1"
   },
   "sorcerer_storm_w3_m2": {
-    "x": -732,
-    "y": 872,
+    "x": -748,
+    "y": 849,
     "definition": "sorcerer_storm_mastery_2"
   },
   "sorcerer_storm_w3_m3": {
-    "x": -676,
-    "y": 852,
+    "x": -706,
+    "y": 884,
     "definition": "sorcerer_storm_mastery_3"
+  },
+  "sorcerer_storm_w3_m4": {
+    "x": -671,
+    "y": 842,
+    "definition": "sorcerer_storm_w3_mastery_skill"
   },
   "sorcerer_storm_p3_1": {
     "x": -591,
@@ -3681,19 +3906,24 @@
     "definition": "necromancer_bone_minor_2"
   },
   "necromancer_bone_w1_m1": {
-    "x": -318,
-    "y": -408,
+    "x": -315,
+    "y": -402,
     "definition": "necromancer_bone_mastery_1"
   },
   "necromancer_bone_w1_m2": {
-    "x": -353,
-    "y": -421,
+    "x": -337,
+    "y": -429,
     "definition": "necromancer_bone_mastery_2"
   },
   "necromancer_bone_w1_m3": {
-    "x": -347,
-    "y": -384,
+    "x": -364,
+    "y": -407,
     "definition": "necromancer_bone_mastery_3"
+  },
+  "necromancer_bone_w1_m4": {
+    "x": -342,
+    "y": -380,
+    "definition": "necromancer_bone_w1_mastery_skill"
   },
   "necromancer_bone_p1_1": {
     "x": -274,
@@ -3751,19 +3981,24 @@
     "definition": "necromancer_bone_minor"
   },
   "necromancer_bone_w2_m1": {
-    "x": -486,
-    "y": -618,
+    "x": -483,
+    "y": -610,
     "definition": "necromancer_bone_mastery_1"
   },
   "necromancer_bone_w2_m2": {
-    "x": -532,
-    "y": -634,
+    "x": -511,
+    "y": -644,
     "definition": "necromancer_bone_mastery_2"
   },
   "necromancer_bone_w2_m3": {
-    "x": -524,
-    "y": -586,
+    "x": -546,
+    "y": -616,
     "definition": "necromancer_bone_mastery_3"
+  },
+  "necromancer_bone_w2_m4": {
+    "x": -517,
+    "y": -581,
+    "definition": "necromancer_bone_w2_mastery_skill"
   },
   "necromancer_bone_p2_1": {
     "x": -406,
@@ -3836,19 +4071,24 @@
     "definition": "necromancer_bone_minor_3"
   },
   "necromancer_bone_w3_m1": {
-    "x": -676,
-    "y": -852,
+    "x": -671,
+    "y": -842,
     "definition": "necromancer_bone_mastery_1"
   },
   "necromancer_bone_w3_m2": {
-    "x": -732,
-    "y": -872,
+    "x": -706,
+    "y": -884,
     "definition": "necromancer_bone_mastery_2"
   },
   "necromancer_bone_w3_m3": {
-    "x": -721,
-    "y": -813,
+    "x": -748,
+    "y": -849,
     "definition": "necromancer_bone_mastery_3"
+  },
+  "necromancer_bone_w3_m4": {
+    "x": -713,
+    "y": -807,
+    "definition": "necromancer_bone_w3_mastery_skill"
   },
   "necromancer_bone_p3_1": {
     "x": -591,
@@ -3921,19 +4161,24 @@
     "definition": "necromancer_blood_minor_2"
   },
   "necromancer_blood_w1_m1": {
-    "x": -438,
-    "y": -275,
+    "x": -434,
+    "y": -270,
     "definition": "necromancer_blood_mastery_1"
   },
   "necromancer_blood_w1_m2": {
-    "x": -476,
-    "y": -275,
+    "x": -464,
+    "y": -288,
     "definition": "necromancer_blood_mastery_2"
   },
   "necromancer_blood_w1_m3": {
-    "x": -457,
-    "y": -242,
+    "x": -481,
+    "y": -258,
     "definition": "necromancer_blood_mastery_3"
+  },
+  "necromancer_blood_w1_m4": {
+    "x": -451,
+    "y": -240,
+    "definition": "necromancer_blood_w1_mastery_skill"
   },
   "necromancer_blood_p1_1": {
     "x": -369,
@@ -3991,19 +4236,24 @@
     "definition": "necromancer_blood_minor"
   },
   "necromancer_blood_w2_m1": {
-    "x": -668,
-    "y": -414,
+    "x": -662,
+    "y": -408,
     "definition": "necromancer_blood_mastery_1"
   },
   "necromancer_blood_w2_m2": {
-    "x": -717,
-    "y": -414,
+    "x": -701,
+    "y": -431,
     "definition": "necromancer_blood_mastery_2"
   },
   "necromancer_blood_w2_m3": {
-    "x": -693,
-    "y": -372,
+    "x": -723,
+    "y": -392,
     "definition": "necromancer_blood_mastery_3"
+  },
+  "necromancer_blood_w2_m4": {
+    "x": -685,
+    "y": -369,
+    "definition": "necromancer_blood_w2_mastery_skill"
   },
   "necromancer_blood_p2_1": {
     "x": -547,
@@ -4076,19 +4326,24 @@
     "definition": "necromancer_blood_minor_3"
   },
   "necromancer_blood_w3_m1": {
-    "x": -926,
-    "y": -569,
+    "x": -919,
+    "y": -562,
     "definition": "necromancer_blood_mastery_1"
   },
   "necromancer_blood_w3_m2": {
-    "x": -986,
-    "y": -569,
+    "x": -966,
+    "y": -590,
     "definition": "necromancer_blood_mastery_2"
   },
   "necromancer_blood_w3_m3": {
-    "x": -956,
-    "y": -517,
+    "x": -994,
+    "y": -542,
     "definition": "necromancer_blood_mastery_3"
+  },
+  "necromancer_blood_w3_m4": {
+    "x": -946,
+    "y": -514,
+    "definition": "necromancer_blood_w3_mastery_skill"
   },
   "necromancer_blood_p3_1": {
     "x": -796,
@@ -4161,19 +4416,24 @@
     "definition": "necromancer_curse_minor_2"
   },
   "necromancer_curse_w1_m1": {
-    "x": -506,
-    "y": -108,
+    "x": -500,
+    "y": -106,
     "definition": "necromancer_curse_mastery_1"
   },
   "necromancer_curse_w1_m2": {
-    "x": -541,
-    "y": -95,
+    "x": -534,
+    "y": -112,
     "definition": "necromancer_curse_mastery_2"
   },
   "necromancer_curse_w1_m3": {
-    "x": -513,
-    "y": -71,
+    "x": -540,
+    "y": -78,
     "definition": "necromancer_curse_mastery_3"
+  },
+  "necromancer_curse_w1_m4": {
+    "x": -506,
+    "y": -72,
+    "definition": "necromancer_curse_w1_mastery_skill"
   },
   "necromancer_curse_p1_1": {
     "x": -419,
@@ -4231,19 +4491,24 @@
     "definition": "necromancer_curse_minor"
   },
   "necromancer_curse_w2_m1": {
-    "x": -770,
-    "y": -160,
+    "x": -762,
+    "y": -157,
     "definition": "necromancer_curse_mastery_1"
   },
   "necromancer_curse_w2_m2": {
-    "x": -816,
-    "y": -144,
+    "x": -806,
+    "y": -165,
     "definition": "necromancer_curse_mastery_2"
   },
   "necromancer_curse_w2_m3": {
-    "x": -778,
-    "y": -112,
+    "x": -814,
+    "y": -121,
     "definition": "necromancer_curse_mastery_3"
+  },
+  "necromancer_curse_w2_m4": {
+    "x": -770,
+    "y": -113,
+    "definition": "necromancer_curse_w2_mastery_skill"
   },
   "necromancer_curse_p2_1": {
     "x": -622,
@@ -4316,19 +4581,24 @@
     "definition": "necromancer_curse_minor_3"
   },
   "necromancer_curse_w3_m1": {
-    "x": -1065,
-    "y": -218,
+    "x": -1055,
+    "y": -214,
     "definition": "necromancer_curse_mastery_1"
   },
   "necromancer_curse_w3_m2": {
-    "x": -1121,
-    "y": -198,
+    "x": -1110,
+    "y": -224,
     "definition": "necromancer_curse_mastery_2"
   },
   "necromancer_curse_w3_m3": {
-    "x": -1075,
-    "y": -159,
+    "x": -1119,
+    "y": -169,
     "definition": "necromancer_curse_mastery_3"
+  },
+  "necromancer_curse_w3_m4": {
+    "x": -1065,
+    "y": -160,
+    "definition": "necromancer_curse_w3_mastery_skill"
   },
   "necromancer_curse_p3_1": {
     "x": -905,

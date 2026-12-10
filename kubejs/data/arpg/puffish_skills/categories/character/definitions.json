@@ -294,6 +294,32 @@
       }
     ]
   },
+  "warrior_defense_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage with Area skills",
+    "description": "Warrior - Defense mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_warrior_defense_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_warrior_defense_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "warrior_defense_notable_3": {
     "title": "Fortified",
     "description": "15% chance when hit to gain Absorption 1 for 4 s. +2 Armor Toughness.",
@@ -365,6 +391,32 @@
       }
     ]
   },
+  "warrior_defense_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage with Area skills",
+    "description": "Warrior - Defense mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_warrior_defense_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_warrior_defense_w2_mastery_skill"
+        }
+      }
+    ]
+  },
   "warrior_defense_notable_5": {
     "title": "Bulwark Stance",
     "description": "15% less damage taken while below 50% health. +2 Armor.",
@@ -432,6 +484,32 @@
           "attribute": "minecraft:generic.armor_toughness",
           "value": 2,
           "operation": "addition"
+        }
+      }
+    ]
+  },
+  "warrior_defense_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage with Area skills",
+    "description": "Warrior - Defense mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_warrior_defense_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_warrior_defense_w3_mastery_skill"
         }
       }
     ]
@@ -638,7 +716,7 @@
   },
   "warrior_twohanded_notable_1": {
     "title": "Heavy Blows",
-    "description": "15% more damage with melee attacks while wielding a weapon with your off-hand empty.",
+    "description": "15% more damage with melee attacks and Attack skills while wielding a weapon with your off-hand empty.",
     "icon": {
       "type": "item",
       "data": {
@@ -780,9 +858,35 @@
       }
     ]
   },
+  "warrior_twohanded_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage with Attack skills",
+    "description": "Warrior - Two-Handed mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_warrior_twohanded_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_warrior_twohanded_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "warrior_twohanded_notable_3": {
     "title": "Brutality",
-    "description": "20% more damage with melee attacks against enemies below 35% health.",
+    "description": "20% more damage with melee attacks and Attack skills against enemies below 35% health.",
     "icon": {
       "type": "item",
       "data": {
@@ -843,9 +947,35 @@
       }
     ]
   },
+  "warrior_twohanded_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage with Attack skills",
+    "description": "Warrior - Two-Handed mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_warrior_twohanded_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_warrior_twohanded_w2_mastery_skill"
+        }
+      }
+    ]
+  },
   "warrior_twohanded_notable_5": {
     "title": "Overhead Smash",
-    "description": "30% chance on hit with melee attacks while wielding a weapon with your off-hand empty to apply Weakness 1 for 3 s.",
+    "description": "30% chance on hit with melee attacks and Attack skills while wielding a weapon with your off-hand empty to apply Weakness 1 for 3 s.",
     "icon": {
       "type": "item",
       "data": {
@@ -906,9 +1036,35 @@
       }
     ]
   },
+  "warrior_twohanded_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage with Attack skills",
+    "description": "Warrior - Two-Handed mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_warrior_twohanded_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_warrior_twohanded_w3_mastery_skill"
+        }
+      }
+    ]
+  },
   "warrior_twohanded_keystone": {
     "title": "Keystone: Titan's Grip",
-    "description": "50% more damage with melee attacks while wielding a weapon with your off-hand empty. -20% Attack Speed.",
+    "description": "50% more damage with melee attacks and Attack skills while wielding a weapon with your off-hand empty. -20% Attack Speed.",
     "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
@@ -974,7 +1130,7 @@
   },
   "warrior_twohanded_keystone_3": {
     "title": "Keystone: Cleave",
-    "description": "Hits with melee attacks also deal 35% of their damage to other enemies within 3 blocks. -20% Armor.",
+    "description": "Hits with melee attacks and Attack skills also deal 35% of their damage to other enemies within 3 blocks. -20% Armor.",
     "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
@@ -1258,6 +1414,32 @@
       }
     ]
   },
+  "warrior_command_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage with Movement skills",
+    "description": "Warrior - Command mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_warrior_command_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_warrior_command_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "warrior_command_notable_3": {
     "title": "Battle Hardened",
     "description": "10% chance when hit to gain Resistance 1 for 3 s. +2 Armor.",
@@ -1329,6 +1511,32 @@
       }
     ]
   },
+  "warrior_command_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage with Movement skills",
+    "description": "Warrior - Command mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_warrior_command_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_warrior_command_w2_mastery_skill"
+        }
+      }
+    ]
+  },
   "warrior_command_notable_5": {
     "title": "Inspiring Cry",
     "description": "On kill: Speed 1 for 3 s. +4 Max Health.",
@@ -1396,6 +1604,32 @@
           "attribute": "minecraft:generic.knockback_resistance",
           "value": 0.1,
           "operation": "addition"
+        }
+      }
+    ]
+  },
+  "warrior_command_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage with Movement skills",
+    "description": "Warrior - Command mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_warrior_command_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_warrior_command_w3_mastery_skill"
         }
       }
     ]
@@ -1755,6 +1989,32 @@
       }
     ]
   },
+  "paladin_holy_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage with Projectile skills",
+    "description": "Paladin - Holy mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_paladin_holy_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_paladin_holy_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "paladin_holy_notable_3": {
     "title": "Radiance",
     "description": "30% chance on hit with holy spells to apply Weakness 1 for 3 s. +5% Mana Regen.",
@@ -1826,6 +2086,32 @@
       }
     ]
   },
+  "paladin_holy_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage with Projectile skills",
+    "description": "Paladin - Holy mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_paladin_holy_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_paladin_holy_w2_mastery_skill"
+        }
+      }
+    ]
+  },
   "paladin_holy_notable_5": {
     "title": "Consecration",
     "description": "30% chance on hit with holy spells to set the target on fire for 3 s. +8% Holy Spell Power.",
@@ -1893,6 +2179,32 @@
           "attribute": "irons_spellbooks:mana_regen",
           "value": 0.1,
           "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "paladin_holy_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage with Projectile skills",
+    "description": "Paladin - Holy mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_paladin_holy_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_paladin_holy_w3_mastery_skill"
         }
       }
     ]
@@ -2249,6 +2561,32 @@
       }
     ]
   },
+  "paladin_bulwark_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills while holding a shield",
+    "description": "Paladin - Bulwark mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_paladin_bulwark_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_paladin_bulwark_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "paladin_bulwark_notable_3": {
     "title": "Sacred Guard",
     "description": "Enemies that hit you in melee get Weakness 1 for 3 s. +5% Spell Resistance.",
@@ -2320,6 +2658,32 @@
       }
     ]
   },
+  "paladin_bulwark_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills while holding a shield",
+    "description": "Paladin - Bulwark mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_paladin_bulwark_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_paladin_bulwark_w2_mastery_skill"
+        }
+      }
+    ]
+  },
   "paladin_bulwark_notable_5": {
     "title": "Sanctuary",
     "description": "15% less damage taken from magic while holding a shield. +4 Max Health.",
@@ -2387,6 +2751,32 @@
           "attribute": "minecraft:generic.armor",
           "value": 3,
           "operation": "addition"
+        }
+      }
+    ]
+  },
+  "paladin_bulwark_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills while holding a shield",
+    "description": "Paladin - Bulwark mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_paladin_bulwark_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_paladin_bulwark_w3_mastery_skill"
         }
       }
     ]
@@ -2577,7 +2967,7 @@
   },
   "paladin_zeal_notable_1": {
     "title": "Righteous Strikes",
-    "description": "15% chance on hit with melee attacks to gain Strength 1 for 3 s. +3% Melee Damage.",
+    "description": "15% chance on hit with melee attacks and Attack skills to gain Strength 1 for 3 s. +3% Melee Damage.",
     "icon": {
       "type": "item",
       "data": {
@@ -2727,6 +3117,32 @@
       }
     ]
   },
+  "paladin_zeal_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage with Attack skills",
+    "description": "Paladin - Zeal mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_paladin_zeal_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_paladin_zeal_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "paladin_zeal_notable_3": {
     "title": "Judgement",
     "description": "20% more damage with holy spells against enemies below 35% health. +3% Holy Spell Power.",
@@ -2798,9 +3214,35 @@
       }
     ]
   },
+  "paladin_zeal_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage with Attack skills",
+    "description": "Paladin - Zeal mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_paladin_zeal_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_paladin_zeal_w2_mastery_skill"
+        }
+      }
+    ]
+  },
   "paladin_zeal_notable_5": {
     "title": "Sacred Blade",
-    "description": "25% chance on hit with melee attacks to set the target on fire for 3 s. +3% Melee Damage.",
+    "description": "25% chance on hit with melee attacks and Attack skills to set the target on fire for 3 s. +3% Melee Damage.",
     "icon": {
       "type": "item",
       "data": {
@@ -2869,9 +3311,35 @@
       }
     ]
   },
+  "paladin_zeal_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage with Attack skills",
+    "description": "Paladin - Zeal mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_paladin_zeal_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_paladin_zeal_w3_mastery_skill"
+        }
+      }
+    ]
+  },
   "paladin_zeal_keystone": {
     "title": "Keystone: Holy Wrath",
-    "description": "50% chance on hit with melee attacks to set the target on fire for 3 s. -20% Max Mana.",
+    "description": "50% chance on hit with melee attacks and Attack skills to set the target on fire for 3 s. -20% Max Mana.",
     "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
@@ -2908,7 +3376,7 @@
   },
   "paladin_zeal_keystone_2": {
     "title": "Keystone: Zealot",
-    "description": "Hits with melee attacks grant you Haste 2 for 4 s. -20% Armor.",
+    "description": "Hits with melee attacks and Attack skills grant you Haste 2 for 4 s. -20% Armor.",
     "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
@@ -3082,7 +3550,7 @@
   },
   "rogue_shadow_notable_1": {
     "title": "Ambush",
-    "description": "30% more damage with melee attacks against enemies at full health.",
+    "description": "30% more damage with melee attacks and Attack skills against enemies at full health.",
     "icon": {
       "type": "item",
       "data": {
@@ -3224,6 +3692,32 @@
       }
     ]
   },
+  "rogue_shadow_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills against enemies at full health",
+    "description": "Rogue - Shadow mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_rogue_shadow_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_rogue_shadow_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "rogue_shadow_notable_3": {
     "title": "Evasion",
     "description": "20% chance when hit to gain Speed 2 for 3 s. +1% Dodge Chance.",
@@ -3291,6 +3785,32 @@
           "attribute": "apothic_attributes:crit_chance",
           "value": 0.02,
           "operation": "addition"
+        }
+      }
+    ]
+  },
+  "rogue_shadow_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills against enemies at full health",
+    "description": "Rogue - Shadow mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_rogue_shadow_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_rogue_shadow_w2_mastery_skill"
         }
       }
     ]
@@ -3366,9 +3886,35 @@
       }
     ]
   },
+  "rogue_shadow_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills against enemies at full health",
+    "description": "Rogue - Shadow mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_rogue_shadow_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_rogue_shadow_w3_mastery_skill"
+        }
+      }
+    ]
+  },
   "rogue_shadow_keystone": {
     "title": "Keystone: Death Mark",
-    "description": "80% more damage with melee attacks against enemies at full health. -15% Max Health.",
+    "description": "80% more damage with melee attacks and Attack skills against enemies at full health. -15% Max Health.",
     "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
@@ -3442,7 +3988,7 @@
   },
   "rogue_shadow_keystone_3": {
     "title": "Keystone: Withering Blade",
-    "description": "35% chance on hit with melee attacks to apply Wither 2 for 3 s. -10% Max Health.",
+    "description": "35% chance on hit with melee attacks and Attack skills to apply Wither 2 for 3 s. -10% Max Health.",
     "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
@@ -3560,7 +4106,7 @@
   },
   "rogue_blades_notable_1": {
     "title": "Flurry",
-    "description": "30% chance on hit with melee attacks while holding a weapon in each hand to gain Haste 1 for 3 s. +3% Attack Speed.",
+    "description": "30% chance on hit with melee attacks and Attack skills while holding a weapon in each hand to gain Haste 1 for 3 s. +3% Attack Speed.",
     "icon": {
       "type": "item",
       "data": {
@@ -3710,9 +4256,35 @@
       }
     ]
   },
+  "rogue_blades_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage with Attack skills",
+    "description": "Rogue - Blades mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_rogue_blades_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_rogue_blades_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "rogue_blades_notable_3": {
     "title": "Bloodletting",
-    "description": "Heal 4% of damage dealt with melee attacks while holding a weapon in each hand.",
+    "description": "Heal 4% of damage dealt with melee attacks and Attack skills while holding a weapon in each hand.",
     "icon": {
       "type": "item",
       "data": {
@@ -3773,9 +4345,35 @@
       }
     ]
   },
+  "rogue_blades_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage with Attack skills",
+    "description": "Rogue - Blades mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_rogue_blades_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_rogue_blades_w2_mastery_skill"
+        }
+      }
+    ]
+  },
   "rogue_blades_notable_5": {
     "title": "Blade Storm",
-    "description": "Hits with melee attacks while holding a weapon in each hand also deal 15% of their damage to other enemies within 2 blocks.",
+    "description": "Hits with melee attacks and Attack skills while holding a weapon in each hand also deal 15% of their damage to other enemies within 2 blocks.",
     "icon": {
       "type": "item",
       "data": {
@@ -3836,9 +4434,35 @@
       }
     ]
   },
+  "rogue_blades_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage with Attack skills",
+    "description": "Rogue - Blades mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_rogue_blades_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_rogue_blades_w3_mastery_skill"
+        }
+      }
+    ]
+  },
   "rogue_blades_keystone": {
     "title": "Keystone: Thousand Cuts",
-    "description": "20% less damage with melee attacks. +30% Attack Speed.",
+    "description": "20% less damage with melee attacks and Attack skills. +30% Attack Speed.",
     "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
@@ -3875,7 +4499,7 @@
   },
   "rogue_blades_keystone_2": {
     "title": "Keystone: Whirlwind",
-    "description": "Hits with melee attacks while holding a weapon in each hand also deal 30% of their damage to other enemies within 3 blocks. -20% Armor.",
+    "description": "Hits with melee attacks and Attack skills while holding a weapon in each hand also deal 30% of their damage to other enemies within 3 blocks. -20% Armor.",
     "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
@@ -3912,7 +4536,7 @@
   },
   "rogue_blades_keystone_3": {
     "title": "Keystone: Duelist",
-    "description": "Hits with melee attacks grant you Speed 2 for 3 s. 30% chance when hit to gain Strength 1 for 4 s. -15% Max Health.",
+    "description": "Hits with melee attacks and Attack skills grant you Speed 2 for 3 s. 30% chance when hit to gain Strength 1 for 4 s. -15% Max Health.",
     "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
@@ -4030,7 +4654,7 @@
   },
   "rogue_venom_notable_1": {
     "title": "Toxic Edge",
-    "description": "Hits with melee attacks apply Poison 1 for 2 s.",
+    "description": "Hits with melee attacks and Attack skills apply Poison 1 for 2 s.",
     "icon": {
       "type": "item",
       "data": {
@@ -4172,6 +4796,32 @@
       }
     ]
   },
+  "rogue_venom_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills against poisoned, withered, slowed or weakened enemies",
+    "description": "Rogue - Venom mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_rogue_venom_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_rogue_venom_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "rogue_venom_notable_3": {
     "title": "Virulence",
     "description": "15% more damage against poisoned, withered, slowed or weakened enemies.",
@@ -4235,9 +4885,35 @@
       }
     ]
   },
+  "rogue_venom_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills against poisoned, withered, slowed or weakened enemies",
+    "description": "Rogue - Venom mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_rogue_venom_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_rogue_venom_w2_mastery_skill"
+        }
+      }
+    ]
+  },
   "rogue_venom_notable_5": {
     "title": "Neurotoxin",
-    "description": "30% chance on hit with melee attacks to apply Slowness 1 for 2 s. +10% Nature Spell Power.",
+    "description": "30% chance on hit with melee attacks and Attack skills to apply Slowness 1 for 2 s. +10% Nature Spell Power.",
     "icon": {
       "type": "item",
       "data": {
@@ -4306,9 +4982,35 @@
       }
     ]
   },
+  "rogue_venom_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills against poisoned, withered, slowed or weakened enemies",
+    "description": "Rogue - Venom mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_rogue_venom_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_rogue_venom_w3_mastery_skill"
+        }
+      }
+    ]
+  },
   "rogue_venom_keystone": {
     "title": "Keystone: Blight",
-    "description": "Hits with melee attacks apply Poison 2 for 4 s. 15% less damage with melee attacks.",
+    "description": "Hits with melee attacks and Attack skills apply Poison 2 for 4 s. 15% less damage with melee attacks and Attack skills.",
     "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
@@ -4661,6 +5363,32 @@
       }
     ]
   },
+  "ranger_marksman_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage with Projectile skills",
+    "description": "Ranger - Marksman mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_ranger_marksman_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_ranger_marksman_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "ranger_marksman_notable_3": {
     "title": "Velocity",
     "description": "15% more damage with projectiles (arrows and projectile spells) against enemies 15 or more blocks away. +5% Arrow Velocity.",
@@ -4732,6 +5460,32 @@
       }
     ]
   },
+  "ranger_marksman_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage with Projectile skills",
+    "description": "Ranger - Marksman mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_ranger_marksman_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_ranger_marksman_w2_mastery_skill"
+        }
+      }
+    ]
+  },
   "ranger_marksman_notable_5": {
     "title": "Eagle Eye",
     "description": "Hits with projectiles (arrows and projectile spells) apply Glowing 1 for 5 s. +3% Crit Chance.",
@@ -4799,6 +5553,32 @@
           "attribute": "apothic_attributes:armor_pierce",
           "value": 2,
           "operation": "addition"
+        }
+      }
+    ]
+  },
+  "ranger_marksman_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage with Projectile skills",
+    "description": "Ranger - Marksman mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_ranger_marksman_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_ranger_marksman_w3_mastery_skill"
         }
       }
     ]
@@ -5139,9 +5919,35 @@
       }
     ]
   },
+  "ranger_hunter_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage with Bow skills",
+    "description": "Ranger - Hunter mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_ranger_hunter_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_ranger_hunter_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "ranger_hunter_notable_3": {
     "title": "Volley",
-    "description": "Hits with arrows also deal 15% of their damage to other enemies within 2 blocks.",
+    "description": "Hits with arrows and Bow skills also deal 15% of their damage to other enemies within 2 blocks.",
     "icon": {
       "type": "item",
       "data": {
@@ -5198,6 +6004,32 @@
           "attribute": "apothic_attributes:arrow_damage",
           "value": 0.03,
           "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranger_hunter_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage with Bow skills",
+    "description": "Ranger - Hunter mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_ranger_hunter_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_ranger_hunter_w2_mastery_skill"
         }
       }
     ]
@@ -5273,9 +6105,35 @@
       }
     ]
   },
+  "ranger_hunter_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage with Bow skills",
+    "description": "Ranger - Hunter mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_ranger_hunter_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_ranger_hunter_w3_mastery_skill"
+        }
+      }
+    ]
+  },
   "ranger_hunter_keystone": {
     "title": "Keystone: Rapid Fire",
-    "description": "Hits with arrows set the target on fire for 4 s. +15% Draw Speed, -15% Arrow Damage.",
+    "description": "Hits with arrows and Bow skills set the target on fire for 4 s. +15% Draw Speed, -15% Arrow Damage.",
     "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
@@ -5357,7 +6215,7 @@
   },
   "ranger_hunter_keystone_3": {
     "title": "Keystone: Pinning Shot",
-    "description": "Hits with arrows apply Slowness 2 for 2 s. 10% less damage with arrows.",
+    "description": "Hits with arrows and Bow skills apply Slowness 2 for 2 s. 10% less damage with arrows and Bow skills.",
     "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
@@ -5609,6 +6467,32 @@
       }
     ]
   },
+  "ranger_survival_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills against slowed enemies",
+    "description": "Ranger - Survival mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_ranger_survival_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_ranger_survival_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "ranger_survival_notable_3": {
     "title": "Light Step",
     "description": "10% less damage taken from arrows. +3% Movement Speed.",
@@ -5676,6 +6560,32 @@
           "attribute": "irons_spellbooks:nature_spell_power",
           "value": 0.05,
           "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranger_survival_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills against slowed enemies",
+    "description": "Ranger - Survival mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_ranger_survival_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_ranger_survival_w2_mastery_skill"
         }
       }
     ]
@@ -5751,6 +6661,32 @@
       }
     ]
   },
+  "ranger_survival_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills against slowed enemies",
+    "description": "Ranger - Survival mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_ranger_survival_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_ranger_survival_w3_mastery_skill"
+        }
+      }
+    ]
+  },
   "ranger_survival_keystone": {
     "title": "Keystone: One With Nature",
     "description": "Permanent Regeneration 1. -15% Arrow Damage.",
@@ -5790,7 +6726,7 @@
   },
   "ranger_survival_keystone_2": {
     "title": "Keystone: Wild Heart",
-    "description": "Heal 8% of damage dealt with arrows. -10% Max Health.",
+    "description": "Heal 8% of damage dealt with arrows and Bow skills. -10% Max Health.",
     "extra_description": "Costs 2 points. Needs 25 points spent in your tree. Only one keystone per region.",
     "icon": {
       "type": "item",
@@ -6114,6 +7050,32 @@
       }
     ]
   },
+  "sorcerer_fire_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage with Projectile skills",
+    "description": "Sorcerer - Fire mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_sorcerer_fire_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_sorcerer_fire_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "sorcerer_fire_notable_3": {
     "title": "Inferno",
     "description": "20% more damage with spells against burning enemies.",
@@ -6173,6 +7135,32 @@
           "attribute": "irons_spellbooks:fire_spell_power",
           "value": 0.03,
           "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "sorcerer_fire_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage with Projectile skills",
+    "description": "Sorcerer - Fire mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_sorcerer_fire_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_sorcerer_fire_w2_mastery_skill"
         }
       }
     ]
@@ -6244,6 +7232,32 @@
           "attribute": "minecraft:generic.max_health",
           "value": 6,
           "operation": "addition"
+        }
+      }
+    ]
+  },
+  "sorcerer_fire_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage with Projectile skills",
+    "description": "Sorcerer - Fire mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_sorcerer_fire_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_sorcerer_fire_w3_mastery_skill"
         }
       }
     ]
@@ -6576,6 +7590,32 @@
       }
     ]
   },
+  "sorcerer_ice_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage with Area skills",
+    "description": "Sorcerer - Ice mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_sorcerer_ice_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_sorcerer_ice_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "sorcerer_ice_notable_3": {
     "title": "Permafrost",
     "description": "20% more damage with spells against slowed enemies.",
@@ -6635,6 +7675,32 @@
           "attribute": "irons_spellbooks:ice_spell_power",
           "value": 0.03,
           "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "sorcerer_ice_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage with Area skills",
+    "description": "Sorcerer - Ice mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_sorcerer_ice_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_sorcerer_ice_w2_mastery_skill"
         }
       }
     ]
@@ -6706,6 +7772,32 @@
           "attribute": "irons_spellbooks:spell_resist",
           "value": 0.08,
           "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "sorcerer_ice_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage with Area skills",
+    "description": "Sorcerer - Ice mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_sorcerer_ice_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_sorcerer_ice_w3_mastery_skill"
         }
       }
     ]
@@ -7046,6 +8138,32 @@
       }
     ]
   },
+  "sorcerer_storm_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage with Spell skills",
+    "description": "Sorcerer - Storm mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_sorcerer_storm_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_sorcerer_storm_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "sorcerer_storm_notable_3": {
     "title": "Thunderhead",
     "description": "20% more damage with spells while you are at full health.",
@@ -7105,6 +8223,32 @@
           "attribute": "irons_spellbooks:cast_time_reduction",
           "value": 0.03,
           "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "sorcerer_storm_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage with Spell skills",
+    "description": "Sorcerer - Storm mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_sorcerer_storm_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_sorcerer_storm_w2_mastery_skill"
         }
       }
     ]
@@ -7176,6 +8320,32 @@
           "attribute": "irons_spellbooks:cooldown_reduction",
           "value": 0.05,
           "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "sorcerer_storm_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage with Spell skills",
+    "description": "Sorcerer - Storm mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_sorcerer_storm_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_sorcerer_storm_w3_mastery_skill"
         }
       }
     ]
@@ -7543,6 +8713,32 @@
       }
     ]
   },
+  "necromancer_bone_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage from your summons",
+    "description": "Necromancer - Bone mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_necromancer_bone_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_necromancer_bone_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "necromancer_bone_notable_3": {
     "title": "Legion",
     "description": "25% chance on hit from your summons to apply Slowness 1 for 2 s.",
@@ -7602,6 +8798,32 @@
           "attribute": "irons_spellbooks:summon_damage",
           "value": 0.05,
           "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "necromancer_bone_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage from your summons",
+    "description": "Necromancer - Bone mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_necromancer_bone_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_necromancer_bone_w2_mastery_skill"
         }
       }
     ]
@@ -7673,6 +8895,32 @@
           "attribute": "irons_spellbooks:cooldown_reduction",
           "value": 0.05,
           "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "necromancer_bone_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage from your summons",
+    "description": "Necromancer - Bone mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_necromancer_bone_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_necromancer_bone_w3_mastery_skill"
         }
       }
     ]
@@ -8005,6 +9253,32 @@
       }
     ]
   },
+  "necromancer_blood_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage with Projectile skills",
+    "description": "Necromancer - Blood mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_necromancer_blood_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_necromancer_blood_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "necromancer_blood_notable_3": {
     "title": "Hemomancy",
     "description": "20% more damage with spells while you are below 50% health.",
@@ -8064,6 +9338,32 @@
           "attribute": "irons_spellbooks:blood_spell_power",
           "value": 0.03,
           "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "necromancer_blood_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage with Projectile skills",
+    "description": "Necromancer - Blood mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_necromancer_blood_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_necromancer_blood_w2_mastery_skill"
         }
       }
     ]
@@ -8135,6 +9435,32 @@
           "attribute": "irons_spellbooks:mana_regen",
           "value": 0.1,
           "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "necromancer_blood_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage with Projectile skills",
+    "description": "Necromancer - Blood mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_necromancer_blood_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_necromancer_blood_w3_mastery_skill"
         }
       }
     ]
@@ -8475,6 +9801,32 @@
       }
     ]
   },
+  "necromancer_curse_w1_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills against poisoned, withered, slowed or weakened enemies",
+    "description": "Necromancer - Curse mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_necromancer_curse_w1_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_necromancer_curse_w1_mastery_skill"
+        }
+      }
+    ]
+  },
   "necromancer_curse_notable_3": {
     "title": "Doom",
     "description": "20% more damage with spells against poisoned, withered, slowed or weakened enemies.",
@@ -8534,6 +9886,32 @@
           "attribute": "irons_spellbooks:eldritch_spell_power",
           "value": 0.03,
           "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "necromancer_curse_w2_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills against poisoned, withered, slowed or weakened enemies",
+    "description": "Necromancer - Curse mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_necromancer_curse_w2_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_necromancer_curse_w2_mastery_skill"
         }
       }
     ]
@@ -8605,6 +9983,32 @@
           "attribute": "irons_spellbooks:cast_time_reduction",
           "value": 0.05,
           "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "necromancer_curse_w3_mastery_skill": {
+    "title": "Mastery: 10% more damage with skills against poisoned, withered, slowed or weakened enemies",
+    "description": "Necromancer - Curse mastery. Pick one per cluster.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_cluster"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ms_necromancer_curse_w3_mastery_skill",
+          "lock_command": "tag @s remove arpg_ms_necromancer_curse_w3_mastery_skill"
         }
       }
     ]

@@ -28,7 +28,7 @@
   },
   "sharpshooter_m1": {
     "title": "Steady Aim",
-    "description": "20% more damage with arrows. Also +6% Arrow Damage.",
+    "description": "20% more damage with arrows and Bow skills. Also +6% Arrow Damage.",
     "extra_description": "Sharpshooter, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
@@ -136,7 +136,7 @@
   },
   "sharpshooter_c1": {
     "title": "Deadeye",
-    "description": "35% more damage with arrows. Also +5% Crit Chance, +20% Arrow Velocity.",
+    "description": "35% more damage with arrows and Bow skills. +1 level to Bow gems. Also +5% Crit Chance, +20% Arrow Velocity.",
     "extra_description": "Sharpshooter, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -181,7 +181,7 @@
   },
   "sharpshooter_c2": {
     "title": "Headhunter",
-    "description": "On kill: Strength 1 for 5 s. 10% more damage with arrows. Also +5% Crit Chance, +20% Arrow Velocity.",
+    "description": "On kill: Strength 1 for 5 s. 10% more damage with arrows and Bow skills. +1 level to Bow gems. Also +5% Crit Chance, +20% Arrow Velocity.",
     "extra_description": "Sharpshooter, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -385,7 +385,7 @@
   },
   "beastmaster_c1": {
     "title": "Pack Leader",
-    "description": "40% more damage from your summons. Also +15% Summon Damage.",
+    "description": "40% more damage from your summons. +1 level to Minion gems. Also +15% Summon Damage.",
     "extra_description": "Beastmaster, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -422,7 +422,7 @@
   },
   "beastmaster_c2": {
     "title": "Alpha Call",
-    "description": "Aura: you and allies within 8 blocks have Strength 1. 15% more damage from your summons. Also +15% Summon Damage.",
+    "description": "Aura: you and allies within 8 blocks have Strength 1. 15% more damage from your summons. +1 level to Minion gems. Also +15% Summon Damage.",
     "extra_description": "Beastmaster, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -594,7 +594,7 @@
   },
   "warden_c1": {
     "title": "Wrath of the Wild",
-    "description": "35% more damage with nature spells. Also +12% Nature Spell Power, +3% Dodge Chance.",
+    "description": "35% more damage with nature spells. +1 level to Nature gems. Also +12% Nature Spell Power, +3% Dodge Chance.",
     "extra_description": "Warden, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -639,7 +639,7 @@
   },
   "warden_c2": {
     "title": "Verdant Ward",
-    "description": "20% less damage taken. Also +12% Nature Spell Power, +3% Dodge Chance.",
+    "description": "20% less damage taken. +1 level to Nature gems. Also +12% Nature Spell Power, +3% Dodge Chance.",
     "extra_description": "Warden, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",

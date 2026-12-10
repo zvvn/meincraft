@@ -97,9 +97,24 @@ const arpgAreaDamage = (server, player, center, radius, amount, also) => {
   })
 }
 
+// The Iron's spell behind a hit (its damage source is a SpellDamageSource), as 'irons_spellbooks:fireball', or ''.
+const arpgHitSpell = (src) => {
+  try { return src && src.spell ? String(src.spell().getSpellId()) : '' } catch (e) { return '' }
+}
+// Skill gem hits: 'skill' is any hit from a skill gem's spell, 'skill:<x>' one whose gem matches x (a gem tag
+// such as attack or bow, a school, or a talent region; arpgSkGemMatch in arpg_skills.js). Attack skill hits
+// also count as melee and Bow skill hits as arrows, so melee and arrow nodes scale those skills.
+const arpgSkillHit = (spellId, typeId, scope) => {
+  if (!spellId || !arpgGmInfo(spellId)) return false
+  if (!scope) return true
+  const school = arpgIsSpell(typeId) ? typeId.substring(17, typeId.length - 6) : ''
+  return arpgSkGemMatch(spellId, school, scope)
+}
+
 // A condition may combine a hit tag and states with '+' (e.g. 'projectile+far'): all parts must hold.
-const arpgDealCond = (cond, player, victim, typeId, direct, viaSummon) => {
-  if (cond.indexOf('+') >= 0) return cond.split('+').every(c => arpgDealCond(c, player, victim, typeId, direct, viaSummon))
+// spellId (optional): the Iron's spell behind the hit, for skill conditions (arpgHitSpell).
+const arpgDealCond = (cond, player, victim, typeId, direct, viaSummon, spellId) => {
+  if (cond.indexOf('+') >= 0) return cond.split('+').every(c => arpgDealCond(c, player, victim, typeId, direct, viaSummon, spellId))
   switch (cond) {
     case 'always': return true
     case 'direct': return !viaSummon
@@ -119,11 +134,13 @@ const arpgDealCond = (cond, player, victim, typeId, direct, viaSummon) => {
     case 'low_hp': return player.health < player.maxHealth * 0.5
     case 'target_full': return victim.health >= victim.maxHealth - 0.01
     case 'target_low': return victim.health < victim.maxHealth * 0.35
-    case 'melee': return !viaSummon && direct === player && !arpgIsSpell(typeId)
-    case 'arrow': return !viaSummon && arpgIsArrow(direct, typeId)
+    case 'melee': return !viaSummon && ((direct === player && !arpgIsSpell(typeId)) || arpgSkillHit(spellId, typeId, 'attack'))
+    case 'arrow': return !viaSummon && (arpgIsArrow(direct, typeId) || arpgSkillHit(spellId, typeId, 'bow'))
     case 'spell': return !viaSummon && arpgIsSpell(typeId)
     case 'summon': return viaSummon
+    case 'skill': return !viaSummon && arpgSkillHit(spellId, typeId, '')
   }
+  if (cond.startsWith('skill:')) return !viaSummon && arpgSkillHit(spellId, typeId, cond.substring(6))
   if (cond.startsWith('spell:')) return !viaSummon && typeId === `irons_spellbooks:${cond.substring(6)}_magic`
   return false
 }
@@ -154,6 +171,7 @@ EntityEvents.beforeHurt(event => {
   const direct = src.getImmediate()
   const typeId = String(src.typeHolder().getRegisteredName())
   const attacker = src.getActual()
+  const spellId = arpgHitSpell(src)
   let dmg = event.damage
   const keystoneDamage = typeId === 'minecraft:thorns'
   const [player, viaSummon] = keystoneDamage ? [null, false] : arpgAttacker(attacker)
@@ -161,7 +179,7 @@ EntityEvents.beforeHurt(event => {
 
   // Attacker's ascendancy and keystones
   if (player && player !== victim) {
-    var cond = (c) => arpgDealCond(c, player, victim, typeId, direct, viaSummon)
+    var cond = (c) => arpgDealCond(c, player, victim, typeId, direct, viaSummon, spellId)
     var fired = []
     arpgFx(player).forEach(e => {
       switch (e[0]) {

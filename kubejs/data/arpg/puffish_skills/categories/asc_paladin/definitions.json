@@ -28,7 +28,7 @@
   },
   "crusader_m1": {
     "title": "Holy Strike",
-    "description": "15% more damage with melee attacks. Also +6% Holy Spell Power, +3% Melee Damage.",
+    "description": "15% more damage with melee attacks and Attack skills. Also +6% Holy Spell Power, +3% Melee Damage.",
     "extra_description": "Crusader, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
@@ -160,7 +160,7 @@
   },
   "crusader_c1": {
     "title": "Divine Champion",
-    "description": "20% more damage with melee attacks. Heal 3% of max health on kill. Also +5% Crit Chance, +10% Holy Spell Power.",
+    "description": "20% more damage with melee attacks and Attack skills. Heal 3% of max health on kill. +1 level to Holy Attack gems. Also +5% Crit Chance, +10% Holy Spell Power.",
     "extra_description": "Crusader, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -205,7 +205,7 @@
   },
   "crusader_c2": {
     "title": "Holy Avenger",
-    "description": "30% more damage with holy spells. Also +5% Crit Chance, +10% Holy Spell Power.",
+    "description": "30% more damage with holy spells. +1 level to Holy Attack gems. Also +5% Crit Chance, +10% Holy Spell Power.",
     "extra_description": "Crusader, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -409,7 +409,7 @@
   },
   "guardian_c1": {
     "title": "Sanctuary Aura",
-    "description": "Aura: you and allies within 8 blocks have Resistance 1. Also +10% Max Health, +15% Mana Regen.",
+    "description": "Aura: you and allies within 8 blocks have Resistance 1. +1 level to Heal gems. Also +10% Max Health, +15% Mana Regen.",
     "extra_description": "Guardian, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -454,7 +454,7 @@
   },
   "guardian_c2": {
     "title": "Martyrdom",
-    "description": "25% less damage taken while below 50% health. Heal 5% of max health on kill. Also +10% Max Health, +15% Mana Regen.",
+    "description": "25% less damage taken while below 50% health. Heal 5% of max health on kill. +1 level to Heal gems. Also +10% Max Health, +15% Mana Regen.",
     "extra_description": "Guardian, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -634,7 +634,7 @@
   },
   "inquisitor_c1": {
     "title": "Purge",
-    "description": "35% more damage against enemies below 35% health. Also +3 Armor Pierce, +8% Cooldown Reduction.",
+    "description": "35% more damage against enemies below 35% health. +1 level to Holy Spell gems. Also +3 Armor Pierce, +8% Cooldown Reduction.",
     "extra_description": "Inquisitor, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -679,7 +679,7 @@
   },
   "inquisitor_c2": {
     "title": "Inquisition",
-    "description": "20% more damage with spells. 10% less damage taken from magic. Also +3 Armor Pierce, +8% Cooldown Reduction.",
+    "description": "20% more damage with spells. 10% less damage taken from magic. +1 level to Holy Spell gems. Also +3 Armor Pierce, +8% Cooldown Reduction.",
     "extra_description": "Inquisitor, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",

@@ -8,6 +8,7 @@
 //   SpellDamageEvent             stat bridge, Concentrated Power, Brutality, then Leech and Kindle on the final hit
 //   SpellSummonEvent             Minion Might (attack damage modifier on the summoned creature)
 //   SpellPreCastEvent            Bow skills need a bow or crossbow in either hand; nothing casts from a scroll
+//   ModifySpellLevelEvent        +levels to themed gems from ascendancy capstones ('gem_level' in ARPG_ASC_FX)
 // Stat bridge (needs no support): Attack gems add a share of the caster's weapon damage to each hit (ARPG_GEMS
 // .weapon; Iron's own weapon-scaling strikes have 0), and Bow gems are multiplied by the Arrow Damage stat.
 // Event classes and fields checked against Iron's Spells 1.21.1-3.16.4 (api/events, MagicManager.addCooldown,
@@ -28,6 +29,41 @@ const ARPG_SK_EVENTS = 'io.redspace.ironsspellbooks.api.events.'
 const arpgSkTags = (spellId) => {
   const g = arpgGmInfo(spellId)
   return g ? g.tags : []
+}
+
+// Does a gem fall in a scope? Scope parts: a gem tag (attack, bow, minion, ...), a school (fire, holy, ...) or a
+// talent region (rogue.shadow); '|' = any of, '&' = all of, '!' = not. Used by ascendancy gem levels and the
+// skill:<x> conditions of the skill tree (arpg_ascendancy_fx.js).
+const arpgSkGemMatch = (spellId, school, scope) => {
+  if (scope.indexOf('|') >= 0) return scope.split('|').some(x => arpgSkGemMatch(spellId, school, x))
+  if (scope.indexOf('&') >= 0) return scope.split('&').every(x => arpgSkGemMatch(spellId, school, x))
+  if (scope.charAt(0) === '!') return !arpgSkGemMatch(spellId, school, scope.substring(1))
+  if (school && scope === school) return true
+  const g = arpgGmInfo(spellId)
+  return !!g && (g.tags.indexOf(scope) >= 0 || g.regions.indexOf(scope) >= 0)
+}
+
+// School of an Iron's spell as 'fire', 'holy', ...
+// The spell's own default school (DefaultConfig.schoolResource). getSchoolType() reads Iron's spell config,
+// which is only built once a player has joined (before that every spell reports evocation, as in the CI
+// self-test). The pack does not move spells between schools, so the default is the school in play.
+const arpgSkSchool = (spell) => {
+  try {
+    var rl = spell.getDefaultConfig().schoolResource
+    if (rl) return String(rl).split(':').pop()
+  } catch (e) { /* fall through */ }
+  try { return String(spell.getSchoolType().getId()).split(':').pop() } catch (e) { return '' }
+}
+
+// Extra gem levels from ascendancy nodes ('gem_level' effects in ARPG_ASC_FX) for this spell.
+const arpgSkBonusLevels = (player, spell) => {
+  var add = 0, id = null, school = ''
+  arpgFx(player).forEach(x => {
+    if (x[0] !== 'gem_level') return
+    if (id === null) { id = String(spell.getSpellId()); school = arpgSkSchool(spell) }
+    if (arpgSkGemMatch(id, school, x[2])) add += x[1]
+  })
+  return add
 }
 
 // The weapon in either hand whose socketed skill is this spell, or null.
@@ -162,6 +198,15 @@ arpgSkHook('bow', 'SpellPreCastEvent', e => {
   e.setCanceled(true)
 })
 
+// Ascendancy gem levels. Iron's asks for a spell's level (getLevelFor) on every cast and mana cost check; this
+// runs on the server only, so tooltips on the client show the gem's own level.
+arpgSkHook('gem_level', 'ModifySpellLevelEvent', e => {
+  const p = e.entity
+  if (!p || !p.isPlayer()) return
+  const add = arpgSkBonusLevels(p, e.getSpell())
+  if (add) e.addLevels(add)
+})
+
 // Backstop for the scroll rule in arpg_gems.js: no spell is ever cast from a scroll, whatever starts the cast.
 arpgSkHook('scroll', 'SpellPreCastEvent', e => {
   if (String(e.getCastSource()) !== 'SCROLL') return
@@ -172,7 +217,7 @@ arpgSkHook('scroll', 'SpellPreCastEvent', e => {
 
 // ---------------------------------------------------------------- self-test (called from arpgStData)
 const arpgSkillsSelftest = (st, check) => {
-  ;['cast', 'cooldown', 'damage', 'summon', 'bow', 'scroll'].forEach(h => check('skills', `Iron's event hook: ${h}`, !!ARPG_SK_HOOKS[h]))
+  ;['cast', 'cooldown', 'damage', 'summon', 'bow', 'scroll', 'gem_level'].forEach(h => check('skills', `Iron's event hook: ${h}`, !!ARPG_SK_HOOKS[h]))
   const near = (a, b) => Math.abs(a - b) < 0.001
   const m = arpgSkCastMods({ empower: 1, concentrated: 30, efficiency: 30 })
   check('skills', `Empower + Concentrated + Efficiency: +1 level, mana x${m.mana.toFixed(3)}`, m.levels === 1 && near(m.mana, 1.2 * 1.3 * 0.7))

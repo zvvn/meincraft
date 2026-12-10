@@ -318,13 +318,38 @@ MASTERIES = {
  ("necromancer", "curse"): [attr(IS+"spell_power", 0.03, M), attr(IS+"cast_time_reduction", 0.05, M), attr(IS+"spell_resist", 0.05, M)],
 }
 
+# Skill masteries: a fourth option in every cluster's mastery ring, 10% more damage with the region's skill
+# gems (fx cond, see arpg_ascendancy_fx.js: skill = any skill gem, skill:<x> = gems with tag or talent region x).
+# Each cluster has its own node, so taking it in all three clusters of a region stacks.
+SKILL_MASTERY = {
+ ("warrior", "defense"): "skill:area", ("warrior", "twohanded"): "skill:attack", ("warrior", "command"): "skill:movement",
+ ("paladin", "holy"): "skill:projectile", ("paladin", "bulwark"): "skill+shield", ("paladin", "zeal"): "skill:attack",
+ ("rogue", "shadow"): "skill+target_full", ("rogue", "blades"): "skill:attack", ("rogue", "venom"): "skill+cursed",
+ ("ranger", "marksman"): "skill:projectile", ("ranger", "hunter"): "skill:bow", ("ranger", "survival"): "skill+slowed",
+ ("sorcerer", "fire"): "skill:projectile", ("sorcerer", "ice"): "skill:area", ("sorcerer", "storm"): "skill:spell",
+ ("necromancer", "bone"): "summon", ("necromancer", "blood"): "skill:projectile", ("necromancer", "curse"): "skill+cursed",
+}
+SKILL_MASTERY_MULT = 1.10
+
+# Ascendancy gem levels: both trial-2 capstones give +1 level to the ascendancy's themed gems (arpg_skills.js,
+# Iron's ModifySpellLevelEvent). Scope: a gem tag, a school (fire, holy, ...) or a talent region (rogue.shadow);
+# '|' = any of, '&' = all of, '!' = not. Shown text after "+1 level to".
+ASC_GEM_LEVEL = {
+ "juggernaut": ("buff", "Buff gems"), "berserker": ("attack", "Attack gems"), "warlord": ("movement|party", "Movement and Party gems"),
+ "crusader": ("holy&attack", "Holy Attack gems"), "guardian": ("heal", "Heal gems"), "inquisitor": ("holy&!attack", "Holy Spell gems"),
+ "assassin": ("rogue.shadow", "Shadow region gems"), "shadowdancer": ("movement", "Movement gems"), "venomblade": ("nature", "Nature gems"),
+ "sharpshooter": ("bow", "Bow gems"), "beastmaster": ("minion", "Minion gems"), "warden": ("nature", "Nature gems"),
+ "pyromancer": ("fire", "Fire gems"), "cryomancer": ("ice", "Ice gems"), "stormcaller": ("lightning", "Lightning gems"),
+ "bonelord": ("minion", "Minion gems"), "lich": ("eldritch", "Eldritch gems"), "bloodwitch": ("blood", "Blood gems"),
+}
+
 # ---------- web tree layout ----------
 # One shared web (Path of Exile style). Each class root sits on an inner ring; each of its 3 regions
 # runs outward through 3 circular clusters (rings of small passives with 2 notables each) and ends
 # in 3 keystones. Neighbouring regions are linked ring-to-ring, so builds can cross into other themes.
 KEYSTONE_SPENT = 25             # about the cheapest path, so the first keystone lands near level 25-30
 MINOR_COST, NOTABLE_COST, KEYSTONE_COST, MASTERY_COST = 1, 2, 2, 1
-MASTERY_R = 0.40                # mastery triangle radius, as a share of its ring's radius
+MASTERY_R = 0.45                # mastery ring radius, as a share of its ring's radius
 ROOT_R = 150
 START_R = 236                      # first node of each region; one path node before the first ring
 REGION_SPREAD = 20                 # degrees between neighbouring regions (18 regions = 360)
@@ -460,20 +485,28 @@ def character_category():
                 # mastery: a small triangle inside the ring, reached from either notable, pick one
                 notable_sids = [ring[i][0] for i in notable_idx]
                 hub = []
-                for m, mrew in enumerate(MASTERIES[(cid, bid)]):
+                options = MASTERIES[(cid, bid)] + [None]
+                for m, mrew in enumerate(options):
                     md = f"{cid}_{bid}_mastery_{m + 1}"
-                    if md not in defs:
+                    if mrew is None:
+                        md = f"{cid}_{bid}_w{wi + 1}_mastery_skill"
+                        mfx = [("dmg", SKILL_MASTERY_MULT, SKILL_MASTERY[(cid, bid)])]
+                        defs[md] = {"title": "Mastery: " + fx_text(mfx).rstrip("."), "description": f"{c['name']} - {bname} mastery. Pick one per cluster.",
+                                    "icon": {"type": "item", "data": {"item": "minecraft:amethyst_cluster"}},
+                                    "frame": frame("task"), "cost": MASTERY_COST, "rewards": [{"type": "puffish_skills:command", "data": {
+                                        "unlock_command": f"tag @s add arpg_ms_{md}", "lock_command": f"tag @s remove arpg_ms_{md}"}}]}
+                    elif md not in defs:
                         defs[md] = {"title": f"Mastery: {describe([mrew])}", "description": f"{c['name']} - {bname} mastery. Pick one per cluster.",
                                     "icon": {"type": "item", "data": {"item": "minecraft:enchanted_book"}},
                                     "frame": frame("task"), "cost": MASTERY_COST, "rewards": [mrew]}
-                    ox, oy = pt(rr * MASTERY_R, inward + 180 + 120 * (m - 1))
+                    ox, oy = pt(rr * MASTERY_R, inward + 180 + 360 / len(options) * (m - (len(options) - 1) / 2))
                     msid = f"{cid}_{bid}_w{wi + 1}_m{m + 1}"
                     add(msid, cx + ox, cy + oy, md)
                     for nsid in notable_sids:
                         conns.append([nsid, msid])
                     hub.append(msid)
-                for a_ in range(3):
-                    for b_ in range(a_ + 1, 3):
+                for a_ in range(len(hub)):
+                    for b_ in range(a_ + 1, len(hub)):
                         exclusive.append([hub[a_], hub[b_]])
                 # path from the previous node to this ring's inner node
                 e_sid, e_x, e_y = ring[0]
@@ -656,9 +689,14 @@ ASC_FX = {
                 ("Blood Moon", [("dmg", 1.35, "spell:blood")]), ("Crimson Feast", [("kill_heal", 0.08)])],
 }
 
+for _aid, (_scope, _label) in ASC_GEM_LEVEL.items():
+    for _k in (3, 4):
+        _t, _eff = ASC_FX[_aid][_k]
+        ASC_FX[_aid][_k] = (_t, _eff + [("gem_level", 1, _scope, _label)])
+
 # Condition wording. A condition may combine a hit tag and states with '+', e.g. "projectile+far".
 TAG_TEXT = {
- "melee": " with melee attacks", "arrow": " with arrows", "projectile": " with projectiles (arrows and projectile spells)",
+ "melee": " with melee attacks and Attack skills", "arrow": " with arrows and Bow skills", "projectile": " with projectiles (arrows and projectile spells)",
  "spell": " with spells", "area": " with spells that aren't projectiles", "summon": " from your summons",
  "direct": " with your own hits (not summons)",
 }
@@ -684,12 +722,19 @@ def eff_name(e):
 
 def cond_where(cond):
     parts = cond.split("+")
-    tags = [p for p in parts if p in TAG_TEXT or p.startswith("spell:")]
+    tags = [p for p in parts if p in TAG_TEXT or p.startswith("spell:") or p == "skill" or p.startswith("skill:")]
     states = [p for p in parts if p not in tags]
-    out = "".join(f" with {p.split(':')[1]} spells" if p.startswith("spell:") else TAG_TEXT[p] for p in tags)
+    out = "".join(skill_text(p) if p.startswith("skill") else f" with {p.split(':')[1]} spells" if p.startswith("spell:") else TAG_TEXT[p] for p in tags)
     if not tags and any(p in OWN_ONLY for p in states):
         out = TAG_TEXT["direct"]
     return out + "".join(STATE_TEXT[p] for p in states)
+
+
+def skill_text(p):
+    if p == "skill":
+        return " with skills"
+    x = p.split(":")[1]
+    return f" with {x.replace('.', ' ').split()[-1].title()} region skills" if "." in x else f" with {x.title()} skills"
 
 
 def taken_where(cond):
@@ -760,6 +805,8 @@ def fx_text(fx):
             out.append(f"Aura: you and allies within {e[3]} blocks have {e[1].split(':')[1].replace('_', ' ').title()} {e[2] + 1}")
         elif t == "self_effect":
             out.append(f"Permanent {e[1].split(':')[1].replace('_', ' ').title()} {e[2] + 1}")
+        elif t == "gem_level":
+            out.append(f"+{e[1]} level to {e[3]}")
         elif t == "undying":
             out.append(f"Survive a killing blow at 1 health and regenerate (once every {e[1] // 60} min)")
     return ". ".join(out) + "."
@@ -835,6 +882,9 @@ def write_fx_table():
         for i, (_, _, eff) in enumerate(nodes):
             if eff:
                 table[f"arpg_nt_{cid}_{bid}_notable_{i + 1}"] = [list(e) for e in eff]
+    for (cid, bid), cond in SKILL_MASTERY.items():
+        for wi in range(len(WHEELS)):
+            table[f"arpg_ms_{cid}_{bid}_w{wi + 1}_mastery_skill"] = [["dmg", SKILL_MASTERY_MULT, cond]]
     import importlib.util
     spec = importlib.util.spec_from_file_location("gen_uniques", os.path.join(HERE, "gen_uniques.py"))
     gu = importlib.util.module_from_spec(spec); spec.loader.exec_module(gu)
@@ -861,7 +911,7 @@ def write_guide_tables():
         for i, (bid, bname, _, _) in enumerate(c["branches"]):
             nts = ", ".join(f"**{t}**" if fx else t for t, _, fx in NOTABLES[(cid, bid)])
             kss = ", ".join(t for t, _, _ in KEYSTONES[(cid, bid)])
-            mas = "; ".join(describe([m]) for m in MASTERIES[(cid, bid)])
+            mas = "; ".join([describe([m]) for m in MASTERIES[(cid, bid)]] + [fx_text([("dmg", SKILL_MASTERY_MULT, SKILL_MASTERY[(cid, bid)])]).rstrip(".")])
             out.append(f"| {c['name'] if i == 0 else ''} | {bname} | {nts} | {kss} | {mas} |")
     out += ["", "### What each notable mechanic does", "", "| Class | Notable | Mechanic | Stats |", "| --- | --- | --- | --- |"]
     for cid, c in CLASSES.items():
