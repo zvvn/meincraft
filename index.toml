@@ -1770,7 +1770,7 @@ hash = "d043525d42882ef9113f01e64ba0f88eddef6fcf673a44a269eb2c05dfcb22fe"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "6ef5d24af38c9b76220fdf286e8aa535bbeba8492ed0c1c747f1462b4d677607"
+hash = "3d9371012b52bd1c0d38ed60c371682b5bd5181c0af30c5740a782fc591b560e"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
