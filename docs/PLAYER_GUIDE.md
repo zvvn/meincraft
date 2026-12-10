@@ -2,7 +2,7 @@
 
 How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge). Read it top to bottom on your first day, then use the [Quick reference](#quick-reference) as a cheat sheet.
 
-> **Pack version:** 0.4.7 · **Guide last updated:** 2026-12-08
+> **Pack version:** 0.4.9 · **Guide last updated:** 2026-12-10
 >
 > **Status markers:** ✅ in the pack now · 🚧 being built, not playable yet · 💭 idea under discussion, may change
 
@@ -22,9 +22,10 @@ How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge
 12. [Death and hardcore](#12-death-and-hardcore)
 13. [Travel, maps and claims](#13-travel-maps-and-claims)
 14. [Coming soon](#14-coming-soon)
-15. [Admin and testing](#15-admin-and-testing)
-16. [Quick reference](#quick-reference)
-17. [Guide changelog](#guide-changelog)
+15. [Commands](#15-commands)
+16. [Admin and testing](#16-admin-and-testing)
+17. [Quick reference](#quick-reference)
+18. [Guide changelog](#guide-changelog)
 
 ---
 
@@ -65,7 +66,7 @@ Ascendancy trials (level 30 and 60) and bounties run alongside the chapters.
 10. ***Learn Your Craft:*** talk to **Brother Fen** in the Choir's tower (west). Land a combo (Warrior, Paladin, Rogue), hit something with an arrow (Ranger) or cast a spell (casters), tick the box, and claim your class reward.
 11. ***Delve:*** find a dungeon: a YUNG's Better Dungeons crypt, a mineshaft or trial chambers. You get **Marrow's map**, a lore book. Read it and show it around town: the townsfolk have new things to say.
 
-**Along the way:** every level and every first-time quest gives a skill point, so press **K** often. Rewards that don't fit in your bags wait in your Lost & Found (`/arpg stash`).
+**Along the way:** every level and every first-time quest gives a skill point, so press **K** often. Rewards that don't fit in your bags wait in your Lost & Found (`/arpg lostfound`).
 
 ### Stage 2: The Wilds
 
@@ -95,18 +96,42 @@ Once you're level 30 with the mid gate, open the **Ascendancy Trials** chapter. 
 
 ### Stage 4: The Otherside
 
-1. Find an **Ancient City** in the Deep Dark. Move quietly, because sculk shriekers call the Warden.
-2. Kill the **Warden**. Its Heart of the Deep lights the portal in the city's reinforced deepslate frame.
-3. ***Beyond the Veil:*** step into the **Otherside**. Class reward: a gold spellbook with your spells (Paladin, Sorcerer, Necromancer), a Fiery chestplate (Warrior, Rogue) or an Inscription Table (Ranger).
+The main path:
+
+1. ***Go Quietly:*** find an **Ancient City** in the Deep Dark. Move quietly, because sculk shriekers call the Warden.
+2. ***The Last Rule:*** kill the **Warden**. Its Heart of the Deep lights the portal in the city's reinforced deepslate frame.
+3. ***Beyond the Veil:*** step into the **Otherside**. Everything there hunts by sound; crouch and they lose you. Class reward: a gold spellbook with your spells (Paladin, Sorcerer, Necromancer), a Fiery chestplate (Warrior, Rogue) or an Inscription Table (Ranger).
 4. ***Into the Fire:*** enter the Nether.
 5. ***Forged in Ruin:*** kill the **Netherite Monstrosity** (Nether, Soul Black Smith) or **The Harbinger** (overworld, Ancient Factory). This is the **late gate**. It opens the Aether and the Second Ascension. Reward: a Tome of Rebirth, if you want to change class.
+
+The story (*Ilse Marrow*), alongside it:
+
+1. ***The Quiet Woman:*** once you're past the Ur-Ghast, walk into any Ancient City and look for a beckoning hand. It's **Ilse Marrow**, hiding. Talk to her and ask what she has found (the murals).
+2. ***Out of the Quiet:*** tell her "Now" and get her out. The Warden rises, already uneasy. Get 72 blocks from where you started, alive, with Ilse following: crouch, go wide, don't run unless you must. Killing the Warden also counts. If you die, Ilse is back where you found her a minute later. Reward: a lore book from Ilse.
+3. ***A Question for Harrow:*** Ilse now stands in Lanternfall's Wake Yard. Talk to her, then to Harrow, then show Brother Fen the murals.
+4. ***Kept Sharp:*** ask Ilse about Corin, then take his knife to Talsin at the forge.
+5. ***She Waited:*** tell Wren at Marrow's camp (Twilight Forest) that Ilse is alive, then tell Ilse that Wren is waiting.
+6. ***The Listening Post:*** in the Otherside, find a ring of wool that keeps the sculk from hearing. Inside is the quiet city's last archivist. She doesn't speak; talk to her anyway. (The post is built the first time someone at this point in the story enters the Otherside, a little way from them.)
+7. ***Built for Us:*** ask the archivist what the Harbinger is.
 
 **Uniques:** Heartforge Plate (Netherite Monstrosity), Harbinger Overclock (The Harbinger).
 
 ### Stage 5: Skyward
 
-1. Build a glowstone portal frame and light it with a bucket of water to reach the **Aether**.
-2. Kill the **Slider** (Bronze Dungeon), the **Valkyrie Queen** (Silver Dungeon) and the **Sun Spirit** (Gold Dungeon). Each gives a class reward: a level 3 spell scroll or a better weapon.
+The main path:
+
+1. ***Skyward:*** build a glowstone portal frame and light it with a bucket of water to reach the **Aether**.
+2. Kill the **Slider** (Bronze Dungeon), the **Valkyrie Queen** (Silver Dungeon; she only fights someone with ten Victory Medals from her Valkyries) and the **Sun Spirit** (Gold Dungeon). Each gives a class reward: a level 3 spell scroll or a better weapon. The Queen also gives you a lore book with what she told you.
+
+The story (*the sky-dock*), alongside it:
+
+1. ***The Sky-Dock:*** somewhere on the Aether's islands a pier runs off into open sky. A **Valkyrie envoy** keeps it (built the first time someone at this point in the story enters the Aether). Talk to her and ask about the dock.
+2. ***Hold the Dock:*** ask her about the Ledger ship, then stand on the shore end of the pier. Three waves come over the far rail, the last led by **Factor Brask**. Anyone else past the late gate who stands on the pier joins in. If everyone falls or leaves, the crew sails off until next time.
+3. ***The Ledger's Price:*** Odile sent that crew. Tell her how it went.
+4. ***The Bellwright's Answer:*** after the Queen, go home and ask Harrow if he knew.
+5. ***The First Page:*** talk to Sabeline, Brother Fen and Ilse about it.
+
+Don't stand on the envoy's pier when you fight the Sun Spirit.
 
 ### Second Ascension (level 60)
 
@@ -134,7 +159,7 @@ At level 60 with the late gate, the Ascendancy Trials chapter opens trial 2. The
 - **Bounties** keep giving XP, gems, sigils, scrolls and Scrolls of Unlearning (see [The quest book](#9-the-quest-book)).
 - **World Tier 7** (the End) drops the best rarities and the biggest jewels and gives the most gold. Farm it for Legendary gear.
 - Fill out your tree: about 150 points by level 100. Keystones cost 2 points but you can take only one per region.
-- 🚧 The story only runs through chapter 2 so far. Chapters 3 to 7 have quests but no story yet (see [Coming soon](#14-coming-soon)).
+- 🚧 The story runs through chapter 5 so far. Chapters 6 and 7 have quests but no story yet (see [Coming soon](#14-coming-soon)).
 
 ### Lanternfall
 
@@ -676,9 +701,9 @@ The quest book follows your whole journey and hands out XP, gear, gems and respe
 | --- | --- | --- |
 | 1. Awakening | ✅ | *The Ninth Bell* (meet Harrow), *Choose Your Path* (Sabeline, pick a class), *Night Watch* (hold the south gate), first kills, tools (Talsin), *Learn Your Craft* (Fen, class reward), *Delve* (first dungeon, Marrow's map) |
 | 2. The Wilds | ✅ | *The Ledger's Offer* (Odile), *The Choir's Warning* (Fen), kill 3 elites, find a gem, activate 3 waystones, *Break a Seal* (a Sealkeeper boss, early gate, lore book) |
-| 3. Twilight | ✅ | Enter the Twilight Forest and beat its bosses in order: Naga, Lich, Minoshroom, Hydra, Knight Phantoms, then the Ur-Ghast (mid gate) |
-| 4. The Otherside | ✅ | Find an Ancient City, kill the Warden, enter the Otherside (class reward), enter the Nether, then beat the Netherite Monstrosity or The Harbinger (late gate) |
-| 5. Skyward | ✅ | Enter the Aether and beat the Slider, the Valkyrie Queen and the Sun Spirit, each with a class reward |
+| 3. Twilight | ✅ | Marrow's camp and Wren, the Twilight bosses in order (Naga, Lich, Minoshroom, Hydra, Knight Phantoms), the Hollow Crew and *Up the Dark Tower*, the Ur-Ghast (mid gate), *Bring Them Home* |
+| 4. The Otherside | ✅ | Ancient City, the Warden, the Otherside (class reward), the Nether, the Netherite Monstrosity or The Harbinger (late gate). Story: find Ilse Marrow, *Out of the Quiet* (Warden escape), the Listening Post |
+| 5. Skyward | ✅ | The Aether's Slider, Valkyrie Queen and Sun Spirit, each with a class reward. Story: the sky-dock, *Hold the Dock* (the Ledger's raid), what the Queen said |
 | Ascendancy Trials | ✅ | Both trials: get ready, class challenge, arena (see [Ascendancies](#7-ascendancies)) |
 | 6. The Forsaken Wastes | ✅ | Elder Guardian, the Ancient Remnant (Cursed Pyramid, desert), Ignis (Burning Arena, Nether), then the Leviathan (Sunken City, deep ocean; endgame gate) |
 | 7. The End of All Things | ✅ | Enter the End, the Ender Dragon, the Ender Guardian (Ruined Citadel), then the Wither: class legendary reward and your name announced to the server |
@@ -825,47 +850,76 @@ These are planned or undecided. They are **not** in the game yet.
 | Item | Status | Notes |
 | --- | --- | --- |
 | Exploration quests | 🚧 | One quest per structure mod |
-| Story for chapters 4 to 7 | 🚧 | Chapters 1 to 3 are written. The rest, outposts in each realm, and the siege of Lanternfall come one chapter at a time |
+| Story for chapters 6 and 7 | 🚧 | Chapters 1 to 5 are written. Chapters 6 and 7, their outposts and the siege of Lanternfall come one chapter at a time |
 | Lanternfall's look | 🚧 | The first hand-built pass is in. NPCs still use the default Easy NPC skin |
 | Custom party mod | 💭 | Would replace FTB Teams parties and the 100-block sharing |
 | Class, level and ascendancy HUD | 💭 | Today: skill screen (K) and `/arpg info` |
 | Hunger and food | 💭 | Vanilla hunger for now. After playtesting: keep it, turn it off, or turn food into timed buffs |
 
-## 15. Admin and testing
+## 15. Commands
 
-Everything here needs operator permission (op level 2), except where it says otherwise. Replace `<player>` with a name or `@s` for yourself. Run `/reload` after changing anything in `kubejs/server_scripts/` or `kubejs/data/`. Changes to `kubejs/startup_scripts/` need a full restart.
+Every command the pack adds, then the vanilla and mod commands an op needs most. **Anyone** means any player can run it. **Op** needs operator permission (level 2): `/op <name>` from the server console. Replace `<player>` with a name, or `@s` for yourself.
 
-### Pack commands (`/arpg`)
+### Player commands (anyone)
 
-| Command | Who | What it does |
-| --- | --- | --- |
-| `/arpg info` | Anyone | Prints your level, class, hardcore status, opened gates your active keystone and ascendancy mechanics, World Tier, gold and respec cost |
-| `/arpg compass` | Anyone | A new Marrow's Compass if you lost yours |
-| `/arpg lostfound` | Anyone | Your Lost & Found: claims items that didn't fit in your inventory (`/arpg stash` still works for now) |
-| `/arpg respec` | Anyone | Shows the gold price of a talent reset; `/arpg respec confirm` pays it |
-| `/arpg gold <player> <amount>` | Op | Adds gold (a negative amount takes it away) |
-| `/arpg jewel <player> <tier>` | Op | Gives a random jewel rolled at that World Tier |
-| `/arpg unique <player> <id>` | Op | Gives a unique item: lich_crown, naga_girdle, ghastflame_crown, heartforge_plate, ignis_penance, harbinger_overclock, leviathan_maw |
-| `/arpg fxdebug` | Anyone | Toggles a readout above the hotbar on every hit: the damage type, what hit, and which keystone or ascendancy mechanics fired |
-| `/arpg hardcore accept` | Anyone | Turns on hardcore (up to level 5) |
-| `/arpg talk <npc> <topic>` | Anyone | What the chat replies run. Only works within 8 blocks of that NPC |
-| `/arpg town info` / `tp` | Op | Where Lanternfall is and whether its bell is in place / teleport to the plaza |
-| `/arpg town npcs` | Op | Respawns the townsfolk at their spots |
-| `/arpg town build` | Op | Builds Lanternfall centred on you, only in a world that has none yet |
-| `/arpg town rebuild` | Op | Places the town's tiles again at the same spot: undoes every change inside the town |
-| `/arpg camp info` / `here` / `wren` | Op | Where Marrow's camp is / place it on you (only if the world has none; stand in the Twilight Forest) / respawn Wren |
-| `/arpg hollow spawn <id>` / `tags` / `tower` | Op | Summon a Hollow Crew member (ash, brannagh, quell, tobiah, maren, sefa) / give yourself all six dog tags / start a Dark Tower run where you stand |
-| `/arpg ilse city` / `town` / `escape` | Op | Summon Ilse next to you as in the Ancient City / place her in the Wake Yard / start the Warden escape where you stand |
-| `/arpg outpost info` / `here <key>` / `npc <key>` | Op | Where each realm outpost is / place one on you (only if the world has none; stand in its realm; keys: listening_post, sky_dock, last_light) / respawn its NPC |
-| `/arpg dock start` / `stop` | Op | Start the Ledger's raid on the sky-dock now / end it |
-| `/arpg siege start` / `stop` / `damage` / `repair` | Op | Start a siege of Lanternfall now (never adds damage) / end it / place the siege damage / put the original blocks back |
-| `/arpg town export` | Op | Saves the town as it stands into `<world>/generated/arpg/structures/lanternfall/` (for the build pass) |
-| `/arpg lore <player> <id>` / `/arpg story <player> <flag>` | Op | Gives a lore book / sets a story flag. Quest rewards use these |
-| `/arpg ascend <player> <1\|2>` | Op | Grants ascendancy trial 1 or 2 with no challenge or arena. Still checks class, level (30 / 60) and gate (mid / late). Granting 2 directly also gives trial 1's points. |
-| `/arpg questxp <player> <percent>` | Op | Gives XP equal to that percent of the player's current level |
-| `/arpg questreward <player> <reward>` | Op | Gives a class reward. `<reward>` is one of `learn` (chapter 1), `book` (chapter 4), `sky1`, `sky2`, `sky3` (chapter 5 bosses). The player needs a class. |
+| Command | What it does |
+| --- | --- |
+| `/arpg info` | Your level, class, hardcore status, opened gates, active keystone and ascendancy mechanics, World Tier, gold and respec cost |
+| `/arpg hardcore accept` | Turns on hardcore. Only up to level 5, once per character |
+| `/arpg respec` | Shows the gold price of a talent reset (50 gold × your level) |
+| `/arpg respec confirm` | Pays it and refunds all your talent points. Class and level stay |
+| `/arpg lostfound` | Your Lost & Found: lists items that didn't fit in your inventory and claims what fits now. `/arpg stash` is the old name and still works |
+| `/arpg compass` | A new Marrow's Compass, if you lost yours |
+| `/arpg fxdebug` | Toggles a readout above the hotbar on every hit: damage type, what hit, and which keystone or ascendancy mechanics fired. Run again to turn off |
+| `/arpg talk <npc> <topic>` | What clicking a reply in an NPC's chat runs. Works only within 8 blocks of that NPC |
+| `/hideout` | Go to your private hideout. The first time, it makes the island |
+| `/hideout leave` | Back to exactly where you were when you went in |
+| `/hideout invite <player>` | Invite a friend over. They get **[Accept]** / **[Decline]** buttons, valid for 2 minutes |
+| `/hideout accept` / `/hideout decline` | Answer the latest invite |
+| `/hideout kick` / `/hideout kick <player>` | Send all your guests (or one) back |
+| `/hideout setspawn` | Set where you and guests arrive. Stand on the spot in your own hideout |
+| `/hideout movestash` | Move your hideout's Stash to the block in front of you (also replaces a missing one) |
+| `/stash` | Lists your stash tabs and how full each is |
+| `/stash <number>` | Opens that tab. Stand at a Stash block |
+| `/stash buy` / `/stash buy confirm` | Shows the price of your next tab / pays it |
+| `/stash rename <number> <name>` | Names a tab. Use quotes for spaces: `/stash rename 2 "Boss loot"` |
+| `/gems` | How skill gems and the Gemcutter's Bench work |
+| `/gems take <socket>` | Takes gem number `<socket>` out of the weapon or spellbook in your main hand |
+| `/gems unlink <link>` | Takes support gem number `<link>` off the weapon in your main hand |
+| `/gems shop` | Lists the gem shop with prices. Stand at a Gemcutter's Bench (next to each Stash). Click an entry to buy |
+| `/gems buy skill <spell>` / `support <id>` / `sigil` | Buys a level 1 skill gem, a lesser support gem or a Linking Sigil with gold. Same as clicking in `/gems shop` |
+| `/ftbteams party create <name>` | Make a party (shares kill XP, gold and boss jewels within 100 blocks) |
+| `/ftbteams party invite <player>` | Invite someone to your party |
 
-### Levels, XP and talent points (Pufferfish's Skills)
+### Op: pack commands
+
+| Command | What it does |
+| --- | --- |
+| `/arpg ascend <player> <1\|2>` | Grants ascendancy trial 1 or 2 with no challenge or arena. Still checks class, level (30 / 60) and gate (mid / late). Granting 2 directly also gives trial 1's points |
+| `/arpg gold <player> <amount>` | Adds gold. A negative amount takes it away |
+| `/arpg questxp <player> <percent>` | XP worth that percent of the player's current level |
+| `/arpg questreward <player> <reward>` | A class reward: `learn` (ch. 1), `book` (ch. 4), `sky1`, `sky2`, `sky3` (ch. 5 bosses), `bounty_boss` (boss bounties), `final` (ch. 7). Needs a class |
+| `/arpg story <player> <flag>` | Sets a story flag (adds the tag `arpg_story_<flag>`), for example `ch1` |
+| `/arpg town info` | Where Lanternfall is and whether its bell is in place |
+| `/arpg town tp` | Teleports you to the plaza |
+| `/arpg town npcs` | Respawns the townsfolk at their spots |
+| `/arpg town build` | Builds Lanternfall centred on you. Only in a world that has none yet |
+| `/arpg town rebuild` | Places the town's tiles again at the same spot. Undoes every change inside the town |
+| `/arpg town export` | Saves the town as it stands into `<world>/generated/arpg/structures/lanternfall/` |
+| `/arpg camp info` / `here` / `wren` | Where Marrow's camp is / build it on you (Twilight Forest, only if the world has none) / respawn Wren |
+| `/arpg hollow spawn <id>` | Summons a Hollow Crew member 4 blocks ahead: `ash`, `brannagh`, `quell`, `tobiah`, `maren`, `sefa` |
+| `/arpg hollow tower` | Starts a Dark Tower wave run where you stand |
+| `/arpg ilse city` / `town` / `escape` | Summons Ilse next to you as in the Ancient City / places her in the Wake Yard / starts the Warden escape where you stand |
+| `/arpg outpost info` | Where each realm outpost is |
+| `/arpg outpost here <key>` / `npc <key>` | Builds an outpost on you (stand in its realm, only if the world has none) / respawns its NPC. Keys: `listening_post` (Otherside), `sky_dock` (Aether), `last_light` (overworld, 1,500+ blocks from Lanternfall) |
+| `/arpg dock start` / `stop` | Starts the Ledger's raid on the sky-dock now / ends it |
+| `/arpg siege start` / `stop` | Starts a siege of Lanternfall now (a drill: never adds damage) / ends it |
+| `/arpg siege damage` / `repair` | Places the siege damage on the east wall and Ledger Row / puts the original blocks back |
+| `/arpg selftest [part]` | Runs the in-game self-test. Parts: `all`, `data`, `story`, `hideout`, `safety`, `guards`, `npc`, `compass`, `fire`, `fx`, `cross`, `uniques`, `jewels`, `cleanup`. See [Admin and testing](#16-admin-and-testing) |
+
+The FTB Quests rewards run `/arpg questxp`, `/arpg questreward`, `/arpg lore`, `/arpg story` and `/puffish_skills points add` for you. You only need them by hand to fix or test something.
+
+### Op: levels, XP and skill points (Pufferfish's Skills)
 
 The character category is `arpg:character`. Each class's ascendancy is `arpg:asc_<class>`, for example `arpg:asc_warrior`.
 
@@ -885,7 +939,7 @@ The character category is `arpg:character`. Each class's ascendancy is `arpg:asc
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Total XP | 60 | 430 | 2,290 | 17,290 | 68,150 | 343,330 | 1,421,210 | 3,392,280 | 16,844,720 | 35,622,030 |
 
-### Gates, tags and progress flags
+### Op: gates, tags and progress flags
 
 | Command | What it does |
 | --- | --- |
@@ -909,7 +963,7 @@ Other tags the pack uses:
 
 **Can't be changed by command:** trial progress (completed trials, class challenge counters, arena state) and elite kill counts are stored in KubeJS player data, which vanilla `/data` can't edit. A Tome of Rebirth resets the ascendancy tree but keeps completed trials.
 
-### Items
+### Op: giving pack items
 
 | Command | Gives |
 | --- | --- |
@@ -918,7 +972,59 @@ Other tags the pack uses:
 | `/give <player> kubejs:respec_scroll` | Scroll of Unlearning |
 | `/give <player> kubejs:tome_of_rebirth` | Tome of Rebirth |
 | `/give <player> irons_spellbooks:inscription_table` | Inscription Table |
+| `/gems give <player> skill <spell> <level>` | A skill gem for that Iron's spell (level clamped to the spell's max) |
+| `/gems give <player> support <id> <grade>` | A support gem, grade 1 to 3. A wrong id lists the known ones |
+| `/arpg jewel <player> <tier>` | A random jewel rolled at that World Tier |
+| `/arpg unique <player> <id>` | A unique: `lich_crown`, `naga_girdle`, `ghastflame_crown`, `heartforge_plate`, `ignis_penance`, `harbinger_overclock`, `leviathan_maw` |
+| `/arpg lore <player> <id>` | A lore book: `marrow_map`, `sealkeeper`, `roster`, `corin_map`, `last_library`, `ilse_twilight`, `quiet_murals`, `ilse_deep`, `harbinger_spec`, `lifeboat_log`, `queen_words`, `tomb_marks` |
+| `/arpg hollow tags` | All six Hollow Crew dog tags, to yourself |
 | `/execute as <player> run createScroll irons_spellbooks:<spell> <level>` | A spell scroll, for example `irons_spellbooks:fireball 3` (Iron's Spells command, used by the quest rewards) |
+
+### Op: useful vanilla commands
+
+| Command | What it does |
+| --- | --- |
+| `/op <player>` / `/deop <player>` | Gives or removes operator rights. Run from the server console the first time |
+| `/gamemode <survival\|creative\|spectator\|adventure> [player]` | Changes game mode. Creative and spectator players always stay in vanilla combat mode |
+| `/tp <player> <x> <y> <z>` / `/tp <player> <other player>` | Teleports |
+| `/execute in <dimension> run tp <player> <x> <y> <z>` | Teleports into another dimension, for example `twilightforest:twilight_forest`, `deeperdarker:otherside`, `aether:the_aether`, `minecraft:the_end`. A player without that dimension's gate is thrown back to spawn |
+| `/locate structure <id>` | Finds the nearest structure, for example `minecraft:ancient_city`. Tab-complete lists the mod structures |
+| `/locate biome <id>` | Finds the nearest biome |
+| `/give <player> <item> [count]` | Gives an item |
+| `/clear <player> [item] [count]` | Removes items from an inventory |
+| `/effect give <player> <effect> [seconds] [level]` / `/effect clear <player>` | Adds or clears potion effects |
+| `/attribute <player> <attribute> get` | Reads a stat, for example `irons_spellbooks:fire_spell_power` or `apothic_attributes:crit_chance` |
+| `/summon <entity> [x y z]` | Spawns a mob or boss. A boss summoned near players gets party health scaling |
+| `/kill <target>` | Kills entities, for example `/kill @e[type=minecraft:zombie,distance=..50]` |
+| `/time set <day\|night\|noon\|midnight>` / `/weather clear` | Time and weather |
+| `/gamerule <rule> <value>` | Game rules. The pack sets `keepInventory true` and `canSwitchPlayerMode false` at every start; don't change those |
+| `/difficulty <easy\|normal\|hard>` | World difficulty |
+| `/setworldspawn` / `/spawnpoint <player>` | World spawn / one player's respawn point. Lanternfall sets world spawn when it's built |
+| `/tag <player> list` | Shows a player's tags (class, gates, story flags) |
+| `/advancement grant\|revoke <player> only <id>` | Grants or removes one advancement. Quest tasks watch advancements like `arpg:gate/mid` or `arpg:boss/twilightforest_naga` |
+| `/data get entity <player>` | Dumps a player's data (position, inventory, attributes) |
+| `/list` | Who is online |
+| `/kick <player> [reason]` / `/ban <player> [reason]` / `/pardon <player>` | Removes a player / bans / unbans |
+| `/whitelist on\|off\|add <player>\|remove <player>\|list` | Whitelist |
+| `/say <message>` / `/tellraw @a <json>` | Server-wide message |
+| `/save-all` / `/stop` | Saves the world now / saves and shuts the server down |
+| `/reload` | Reloads server scripts, datapacks and quest data. Changes to `kubejs/startup_scripts/` need a full restart |
+
+### Op: other mod commands
+
+| Command | What it does |
+| --- | --- |
+| `/epicfight mode <vanilla\|epicfight> <player>` | Forces a combat mode. The pack sets the class's mode again at the next login or class change |
+| `/ftbquests editing_mode` | Edit the quest book in game. Edits are overwritten the next time `tools/gen_quests.py` runs, so make real changes there |
+| `/chunky radius 5000` then `/chunky start` | Pre-generates the world around the Chunky centre. `/chunky pause` and `/chunky continue` stop and resume |
+| `/spark profiler start` / `stop` | Lag profiler. `/spark tps` shows ticks per second, `/spark health` memory and CPU |
+| `/apoth set_world_tier <player> <tier>` | Sets a player's Apotheosis world tier. The pack resets it to the zone's tier when they change zone |
+
+FTB Quests, FTB Teams and FTB Chunks have more admin commands. Type `/ftbquests `, `/ftbteams ` or `/ftbchunks ` and use tab-complete to see them.
+
+## 16. Admin and testing
+
+How to test the pack. Every command used here is in [Commands](#15-commands).
 
 ### Recipe: test an ascension quickly
 
@@ -987,20 +1093,6 @@ Chat shows only failures, skips and a final `ARPG SELFTEST RESULT: passed=… fa
 
 **When something breaks.** Check `/arpg fxdebug` while you hit things (it shows which mechanics fire), `logs/kubejs/server.log` for script errors, and `logs/latest.log` for crashes. If a self-test check fails, its line says what it expected and what happened.
 
-### Other server commands
-
-| Command | What it does |
-| --- | --- |
-| `/epicfight mode <vanilla\|epicfight> <player>` | Forces a combat mode. The pack sets the class's mode again at the player's next login or class change |
-| `/gamerule canSwitchPlayerMode false` | Set by the pack at every server start; it turns off the Epic Fight mode key |
-| `/gamerule keepInventory true` | Set by the pack at every server start |
-| `/ftbquests editing_mode` | Lets an op edit the quest book in game. Edits are overwritten the next time `tools/gen_quests.py` runs, so make real changes there |
-| `/chunky radius 5000` then `/chunky start` | Pre-generates the world around the current Chunky centre |
-| `/spark profiler start` / `stop` | Lag profiler. `/spark tps` shows server ticks per second |
-| `/reload` | Reloads server scripts, quest data files and datapacks |
-
-FTB Quests, FTB Teams and FTB Chunks have more admin commands. Type `/ftbquests `, `/ftbteams ` or `/ftbchunks ` and use tab-complete to see them.
-
 ---
 
 ## Quick reference
@@ -1026,6 +1118,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 ### Commands
 
+The ones you'll use most. Every command, including op and vanilla admin commands, is in [Commands](#15-commands).
+
 | Command | What it does |
 | --- | --- |
 | `/arpg info` | Shows your level, class, hardcore status, opened gates, active keystone and ascendancy mechanics, World Tier, gold and respec cost |
@@ -1035,7 +1129,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 | `/arpg respec` | Shows the gold price of a talent reset; `/arpg respec confirm` pays it |
 | `/arpg fxdebug` | Toggles a per-hit readout of which keystone and ascendancy mechanics fired. Handy if one seems not to work |
 | `/arpg hardcore accept` | Become hardcore (up to level 5 only) |
-| `/arpg ascend <player> <1\|2>` | Admin only. Grants an ascendancy trial without the challenge and arena, if the player meets the level and gate. All admin commands: [Admin and testing](#15-admin-and-testing) |
+| `/arpg ascend <player> <1\|2>` | Admin only. Grants an ascendancy trial without the challenge and arena, if the player meets the level and gate. All admin commands: [Admin and testing](#16-admin-and-testing) |
 | `/hideout` | Go to your private hideout. Also `leave`, `invite <player>`, `accept`, `decline`, `kick`, `setspawn`, `movestash` (see [Hideouts](#hideouts-)) |
 | `/ftbteams party create <name>` | Make a party |
 | `/ftbteams party invite <player>` | Invite someone to your party |
@@ -1072,6 +1166,8 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 ## Guide changelog
 
 Newest first. One line per pack update that changes how the game plays.
+
+- **2026-12-10:** Walkthrough covers the chapter 4 and 5 story (Ilse Marrow, the Warden escape, the Listening Post, the sky-dock raid). New section [15. Commands](#15-commands): every pack command for players and ops, plus useful vanilla and mod admin commands. Testing moved to [16. Admin and testing](#16-admin-and-testing).
 
 - **2026-12-10:** Gems level up from 10% of your kill XP. Linking Sigils add support links (up to 5 per weapon). Ten new supports: Chill, Arc, Venom, Culling Strike, Executioner, Detonate, Minion Vigor, Swift Minions, Lifetap and Rallying. See [Skill gems](#skill-gems).
 - **2026-12-10:** The skill tree scales skill gems: Attack skills count as melee and Bow skills as arrows for every tree node, each mastery ring has a new "10% more damage with <region> skills" option, and ascendancy capstones give +1 level to themed gems. See [Skill gems](#skill-gems).
@@ -1116,7 +1212,7 @@ Newest first. One line per pack update that changes how the game plays.
 
 - **2026-12-06:** Quest chapters 6 (The Forsaken Wastes) and 7 (The End of All Things) are live. The Leviathan is the new endgame gate and the End needs it. Every spell can now reach level 5.
 
-- **2026-12-06:** Added [Admin and testing](#15-admin-and-testing): every admin command, gate tags, trial keys, XP-per-level table and a quick ascension test recipe.
+- **2026-12-06:** Added [Admin and testing](#16-admin-and-testing): every admin command, gate tags, trial keys, XP-per-level table and a quick ascension test recipe.
 
 - **2026-12-06:** Quest chapters 4 (The Otherside) and 5 (Skyward) and the Ascendancy Trials chapter are live: class challenges, Trial Keys and the sky arena. Later class rewards, including the gold spellbook. The quest book opens with **`**.
 
@@ -1130,7 +1226,7 @@ MAINTAINERS: keep this guide in step with the pack.
 - Gear rarities and playstyle affixes: section 8 tables come from tools/gen_gear.py (RARITIES, AFFIXES); uniques from tools/gen_uniques.py (UNIQUES).
 - Talent or ascendancy changes: section 6 and 7 tables come from tools/gen_skill_trees.py (CLASSES, EXTRA_KEYSTONES, KS_FX, ASC, ASC_FX); mechanics run in kubejs/server_scripts/arpg_ascendancy_fx.js.
 - Numbers (XP multipliers, ranges, drop chances, death loss): kubejs/server_scripts/00_arpg_config.js.
-- Admin commands (section 15): kubejs/server_scripts/arpg_commands.js, tags in the other server scripts.
+- Commands (section 15): every ServerEvents.commandRegistry in kubejs/server_scripts/ (grep for it). Add each new command there, player or op. Tags are in the other server scripts.
 - Kits: kubejs/server_scripts/arpg_kits.js. Quest class rewards: kubejs/server_scripts/arpg_quests.js.
 - Bump "Pack version" and "Guide last updated" at the top and add a changelog line.
 -->
