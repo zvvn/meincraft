@@ -36,6 +36,7 @@ const ARPG_SELFTEST_IDS = {
   "irons_spellbooks:uncommon_ink",
   "kubejs:respec_scroll",
   "kubejs:tome_of_rebirth",
+  "minecraft:amethyst_cluster",
   "minecraft:amethyst_shard",
   "minecraft:arrow",
   "minecraft:bell",

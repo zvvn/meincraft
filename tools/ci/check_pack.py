@@ -247,7 +247,7 @@ def js_keys(path: Path, name: str) -> set[str]:
 
 # ---------------------------------------------------------------- 5. skill trees
 def check_skill_trees() -> dict[str, list[str]]:
-    """Returns {tag: [definition files that add it]} for arpg_ks_/arpg_ax_/arpg_nt_ tags."""
+    """Returns {tag: [definition files that add it]} for arpg_ks_/arpg_ax_/arpg_nt_/arpg_ms_ tags."""
     base = ROOT / "kubejs" / "data" / "arpg" / "puffish_skills"
     tags: dict[str, list[str]] = {}
     if not base.is_dir():
@@ -283,7 +283,7 @@ def check_skill_trees() -> dict[str, list[str]]:
                 warnings.append(f"{cat}/definitions.json: definition '{did}' is not used by any skill")
             for r in dd.get("rewards", []):
                 if r.get("type") == "puffish_skills:command":
-                    for t in re.findall(r"tag @s add (arpg_(?:ks|ax|nt)_\w+)", r["data"].get("unlock_command", "")):
+                    for t in re.findall(r"tag @s add (arpg_(?:ks|ax|nt|ms)_\w+)", r["data"].get("unlock_command", "")):
                         tags.setdefault(t, []).append(f"{cat}/{did}")
                         lock = r["data"].get("lock_command", "")
                         if f"tag @s remove {t}" not in lock:
@@ -300,6 +300,7 @@ FX_ARITY = {
     "retaliate": (3, 3), "thorns": (1, 1), "kill_heal": (1, 1), "kill_effect": (3, 3),
     "kill_burst": (2, 2), "kill_spread": (4, 4), "self_effect": (2, 2), "aura": (3, 3),
     "kill_ignite": (2, 2), "hurt_burst": (3, 3), "self_burn": (0, 0),
+    "gem_level": (3, 3),  # (levels, gem scope, text); read by arpg_skills.js
 }
 # Index of the condition field for each type, and which condition function reads it.
 FX_COND = {"dmg": (2, "deal"), "hit_effect": (5, "deal"), "ignite": (3, "deal"), "hit_buff": (5, "deal"),
@@ -320,7 +321,9 @@ def check_fx(tags: dict[str, list[str]]) -> None:
     src = fxjs.read_text(encoding="utf-8")
     deal = fx_switch_cases(src, "arpgDealCond")
     take = fx_switch_cases(src, "arpgTakeCond")
-    handled = set(re.findall(r"(?:case|e\[0\] === ) ?'(\w+)'", src))
+    skills = ROOT / "kubejs" / "server_scripts" / "arpg_skills.js"
+    both = src + (skills.read_text(encoding="utf-8") if skills.exists() else "")
+    handled = set(re.findall(r"(?:case|[ex]\[0\] [!=]== ) ?'(\w+)'", both))
     for t in sorted(set(tags) - set(fx)):
         err(f"{', '.join(tags[t])}: adds tag {t} but ARPG_ASC_FX has no mechanics for it (the node does nothing)")
     for t in sorted(set(fx) - set(tags)):
@@ -343,7 +346,7 @@ def check_fx(tags: dict[str, list[str]]) -> None:
                 if idx < len(e):
                     c = e[idx]
                     # a condition may combine parts with '+'; every part must be handled
-                    ok = all((p in take) if which == "take" else (p in deal or (p.startswith("spell:") and len(p) > 6))
+                    ok = all((p in take) if which == "take" else (p in deal or (p.startswith("spell:") and len(p) > 6) or (p.startswith("skill:") and len(p) > 6))
                              for p in c.split("+"))
                     if not ok:
                         err(f"ARPG_ASC_FX['{t}']: condition '{c}' for '{kind}' is not handled "

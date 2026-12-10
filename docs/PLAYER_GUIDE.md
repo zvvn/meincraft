@@ -239,6 +239,19 @@ Every active skill is a gem, like in Path of Exile. A gem is one spell at one le
 
 **How skills scale.** Spell skills scale with Spell Power and their school's Spell Power, as before. **Attack** skills (Stomp, Earthquake, Echoing Strikes, Burning Dash and the like) also add 60% of your weapon's damage to every hit. Flaming Strike, Divine Smite, Shadow Slash and Raise Hell already add your full weapon damage. **Bow** skills (Arrow Volley, Fire Arrow, Poison Arrow, Magic Arrow, Lightning Lance) need a bow or crossbow in your hand and scale with Arrow Damage. A weapon skill has the same cooldown as the same skill in a spellbook.
 
+**The skill tree scales skills.** Attack skill hits count as melee and Bow skill hits count as arrows, so every melee and arrow notable, keystone and ascendancy node (Heavy Blows, Titan's Grip, Ambush, Steady Aim, Sniper and the rest) also boosts them. Every mastery ring has a fourth option, **10% more damage with the region's skills** (for example Attack skills in Two-Handed, Bow skills in Hunter, minion damage in Bone). Each cluster has its own, so taking it in all three clusters of a region stacks. Both trial-2 capstones of each ascendancy give **+1 level to its themed gems**:
+
+| Class | +1 gem level |
+| --- | --- |
+| Warrior | Juggernaut: Buff. Berserker: Attack. Warlord: Movement and Party |
+| Paladin | Crusader: Holy Attack. Guardian: Heal. Inquisitor: Holy spells (not Attack) |
+| Rogue | Assassin: Shadow region gems. Shadowdancer: Movement. Venomblade: Nature |
+| Ranger | Sharpshooter: Bow. Beastmaster: Minion. Warden: Nature |
+| Sorcerer | Pyromancer: Fire. Cryomancer: Ice. Stormcaller: Lightning |
+| Necromancer | Bonelord: Minion. Lich: Eldritch. Blood Witch: Blood |
+
+The extra level applies when you cast (damage, duration and mana cost); the gem's tooltip still shows its own level.
+
 **Where gems come from.**
 
 - **Starter kit:** melee and ranger kits come with the first gem already in the weapon. Characters from before skill gems get their class's starter gem once, to socket at a Bench.
@@ -249,7 +262,7 @@ Every active skill is a gem, like in Path of Exile. A gem is one spell at one le
 
 Drops by World Tier: Tier 1 starter and early gems, Tier 2 early, Tier 3 early and mid, Tier 4 mid, Tiers 5 and 6 mid and late, Tier 7 late. Supports are Lesser up to Tier 3, normal from Tier 4, sometimes Greater in Tier 7.
 
-Coming next: talents and ascendancies that scale skills, then gem XP and Linking Sigils.
+Coming next: gem XP and Linking Sigils.
 
 > Iron's Spells' key names can differ between versions. If R and V don't do the above, look under **Options > Controls > Iron's Spellbooks**.
 
@@ -356,24 +369,24 @@ Hover a node in game for its exact numbers. Notables in **bold** have a mechanic
 
 | Class | Region | Notables | Keystones (pick one) | Mastery options |
 | --- | --- | --- | --- | --- |
-| Warrior | Defense | **Iron Skin**, Stalwart, **Fortified**, Last Stand, **Bulwark Stance**, Iron Will | Unbreakable, Thornmail, Bloodwall | +15% Knockback Resistance; +5% Spell Resistance; +2 Armor Toughness |
-|  | Two-Handed | **Heavy Blows**, Cleaver, **Brutality**, Executioner, **Overhead Smash**, Bloodied Edge | Titan's Grip, Executioner's Oath, Cleave | +10% Crit Damage; +1 Armor Pierce; +2% Life Steal |
-|  | Command | **Rallying Presence**, Veteran, **Battle Hardened**, Commander, **Inspiring Cry**, Forced March | Warbanner, Vanguard, Iron Banner | +4 Max Health; +4% Movement Speed; +4% Attack Speed |
-| Paladin | Holy | **Smiter**, Devotion, **Radiance**, Divine Favor, **Consecration**, Blessed Reserves | Avatar of Light, Sanctified, Lightbringer | +40 Max Mana; +5% Cooldown Reduction; +5% Cast Time Reduction |
-|  | Bulwark | **Shield Wall**, Steadfast, **Sacred Guard**, Bastion, **Sanctuary**, Unyielding | Aegis, Rampart, Martyr | +3 Armor; +6% Spell Resistance; +15% Knockback Resistance |
-|  | Zeal | **Righteous Strikes**, Fervor, **Judgement**, Crusade, **Sacred Blade**, Relentless Faith | Holy Wrath, Zealot, Final Verdict | +3% Crit Chance; +2% Life Steal; +6% Holy Spell Power |
-| Rogue | Shadow | **Ambush**, Fleet, **Evasion**, Assassinate, **Night Stalker**, Vital Strike | Death Mark, Phantom, Withering Blade | +3% Dodge Chance; +3% Crit Chance; +4% Movement Speed |
-|  | Blades | **Flurry**, Keen Edge, **Bloodletting**, Whirling Steel, **Blade Storm**, Dancing Steel | Thousand Cuts, Whirlwind, Duelist | +5% Attack Speed; +2% Life Steal; +2% Dodge Chance |
-|  | Venom | **Toxic Edge**, Lingering, **Virulence**, Plaguebringer, **Neurotoxin**, Leeching Poison | Blight, Toxic Blood, Plaguebearer | +1.5 Armor Pierce; +6% Nature Spell Power; +10% Crit Damage |
-| Ranger | Marksman | **Deadeye**, Power Shot, **Velocity**, Headhunter, **Eagle Eye**, Piercing Shot | Sniper, Longshot, Ricochet | +3% Crit Chance; +10% Arrow Velocity; +1 Armor Pierce |
-|  | Hunter | **Quick Draw**, Tracker, **Volley**, Predator, **Pursuit**, Thrill of the Hunt | Rapid Fire, Apex Predator, Pinning Shot | +6% Draw Speed; +4% Movement Speed; +2% Life Steal |
-|  | Survival | **Nimble**, Hardy, **Light Step**, Wild Instinct, **Herbalism**, Thornhide | One With Nature, Wild Heart, Trailblazer | +3% Dodge Chance; +4 Max Health; +6% Nature Spell Power |
-| Sorcerer | Fire | **Kindling**, Mana Font, **Inferno**, Quick Cast, **Combustion**, Flame Ward | Pyre Heart, Wildfire, Phoenix | +40 Max Mana; +5% Cast Time Reduction; +5% Spell Resistance |
-|  | Ice | **Frostbite**, Glacial Ward, **Permafrost**, Clear Mind, **Winter's Grasp**, Ice Armor | Absolute Zero, Glacial Shell, Shatter | +8% Mana Regen; +3 Armor; +5% Cooldown Reduction |
-|  | Storm | **Static**, Overcharge, **Thunderhead**, Arc Mastery, **Overload**, Stormrider | Eye of the Storm, Supercell, Tempest | +5% Cooldown Reduction; +4% Movement Speed; +3% Spell Power |
-| Necromancer | Bone | **Grave Call**, Bone Armor, **Legion**, Lord of Bones, **Bone Shield**, Grave Legion | Army of the Dead, Bone King, Ossuary | +6% Summon Damage; +3 Armor; +40 Max Mana |
-|  | Blood | **Sanguine**, Vitae, **Hemomancy**, Leech, **Blood Pact**, Transfusion | Crimson Pact, Bloodbound, Hemorrhage | +2% Life Steal; +4 Max Health; +8% Mana Regen |
-|  | Curse | **Hex**, Dark Pool, **Doom**, Malice, **Malediction**, Void Gaze | Void Touched, Harbinger of Doom, Hex Master | +3% Spell Power; +5% Cast Time Reduction; +5% Spell Resistance |
+| Warrior | Defense | **Iron Skin**, Stalwart, **Fortified**, Last Stand, **Bulwark Stance**, Iron Will | Unbreakable, Thornmail, Bloodwall | +15% Knockback Resistance; +5% Spell Resistance; +2 Armor Toughness; 10% more damage with Area skills |
+|  | Two-Handed | **Heavy Blows**, Cleaver, **Brutality**, Executioner, **Overhead Smash**, Bloodied Edge | Titan's Grip, Executioner's Oath, Cleave | +10% Crit Damage; +1 Armor Pierce; +2% Life Steal; 10% more damage with Attack skills |
+|  | Command | **Rallying Presence**, Veteran, **Battle Hardened**, Commander, **Inspiring Cry**, Forced March | Warbanner, Vanguard, Iron Banner | +4 Max Health; +4% Movement Speed; +4% Attack Speed; 10% more damage with Movement skills |
+| Paladin | Holy | **Smiter**, Devotion, **Radiance**, Divine Favor, **Consecration**, Blessed Reserves | Avatar of Light, Sanctified, Lightbringer | +40 Max Mana; +5% Cooldown Reduction; +5% Cast Time Reduction; 10% more damage with Projectile skills |
+|  | Bulwark | **Shield Wall**, Steadfast, **Sacred Guard**, Bastion, **Sanctuary**, Unyielding | Aegis, Rampart, Martyr | +3 Armor; +6% Spell Resistance; +15% Knockback Resistance; 10% more damage with skills while holding a shield |
+|  | Zeal | **Righteous Strikes**, Fervor, **Judgement**, Crusade, **Sacred Blade**, Relentless Faith | Holy Wrath, Zealot, Final Verdict | +3% Crit Chance; +2% Life Steal; +6% Holy Spell Power; 10% more damage with Attack skills |
+| Rogue | Shadow | **Ambush**, Fleet, **Evasion**, Assassinate, **Night Stalker**, Vital Strike | Death Mark, Phantom, Withering Blade | +3% Dodge Chance; +3% Crit Chance; +4% Movement Speed; 10% more damage with skills against enemies at full health |
+|  | Blades | **Flurry**, Keen Edge, **Bloodletting**, Whirling Steel, **Blade Storm**, Dancing Steel | Thousand Cuts, Whirlwind, Duelist | +5% Attack Speed; +2% Life Steal; +2% Dodge Chance; 10% more damage with Attack skills |
+|  | Venom | **Toxic Edge**, Lingering, **Virulence**, Plaguebringer, **Neurotoxin**, Leeching Poison | Blight, Toxic Blood, Plaguebearer | +1.5 Armor Pierce; +6% Nature Spell Power; +10% Crit Damage; 10% more damage with skills against poisoned, withered, slowed or weakened enemies |
+| Ranger | Marksman | **Deadeye**, Power Shot, **Velocity**, Headhunter, **Eagle Eye**, Piercing Shot | Sniper, Longshot, Ricochet | +3% Crit Chance; +10% Arrow Velocity; +1 Armor Pierce; 10% more damage with Projectile skills |
+|  | Hunter | **Quick Draw**, Tracker, **Volley**, Predator, **Pursuit**, Thrill of the Hunt | Rapid Fire, Apex Predator, Pinning Shot | +6% Draw Speed; +4% Movement Speed; +2% Life Steal; 10% more damage with Bow skills |
+|  | Survival | **Nimble**, Hardy, **Light Step**, Wild Instinct, **Herbalism**, Thornhide | One With Nature, Wild Heart, Trailblazer | +3% Dodge Chance; +4 Max Health; +6% Nature Spell Power; 10% more damage with skills against slowed enemies |
+| Sorcerer | Fire | **Kindling**, Mana Font, **Inferno**, Quick Cast, **Combustion**, Flame Ward | Pyre Heart, Wildfire, Phoenix | +40 Max Mana; +5% Cast Time Reduction; +5% Spell Resistance; 10% more damage with Projectile skills |
+|  | Ice | **Frostbite**, Glacial Ward, **Permafrost**, Clear Mind, **Winter's Grasp**, Ice Armor | Absolute Zero, Glacial Shell, Shatter | +8% Mana Regen; +3 Armor; +5% Cooldown Reduction; 10% more damage with Area skills |
+|  | Storm | **Static**, Overcharge, **Thunderhead**, Arc Mastery, **Overload**, Stormrider | Eye of the Storm, Supercell, Tempest | +5% Cooldown Reduction; +4% Movement Speed; +3% Spell Power; 10% more damage with Spell skills |
+| Necromancer | Bone | **Grave Call**, Bone Armor, **Legion**, Lord of Bones, **Bone Shield**, Grave Legion | Army of the Dead, Bone King, Ossuary | +6% Summon Damage; +3 Armor; +40 Max Mana; 10% more damage from your summons |
+|  | Blood | **Sanguine**, Vitae, **Hemomancy**, Leech, **Blood Pact**, Transfusion | Crimson Pact, Bloodbound, Hemorrhage | +2% Life Steal; +4 Max Health; +8% Mana Regen; 10% more damage with Projectile skills |
+|  | Curse | **Hex**, Dark Pool, **Doom**, Malice, **Malediction**, Void Gaze | Void Touched, Harbinger of Doom, Hex Master | +3% Spell Power; +5% Cast Time Reduction; +5% Spell Resistance; 10% more damage with skills against poisoned, withered, slowed or weakened enemies |
 
 ### What each notable mechanic does
 
@@ -382,9 +395,9 @@ Hover a node in game for its exact numbers. Notables in **bold** have a mechanic
 | Warrior | Iron Skin | 8% less damage taken from melee hits. | +2 Armor |
 |  | Fortified | 15% chance when hit to gain Absorption 1 for 4 s. | +2 Armor Toughness |
 |  | Bulwark Stance | 15% less damage taken while below 50% health. | +2 Armor |
-|  | Heavy Blows | 15% more damage with melee attacks while wielding a weapon with your off-hand empty. |  |
-|  | Brutality | 20% more damage with melee attacks against enemies below 35% health. |  |
-|  | Overhead Smash | 30% chance on hit with melee attacks while wielding a weapon with your off-hand empty to apply Weakness 1 for 3 s. |  |
+|  | Heavy Blows | 15% more damage with melee attacks and Attack skills while wielding a weapon with your off-hand empty. |  |
+|  | Brutality | 20% more damage with melee attacks and Attack skills against enemies below 35% health. |  |
+|  | Overhead Smash | 30% chance on hit with melee attacks and Attack skills while wielding a weapon with your off-hand empty to apply Weakness 1 for 3 s. |  |
 |  | Rallying Presence | On kill: Regeneration 1 for 3 s. | +2 Max Health |
 |  | Battle Hardened | 10% chance when hit to gain Resistance 1 for 3 s. | +2 Armor |
 |  | Inspiring Cry | On kill: Speed 1 for 3 s. | +4 Max Health |
@@ -394,23 +407,23 @@ Hover a node in game for its exact numbers. Notables in **bold** have a mechanic
 |  | Shield Wall | 10% less damage taken while holding a shield. | +2 Armor |
 |  | Sacred Guard | Enemies that hit you in melee get Weakness 1 for 3 s. | +5% Spell Resistance |
 |  | Sanctuary | 15% less damage taken from magic while holding a shield. | +4 Max Health |
-|  | Righteous Strikes | 15% chance on hit with melee attacks to gain Strength 1 for 3 s. | +3% Melee Damage |
+|  | Righteous Strikes | 15% chance on hit with melee attacks and Attack skills to gain Strength 1 for 3 s. | +3% Melee Damage |
 |  | Judgement | 20% more damage with holy spells against enemies below 35% health. | +3% Holy Spell Power |
-|  | Sacred Blade | 25% chance on hit with melee attacks to set the target on fire for 3 s. | +3% Melee Damage |
-| Rogue | Ambush | 30% more damage with melee attacks against enemies at full health. |  |
+|  | Sacred Blade | 25% chance on hit with melee attacks and Attack skills to set the target on fire for 3 s. | +3% Melee Damage |
+| Rogue | Ambush | 30% more damage with melee attacks and Attack skills against enemies at full health. |  |
 |  | Evasion | 20% chance when hit to gain Speed 2 for 3 s. | +1% Dodge Chance |
 |  | Night Stalker | On kill: Invisibility 1 for 2 s. | +3% Dodge Chance |
-|  | Flurry | 30% chance on hit with melee attacks while holding a weapon in each hand to gain Haste 1 for 3 s. | +3% Attack Speed |
-|  | Bloodletting | Heal 4% of damage dealt with melee attacks while holding a weapon in each hand. |  |
-|  | Blade Storm | Hits with melee attacks while holding a weapon in each hand also deal 15% of their damage to other enemies within 2 blocks. |  |
-|  | Toxic Edge | Hits with melee attacks apply Poison 1 for 2 s. |  |
+|  | Flurry | 30% chance on hit with melee attacks and Attack skills while holding a weapon in each hand to gain Haste 1 for 3 s. | +3% Attack Speed |
+|  | Bloodletting | Heal 4% of damage dealt with melee attacks and Attack skills while holding a weapon in each hand. |  |
+|  | Blade Storm | Hits with melee attacks and Attack skills while holding a weapon in each hand also deal 15% of their damage to other enemies within 2 blocks. |  |
+|  | Toxic Edge | Hits with melee attacks and Attack skills apply Poison 1 for 2 s. |  |
 |  | Virulence | 15% more damage against poisoned, withered, slowed or weakened enemies. |  |
-|  | Neurotoxin | 30% chance on hit with melee attacks to apply Slowness 1 for 2 s. | +10% Nature Spell Power |
+|  | Neurotoxin | 30% chance on hit with melee attacks and Attack skills to apply Slowness 1 for 2 s. | +10% Nature Spell Power |
 | Ranger | Deadeye | 15% more damage with projectiles (arrows and projectile spells) against enemies at full health. |  |
 |  | Velocity | 15% more damage with projectiles (arrows and projectile spells) against enemies 15 or more blocks away. | +5% Arrow Velocity |
 |  | Eagle Eye | Hits with projectiles (arrows and projectile spells) apply Glowing 1 for 5 s. | +3% Crit Chance |
 |  | Quick Draw | 30% chance on hit with projectiles (arrows and projectile spells) to gain Speed 1 for 2 s. | +5% Draw Speed |
-|  | Volley | Hits with arrows also deal 15% of their damage to other enemies within 2 blocks. |  |
+|  | Volley | Hits with arrows and Bow skills also deal 15% of their damage to other enemies within 2 blocks. |  |
 |  | Pursuit | On kill: Speed 1 for 4 s. | +5% Draw Speed |
 |  | Nimble | 20% chance when hit to gain Speed 2 for 2 s. |  |
 |  | Light Step | 10% less damage taken from arrows. | +3% Movement Speed |
@@ -443,9 +456,9 @@ Keystones cost 2 points and need 25 points spent in your tree. You can take **on
 | Warrior | Unbreakable | 25% less damage taken. | -20% Movement Speed |
 |  | Thornmail | Reflect 40% of melee damage taken back at the attacker. | +50% Knockback Resistance, -15% Attack Speed |
 |  | Bloodwall | On kill: Absorption 2 for 8 s. Heal 3% of max health on kill. | -15% Melee Damage |
-|  | Titan's Grip | 50% more damage with melee attacks while wielding a weapon with your off-hand empty. | -20% Attack Speed |
+|  | Titan's Grip | 50% more damage with melee attacks and Attack skills while wielding a weapon with your off-hand empty. | -20% Attack Speed |
 |  | Executioner's Oath | Enemies left below 15% health are executed (not bosses, elites or monsters over 150 max health). 15% less damage against enemies at full health. |  |
-|  | Cleave | Hits with melee attacks also deal 35% of their damage to other enemies within 3 blocks. | -20% Armor |
+|  | Cleave | Hits with melee attacks and Attack skills also deal 35% of their damage to other enemies within 3 blocks. | -20% Armor |
 |  | Warbanner | Aura: you and allies within 8 blocks have Strength 1. 10% more damage taken. |  |
 |  | Vanguard | 30% more damage with your own hits (not summons) while sprinting. | -20% Armor |
 |  | Iron Banner | Aura: you and allies within 8 blocks have Resistance 1. 15% less damage. |  |
@@ -455,26 +468,26 @@ Keystones cost 2 points and need 25 points spent in your tree. You can take **on
 |  | Aegis | 25% less damage taken while holding a shield. 15% less damage. |  |
 |  | Rampart | 25% chance when hit to gain Absorption 2 for 6 s. | -15% Movement Speed |
 |  | Martyr | 30% chance when hit to gain Regeneration 2 for 4 s. | -20% Melee Damage |
-|  | Holy Wrath | 50% chance on hit with melee attacks to set the target on fire for 3 s. | -20% Max Mana |
-|  | Zealot | Hits with melee attacks grant you Haste 2 for 4 s. | -20% Armor |
+|  | Holy Wrath | 50% chance on hit with melee attacks and Attack skills to set the target on fire for 3 s. | -20% Max Mana |
+|  | Zealot | Hits with melee attacks and Attack skills grant you Haste 2 for 4 s. | -20% Armor |
 |  | Final Verdict | 50% more damage against enemies below 35% health. 15% less damage against enemies at full health. |  |
-| Rogue | Death Mark | 80% more damage with melee attacks against enemies at full health. | -15% Max Health |
+| Rogue | Death Mark | 80% more damage with melee attacks and Attack skills against enemies at full health. | -15% Max Health |
 |  | Phantom | 25% chance when hit to gain Invisibility 1 for 3 s. | -30% Armor |
-|  | Withering Blade | 35% chance on hit with melee attacks to apply Wither 2 for 3 s. | -10% Max Health |
-|  | Thousand Cuts | 20% less damage with melee attacks. | +30% Attack Speed |
-|  | Whirlwind | Hits with melee attacks while holding a weapon in each hand also deal 30% of their damage to other enemies within 3 blocks. | -20% Armor |
-|  | Duelist | Hits with melee attacks grant you Speed 2 for 3 s. 30% chance when hit to gain Strength 1 for 4 s. | -15% Max Health |
-|  | Blight | Hits with melee attacks apply Poison 2 for 4 s. 15% less damage with melee attacks. |  |
+|  | Withering Blade | 35% chance on hit with melee attacks and Attack skills to apply Wither 2 for 3 s. | -10% Max Health |
+|  | Thousand Cuts | 20% less damage with melee attacks and Attack skills. | +30% Attack Speed |
+|  | Whirlwind | Hits with melee attacks and Attack skills while holding a weapon in each hand also deal 30% of their damage to other enemies within 3 blocks. | -20% Armor |
+|  | Duelist | Hits with melee attacks and Attack skills grant you Speed 2 for 3 s. 30% chance when hit to gain Strength 1 for 4 s. | -15% Max Health |
+|  | Blight | Hits with melee attacks and Attack skills apply Poison 2 for 4 s. 15% less damage with melee attacks and Attack skills. |  |
 |  | Toxic Blood | Enemies that hit you in melee get Poison 2 for 4 s. | -15% Armor |
 |  | Plaguebearer | Kills spread Poison 2 (5 s) to enemies within 4 blocks. | -10% Attack Speed |
 | Ranger | Sniper | 40% more damage with projectiles (arrows and projectile spells) against enemies 15 or more blocks away. 20% less damage with projectiles (arrows and projectile spells) against enemies within 5 blocks. |  |
 |  | Longshot | 30% more damage with projectiles (arrows and projectile spells) while you are in the air. | -10% Max Health |
 |  | Ricochet | Hits with projectiles (arrows and projectile spells) also deal 30% of their damage to other enemies within 3 blocks. | -15% Draw Speed |
-|  | Rapid Fire | Hits with arrows set the target on fire for 4 s. | +15% Draw Speed, -15% Arrow Damage |
+|  | Rapid Fire | Hits with arrows and Bow skills set the target on fire for 4 s. | +15% Draw Speed, -15% Arrow Damage |
 |  | Apex Predator | Heal 5% of max health on kill. On kill: Speed 2 for 4 s. | -20% Armor |
-|  | Pinning Shot | Hits with arrows apply Slowness 2 for 2 s. 10% less damage with arrows. |  |
+|  | Pinning Shot | Hits with arrows and Bow skills apply Slowness 2 for 2 s. 10% less damage with arrows and Bow skills. |  |
 |  | One With Nature | Permanent Regeneration 1. | -15% Arrow Damage |
-|  | Wild Heart | Heal 8% of damage dealt with arrows. | -10% Max Health |
+|  | Wild Heart | Heal 8% of damage dealt with arrows and Bow skills. | -10% Max Health |
 |  | Trailblazer | Permanent Speed 1. Permanent Jump Boost 1. | -20% Armor |
 | Sorcerer | Pyre Heart | Hits with fire spells set the target on fire for 5 s. You are always on fire. |  |
 |  | Wildfire | 30% more damage against burning enemies. | -20% Max Mana |
@@ -1043,6 +1056,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-10:** The skill tree scales skill gems: Attack skills count as melee and Bow skills as arrows for every tree node, each mastery ring has a new "10% more damage with <region> skills" option, and ascendancy capstones give +1 level to themed gems. See [Skill gems](#skill-gems).
 - **2026-12-10:** Fix: spell scrolls could still be cast (free and endless in creative). No spell casts from a scroll any more, in any game mode; right-clicking a scroll turns it into its gem.
 - **2026-12-10:** Gems drop: monsters, elites and bosses now drop skill gems (mostly your class) and support gems, and every Gemcutter's Bench has a gem shop (`/gems shop`). Melee and ranger starter weapons come with their first gem socketed; existing characters get their starter gem once. Caster kits keep their spellbook.
 - **2026-12-10:** Support gems: link them to a weapon's skill at the Gemcutter's Bench (1 to 4 links by rarity). Eight supports: Empower, Concentrated Power, Efficiency, Quickened, Brutality, Leech, Kindle and Minion Might. Attack skills now add weapon damage, Bow skills scale with Arrow Damage and need a bow in hand, and weapon skills no longer get half cooldown. See [Skill gems](#skill-gems).

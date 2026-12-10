@@ -160,7 +160,7 @@
   },
   "juggernaut_c1": {
     "title": "Living Fortress",
-    "description": "Aura: you and allies within 8 blocks have Resistance 1. Also +30% Knockback Resistance, +4 Armor Toughness.",
+    "description": "Aura: you and allies within 8 blocks have Resistance 1. +1 level to Buff gems. Also +30% Knockback Resistance, +4 Armor Toughness.",
     "extra_description": "Juggernaut, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -205,7 +205,7 @@
   },
   "juggernaut_c2": {
     "title": "Endless Will",
-    "description": "Survive a killing blow at 1 health and regenerate (once every 5 min). Also +30% Knockback Resistance, +4 Armor Toughness.",
+    "description": "Survive a killing blow at 1 health and regenerate (once every 5 min). +1 level to Buff gems. Also +30% Knockback Resistance, +4 Armor Toughness.",
     "extra_description": "Juggernaut, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -409,7 +409,7 @@
   },
   "berserker_c1": {
     "title": "Rampage",
-    "description": "15% more damage. On kill: Speed 2 for 4 s. Also +12% Melee Damage, +3% Life Steal.",
+    "description": "15% more damage. On kill: Speed 2 for 4 s. +1 level to Attack gems. Also +12% Melee Damage, +3% Life Steal.",
     "extra_description": "Berserker, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -454,7 +454,7 @@
   },
   "berserker_c2": {
     "title": "Deathless Fury",
-    "description": "30% less damage taken while below 50% health. 30% more damage while you are below 50% health. Also +12% Melee Damage, +3% Life Steal.",
+    "description": "30% less damage taken while below 50% health. 30% more damage while you are below 50% health. +1 level to Attack gems. Also +12% Melee Damage, +3% Life Steal.",
     "extra_description": "Berserker, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -658,7 +658,7 @@
   },
   "warlord_c1": {
     "title": "War Banner",
-    "description": "Aura: you and allies within 10 blocks have Strength 1. Also +6% Movement Speed, +3 Armor.",
+    "description": "Aura: you and allies within 10 blocks have Strength 1. +1 level to Movement and Party gems. Also +6% Movement Speed, +3 Armor.",
     "extra_description": "Warlord, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -703,7 +703,7 @@
   },
   "warlord_c2": {
     "title": "Inspiring Leader",
-    "description": "Aura: you and allies within 10 blocks have Resistance 1. Aura: you and allies within 10 blocks have Regeneration 1. Also +6% Movement Speed, +3 Armor.",
+    "description": "Aura: you and allies within 10 blocks have Resistance 1. Aura: you and allies within 10 blocks have Regeneration 1. +1 level to Movement and Party gems. Also +6% Movement Speed, +3 Armor.",
     "extra_description": "Warlord, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",

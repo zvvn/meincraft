@@ -32,6 +32,7 @@ const ArpgStBuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegis
 const ArpgStRegistries = Java.loadClass('net.minecraft.core.registries.Registries')
 const ArpgStResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey')
 const ArpgStDamageSource = Java.loadClass('net.minecraft.world.damagesource.DamageSource')
+const ArpgStSpellDamageSource = Java.loadClass('io.redspace.ironsspellbooks.damage.SpellDamageSource')
 const ArpgStFakePlayers = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayerFactory')
 const ArpgStSlot = Java.loadClass('net.minecraft.world.entity.EquipmentSlot')
 
@@ -290,7 +291,7 @@ const arpgStPrepare = (ctx, cond, victim) => {
     case 'still': { var k = String(p.uuid); ARPG_STILL[k] = true; return () => { delete ARPG_STILL[k] } }
     case 'ice': return () => {}
   }
-  if (cond.startsWith('spell:')) return () => {}
+  if (cond.startsWith('spell:') || cond === 'skill' || cond.startsWith('skill:')) return () => {}
   return `no automatic setup for condition '${cond}'`
 }
 
@@ -301,8 +302,12 @@ const arpgStHitSource = (ctx, cond) => {
   var s = ctx.server, p = ctx.player
   if (cond.indexOf('+') >= 0) {
     var parts = cond.split('+')
-    var tag = parts.filter(c => ARPG_ST_HIT_TAGS.indexOf(c) >= 0 || c.startsWith('spell:'))[0]
+    var tag = parts.filter(c => ARPG_ST_HIT_TAGS.indexOf(c) >= 0 || c.startsWith('spell:') || c === 'skill' || c.startsWith('skill:'))[0]
     return arpgStHitSource(ctx, tag || 'melee')
+  }
+  if (cond === 'skill' || cond.startsWith('skill:')) {
+    var key = arpgStGemFor(cond === 'skill' ? '' : cond.substring(6))
+    return key ? ArpgStSpellDamageSource.source(p, arpgGmSpell(key)) : null
   }
   if (cond === 'area') return arpgStDamageSource(s, 'irons_spellbooks:fire_magic', p, p)
   if (cond === 'arrow' || cond === 'projectile') {
@@ -318,6 +323,17 @@ const arpgStHitSource = (ctx, cond) => {
     return arpgStDamageSource(s, 'minecraft:mob_attack', wolf, wolf)
   }
   return arpgStDamageSource(s, 'minecraft:player_attack', p, p)
+}
+
+// First gem (ARPG_GEMS key) in a skill scope (arpgSkGemMatch), or null. '' = any gem.
+const arpgStGemFor = (scope) => {
+  var keys = Object.keys(ARPG_GEMS)
+  for (var i = 0; i < keys.length; i++) {
+    var sp = arpgGmSpell(keys[i])
+    if (String(sp.getSpellId()) === 'irons_spellbooks:none') continue
+    if (!scope || arpgSkGemMatch(String(sp.getSpellId()), arpgSkSchool(sp), scope)) return keys[i]
+  }
+  return null
 }
 
 // Damage the victim takes from one hit, with invulnerability frames cleared first.
@@ -360,9 +376,11 @@ const arpgStFxCheck = (ctx, tag, e) => {
     if (typeof undo === 'string') { victim.discard(); return ['SKIP', undo] }
     try {
       var src = arpgStHitSource(ctx, cond)
+      if (!src) return ['FAIL', `no skill gem matches '${cond}'`]
       var viaSummon = cond.split('+').indexOf('summon') >= 0
       var typeId = String(src.typeHolder().getRegisteredName())
-      if (!arpgDealCond(cond, p, victim, typeId, src.getImmediate(), viaSummon))
+      var spellId = arpgHitSpell(src)
+      if (!arpgDealCond(cond, p, victim, typeId, src.getImmediate(), viaSummon, spellId))
         return ['FAIL', `condition '${cond}' is false for a real ${cond} hit (damage type ${typeId}, direct ${arpgStType(src.getImmediate())})`]
       var chance = type === 'ignite' ? e[2] : (type === 'hit_effect' || type === 'hit_buff') ? e[4] : 1
       var tries = chance >= 1 ? 1 : 40
@@ -371,7 +389,7 @@ const arpgStFxCheck = (ctx, tag, e) => {
         // health and the smallest result is kept, so a random critical hit (Apothic Attributes gives
         // players crit chance) can't skew the ratio. The expected multiplier is worked out before the hit.
         var want = 1
-        ARPG_ASC_FX[tag].forEach(x => { if (x[0] === 'dmg' && arpgDealCond(x[2], p, victim, typeId, src.getImmediate(), viaSummon)) want *= x[1] })
+        ARPG_ASC_FX[tag].forEach(x => { if (x[0] === 'dmg' && arpgDealCond(x[2], p, victim, typeId, src.getImmediate(), viaSummon, spellId)) want *= x[1] })
         p.removeTag(tag)
         var twin = arpgStSpawn(ctx, ARPG_ST_MOB, 0, 2, 100)
         arpgStPrepare(ctx, cond === 'far' ? 'always' : cond, twin)
@@ -503,6 +521,17 @@ const arpgStFxCheck = (ctx, tag, e) => {
     return (done) => s.scheduleInTicks(45, () => { var r = p.isOnFire(); p.setRemainingFireTicks(0); done(r ? ['PASS', 'you are on fire'] : ['FAIL', 'you were not set on fire within 2 s']) })
   }
   if (type === 'undying') return ['SKIP', 'undying is a manual test (it needs a lethal hit)']
+  if (type === 'gem_level') {
+    var gk = arpgStGemFor(e[2])
+    if (!gk) return ['FAIL', `no skill gem matches '${e[2]}'`]
+    var gsp = arpgGmSpell(gk)
+    var withTag = Number(gsp.getLevelFor(1, p))
+    p.removeTag(tag)
+    var without = Number(gsp.getLevelFor(1, p))
+    p.addTag(tag)
+    return withTag - without === e[1] ? ['PASS', `${gk}: level 1 casts at ${withTag}`]
+      : ['FAIL', `${gk}: level 1 casts at ${withTag} with the node, ${without} without (want +${e[1]})`]
+  }
   return ['FAIL', `no test for effect type '${type}'`]
 }
 

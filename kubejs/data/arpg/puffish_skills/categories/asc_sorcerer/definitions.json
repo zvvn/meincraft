@@ -136,7 +136,7 @@
   },
   "pyromancer_c1": {
     "title": "Inferno",
-    "description": "35% more damage with fire spells. Also +15% Fire Spell Power.",
+    "description": "35% more damage with fire spells. +1 level to Fire gems. Also +15% Fire Spell Power.",
     "extra_description": "Pyromancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -173,7 +173,7 @@
   },
   "pyromancer_c2": {
     "title": "Phoenix Heart",
-    "description": "Heal 5% of max health on kill. 15% less damage taken. Also +15% Fire Spell Power.",
+    "description": "Heal 5% of max health on kill. 15% less damage taken. +1 level to Fire gems. Also +15% Fire Spell Power.",
     "extra_description": "Pyromancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -345,7 +345,7 @@
   },
   "cryomancer_c1": {
     "title": "Glacial Prison",
-    "description": "50% chance on hit to apply Slowness 4 for 3 s. 20% more damage with ice spells. Also +10% Ice Spell Power, +6% Spell Resistance.",
+    "description": "50% chance on hit to apply Slowness 4 for 3 s. 20% more damage with ice spells. +1 level to Ice gems. Also +10% Ice Spell Power, +6% Spell Resistance.",
     "extra_description": "Cryomancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -390,7 +390,7 @@
   },
   "cryomancer_c2": {
     "title": "Winter Shell",
-    "description": "30% less damage taken while below 50% health. Also +10% Ice Spell Power, +6% Spell Resistance.",
+    "description": "30% less damage taken while below 50% health. +1 level to Ice gems. Also +10% Ice Spell Power, +6% Spell Resistance.",
     "extra_description": "Cryomancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -570,7 +570,7 @@
   },
   "stormcaller_c1": {
     "title": "Thunderlord",
-    "description": "35% more damage with lightning spells. Also +10% Cooldown Reduction, +15% Mana Regen.",
+    "description": "35% more damage with lightning spells. +1 level to Lightning gems. Also +10% Cooldown Reduction, +15% Mana Regen.",
     "extra_description": "Stormcaller, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -615,7 +615,7 @@
   },
   "stormcaller_c2": {
     "title": "Storm Step",
-    "description": "Permanent Speed 1. On kill: Haste 2 for 4 s. Also +10% Cooldown Reduction, +15% Mana Regen.",
+    "description": "Permanent Speed 1. On kill: Haste 2 for 4 s. +1 level to Lightning gems. Also +10% Cooldown Reduction, +15% Mana Regen.",
     "extra_description": "Stormcaller, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",

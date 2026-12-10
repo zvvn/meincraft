@@ -160,7 +160,7 @@
   },
   "assassin_c1": {
     "title": "Assassinate",
-    "description": "50% more damage against enemies below 35% health. Also +25% Crit Damage.",
+    "description": "50% more damage against enemies below 35% health. +1 level to Shadow region gems. Also +25% Crit Damage.",
     "extra_description": "Assassin, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -197,7 +197,7 @@
   },
   "assassin_c2": {
     "title": "Shadow Strike",
-    "description": "40% more damage against enemies at full health. On kill: Invisibility 1 for 3 s. Also +25% Crit Damage.",
+    "description": "40% more damage against enemies at full health. On kill: Invisibility 1 for 3 s. +1 level to Shadow region gems. Also +25% Crit Damage.",
     "extra_description": "Assassin, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -393,7 +393,7 @@
   },
   "shadowdancer_c1": {
     "title": "Vanish",
-    "description": "On kill: Invisibility 1 for 3 s. On kill: Speed 3 for 3 s. Also +6% Dodge Chance.",
+    "description": "On kill: Invisibility 1 for 3 s. On kill: Speed 3 for 3 s. +1 level to Movement gems. Also +6% Dodge Chance.",
     "extra_description": "Shadowdancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -430,7 +430,7 @@
   },
   "shadowdancer_c2": {
     "title": "Blur",
-    "description": "Permanent Speed 1. 15% less damage taken. Also +6% Dodge Chance.",
+    "description": "Permanent Speed 1. 15% less damage taken. +1 level to Movement gems. Also +6% Dodge Chance.",
     "extra_description": "Shadowdancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -582,7 +582,7 @@
   },
   "venomblade_m3": {
     "title": "Toxic Strike",
-    "description": "15% more damage with melee attacks. Also +1.5 Armor Pierce, +3% Attack Speed.",
+    "description": "15% more damage with melee attacks and Attack skills. Also +1.5 Armor Pierce, +3% Attack Speed.",
     "extra_description": "Venomblade, trial 1. Pick 2 of 3.",
     "icon": {
       "type": "item",
@@ -626,7 +626,7 @@
   },
   "venomblade_c1": {
     "title": "Virulence",
-    "description": "35% chance on hit to apply Wither 2 for 4 s. Also +3 Armor Pierce, +8% Melee Damage.",
+    "description": "35% chance on hit to apply Wither 2 for 4 s. +1 level to Nature gems. Also +3 Armor Pierce, +8% Melee Damage.",
     "extra_description": "Venomblade, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -671,7 +671,7 @@
   },
   "venomblade_c2": {
     "title": "Toxic Bloom",
-    "description": "60% chance on hit to apply Poison 2 for 5 s. Heal 3% of max health on kill. Also +3 Armor Pierce, +8% Melee Damage.",
+    "description": "60% chance on hit to apply Poison 2 for 5 s. Heal 3% of max health on kill. +1 level to Nature gems. Also +3 Armor Pierce, +8% Melee Damage.",
     "extra_description": "Venomblade, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",

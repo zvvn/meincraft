@@ -136,7 +136,7 @@
   },
   "bonelord_c1": {
     "title": "Lord of the Dead",
-    "description": "45% more damage from your summons. Also +18% Summon Damage.",
+    "description": "45% more damage from your summons. +1 level to Minion gems. Also +18% Summon Damage.",
     "extra_description": "Bonelord, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -173,7 +173,7 @@
   },
   "bonelord_c2": {
     "title": "Bone Fortress",
-    "description": "20% less damage taken. On kill: Absorption 2 for 6 s. Also +18% Summon Damage.",
+    "description": "20% less damage taken. On kill: Absorption 2 for 6 s. +1 level to Minion gems. Also +18% Summon Damage.",
     "extra_description": "Bonelord, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -369,7 +369,7 @@
   },
   "lich_c1": {
     "title": "Phylactery",
-    "description": "Survive a killing blow at 1 health and regenerate (once every 5 min). Also +10% Spell Power, +4 Max Health.",
+    "description": "Survive a killing blow at 1 health and regenerate (once every 5 min). +1 level to Eldritch gems. Also +10% Spell Power, +4 Max Health.",
     "extra_description": "Lich, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -414,7 +414,7 @@
   },
   "lich_c2": {
     "title": "Soul Siphon",
-    "description": "Heal 6% of max health on kill. 15% more damage with spells. Also +10% Spell Power, +4 Max Health.",
+    "description": "Heal 6% of max health on kill. 15% more damage with spells. +1 level to Eldritch gems. Also +10% Spell Power, +4 Max Health.",
     "extra_description": "Lich, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -618,7 +618,7 @@
   },
   "bloodwitch_c1": {
     "title": "Blood Moon",
-    "description": "35% more damage with blood spells. Also +12% Blood Spell Power, +3% Life Steal.",
+    "description": "35% more damage with blood spells. +1 level to Blood gems. Also +12% Blood Spell Power, +3% Life Steal.",
     "extra_description": "Blood Witch, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
@@ -663,7 +663,7 @@
   },
   "bloodwitch_c2": {
     "title": "Crimson Feast",
-    "description": "Heal 8% of max health on kill. Also +12% Blood Spell Power, +3% Life Steal.",
+    "description": "Heal 8% of max health on kill. +1 level to Blood gems. Also +12% Blood Spell Power, +3% Life Steal.",
     "extra_description": "Blood Witch, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",

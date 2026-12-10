@@ -27,12 +27,24 @@ const ARPG_ASC_FX = {
    "minecraft:resistance",
    0,
    8
+  ],
+  [
+   "gem_level",
+   1,
+   "buff",
+   "Buff gems"
   ]
  ],
  "arpg_ax_juggernaut_c2": [
   [
    "undying",
    300
+  ],
+  [
+   "gem_level",
+   1,
+   "buff",
+   "Buff gems"
   ]
  ],
  "arpg_ax_berserker_m1": [
@@ -67,6 +79,12 @@ const ARPG_ASC_FX = {
    "minecraft:speed",
    4,
    1
+  ],
+  [
+   "gem_level",
+   1,
+   "attack",
+   "Attack gems"
   ]
  ],
  "arpg_ax_berserker_c2": [
@@ -79,6 +97,12 @@ const ARPG_ASC_FX = {
    "dmg",
    1.3,
    "low_hp"
+  ],
+  [
+   "gem_level",
+   1,
+   "attack",
+   "Attack gems"
   ]
  ],
  "arpg_ax_warlord_m1": [
@@ -110,6 +134,12 @@ const ARPG_ASC_FX = {
    "minecraft:strength",
    0,
    10
+  ],
+  [
+   "gem_level",
+   1,
+   "movement|party",
+   "Movement and Party gems"
   ]
  ],
  "arpg_ax_warlord_c2": [
@@ -124,6 +154,12 @@ const ARPG_ASC_FX = {
    "minecraft:regeneration",
    0,
    10
+  ],
+  [
+   "gem_level",
+   1,
+   "movement|party",
+   "Movement and Party gems"
   ]
  ],
  "arpg_ax_crusader_m1": [
@@ -158,6 +194,12 @@ const ARPG_ASC_FX = {
   [
    "kill_heal",
    0.03
+  ],
+  [
+   "gem_level",
+   1,
+   "holy&attack",
+   "Holy Attack gems"
   ]
  ],
  "arpg_ax_crusader_c2": [
@@ -165,6 +207,12 @@ const ARPG_ASC_FX = {
    "dmg",
    1.3,
    "spell:holy"
+  ],
+  [
+   "gem_level",
+   1,
+   "holy&attack",
+   "Holy Attack gems"
   ]
  ],
  "arpg_ax_guardian_m1": [
@@ -195,6 +243,12 @@ const ARPG_ASC_FX = {
    "minecraft:resistance",
    0,
    8
+  ],
+  [
+   "gem_level",
+   1,
+   "heal",
+   "Heal gems"
   ]
  ],
  "arpg_ax_guardian_c2": [
@@ -206,6 +260,12 @@ const ARPG_ASC_FX = {
   [
    "kill_heal",
    0.05
+  ],
+  [
+   "gem_level",
+   1,
+   "heal",
+   "Heal gems"
   ]
  ],
  "arpg_ax_inquisitor_m1": [
@@ -243,6 +303,12 @@ const ARPG_ASC_FX = {
    "dmg",
    1.35,
    "target_low"
+  ],
+  [
+   "gem_level",
+   1,
+   "holy&!attack",
+   "Holy Spell gems"
   ]
  ],
  "arpg_ax_inquisitor_c2": [
@@ -255,6 +321,12 @@ const ARPG_ASC_FX = {
    "taken",
    0.9,
    "magic"
+  ],
+  [
+   "gem_level",
+   1,
+   "holy&!attack",
+   "Holy Spell gems"
   ]
  ],
  "arpg_ax_assassin_m1": [
@@ -284,6 +356,12 @@ const ARPG_ASC_FX = {
    "dmg",
    1.5,
    "target_low"
+  ],
+  [
+   "gem_level",
+   1,
+   "rogue.shadow",
+   "Shadow region gems"
   ]
  ],
  "arpg_ax_assassin_c2": [
@@ -297,6 +375,12 @@ const ARPG_ASC_FX = {
    "minecraft:invisibility",
    3,
    0
+  ],
+  [
+   "gem_level",
+   1,
+   "rogue.shadow",
+   "Shadow region gems"
   ]
  ],
  "arpg_ax_shadowdancer_m1": [
@@ -333,6 +417,12 @@ const ARPG_ASC_FX = {
    "minecraft:speed",
    3,
    2
+  ],
+  [
+   "gem_level",
+   1,
+   "movement",
+   "Movement gems"
   ]
  ],
  "arpg_ax_shadowdancer_c2": [
@@ -345,6 +435,12 @@ const ARPG_ASC_FX = {
    "taken",
    0.85,
    "always"
+  ],
+  [
+   "gem_level",
+   1,
+   "movement",
+   "Movement gems"
   ]
  ],
  "arpg_ax_venomblade_m1": [
@@ -379,6 +475,12 @@ const ARPG_ASC_FX = {
    4,
    1,
    0.35
+  ],
+  [
+   "gem_level",
+   1,
+   "nature",
+   "Nature gems"
   ]
  ],
  "arpg_ax_venomblade_c2": [
@@ -392,6 +494,12 @@ const ARPG_ASC_FX = {
   [
    "kill_heal",
    0.03
+  ],
+  [
+   "gem_level",
+   1,
+   "nature",
+   "Nature gems"
   ]
  ],
  "arpg_ax_sharpshooter_m1": [
@@ -422,6 +530,12 @@ const ARPG_ASC_FX = {
    "dmg",
    1.35,
    "arrow"
+  ],
+  [
+   "gem_level",
+   1,
+   "bow",
+   "Bow gems"
   ]
  ],
  "arpg_ax_sharpshooter_c2": [
@@ -435,6 +549,12 @@ const ARPG_ASC_FX = {
    "dmg",
    1.1,
    "arrow"
+  ],
+  [
+   "gem_level",
+   1,
+   "bow",
+   "Bow gems"
   ]
  ],
  "arpg_ax_beastmaster_m1": [
@@ -464,6 +584,12 @@ const ARPG_ASC_FX = {
    "dmg",
    1.4,
    "summon"
+  ],
+  [
+   "gem_level",
+   1,
+   "minion",
+   "Minion gems"
   ]
  ],
  "arpg_ax_beastmaster_c2": [
@@ -477,6 +603,12 @@ const ARPG_ASC_FX = {
    "dmg",
    1.15,
    "summon"
+  ],
+  [
+   "gem_level",
+   1,
+   "minion",
+   "Minion gems"
   ]
  ],
  "arpg_ax_warden_m1": [
@@ -508,6 +640,12 @@ const ARPG_ASC_FX = {
    "dmg",
    1.35,
    "spell:nature"
+  ],
+  [
+   "gem_level",
+   1,
+   "nature",
+   "Nature gems"
   ]
  ],
  "arpg_ax_warden_c2": [
@@ -515,6 +653,12 @@ const ARPG_ASC_FX = {
    "taken",
    0.8,
    "always"
+  ],
+  [
+   "gem_level",
+   1,
+   "nature",
+   "Nature gems"
   ]
  ],
  "arpg_ax_pyromancer_m1": [
@@ -543,6 +687,12 @@ const ARPG_ASC_FX = {
    "dmg",
    1.35,
    "spell:fire"
+  ],
+  [
+   "gem_level",
+   1,
+   "fire",
+   "Fire gems"
   ]
  ],
  "arpg_ax_pyromancer_c2": [
@@ -554,6 +704,12 @@ const ARPG_ASC_FX = {
    "taken",
    0.85,
    "always"
+  ],
+  [
+   "gem_level",
+   1,
+   "fire",
+   "Fire gems"
   ]
  ],
  "arpg_ax_cryomancer_m1": [
@@ -591,6 +747,12 @@ const ARPG_ASC_FX = {
    "dmg",
    1.2,
    "spell:ice"
+  ],
+  [
+   "gem_level",
+   1,
+   "ice",
+   "Ice gems"
   ]
  ],
  "arpg_ax_cryomancer_c2": [
@@ -598,6 +760,12 @@ const ARPG_ASC_FX = {
    "taken",
    0.7,
    "low_hp"
+  ],
+  [
+   "gem_level",
+   1,
+   "ice",
+   "Ice gems"
   ]
  ],
  "arpg_ax_stormcaller_m1": [
@@ -629,6 +797,12 @@ const ARPG_ASC_FX = {
    "dmg",
    1.35,
    "spell:lightning"
+  ],
+  [
+   "gem_level",
+   1,
+   "lightning",
+   "Lightning gems"
   ]
  ],
  "arpg_ax_stormcaller_c2": [
@@ -642,6 +816,12 @@ const ARPG_ASC_FX = {
    "minecraft:haste",
    4,
    1
+  ],
+  [
+   "gem_level",
+   1,
+   "lightning",
+   "Lightning gems"
   ]
  ],
  "arpg_ax_bonelord_m1": [
@@ -671,6 +851,12 @@ const ARPG_ASC_FX = {
    "dmg",
    1.45,
    "summon"
+  ],
+  [
+   "gem_level",
+   1,
+   "minion",
+   "Minion gems"
   ]
  ],
  "arpg_ax_bonelord_c2": [
@@ -684,6 +870,12 @@ const ARPG_ASC_FX = {
    "minecraft:absorption",
    6,
    1
+  ],
+  [
+   "gem_level",
+   1,
+   "minion",
+   "Minion gems"
   ]
  ],
  "arpg_ax_lich_m1": [
@@ -713,6 +905,12 @@ const ARPG_ASC_FX = {
   [
    "undying",
    300
+  ],
+  [
+   "gem_level",
+   1,
+   "eldritch",
+   "Eldritch gems"
   ]
  ],
  "arpg_ax_lich_c2": [
@@ -724,6 +922,12 @@ const ARPG_ASC_FX = {
    "dmg",
    1.15,
    "spell"
+  ],
+  [
+   "gem_level",
+   1,
+   "eldritch",
+   "Eldritch gems"
   ]
  ],
  "arpg_ax_bloodwitch_m1": [
@@ -753,12 +957,24 @@ const ARPG_ASC_FX = {
    "dmg",
    1.35,
    "spell:blood"
+  ],
+  [
+   "gem_level",
+   1,
+   "blood",
+   "Blood gems"
   ]
  ],
  "arpg_ax_bloodwitch_c2": [
   [
    "kill_heal",
    0.08
+  ],
+  [
+   "gem_level",
+   1,
+   "blood",
+   "Blood gems"
   ]
  ],
  "arpg_ks_warrior_defense_keystone": [
@@ -1693,6 +1909,384 @@ const ARPG_ASC_FX = {
    3,
    0,
    3
+  ]
+ ],
+ "arpg_ms_warrior_defense_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:area"
+  ]
+ ],
+ "arpg_ms_warrior_defense_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:area"
+  ]
+ ],
+ "arpg_ms_warrior_defense_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:area"
+  ]
+ ],
+ "arpg_ms_warrior_twohanded_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:attack"
+  ]
+ ],
+ "arpg_ms_warrior_twohanded_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:attack"
+  ]
+ ],
+ "arpg_ms_warrior_twohanded_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:attack"
+  ]
+ ],
+ "arpg_ms_warrior_command_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:movement"
+  ]
+ ],
+ "arpg_ms_warrior_command_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:movement"
+  ]
+ ],
+ "arpg_ms_warrior_command_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:movement"
+  ]
+ ],
+ "arpg_ms_paladin_holy_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:projectile"
+  ]
+ ],
+ "arpg_ms_paladin_holy_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:projectile"
+  ]
+ ],
+ "arpg_ms_paladin_holy_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:projectile"
+  ]
+ ],
+ "arpg_ms_paladin_bulwark_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+shield"
+  ]
+ ],
+ "arpg_ms_paladin_bulwark_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+shield"
+  ]
+ ],
+ "arpg_ms_paladin_bulwark_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+shield"
+  ]
+ ],
+ "arpg_ms_paladin_zeal_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:attack"
+  ]
+ ],
+ "arpg_ms_paladin_zeal_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:attack"
+  ]
+ ],
+ "arpg_ms_paladin_zeal_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:attack"
+  ]
+ ],
+ "arpg_ms_rogue_shadow_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+target_full"
+  ]
+ ],
+ "arpg_ms_rogue_shadow_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+target_full"
+  ]
+ ],
+ "arpg_ms_rogue_shadow_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+target_full"
+  ]
+ ],
+ "arpg_ms_rogue_blades_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:attack"
+  ]
+ ],
+ "arpg_ms_rogue_blades_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:attack"
+  ]
+ ],
+ "arpg_ms_rogue_blades_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:attack"
+  ]
+ ],
+ "arpg_ms_rogue_venom_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+cursed"
+  ]
+ ],
+ "arpg_ms_rogue_venom_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+cursed"
+  ]
+ ],
+ "arpg_ms_rogue_venom_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+cursed"
+  ]
+ ],
+ "arpg_ms_ranger_marksman_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:projectile"
+  ]
+ ],
+ "arpg_ms_ranger_marksman_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:projectile"
+  ]
+ ],
+ "arpg_ms_ranger_marksman_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:projectile"
+  ]
+ ],
+ "arpg_ms_ranger_hunter_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:bow"
+  ]
+ ],
+ "arpg_ms_ranger_hunter_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:bow"
+  ]
+ ],
+ "arpg_ms_ranger_hunter_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:bow"
+  ]
+ ],
+ "arpg_ms_ranger_survival_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+slowed"
+  ]
+ ],
+ "arpg_ms_ranger_survival_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+slowed"
+  ]
+ ],
+ "arpg_ms_ranger_survival_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+slowed"
+  ]
+ ],
+ "arpg_ms_sorcerer_fire_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:projectile"
+  ]
+ ],
+ "arpg_ms_sorcerer_fire_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:projectile"
+  ]
+ ],
+ "arpg_ms_sorcerer_fire_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:projectile"
+  ]
+ ],
+ "arpg_ms_sorcerer_ice_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:area"
+  ]
+ ],
+ "arpg_ms_sorcerer_ice_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:area"
+  ]
+ ],
+ "arpg_ms_sorcerer_ice_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:area"
+  ]
+ ],
+ "arpg_ms_sorcerer_storm_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:spell"
+  ]
+ ],
+ "arpg_ms_sorcerer_storm_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:spell"
+  ]
+ ],
+ "arpg_ms_sorcerer_storm_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:spell"
+  ]
+ ],
+ "arpg_ms_necromancer_bone_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "summon"
+  ]
+ ],
+ "arpg_ms_necromancer_bone_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "summon"
+  ]
+ ],
+ "arpg_ms_necromancer_bone_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "summon"
+  ]
+ ],
+ "arpg_ms_necromancer_blood_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:projectile"
+  ]
+ ],
+ "arpg_ms_necromancer_blood_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:projectile"
+  ]
+ ],
+ "arpg_ms_necromancer_blood_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:projectile"
+  ]
+ ],
+ "arpg_ms_necromancer_curse_w1_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+cursed"
+  ]
+ ],
+ "arpg_ms_necromancer_curse_w2_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+cursed"
+  ]
+ ],
+ "arpg_ms_necromancer_curse_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+cursed"
   ]
  ],
  "arpg_un_lich_crown": [
