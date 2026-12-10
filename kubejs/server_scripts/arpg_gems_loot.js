@@ -9,7 +9,7 @@
 // of any class, so class gems are the extra, targeted part.
 //
 // The shop: /gems shop at a Gemcutter's Bench sells level-1 gems of your class (starter and early ones, mid ones
-// from character level 24) and Lesser supports for gold.
+// from character level 24), Lesser supports and Linking Sigils for gold.
 
 const ARPG_GL = {
   OWN_CLASS: 0.6,
@@ -19,11 +19,14 @@ const ARPG_GL = {
   GEM_ELITE: 0.12,
   SUPPORT_ELITE: 0.08,
   SUPPORT_BOSS: 0.5,
+  SIGIL_BOSS: 0.15,       // Linking Sigil, per player in range
+  SIGIL_ELITE: 0.01,
   // gem tiers that drop in each World Tier
   TIERS: [['S', 'E'], ['E'], ['E', 'M'], ['M'], ['M', 'L'], ['M', 'L'], ['L']],
   // shop prices in gold
   PRICE: { S: 250, E: 250, M: 1500 },
   PRICE_SUPPORT: 400,
+  PRICE_SIGIL: 5000,
   SHOP_MID_LEVEL: 24
 }
 
@@ -69,12 +72,18 @@ const arpgGlGiveSupport = (player, tier, boss) => {
   player.tell(Text.white(`Found a support gem: ${arpgSupName(id, grade)}.`))
 }
 
+const arpgGlGiveSigil = (player) => {
+  arpgGive(player, ARPG_GM.SIGIL)
+  player.tell(Text.lightPurple('Found a Linking Sigil! Use it at a Gemcutter’s Bench for +1 support link on a weapon.'))
+}
+
 // Called from arpg_xp.js for each player that gets XP from a kill.
 const arpgGemDrops = (player, isKiller, isBoss, isElite, fromSpawner, tier) => {
   try {
     if (isBoss) {
       arpgGlGiveGem(player, tier, 1)
       if (Math.random() < ARPG_GL.SUPPORT_BOSS) arpgGlGiveSupport(player, tier, true)
+      if (Math.random() < ARPG_GL.SIGIL_BOSS) arpgGlGiveSigil(player)
       return
     }
     if (!isKiller || fromSpawner) return
@@ -82,6 +91,7 @@ const arpgGemDrops = (player, isKiller, isBoss, isElite, fromSpawner, tier) => {
     var supChance = isElite ? ARPG_GL.SUPPORT_ELITE : ARPG_GL.SUPPORT_NORMAL[tier - 1]
     if (Math.random() < gemChance) arpgGlGiveGem(player, tier, 0)
     if (Math.random() < supChance) arpgGlGiveSupport(player, tier, false)
+    if (isElite && Math.random() < ARPG_GL.SIGIL_ELITE) arpgGlGiveSigil(player)
   } catch (e) { console.error(`[gems] drop for ${player.username} failed: ${e}`) }
 }
 
@@ -93,6 +103,7 @@ const arpgGlShopList = (player) => {
   const tiers = arpgLevel(player) >= ARPG_GL.SHOP_MID_LEVEL ? ['S', 'E', 'M'] : ['S', 'E']
   if (cls) arpgGlPool(cls, tiers).forEach(k => out.push({ kind: 'skill', key: k, price: ARPG_GL.PRICE[ARPG_GEMS[k].tier] }))
   Object.keys(ARPG_SUPPORTS).forEach(k => out.push({ kind: 'support', key: k, price: ARPG_GL.PRICE_SUPPORT }))
+  out.push({ kind: 'sigil', key: 'linking_sigil', price: ARPG_GL.PRICE_SIGIL })
   return out
 }
 
@@ -114,6 +125,9 @@ const arpgGlShow = (player) => {
       .hover(Text.gray(`${arpgGmCap(arpgSupText(x.key, 1))}. Click to buy for ${arpgPsNum(x.price)} gold.`))).append(Text.gray(` ${arpgPsNum(x.price)}  `))
   })
   player.tell(sups)
+  player.tell(Text.gold('Linking Sigil (+1 support link on a weapon, up to 5): ')
+    .append(Text.lightPurple('Buy').clickRunCommand('/gems buy sigil').hover(Text.gray(`Click to buy for ${arpgPsNum(ARPG_GL.PRICE_SIGIL)} gold.`)))
+    .append(Text.gray(` ${arpgPsNum(ARPG_GL.PRICE_SIGIL)}`)))
   if (cls && arpgLevel(player) < ARPG_GL.SHOP_MID_LEVEL) player.tell(Text.gray(`Mid-tier gems are sold from character level ${ARPG_GL.SHOP_MID_LEVEL}.`))
   return 1
 }
@@ -126,6 +140,7 @@ const arpgGlBuy = (player, kind, key) => {
   if (have < item.price) { player.tell(Text.red(`You need ${arpgPsNum(item.price)} gold and have ${arpgPsNum(have)}.`)); return 0 }
   arpgAddGold(player, -item.price)
   if (kind === 'skill') arpgGive(player, arpgGemSpec(key, 1))
+  else if (kind === 'sigil') arpgGive(player, ARPG_GM.SIGIL)
   else arpgGive(player, arpgSupportSpec(key, 1))
   player.tell(Text.green(`Bought for ${arpgPsNum(item.price)} gold.`))
   console.info(`[gems] ${player.username} bought ${kind} ${key} for ${item.price} gold`)
@@ -149,7 +164,8 @@ ServerEvents.commandRegistry(event => {
         .then(Commands.literal('skill').then(Commands.argument('spell', Arguments.STRING.create(event))
           .executes(ctx => safe(ctx, p => arpgGlBuy(p, 'skill', String(Arguments.STRING.getResult(ctx, 'spell')))))))
         .then(Commands.literal('support').then(Commands.argument('id', Arguments.STRING.create(event))
-          .executes(ctx => safe(ctx, p => arpgGlBuy(p, 'support', String(Arguments.STRING.getResult(ctx, 'id'))))))))
+          .executes(ctx => safe(ctx, p => arpgGlBuy(p, 'support', String(Arguments.STRING.getResult(ctx, 'id')))))))
+        .then(Commands.literal('sigil').executes(ctx => safe(ctx, p => arpgGlBuy(p, 'sigil', 'linking_sigil')))))
   )
 })
 

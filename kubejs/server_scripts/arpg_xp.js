@@ -69,5 +69,6 @@ EntityEvents.death(event => {
     }
     // Skill and support gems (arpg_gems_loot.js)
     arpgGemDrops(p, p === killer, isBoss, isElite, fromSpawner, tier)
+    arpgGemXp(p, xp)
   })
 })

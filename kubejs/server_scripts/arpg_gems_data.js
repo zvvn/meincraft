@@ -2,8 +2,11 @@
 // ARPG_GEMS: Iron's spell (irons_spellbooks:<key>) -> classes (empty = every class), talent regions, tags, tier.
 // weapon (attack gems only) = share of weapon damage added to each hit by the stat bridge.
 // ARPG_GEM_LEVELS: character level needed to socket a gem of level i + 1.
-// ARPG_SUPPORTS: support id -> name, works (tag or 'any'), mana (% added), vals per grade (Lesser, normal, Greater), text.
+// ARPG_SUPPORTS: support id -> name, works (tag, tags joined by '|', or 'any'), mana (% added), vals per grade (Lesser, normal, Greater), text.
 const ARPG_GEM_LEVELS = [1, 8, 16, 24, 34, 45, 56, 68, 80, 92]
+// ARPG_GEM_XP[i]: gem XP to go from gem level i + 1 to i + 2. ARPG_GEM_XP_SHARE: share of kill XP socketed gems get.
+const ARPG_GEM_XP = [90, 620, 2010, 6910, 21410, 58980, 172740, 448920, 1106240]
+const ARPG_GEM_XP_SHARE = 0.1
 const ARPG_GEMS = {
   abyssal_shroud: {"classes": ["rogue"], "regions": ["rogue.shadow"], "tags": ["buff"], "tier": "L"},
   acid_orb: {"classes": ["rogue"], "regions": ["rogue.venom"], "tags": ["projectile"], "tier": "E"},
@@ -102,5 +105,15 @@ const ARPG_SUPPORTS = {
   brutality: {"name": "Brutality", "works": "attack", "mana": 10, "vals": [30, 40, 50], "text": "adds {v}% of your weapon damage to each hit"},
   leech: {"name": "Leech", "works": "any", "mana": 10, "vals": [3, 4, 5], "text": "heal {v}% of the damage dealt"},
   kindle: {"name": "Kindle", "works": "any", "mana": 10, "vals": [2, 3, 4], "text": "hits set the target on fire for {v} s"},
-  minion_might: {"name": "Minion Might", "works": "minion", "mana": 20, "vals": [20, 30, 40], "text": "summoned minions deal {v}% more damage"}
+  minion_might: {"name": "Minion Might", "works": "minion", "mana": 20, "vals": [20, 30, 40], "text": "summoned minions deal {v}% more damage"},
+  chill: {"name": "Chill", "works": "any", "mana": 10, "vals": [1, 2, 3], "text": "hits apply Slowness 2 for {v} s"},
+  arc: {"name": "Arc", "works": "any", "mana": 20, "vals": [15, 25, 35], "text": "{v}% of each hit also strikes up to 2 enemies within 4 blocks"},
+  venom: {"name": "Venom", "works": "any", "mana": 10, "vals": [2, 3, 4], "text": "hits apply Poison 2 for {v} s"},
+  culling: {"name": "Culling Strike", "works": "any", "mana": 10, "vals": [5, 10, 15], "text": "kills normal enemies left below {v}% health (not bosses or elites)"},
+  executioner: {"name": "Executioner", "works": "any", "mana": 10, "vals": [15, 25, 35], "text": "{v}% more damage against enemies below 35% health"},
+  detonate: {"name": "Detonate", "works": "area", "mana": 20, "vals": [10, 15, 20], "text": "kills explode for {v}% of the victim's max health (up to 50) within 4 blocks"},
+  minion_vigor: {"name": "Minion Vigor", "works": "minion", "mana": 20, "vals": [25, 40, 55], "text": "summoned minions have {v}% more health"},
+  swift_minions: {"name": "Swift Minions", "works": "minion", "mana": 10, "vals": [10, 20, 30], "text": "summoned minions move {v}% faster"},
+  lifetap: {"name": "Lifetap", "works": "any", "mana": 0, "vals": [30, 50, 70], "text": "{v}% of the mana cost is paid with life instead (1 health per 10 mana, never below 1 health)"},
+  rallying: {"name": "Rallying", "works": "buff|heal", "mana": 20, "vals": [3, 4, 6], "text": "casting gives you and players within 8 blocks Strength 1 for {v} s"}
 }

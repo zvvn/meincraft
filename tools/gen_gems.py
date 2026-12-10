@@ -89,8 +89,36 @@ SUPPORTS = [
     ("leech", "Leech", "any", 10, [3, 4, 5], "heal {v}% of the damage dealt"),
     ("kindle", "Kindle", "any", 10, [2, 3, 4], "hits set the target on fire for {v} s"),
     ("minion_might", "Minion Might", "minion", 20, [20, 30, 40], "summoned minions deal {v}% more damage"),
+    ("chill", "Chill", "any", 10, [1, 2, 3], "hits apply Slowness 2 for {v} s"),
+    ("arc", "Arc", "any", 20, [15, 25, 35], "{v}% of each hit also strikes up to 2 enemies within 4 blocks"),
+    ("venom", "Venom", "any", 10, [2, 3, 4], "hits apply Poison 2 for {v} s"),
+    ("culling", "Culling Strike", "any", 10, [5, 10, 15], "kills normal enemies left below {v}% health (not bosses or elites)"),
+    ("executioner", "Executioner", "any", 10, [15, 25, 35], "{v}% more damage against enemies below 35% health"),
+    ("detonate", "Detonate", "area", 20, [10, 15, 20], "kills explode for {v}% of the victim's max health (up to 50) within 4 blocks"),
+    ("minion_vigor", "Minion Vigor", "minion", 20, [25, 40, 55], "summoned minions have {v}% more health"),
+    ("swift_minions", "Swift Minions", "minion", 10, [10, 20, 30], "summoned minions move {v}% faster"),
+    ("lifetap", "Lifetap", "any", 0, [30, 50, 70], "{v}% of the mana cost is paid with life instead (1 health per 10 mana, never below 1 health)"),
+    ("rallying", "Rallying", "buff|heal", 20, [3, 4, 6], "casting gives you and players within 8 blocks Strength 1 for {v} s"),
 ]
 GRADES = ["Lesser", "", "Greater"]
+
+# Gem XP: socketed gems get this share of the character XP you earn from kills. A gem needs, for each level,
+# that share of the character XP between the two character levels that allow it (GEM_LEVELS), so a gem socketed
+# from the start levels about when its next level unlocks.
+GEM_XP_SHARE = 0.1
+
+
+def gem_xp_table():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("gen_skill_trees", os.path.join(ROOT, "tools", "gen_skill_trees.py"))
+    gst = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gst)
+    curve = gst.xp_curve()   # curve[i]: XP from character level i + 1 to i + 2
+    out = []
+    for i in range(len(GEM_LEVELS) - 1):
+        lo, hi = GEM_LEVELS[i], GEM_LEVELS[i + 1]
+        out.append(max(10, int(round(GEM_XP_SHARE * sum(curve[lo - 1:hi - 1]), -1))))
+    return out
 
 
 def build():
@@ -122,8 +150,11 @@ def main():
         "// ARPG_GEMS: Iron's spell (irons_spellbooks:<key>) -> classes (empty = every class), talent regions, tags, tier.",
         "// weapon (attack gems only) = share of weapon damage added to each hit by the stat bridge.",
         "// ARPG_GEM_LEVELS: character level needed to socket a gem of level i + 1.",
-        "// ARPG_SUPPORTS: support id -> name, works (tag or 'any'), mana (% added), vals per grade (Lesser, normal, Greater), text.",
+        "// ARPG_SUPPORTS: support id -> name, works (tag, tags joined by '|', or 'any'), mana (% added), vals per grade (Lesser, normal, Greater), text.",
         "const ARPG_GEM_LEVELS = " + json.dumps(GEM_LEVELS),
+        "// ARPG_GEM_XP[i]: gem XP to go from gem level i + 1 to i + 2. ARPG_GEM_XP_SHARE: share of kill XP socketed gems get.",
+        "const ARPG_GEM_XP = " + json.dumps(gem_xp_table()),
+        f"const ARPG_GEM_XP_SHARE = {GEM_XP_SHARE}",
         "const ARPG_GEMS = {",
     ]
     for spell, g in gems.items():
