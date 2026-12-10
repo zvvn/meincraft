@@ -4,11 +4,7 @@ Minecraft 1.21.1, NeoForge 21.1.268, 103 mod ids found in 52 jars (nested jars i
 
 ## Result
 
-FAIL: 1 problem(s).
-
-| Problem | Mod (jar) | Needs | Range | Pack has |
-| --- | --- | --- | --- | --- |
-| incompatible | `alltheleaks` (alltheleaks-1.1.16-1.21.1-neoforge.jar) | `irons_spellbooks` | `(,1.21-3.4.4]` | 1.21.1-3.16.4 (irons_spellbooks-1.21.1-3.16.4.jar) |
+PASS: every required dependency is present and in range.
 
 ## Hand-installed dependencies (not checked)
 
