@@ -117,6 +117,10 @@ file = "kubejs/assets/kubejs/textures/item/trial_key_2.png"
 hash = "88bf43c29582250a74eed1b178674f2cd35780fcf4cca0eaa40a69ce6dc3542b"
 
 [[files]]
+file = "kubejs/client_scripts/arpg_epicfight_attack.js"
+hash = "2669255e2574335b441365afb3355b16cc2983c789efa5db5529fa6cc428b15f"
+
+[[files]]
 file = "kubejs/client_scripts/arpg_gear_tiers_data.js"
 hash = "561a4a1de06fee9792589f0f8b238f229a673d7034fccb0be509c64f7f080e88"
 
