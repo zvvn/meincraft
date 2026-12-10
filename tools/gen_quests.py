@@ -247,10 +247,10 @@ QUEST_BOSSES = [
 ]
 GATES = ["early", "mid", "late", "endgame"]
 # Must match ARPG_NPCS (with dialogue nodes) and ARPG_STORY_STAGES in kubejs/server_scripts/arpg_story*.js
-STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin", "wren"]
-STORY_STAGES = ["arrive", "ch1", "ch2", "ch3", "ch3_end", "later"]
-# Story beats granted by arpg_story.js / arpg_hollow.js
-STORY_ADVS = ["surge", "roster", "names", "tower_run", "crew_home"]
+STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin", "wren", "ilse_city", "ilse", "archivist"]
+STORY_STAGES = ["arrive", "ch1", "ch2", "ch3", "ch3_end", "later", "ch4_ilse"]
+# Story beats granted by arpg_story.js / arpg_hollow.js / arpg_otherside.js
+STORY_ADVS = ["surge", "roster", "names", "tower_run", "crew_home", "murals", "escape", "waited", "knife", "harbinger_spec"]
 ADV_DIR = os.path.join(HERE, "..", "kubejs", "data", "arpg", "advancement")
 
 
@@ -454,24 +454,31 @@ def chapter_twilight():
 
 
 def chapter_otherside():
+    """Chapter 4 (docs/STORY.md): Ilse in the Ancient City, the escape, the listening post. The boss chain keeps
+    its old keys (so progress carries over); the story quests sit beside it and never block it.
+    Story quest rewards are placeholders (bonus XP only) until the systems are balanced."""
     k = "otherside"
+    lore = lambda key, book, title: command_reward(key, f"/arpg lore {{p}} {book}", f"Lore: {title}")
     quests = [
-        quest(f"{k}/city", 0, 0, "The Deep Dark",
-              ["Find an Ancient City, deep below the surface in the Deep Dark. Move quietly: sculk shriekers call the Warden."],
+        quest(f"{k}/city", 0, 0, "Go Quietly",
+              ["Ilse went down, into the dark under the world. Find an Ancient City, deep below the surface in the Deep Dark.",
+               "Move quietly: sculk shriekers call the Warden, and the Warden is not a fight you want yet.",
+               "Someone is hiding down there."],
               [structure_task(f"{k}/city/t", "minecraft:ancient_city")],
               [item_reward(f"{k}/city/dust", "apotheosis:gem_dust", 16),
                quest_xp(f"{k}/city", XP)],
               deps=["twilight/urghast"]),
-        quest(f"{k}/warden", 2, 0, "The Warden",
-              ["Defeat the Warden. It drops the Heart of the Deep, which lights the Otherside portal",
-               "in the Ancient City's reinforced deepslate frame."],
+        quest(f"{k}/warden", 2, 0, "The Last Rule",
+              ["The Warden is the quiet city's last law. It doesn't hate you. It just can't stand the noise.",
+               "Defeat it. It drops the Heart of the Deep, which lights the Otherside portal in the Ancient City's reinforced deepslate frame."],
               [adv_done(f"{k}/warden/t", boss_adv("minecraft:warden"))],
               [item_reward(f"{k}/warden/diamond", "minecraft:diamond", 4),
                item_reward(f"{k}/warden/gapple", "minecraft:golden_apple", 4),
                quest_xp(f"{k}/warden", XP)],
               deps=[f"{k}/city"]),
         quest(f"{k}/enter", 4, -1, "Beyond the Veil",
-              ["Step into the Otherside, the dark mirror of the overworld."],
+              ["Step into the Otherside, the quiet city's dark mirror. Its people fled here when the city above got too loud.",
+               "Everything here hunts by ear. Crouch, and they lose you."],
               [dimension_task(f"{k}/enter/t", "deeperdarker:otherside")],
               [command_reward(f"{k}/enter/book", "/arpg questreward {p} book",
                               "Class reward: gold spellbook with your spells, or diamond armor"),
@@ -484,13 +491,62 @@ def chapter_otherside():
                quest_xp(f"{k}/nether", XP)],
               deps=[f"{k}/warden"]),
         quest(f"{k}/boss", 6, 0, "Forged in Ruin",
-              ["Defeat the Netherite Monstrosity (Nether, Soul Black Smith) or The Harbinger",
-               "(overworld, deep in the Ancient Factory). Either one opens the Aether and your Second Ascension trial (level 60)."],
+              ["The old world built a hunter for people like you, and a forge to build it.",
+               "Defeat the Netherite Monstrosity (Nether, Soul Black Smith) or The Harbinger (overworld, deep in the Ancient Factory).",
+               "Either one opens the Aether and your Second Ascension trial (level 60)."],
               [adv_done(f"{k}/boss/t", "arpg:gate/late")],
               [item_reward(f"{k}/boss/tome", "kubejs:tome_of_rebirth"),
                item_reward(f"{k}/boss/respec", "kubejs:respec_scroll"),
                quest_xp(f"{k}/boss", FINALE_XP)],
               deps=[f"{k}/enter", f"{k}/nether"], shape="hexagon", size=1.5),
+        # Story quests beside the chain (rows y=2..3 and y=-2..-3)
+        quest(f"{k}/ilse", 1, 2, "The Quiet Woman",
+              ["Somewhere in an Ancient City, someone has been hiding for a month without making a sound.",
+               "Walk into the city (past the Ur-Ghast) and look for a beckoning hand. Talk to her, and ask what she has found."],
+              [talk_task(f"{k}/ilse/talk", "ilse_city", "later"),
+               adv_done(f"{k}/ilse/t", "arpg:story/murals")],
+              [quest_xp(f"{k}/ilse", XP)],
+              deps=[f"{k}/city"]),
+        quest(f"{k}/escape", 3, 2, "Out of the Quiet",
+              ["Get Ilse out of the city. When you say \"Now\", the Warden rises from the sculk, already uneasy.",
+               "Get 72 blocks from where you started, alive. Crouch, go wide, don't run unless you must. Ilse follows you.",
+               "Killing the Warden counts too, if you can. If you die, Ilse is back where you found her a minute later."],
+              [adv_done(f"{k}/escape/t", "arpg:story/escape")],
+              [lore(f"{k}/escape/lore", "ilse_deep", "Ilse's Journal, the Deep"),
+               quest_xp(f"{k}/escape", FINALE_XP)],
+              deps=[f"{k}/ilse"], shape="hexagon"),
+        quest(f"{k}/question", 5, 2, "A Question for Harrow",
+              ["Ilse has come to Lanternfall, to the Wake Yard, without the bell ringing for her.",
+               "Talk to Ilse, then to Harrow. Then show Brother Fen the murals, and watch his face."],
+              [talk_task(f"{k}/question/ilse", "ilse", "ch4_ilse"),
+               talk_task(f"{k}/question/harrow", "harrow", "ch4_ilse"),
+               talk_task(f"{k}/question/fen", "fen", "ch4_ilse")],
+              [quest_xp(f"{k}/question", XP)],
+              deps=[f"{k}/escape"]),
+        quest(f"{k}/knife", 7, 3, "Kept Sharp",
+              ["Ilse has something of Corin's that she can't bring herself to deliver. Ask her about Corin.",
+               "Take his knife to Talsin at the forge."],
+              [adv_done(f"{k}/knife/t", "arpg:story/knife")],
+              [quest_xp(f"{k}/knife", XP)],
+              deps=[f"{k}/question"]),
+        quest(f"{k}/waited", 7, 1, "She Waited",
+              ["Wren is still keeping Marrow's camp in the Twilight Forest. Tell her Ilse is alive.",
+               "Then tell Ilse that Wren is waiting."],
+              [talk_task(f"{k}/waited/wren", "wren", "ch4_ilse"),
+               adv_done(f"{k}/waited/t", "arpg:story/waited")],
+              [quest_xp(f"{k}/waited", XP)],
+              deps=[f"{k}/question"]),
+        quest(f"{k}/archivist", 5, -2, "The Listening Post",
+              ["Somewhere in the Otherside, a ring of wool keeps the sculk from hearing. Inside it the last archivist of the quiet city keeps her shelves.",
+               "She doesn't speak. Talk to her anyway."],
+              [talk_task(f"{k}/archivist/t", "archivist", "later")],
+              [quest_xp(f"{k}/archivist", XP)],
+              deps=[f"{k}/enter"]),
+        quest(f"{k}/spec", 7, -3, "Built for Us",
+              ["Ilse calls the Harbinger \"the thing they built for us\". Ask the archivist what it is."],
+              [adv_done(f"{k}/spec/t", "arpg:story/harbinger_spec")],
+              [quest_xp(f"{k}/spec", XP)],
+              deps=[f"{k}/archivist"]),
     ]
     return chapter(k, 3, "4. The Otherside", "minecraft:echo_shard", quests)
 

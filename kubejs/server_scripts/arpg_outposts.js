@@ -1,0 +1,193 @@
+// Story outposts for chapters 4 to 7: one small hand-made place per realm, with the NPC who gives that
+// chapter's side quests. Templates and marks come from tools/gen_outposts.py (ARPG_OUTPOST_DATA in
+// arpg_outposts_data.js). Each outpost is placed once per world on open ground a little way from the
+// first player to stand in its realm at the right point in the story (like Marrow's camp, arpg_camp.js).
+// The ground search starts at the player's feet and works down, so it also works in cave realms with a
+// roof, like the Otherside.
+//
+// /arpg outpost info               op: where each outpost is
+// /arpg outpost here <key>         op: place one on you (only if this world has none yet; testing)
+// /arpg outpost npc <key>          op: respawn an outpost's NPC
+
+const ARPG_OUTPOSTS = {
+  // chapter 4: the mute archivist's post in the Otherside (arpg_otherside.js)
+  listening_post: { dim: 'deeperdarker:otherside', npc: 'archivist', when: (p) => p.tags.contains('arpg_gate_mid') }
+}
+const ARPG_OUTPOST_CFG = {
+  MIN_DIST: 12, MAX_DIST: 28,   // from the player who triggers it
+  MAX_SLOPE: 3,                 // highest minus lowest ground across the footprint
+  FILL_DEPTH: 6,                // how far down holes under the ground layer get filled
+  SCAN_UP: 6, SCAN_DOWN: 20     // ground search around the player's height
+}
+
+const arpgOutpostState = (server, key) => {
+  const pd = server.persistentData
+  if (!pd.contains('arpg_outpost_' + key)) return null
+  const t = pd.getCompound('arpg_outpost_' + key)
+  return { x: t.getInt('x'), y: t.getInt('y'), z: t.getInt('z') }
+}
+
+const arpgOutpostSpot = (server, key, mark) => {
+  const c = arpgOutpostState(server, key)
+  const d = ARPG_OUTPOST_DATA[key]
+  const m = d ? d.marks[mark] : null
+  if (!c || !m) return null
+  return { x: c.x + m.dx, y: c.y + m.dy, z: c.z + m.dz, face: m.face }
+}
+
+const arpgOutpostLevel = (server, dim) => {
+  var found = null
+  server.allLevels.forEach(l => { if (String(l.dimension) === dim) found = l })
+  return found
+}
+
+// Ground near height y0 at x z: the highest solid, non-tree block with two blocks of air above it.
+const arpgOutpostGround = (level, x, y0, z) => {
+  for (var y = y0 + ARPG_OUTPOST_CFG.SCAN_UP; y > y0 - ARPG_OUTPOST_CFG.SCAN_DOWN && y > level.minBuildHeight; y--) {
+    var st = level.getBlockState(new ArpgTownBlockPos(x, y, z))
+    if (!arpgCampIsGround(st)) continue
+    var a1 = level.getBlockState(new ArpgTownBlockPos(x, y + 1, z)), a2 = level.getBlockState(new ArpgTownBlockPos(x, y + 2, z))
+    if (a1.isAir() && a2.isAir()) return y
+  }
+  return null
+}
+
+const arpgOutpostFits = (level, d, x0, y0, z0) => {
+  var lo = 9999, hi = -9999
+  for (var dx = 0; dx < d.size; dx += 3) {
+    for (var dz = 0; dz < d.size; dz += 3) {
+      var g = arpgOutpostGround(level, x0 + dx, y0, z0 + dz)
+      if (g == null) return null
+      lo = Math.min(lo, g); hi = Math.max(hi, g)
+    }
+  }
+  if (hi - lo > ARPG_OUTPOST_CFG.MAX_SLOPE) return null
+  return Math.round((lo + hi) / 2)
+}
+
+const arpgOutpostBuild = (server, key, level, x0, y0, z0) => {
+  const def = ARPG_OUTPOSTS[key], d = ARPG_OUTPOST_DATA[key]
+  const n = d.size
+  for (var cx = (x0 >> 4); cx <= ((x0 + n) >> 4); cx++) for (var cz = (z0 >> 4); cz <= ((z0 + n) >> 4); cz++) level.getChunk(cx, cz)
+  arpgRun(server, `execute in ${def.dim} run place template ${d.id} ${x0} ${y0} ${z0}`)
+  const c = (n - 1) / 2
+  for (var dx = 0; dx < n; dx++) {
+    for (var dz = 0; dz < n; dz++) {
+      if (Math.hypot(dx - c, dz - c) > c) continue
+      for (var k = 1; k <= ARPG_OUTPOST_CFG.FILL_DEPTH; k++) {
+        var b = level.getBlock(x0 + dx, y0 - k, z0 + dz)
+        if (arpgCampIsGround(b.blockState)) break
+        b.set('minecraft:cobbled_deepslate')
+      }
+    }
+  }
+  const t = new ArpgCampTag()
+  t.putInt('x', x0); t.putInt('y', y0); t.putInt('z', z0)
+  server.persistentData.put('arpg_outpost_' + key, t)
+  const w = arpgOutpostSpot(server, key, 'waystone')
+  if (w) {
+    try {
+      level.getBlock(w.x, w.y, w.z).set('waystones:waystone', { half: 'lower', facing: w.face })
+      level.getBlock(w.x, w.y + 1, w.z).set('waystones:waystone', { half: 'upper', facing: w.face })
+    } catch (e) { console.warn(`[outpost] ${key} waystone: ${e}`) }
+  }
+  arpgOutpostSpawnNpc(server, key)
+  console.info(`[outpost] ${key} placed at ${x0} ${y0} ${z0} in ${def.dim}`)
+  return true
+}
+
+const arpgOutpostSpawnNpc = (server, key) => {
+  const def = ARPG_OUTPOSTS[key]
+  const s = arpgOutpostSpot(server, key, def.npc)
+  if (!s) return false
+  const ent = ArpgStoryBuiltIn.ENTITY_TYPE.containsKey(ArpgRL.parse(ARPG_NPC_ENTITY)) ? ARPG_NPC_ENTITY : ARPG_NPC_FALLBACK
+  arpgRun(server, `execute in ${def.dim} run kill @e[tag=arpg_npc_${def.npc}]`)
+  var nbt = arpgNpcSummonNbt(def.npc, ARPG_NPCS[def.npc], s.face)
+  if (ent === ARPG_NPC_FALLBACK) nbt += ',NoAI:1b,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}'
+  arpgRun(server, `execute in ${def.dim} run summon ${ent} ${s.x + 0.5} ${s.y} ${s.z + 0.5} {${nbt}}`)
+  return true
+}
+
+const arpgOutpostTryPlace = (player, key) => {
+  const server = player.server
+  if (arpgOutpostState(server, key)) return true
+  const d = ARPG_OUTPOST_DATA[key]
+  const level = player.level
+  const n = d.size
+  for (var i = 0; i < 12; i++) {
+    var a = Math.random() * Math.PI * 2
+    var r = ARPG_OUTPOST_CFG.MIN_DIST + Math.random() * (ARPG_OUTPOST_CFG.MAX_DIST - ARPG_OUTPOST_CFG.MIN_DIST)
+    var x0 = Math.floor(player.x + Math.cos(a) * r - n / 2), z0 = Math.floor(player.z + Math.sin(a) * r - n / 2)
+    var y = arpgOutpostFits(level, d, x0, Math.floor(player.y) - 1, z0)
+    if (y != null) return arpgOutpostBuild(server, key, level, x0, y, z0)
+  }
+  return false
+}
+
+PlayerEvents.tick(event => {
+  const p = event.player
+  if (p.tickCount % 100 !== 37) return
+  const dim = arpgDim(p)
+  Object.keys(ARPG_OUTPOSTS).forEach(key => {
+    const def = ARPG_OUTPOSTS[key]
+    if (def.dim !== dim) return
+    const server = p.server
+    const at = arpgOutpostState(server, key)
+    if (!at) {
+      if (def.when(p) && !p.isCreative() && !p.isSpectator() && p.onGround()) arpgOutpostTryPlace(p, key)
+      return
+    }
+    // The NPC went missing (killed by a command, chunk trouble): bring them back when someone is close
+    if (p.tickCount % 1200 !== 37 || Math.hypot(p.x - at.x, p.z - at.z) > 48) return
+    var seen = false
+    p.level.getEntitiesWithin(p.getBoundingBox().inflate(64)).forEach(e => { if (e.tags.contains('arpg_npc_' + def.npc)) seen = true })
+    if (!seen) arpgOutpostSpawnNpc(server, key)
+  })
+})
+
+ServerEvents.commandRegistry(event => {
+  const { commands: Commands, arguments: Arguments } = event
+  event.register(
+    Commands.literal('arpg')
+      .then(Commands.literal('outpost')
+        .requires(src => src.hasPermission(2))
+        .then(Commands.literal('info').executes(ctx => {
+          Object.keys(ARPG_OUTPOSTS).forEach(key => {
+            const c = arpgOutpostState(ctx.source.server, key)
+            ctx.source.sendSystemMessage(Text.of(c ? `${key}: ${c.x} ${c.y} ${c.z} in ${ARPG_OUTPOSTS[key].dim}` : `${key}: not placed yet`))
+          })
+          return 1
+        }))
+        .then(Commands.literal('here')
+          .then(Commands.argument('key', Arguments.STRING.create(event))
+            .executes(ctx => {
+              const p = ctx.source.playerOrException
+              const key = Arguments.STRING.getResult(ctx, 'key')
+              const def = ARPG_OUTPOSTS[key], d = ARPG_OUTPOST_DATA[key]
+              if (!def || !d) { p.tell(`No outpost called ${key}: ${Object.keys(ARPG_OUTPOSTS).join(', ')}`); return 0 }
+              if (arpgOutpostState(p.server, key)) { p.tell(`This world already has the ${key}: /arpg outpost info.`); return 0 }
+              if (arpgDim(p) !== def.dim) { p.tell(`Stand in ${def.dim}.`); return 0 }
+              const x0 = Math.floor(p.x) - Math.floor(d.size / 2), z0 = Math.floor(p.z) - Math.floor(d.size / 2)
+              return arpgOutpostBuild(p.server, key, p.level, x0, Math.floor(p.y) - 1, z0) ? 1 : 0
+            })))
+        .then(Commands.literal('npc')
+          .then(Commands.argument('key', Arguments.STRING.create(event))
+            .executes(ctx => ARPG_OUTPOSTS[Arguments.STRING.getResult(ctx, 'key')] && arpgOutpostSpawnNpc(ctx.source.server, Arguments.STRING.getResult(ctx, 'key')) ? 1 : 0))))
+  )
+})
+
+// Self-test (data part): each outpost has a template, its NPC's mark and dialogue, and its realm exists.
+const arpgOutpostSelftest = (st, check) => {
+  const tm = st.server.getStructureManager()
+  Object.keys(ARPG_OUTPOSTS).forEach(key => {
+    const def = ARPG_OUTPOSTS[key], d = ARPG_OUTPOST_DATA[key]
+    check('outpost', `${key} data`, !!d)
+    if (!d) return
+    var ok = false
+    try { ok = tm.get(ArpgRL.parse(d.id)).isPresent() } catch (e) { ok = false }
+    check('outpost', `${key} template ${d.id}`, ok)
+    check('outpost', `${key} mark ${def.npc}`, !!d.marks[def.npc])
+    check('outpost', `${key} npc ${def.npc}`, !!ARPG_NPCS[def.npc])
+    check('outpost', `${key} dimension ${def.dim}`, arpgOutpostLevel(st.server, def.dim) != null)
+  })
+}

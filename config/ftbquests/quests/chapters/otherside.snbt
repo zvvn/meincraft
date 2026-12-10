@@ -14,9 +14,11 @@
 			id: "2C8054746832F352"
 			x: 0.0d
 			y: 0.0d
-			title: "The Deep Dark"
+			title: "Go Quietly"
 			description: [
-				"Find an Ancient City, deep below the surface in the Deep Dark. Move quietly: sculk shriekers call the Warden."
+				"Ilse went down, into the dark under the world. Find an Ancient City, deep below the surface in the Deep Dark."
+				"Move quietly: sculk shriekers call the Warden, and the Warden is not a fight you want yet."
+				"Someone is hiding down there."
 			]
 			dependencies: [
 				"493C01348F1C1D75"
@@ -57,10 +59,10 @@
 			id: "27B9A6F080BCE775"
 			x: 2.0d
 			y: 0.0d
-			title: "The Warden"
+			title: "The Last Rule"
 			description: [
-				"Defeat the Warden. It drops the Heart of the Deep, which lights the Otherside portal"
-				"in the Ancient City's reinforced deepslate frame."
+				"The Warden is the quiet city's last law. It doesn't hate you. It just can't stand the noise."
+				"Defeat it. It drops the Heart of the Deep, which lights the Otherside portal in the Ancient City's reinforced deepslate frame."
 			]
 			dependencies: [
 				"2C8054746832F352"
@@ -110,7 +112,8 @@
 			y: -1.0d
 			title: "Beyond the Veil"
 			description: [
-				"Step into the Otherside, the dark mirror of the overworld."
+				"Step into the Otherside, the quiet city's dark mirror. Its people fled here when the city above got too loud."
+				"Everything here hunts by ear. Crouch, and they lose you."
 			]
 			dependencies: [
 				"27B9A6F080BCE775"
@@ -198,8 +201,9 @@
 			y: 0.0d
 			title: "Forged in Ruin"
 			description: [
-				"Defeat the Netherite Monstrosity (Nether, Soul Black Smith) or The Harbinger"
-				"(overworld, deep in the Ancient Factory). Either one opens the Aether and your Second Ascension trial (level 60)."
+				"The old world built a hunter for people like you, and a forge to build it."
+				"Defeat the Netherite Monstrosity (Nether, Soul Black Smith) or The Harbinger (overworld, deep in the Ancient Factory)."
+				"Either one opens the Aether and your Second Ascension trial (level 60)."
 			]
 			dependencies: [
 				"4E49CB070903FC6A"
@@ -243,6 +247,312 @@
 			]
 			shape: "hexagon"
 			size: 1.5d
+		}
+		{
+			id: "3E5E117BE164C3FD"
+			x: 1.0d
+			y: 2.0d
+			title: "The Quiet Woman"
+			description: [
+				"Somewhere in an Ancient City, someone has been hiding for a month without making a sound."
+				"Walk into the city (past the Ur-Ghast) and look for a beckoning hand. Talk to her, and ask what she has found."
+			]
+			dependencies: [
+				"2C8054746832F352"
+			]
+			tasks: [
+				{
+					id: "382034CA1926EB6A"
+					type: "advancement"
+					advancement: "arpg:story/talk_ilse_city_later"
+					criterion: "done"
+				}
+				{
+					id: "20951F5E82742F8E"
+					type: "advancement"
+					advancement: "arpg:story/murals"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "4BEC4E96BD9234E2"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "7E43CF379B7DA00A"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "3C229A1C39E6C4A1"
+			x: 3.0d
+			y: 2.0d
+			title: "Out of the Quiet"
+			description: [
+				"Get Ilse out of the city. When you say \"Now\", the Warden rises from the sculk, already uneasy."
+				"Get 72 blocks from where you started, alive. Crouch, go wide, don't run unless you must. Ilse follows you."
+				"Killing the Warden counts too, if you can. If you die, Ilse is back where you found her a minute later."
+			]
+			dependencies: [
+				"3E5E117BE164C3FD"
+			]
+			tasks: [
+				{
+					id: "17FA5C583C0103E7"
+					type: "advancement"
+					advancement: "arpg:story/escape"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "1CCC133534C61913"
+					type: "command"
+					command: "/arpg lore {p} ilse_deep"
+					permission_level: 2
+					silent: true
+					title: "Lore: Ilse's Journal, the Deep"
+				}
+				{
+					id: "496E1B50325379F7"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+				{
+					id: "1E39DAB618688B87"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 2"
+					permission_level: 2
+					silent: true
+					title: "+2 skill points"
+				}
+			]
+			shape: "hexagon"
+		}
+		{
+			id: "42E0AA08048D064A"
+			x: 5.0d
+			y: 2.0d
+			title: "A Question for Harrow"
+			description: [
+				"Ilse has come to Lanternfall, to the Wake Yard, without the bell ringing for her."
+				"Talk to Ilse, then to Harrow. Then show Brother Fen the murals, and watch his face."
+			]
+			dependencies: [
+				"3C229A1C39E6C4A1"
+			]
+			tasks: [
+				{
+					id: "28DC200B921AE634"
+					type: "advancement"
+					advancement: "arpg:story/talk_ilse_ch4_ilse"
+					criterion: "done"
+				}
+				{
+					id: "395640B17B93A1C4"
+					type: "advancement"
+					advancement: "arpg:story/talk_harrow_ch4_ilse"
+					criterion: "done"
+				}
+				{
+					id: "1B19212D4AD3C1E7"
+					type: "advancement"
+					advancement: "arpg:story/talk_fen_ch4_ilse"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "16E0CEA0271588FA"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "50E4A2F0ABA2EB1D"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "0158B4A4B1770D06"
+			x: 7.0d
+			y: 3.0d
+			title: "Kept Sharp"
+			description: [
+				"Ilse has something of Corin's that she can't bring herself to deliver. Ask her about Corin."
+				"Take his knife to Talsin at the forge."
+			]
+			dependencies: [
+				"42E0AA08048D064A"
+			]
+			tasks: [
+				{
+					id: "701DF4D952F89B1B"
+					type: "advancement"
+					advancement: "arpg:story/knife"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "64CC343B97818D2F"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "541A1A17BEEF5224"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "4594BDFB98491D1B"
+			x: 7.0d
+			y: 1.0d
+			title: "She Waited"
+			description: [
+				"Wren is still keeping Marrow's camp in the Twilight Forest. Tell her Ilse is alive."
+				"Then tell Ilse that Wren is waiting."
+			]
+			dependencies: [
+				"42E0AA08048D064A"
+			]
+			tasks: [
+				{
+					id: "3C0BCF051A41BF6B"
+					type: "advancement"
+					advancement: "arpg:story/talk_wren_ch4_ilse"
+					criterion: "done"
+				}
+				{
+					id: "527A08ADA61270D6"
+					type: "advancement"
+					advancement: "arpg:story/waited"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "3091A7815A8B5C47"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "574B6D8223EDAC44"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "39A25F036FE561D7"
+			x: 5.0d
+			y: -2.0d
+			title: "The Listening Post"
+			description: [
+				"Somewhere in the Otherside, a ring of wool keeps the sculk from hearing. Inside it the last archivist of the quiet city keeps her shelves."
+				"She doesn't speak. Talk to her anyway."
+			]
+			dependencies: [
+				"4E49CB070903FC6A"
+			]
+			tasks: [
+				{
+					id: "0FD3EAF419CE96DF"
+					type: "advancement"
+					advancement: "arpg:story/talk_archivist_later"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "3AF1977AFC34236C"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "6DB735D80212A387"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "1D25968CCBB8EF2A"
+			x: 7.0d
+			y: -3.0d
+			title: "Built for Us"
+			description: [
+				"Ilse calls the Harbinger \"the thing they built for us\". Ask the archivist what it is."
+			]
+			dependencies: [
+				"39A25F036FE561D7"
+			]
+			tasks: [
+				{
+					id: "038DB3F6D4545DE9"
+					type: "advancement"
+					advancement: "arpg:story/harbinger_spec"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "33D92D941BA8D599"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "76FC9BAAC6B59489"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
 		}
 	]
 	quest_links: [ ]

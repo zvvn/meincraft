@@ -13,10 +13,10 @@
 
 const ARPG_NPC_ENTITY = 'easy_npc:humanoid'
 const ARPG_NPC_FALLBACK = 'minecraft:villager'
-const ARPG_STORY_STAGES = ['arrive', 'ch1', 'ch2', 'ch3', 'ch3_end', 'later']
+const ARPG_STORY_STAGES = ['arrive', 'ch1', 'ch2', 'ch3', 'ch3_end', 'later', 'ch4_ilse']
 const ARPG_TALK_RANGE = 8
-const ARPG_STORY_CHECKS = ['has_roster', 'has_tags']
-const ARPG_STORY_ACTIONS = ['surge_ready', 'roster', 'names', 'crew_home']
+const ARPG_STORY_CHECKS = ['has_roster', 'has_tags', 'has_murals', 'has_knife', 'told_wren', 'escape_ready']
+const ARPG_STORY_ACTIONS = ['surge_ready', 'roster', 'names', 'crew_home', 'murals', 'escape', 'waited', 'knife', 'knife_home', 'harbinger_spec']
 const ArpgStoryBuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 
 // Which NPC stands on which town spot (spots come from tools/gen_town.py)
@@ -26,7 +26,7 @@ const ARPG_NPC_SPOTS = {
 }
 
 const arpgStoryStage = (player) => {
-  if (player.tags.contains('arpg_gate_mid')) return 'later'
+  if (player.tags.contains('arpg_gate_mid')) return arpgAdvDone(player, 'arpg:story/escape') ? 'ch4_ilse' : 'later'
   if (player.tags.contains('arpg_gate_early')) return arpgAdvDone(player, 'arpg:boss/twilightforest_hydra') ? 'ch3_end' : 'ch3'
   if (player.tags.contains('arpg_story_ch1')) return 'ch2'
   if (arpgClassOf(player)) return 'ch1'
@@ -70,10 +70,18 @@ const arpgTownSpawnNpcs = (server) => {
 // Checks for opts ([label, node, check]) and nodes with a need.
 //   has_roster  carries Marrow's roster (from Wren) and hasn't given the names to Fen yet
 //   has_tags    carries all six Hollow Crew dog tags (arpg_hollow.js)
+//   has_murals  copied the murals in the Ancient City (Ilse, chapter 4)
+//   has_knife   carries Corin's knife (from Ilse in the Wake Yard)
+//   told_wren   talked to Wren after getting Ilse out
+//   escape_ready  next to city Ilse, not out yet and not already running (arpg_otherside.js)
 const arpgStoryCheck = (player, check) => {
   if (!check) return true
   if (check === 'has_roster') return player.tags.contains('arpg_roster') && !arpgAdvDone(player, 'arpg:story/names')
   if (check === 'has_tags') return arpgCrewTagsHeld(player).length >= ARPG_HOLLOW_CREW.length
+  if (check === 'has_murals') return player.tags.contains('arpg_murals')
+  if (check === 'has_knife') return arpgStoryItemSlot(player, 'corin_knife') >= 0
+  if (check === 'told_wren') return arpgAdvDone(player, 'arpg:story/talk_wren_ch4_ilse')
+  if (check === 'escape_ready') return arpgEscapeReady(player)
   return false
 }
 
@@ -99,6 +107,30 @@ const arpgTalkAction = (player, action) => {
     arpgCrewTagsTake(player)
     grant('crew_home')
     player.tell(Text.yellow('Quest: Bring Them Home is done. Talsin will make something of the tags.'))
+  } else if (action === 'murals') {
+    if (!player.tags.contains('arpg_murals')) {
+      arpgGiveLore(player, 'quiet_murals')
+      player.tags.add('arpg_murals')
+    }
+    grant('murals')
+  } else if (action === 'escape') {
+    arpgEscapeStart(player, false)
+  } else if (action === 'waited') {
+    grant('waited')
+  } else if (action === 'knife') {
+    // Again if it was lost, until Talsin has it
+    if (!arpgAdvDone(player, 'arpg:story/knife') && arpgStoryItemSlot(player, 'corin_knife') < 0) {
+      arpgGive(player, arpgStoryItemSpec('corin_knife'))
+      player.tell(Text.yellow('Quest: take Corin\'s knife to Talsin at the forge.'))
+    }
+  } else if (action === 'knife_home') {
+    if (arpgStoryItemTake(player, 'corin_knife')) grant('knife')
+  } else if (action === 'harbinger_spec') {
+    if (!player.tags.contains('arpg_harbinger_spec')) {
+      arpgGiveLore(player, 'harbinger_spec')
+      player.tags.add('arpg_harbinger_spec')
+    }
+    grant('harbinger_spec')
   }
 }
 
@@ -130,6 +162,7 @@ const arpgTalk = (player, key, nodeId) => {
   player.tell(npc.title ? Text.of('').append(header).append(Text.gray(`, ${npc.title}`)) : header)
   node.text.forEach(line => {
     if (line.startsWith('*')) player.tell(Text.gray(line.substring(1)).italic())
+    else if (npc.whisper) player.tell(Text.gray(`"${line}"`))
     else player.tell(Text.white(`"${line}"`))
   })
   ;(node.opts || []).forEach(o => {
