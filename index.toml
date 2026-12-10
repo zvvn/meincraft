@@ -61,6 +61,14 @@ file = "kubejs/assets/arpg_curios/lang/en_us.json"
 hash = "2085450dddbbd4fe882e4afb56ec4f264356c578b635538df848cd563020d402"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/block/gem_bench_side.png"
+hash = "19a79c65706ecb5226a077444c1dd36e9662d694ab657cd6b7fc78e726471de6"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/gem_bench_top.png"
+hash = "70dc9f9ec5631787b7fe0ea47648920a4bc3bcadeda237869547fdfdcad7df81"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/block/stash_bottom.png"
 hash = "0643ef6d8f9cf5766dd0cde37df563b9a5bedc5876ea867c577e6c022d53e7e8"
 
@@ -79,6 +87,10 @@ hash = "7b4a6cdc37b05e3feb7208a9bbfec2026270ce1e59b4ef55e2059dde1eae6867"
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/respec_scroll.png"
 hash = "bb26dce913adf713223ca2b033916e90c6d2d9282b8180e86e47b2c05ed3a296"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/skill_gem.png"
+hash = "876b539d1f394da331705160ada813685357080479ece71e6014e542791e9475"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/tome_of_rebirth.png"
@@ -937,6 +949,14 @@ file = "kubejs/server_scripts/arpg_gear_tiers_data.js"
 hash = "32624258b5f2c7723445c303087fb65bac14fc3c9b8de9a4f47ba6f290eebe67"
 
 [[files]]
+file = "kubejs/server_scripts/arpg_gems.js"
+hash = "9138593dce81541565b087c51b11aca62cedf8e29055701eb6417788dce62d43"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_gems_data.js"
+hash = "bcb81fcf546fd830c7dbbc03b8fa2ec8ceecc7ddccaf0f06f3bc8f39e2bbad32"
+
+[[files]]
 file = "kubejs/server_scripts/arpg_guards.js"
 hash = "da7280431bce66e4f21bef08c9af83d9c25153250bde2140beedd1999af95e05"
 
@@ -946,7 +966,7 @@ hash = "10f6d47d7a11f38e5d099c0e93d7cfb7c92c51fb9a237086d7ad8920c0c7f16a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_hideout.js"
-hash = "18ecefa8a43065de09e558483d10c61a7cfc9f814f08a582ab868c4c6f75521b"
+hash = "b235d8bced575a902bcaacd6865ca1aeca8f582feded4814eda2d30d05f4f2a0"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_hollow.js"
@@ -954,7 +974,7 @@ hash = "d8581227cf6485b7252bfb29c4e36be3878893e6cf443d17d3095dc9af2ce5cb"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_kits.js"
-hash = "53b30e0c64ea78449cdc12a9b9294ac0ab7d7d3f45bcfa37e87e54a3c9dbe649"
+hash = "97837fb580cf7367676cf71be0365d4b5d69a77ef5ce4106a9f8fefce4b46120"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_level_health.js"
@@ -974,7 +994,7 @@ hash = "d043525d42882ef9113f01e64ba0f88eddef6fcf673a44a269eb2c05dfcb22fe"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "ecb711e9ceb8b46adaf89fa55c45027e84eec7ddef5afb86e4de16e2eb005a49"
+hash = "6e2d0892d3164d92ff25bfc06b4df94dcf8307c4750227281a2537c47ceca4c1"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
@@ -1026,11 +1046,11 @@ hash = "c502ac7b4dbd35d905b8fff597f4231ee46ffd8ef380bbe9ef21971bf7fe76c9"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_blocks.js"
-hash = "1c2e0a40e2a2db548630623f688cea27eeedec90d8a468b525d38ae8c902191a"
+hash = "60312f08dd3c2666fdfaef671b627ec25b45970e8e6f462230a668fd01dbbd3b"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_items.js"
-hash = "63b86dacb70698b922fc2e26243886ffd21b99f383e277e5ac2dee9ac7d2209e"
+hash = "dab9a1e4727a74b249071736167e65f69e27a0214c1d16265a6498146f3cfa90"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_shared_state.js"
