@@ -41,6 +41,26 @@
           "dimension": "aether:the_aether"
         }
       }
+    },
+    {
+      "condition": "minecraft:inverted",
+      "term": {
+        "condition": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {
+          "nbt": "{Tags:[\"arpg_pk_magic\"]}"
+        }
+      }
+    },
+    {
+      "condition": "minecraft:inverted",
+      "term": {
+        "condition": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {
+          "nbt": "{Tags:[\"arpg_pk_rare\"]}"
+        }
+      }
     }
   ],
   "entries": [

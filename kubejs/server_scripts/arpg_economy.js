@@ -30,9 +30,10 @@ const arpgAddGold = (player, amount) => {
 }
 
 // Gold for one kill: monster health x elite/boss multiplier x zone World Tier. Called by arpg_xp.js for each receiver.
+// Magic and Rare pack monsters: their life before the rank bonus x their item quantity (3x / 5x, arpg_mobpacks.js).
 const arpgKillGold = (entity, isBoss, isElite) => {
   const cfg = ARPG
-  let g = entity.maxHealth * cfg.GOLD_PER_HEALTH
+  let g = arpgPkBaseHealth(entity) * cfg.GOLD_PER_HEALTH * (isBoss ? 1 : arpgPkQuantity(entity))
   if (isBoss) g *= cfg.GOLD_BOSS
   else if (isElite) g *= cfg.GOLD_ELITE
   g *= 1 + cfg.GOLD_PER_TIER * (arpgZoneTier(entity).tier - 1)
