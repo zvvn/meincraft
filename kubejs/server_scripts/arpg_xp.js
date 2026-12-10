@@ -67,5 +67,7 @@ EntityEvents.death(event => {
       if (Math.random() < cfg.JEWEL_NORMAL_CHANCE[tier - 1]) arpgGiveJewel(p, Math.max(1, tier - 1))
       if (tier >= 2 && Math.random() < cfg.RESPEC_NORMAL_CHANCE) arpgGive(p, 'kubejs:respec_scroll')
     }
+    // Skill and support gems (arpg_gems_loot.js)
+    arpgGemDrops(p, p === killer, isBoss, isElite, fromSpawner, tier)
   })
 })

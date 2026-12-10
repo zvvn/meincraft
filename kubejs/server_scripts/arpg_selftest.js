@@ -88,6 +88,12 @@ const arpgStData = (st) => {
   Object.keys(ARPG_KITS).forEach(cls => {
     ARPG_KITS[cls].items.forEach(i => check('kit_item', itemId(i), arpgStHasIn(items, itemId(i))))
     spellList(ARPG_KITS[cls].book).forEach(s => check('kit_spell', s, arpgStHasIn(spells, 'irons_spellbooks:' + s)))
+    if (ARPG_KITS[cls].gem) {
+      check('kit_item', ARPG_KITS[cls].gem[0], arpgStHasIn(items, ARPG_KITS[cls].gem[0]))
+      check('kit_spell', ARPG_KITS[cls].gem[1], arpgStHasIn(spells, 'irons_spellbooks:' + ARPG_KITS[cls].gem[1]))
+      var kw = arpgKitGemWeapon(ARPG_KITS[cls])
+      check('kit_gem', `${cls} starter weapon holds ${ARPG_KITS[cls].gem[1]}`, !!kw && arpgGmList(kw).length === 1)
+    }
   })
   Object.keys(ARPG_QUEST_REWARDS).forEach(r => Object.keys(ARPG_QUEST_REWARDS[r]).forEach(cls => {
     var rw = ARPG_QUEST_REWARDS[r][cls]
@@ -154,6 +160,7 @@ const arpgStData = (st) => {
   arpgStashSelftest(st, check)
   arpgGemsSelftest(st, check)
   arpgSkillsSelftest(st, check)
+  arpgGemLootSelftest(st, check)
   arpgHollowSelftest(st, check)
   arpgCampSelftest(st, check)
   arpgAccessoriesSelftest(st, check)
