@@ -498,8 +498,9 @@ const arpgGmFromScroll = (stack) => {
 }
 
 // Turns every scroll in the player's inventory (bags, hotbar, armor, off hand) into gems, in place.
-const arpgGmConvertScrolls = (player) => {
-  if (player.isCreative()) return 0
+// Creative players keep their scrolls (so builders can still hand them out) unless they right-click one.
+const arpgGmConvertScrolls = (player, force) => {
+  if (player.isCreative() && !force) return 0
   const inv = player.inventory
   var n = 0
   for (var i = 0; i < inv.getContainerSize(); i++) {
@@ -522,11 +523,12 @@ const arpgGmConvertScrolls = (player) => {
 PlayerEvents.inventoryChanged(ARPG_GM.SCROLL, event => { ARPG_GM_SCAN[String(event.player.uuid)] = true })
 PlayerEvents.loggedIn(event => { ARPG_GM_SCAN[String(event.player.uuid)] = true })
 
-// A scroll is never cast or read: using one converts it.
+// A scroll is never cast or read, in any game mode: using one converts it on the spot. Iron's scrolls cost no
+// mana and have no cooldown, and in creative they are not used up, so a cast here would be free and endless.
 ItemEvents.rightClicked(ARPG_GM.SCROLL, event => {
   const p = event.player
-  if (!p || p.level.isClientSide() || p.isCreative()) return
-  ARPG_GM_SCAN[String(p.uuid)] = true
+  if (!p || p.level.isClientSide()) { event.cancel(); return }
+  try { arpgGmConvertScrolls(p, true) } catch (e) { console.error(`[gems] scroll conversion for ${p.username} failed: ${e}`) }
   event.cancel()
 })
 

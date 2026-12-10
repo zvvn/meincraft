@@ -7,7 +7,7 @@
 //   SpellCooldownAddedEvent.Pre  weapon skills use the full book cooldown (undoes Iron's swordsCooldownMultiplier), then Quickened
 //   SpellDamageEvent             stat bridge, Concentrated Power, Brutality, then Leech and Kindle on the final hit
 //   SpellSummonEvent             Minion Might (attack damage modifier on the summoned creature)
-//   SpellPreCastEvent            Bow skills need a bow or crossbow in either hand
+//   SpellPreCastEvent            Bow skills need a bow or crossbow in either hand; nothing casts from a scroll
 // Stat bridge (needs no support): Attack gems add a share of the caster's weapon damage to each hit (ARPG_GEMS
 // .weapon; Iron's own weapon-scaling strikes have 0), and Bow gems are multiplied by the Arrow Damage stat.
 // Event classes and fields checked against Iron's Spells 1.21.1-3.16.4 (api/events, MagicManager.addCooldown,
@@ -162,9 +162,17 @@ arpgSkHook('bow', 'SpellPreCastEvent', e => {
   e.setCanceled(true)
 })
 
+// Backstop for the scroll rule in arpg_gems.js: no spell is ever cast from a scroll, whatever starts the cast.
+arpgSkHook('scroll', 'SpellPreCastEvent', e => {
+  if (String(e.getCastSource()) !== 'SCROLL') return
+  const p = e.entity
+  if (p) p.setStatusMessage(Text.yellow('Scrolls can’t be cast. Socket the gem into a weapon or spellbook.'))
+  e.setCanceled(true)
+})
+
 // ---------------------------------------------------------------- self-test (called from arpgStData)
 const arpgSkillsSelftest = (st, check) => {
-  ;['cast', 'cooldown', 'damage', 'summon', 'bow'].forEach(h => check('skills', `Iron's event hook: ${h}`, !!ARPG_SK_HOOKS[h]))
+  ;['cast', 'cooldown', 'damage', 'summon', 'bow', 'scroll'].forEach(h => check('skills', `Iron's event hook: ${h}`, !!ARPG_SK_HOOKS[h]))
   const near = (a, b) => Math.abs(a - b) < 0.001
   const m = arpgSkCastMods({ empower: 1, concentrated: 30, efficiency: 30 })
   check('skills', `Empower + Concentrated + Efficiency: +1 level, mana x${m.mana.toFixed(3)}`, m.levels === 1 && near(m.mana, 1.2 * 1.3 * 0.7))

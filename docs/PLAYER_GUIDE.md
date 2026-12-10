@@ -1043,6 +1043,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-10:** Fix: spell scrolls could still be cast (free and endless in creative). No spell casts from a scroll any more, in any game mode; right-clicking a scroll turns it into its gem.
 - **2026-12-10:** Gems drop: monsters, elites and bosses now drop skill gems (mostly your class) and support gems, and every Gemcutter's Bench has a gem shop (`/gems shop`). Melee and ranger starter weapons come with their first gem socketed; existing characters get their starter gem once. Caster kits keep their spellbook.
 - **2026-12-10:** Support gems: link them to a weapon's skill at the Gemcutter's Bench (1 to 4 links by rarity). Eight supports: Empower, Concentrated Power, Efficiency, Quickened, Brutality, Leech, Kindle and Minion Might. Attack skills now add weapon damage, Bow skills scale with Arrow Damage and need a bow in hand, and weapon skills no longer get half cooldown. See [Skill gems](#skill-gems).
 - **2026-12-09:** Skill gems: every spell is now a gem you socket into a weapon (1 skill) or a spellbook at a Gemcutter's Bench, which stands next to every Stash. Spell scrolls you pick up turn into gems; two identical gems combine into one a level higher. Caster kits no longer include an Inscription Table. See [Skill gems](#skill-gems).
