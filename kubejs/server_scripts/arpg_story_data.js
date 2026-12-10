@@ -1,11 +1,13 @@
-// The Ninth Bell: NPC dialogue and lore books (chapters 1 to 3).
+// The Ninth Bell: NPC dialogue and lore books (chapters 1 to 4).
 // Story outline: docs/STORY.md. Dialogue is picked by story stage (arpgStoryStage in arpg_story.js):
 //   arrive  no class yet
 //   ch1     class chosen, chapter 1 not finished
 //   ch2     chapter 1 finished (Delve), no Sealkeeper broken yet
 //   ch3     a Sealkeeper broken (early gate): the Twilight Forest is open
 //   ch3_end the Hydra is dead (its tomb seen), the Ur-Ghast not yet
-//   later   the Ur-Ghast is dead (mid gate). Chapter 4 dialogue comes with chapter 4.
+//   later   the Ur-Ghast is dead (mid gate): chapter 4 opens, Ilse is somewhere in an Ancient City
+//   ch4_ilse out of the Ancient City with Ilse (arpg:story/escape); she is in the Wake Yard
+// Chapter 5 dialogue comes with chapter 5. An NPC with whisper: true speaks in grey (Ilse in the city).
 // A node can have an action (arpg_story.js, arpgTalkAction), a need (a check it requires, see arpgStoryCheck)
 // and opts that only show when a check passes: [label, node, check].
 // Each node: text (lines of speech; a line starting with '*' is narration), opts ([label, node] buttons).
@@ -92,6 +94,22 @@ const ARPG_NPCS = {
         text: ['The tower went quiet. I heard it from here, like a held breath let go.',
                'Ilse went down, you say. Into the dark under the world.',
                'Then the Otherside is next. Go quietly. Where she is going, noise is the enemy.']
+      },
+      ch4_ilse: {
+        text: ['She\'s in the Wake Yard. Sitting in my town, sharpening a knife, staring at my bell.',
+               'Ilse Marrow came back without the bell ringing for her. Forty years on that rope, and I have never once seen that.',
+               '*His hands don\'t leave the rope.',
+               'The Otherside, then the forge under the Nether, or the factory under the hills. Break what you have to. Odile is paying. Fen is praying. I am ringing.'],
+        opts: [['She has a question for you.', 'h_question'], ['What is the Harbinger?', 'h_harbinger']]
+      },
+      h_question: {
+        text: ['She has a great many questions. She always did.',
+               'Tell her the answer is the same as it was a year ago. The bell rings because the town needs it to. That is all a bell is for.',
+               '*It is the second time he has told you what a bell is for. You didn\'t ask.']
+      },
+      h_harbinger: {
+        text: ['A machine under the hills that wakes up angry. The old world built a lot of things that wake up angry.',
+               'Whatever it was built for, it has been waiting a long time to do it. Don\'t let it.']
       }
     }
   },
@@ -145,6 +163,20 @@ const ARPG_NPCS = {
       },
       later: {
         text: ['You came back down. Good. Ilse is ahead of you now, not behind. That is a different kind of hunt.']
+      },
+      ch4_ilse: {
+        text: ['*Sabeline is watching Ilse across the yard, and not the way you watch a student.',
+               'She came back thinner. Harder. Still holds a knife wrong.',
+               'She won\'t let me teach her anything now. So I\'ll teach you instead.'],
+        opts: [['Teach me what?', 's_dark'], ['Did you know she was alive?', 's_knew']]
+      },
+      s_dark: {
+        text: ['The Otherside. Everything there hunts by ear. Crouch and they lose you. Swing a sword and every one of them knows your name.',
+               'Fight in short, ugly bursts, then go quiet again. And keep moving. Silence that stands still is just a target that hasn\'t been found.']
+      },
+      s_knew: {
+        text: ['I hoped. Hoping is cheap; I\'ve had two hundred lives to save up for it.',
+               'She calls the Harbinger "the thing they built for us". I\'d like to know how she knows that. I\'d like to know a lot of things she won\'t say near the bell.']
       }
     }
   },
@@ -191,6 +223,16 @@ const ARPG_NPCS = {
       later: {
         text: ['The court is broken, then. Do you know what a broken court is? An empty market.',
                'I will have caravans in that forest by spring.']
+      },
+      ch4_ilse: {
+        text: ['Ilse Marrow, back in town, eating my bread and frightening my clerks.',
+               'She wants the bell quiet. Let me tell you what a quiet bell is, in my book. No new Stormborn. No Stormborn, no realm goods. No realm goods, no walls.',
+               'So I am paying double for anything from the Otherside. If she\'s going to be wrong, let her be wrong expensively.'],
+        opts: [['What do you want from down there?', 'o_echo']]
+      },
+      o_echo: {
+        text: ['Echo shards, sculk, anything that hums. And their silence, if you can bottle it. A wall that doesn\'t ring when the Storm hits it is worth a fortune.',
+               '*She makes a note.', 'I am only half joking. Ask Talsin.']
       }
     }
   },
@@ -259,6 +301,23 @@ const ARPG_NPCS = {
         text: ['The tower is quiet, and you look like someone who heard something they can\'t put down.',
                'Write it down. The Choir keeps what people can\'t carry.'],
         opts: [['I brought the crew\'s tags.', 'f_tags', 'has_tags']]
+      },
+      ch4_ilse: {
+        text: ['She\'s back.',
+               '*He keeps his back to the window that faces the Wake Yard.',
+               'Don\'t ask me to go and see her. I have records to keep.'],
+        opts: [['You know her.', 'f_know'], ['I copied the murals.', 'f_murals', 'has_murals'], ['I brought the crew\'s tags.', 'f_tags', 'has_tags']]
+      },
+      f_know: {
+        text: ['Everyone in Lanternfall knows Ilse Marrow.',
+               '*He sets his pen down, very carefully, as if it might go off.',
+               'Ask me again when the Storm is closer. I\'ll have a better lie ready by then.']
+      },
+      f_murals: {
+        text: ['*Fen reads your copy of the murals twice, and then a third time with his finger under each line.',
+               'A bell the size of a hill, ringing in every panel while the grey comes in.',
+               'The first page of our hymnbook has a line we sing every night and never explain: "Ring once for the lost, and the lost will know the way."',
+               'I always thought it meant the lost would find their way home. I never asked whose home.']
       }
     }
   },
@@ -296,7 +355,19 @@ const ARPG_NPCS = {
                'When Fen is done with the crew\'s tags, I want the metal. I\'ll make something worth wearing out of them.']
       },
       later: {
-        text: ['Dark Tower stone. Heavy, cold, wants to be a wall. I\'ll find it a better job.']
+        text: ['Dark Tower stone. Heavy, cold, wants to be a wall. I\'ll find it a better job.'],
+        opts: [['I have Corin\'s knife.', 't_knife', 'has_knife']]
+      },
+      ch4_ilse: {
+        text: ['Ilse brought back half the crew\'s gear and none of the crew. I\'ve been mending coats for people who won\'t be wearing them.',
+               'Sculk, echo shards: bring me anything that hums down there. I want to know why it goes so quiet when you hit it.'],
+        opts: [['I have Corin\'s knife.', 't_knife', 'has_knife']]
+      },
+      t_knife: {
+        text: ['*Talsin turns the knife over in her hands for a long time. She tests the edge with her thumb.',
+               'He kept it sharp. The idiot kept it sharp.',
+               '*She doesn\'t look up.', 'Leave it with me. I\'ll put it into something that cuts the right things.'],
+        need: 'has_knife', action: 'knife_home'
       }
     }
   },
@@ -338,6 +409,154 @@ const ARPG_NPCS = {
       later: {
         text: ['She got past the Ghast, then. And so did you.',
                'I\'ll stay. Someone should keep the camp, for when the others come back right.']
+      },
+      ch4_ilse: {
+        text: ['*Wren looks at you for a long moment.', 'You found her. It\'s all over your face.'],
+        opts: [['She\'s alive. Herself.', 'w_alive']]
+      },
+      w_alive: {
+        text: ['*Wren doesn\'t say anything. Then she sits down on the log bench, all at once, like someone cut her strings.',
+               'Herself. Good. Good.',
+               'Tell her I waited. Don\'t tell her I minded.']
+      }
+    }
+  },
+
+  // Ilse in the Ancient City (chapter 4, arpg_otherside.js). She only ever whispers down there.
+  ilse_city: {
+    name: 'Ilse Marrow', title: '', color: 'gray', whisper: true,
+    hand: 'minecraft:iron_sword',
+    nodes: {
+      arrive: { same: 'later' },
+      ch1: { same: 'later' },
+      ch2: { same: 'later' },
+      ch3: { same: 'later' },
+      ch3_end: { same: 'later' },
+      later: {
+        text: ['*A woman in a grey coat crouches behind the broken wall, a finger to her lips. Her eyes are almost the Storm\'s colour. Almost.',
+               'Don\'t talk. Whisper, if you have to. Everything down here listens.',
+               'You\'re the Ninth. Wren sent you? No. Wren waited. Wren always waits.'],
+        opts: [['Ilse Marrow?', 'i_who'], ['What is this place?', 'i_city'], ['What have you found?', 'i_murals']]
+      },
+      i_who: {
+        text: ['Captain of nothing, these days. I took eight people past the seals. I\'m bringing one of them back, and it isn\'t me.',
+               '*She almost smiles.', 'Sabeline would hate that line. She\'d say I was being dramatic in a library.'],
+        opts: [['What is this place?', 'i_city'], ['What have you found?', 'i_murals']]
+      },
+      i_city: {
+        text: ['The quiet city. The people here worked out what the Storm hunts by. Not light. Not blood. Sound.',
+               'So they stopped making any. Children were born and never cried. Then they stopped being born.',
+               'The thing in the deep is the last of their law. It doesn\'t hate you. It just can\'t stand the noise.'],
+        opts: [['What have you found?', 'i_murals']]
+      },
+      i_murals: {
+        text: ['*She tilts her lantern at the wall. Carved into the stone, panel after panel: a city under a sky full of rain, and over the city a bell the size of a hill.',
+               'In every panel somebody is ringing it. In every panel the grey comes closer. In the last one it\'s all grey, and the bell is still ringing.',
+               'I\'ve been reading this wall for a month. It\'s a warning. I think it\'s our warning. Copy it. Show Fen. Watch his face.'],
+        action: 'murals',
+        opts: [['Let\'s get you out of here.', 'i_go']]
+      },
+      i_go: {
+        text: ['Out? Every time I move, it hears me.',
+               '*Far below, something shifts in the sculk: a slow, enormous heartbeat.',
+               'Two of us, though. Two of us it might lose. Go wide, go slow, crouch when you can. Don\'t stop for anything shiny.',
+               'Ready?'],
+        opts: [['Now.', 'i_run', 'escape_ready']]
+      },
+      i_run: {
+        text: ['*She\'s already moving, low along the wall, and the heartbeat under the floor gets louder.'],
+        need: 'escape_ready', action: 'escape'
+      },
+      ch4_ilse: {
+        text: ['*She shakes her head and points up, toward the surface and Lanternfall.']
+      }
+    }
+  },
+
+  // Ilse in Lanternfall's Wake Yard, after the escape (chapter 4 on; arpg_otherside.js places her).
+  ilse: {
+    name: 'Ilse Marrow', title: 'Captain', color: 'gray',
+    hand: 'minecraft:iron_sword',
+    nodes: {
+      stranger: {
+        text: ['*A woman in a grey coat sits on an upturned crate, sharpening a knife. She doesn\'t look up.',
+               'Not yet. You haven\'t been underneath. Come back when you\'ve heard how quiet it gets.']
+      },
+      arrive: { same: 'stranger' },
+      ch1: { same: 'stranger' },
+      ch2: { same: 'stranger' },
+      ch3: { same: 'stranger' },
+      ch3_end: { same: 'stranger' },
+      later: { same: 'stranger' },
+      ch4_ilse: {
+        text: ['You walked out. Good. I wasn\'t sure the bell still reached that deep.',
+               '*She looks across the yard at the bell tower as if it owes her money.',
+               'I came back to ask Harrow one question. He\'s been very busy since I arrived.'],
+        opts: [['What question?', 'il_question'], ['What do you want?', 'il_want'], ['Wren is waiting for you.', 'il_wren', 'told_wren'], ['About Corin.', 'il_corin']]
+      },
+      il_question: {
+        text: ['The tomb in the swamp. The murals under the world. The bell on top of the drowned city. Same mark, three places.',
+               'So: why does a bell bring the dead back? And who taught one little trade town how to ring it?',
+               'He says "faith". Fen says nothing at all. Fen has always been very good at nothing at all.'],
+        opts: [['What do you want?', 'il_want']]
+      },
+      il_want: {
+        text: ['To stop it. The bell. Ours, theirs, every one of them, if there are more.',
+               'I know what that means for people like us. I\'ve done that arithmetic every night for a year.',
+               'I don\'t know why yet. Not properly. The murals point up: at the end, people ran upward. Somebody up there remembers.',
+               'Break through down here first. The machine under the hills, or the forge under the Nether. The archivist in the Otherside can tell you which one was built for us.']
+      },
+      il_wren: {
+        text: ['*Something in her face gives way for a moment, and then is put back where it was.',
+               'She waited. Of course she did.',
+               'I\'ll go to her when this is done. If I go now she\'ll follow me, and I need one of us not standing in the middle of it.'],
+        action: 'waited'
+      },
+      il_corin: {
+        text: ['Corin. He made soup out of nothing for forty days and nobody thanked him once.',
+               '*She holds out a short kitchen knife with a worn wooden grip, sharp enough to shave with.',
+               'He wanted Talsin to have this. I couldn\'t make myself walk into her forge. You do it.'],
+        action: 'knife'
+      }
+    }
+  },
+
+  // The mute archivist at the listening post in the Otherside (arpg_outposts.js). She writes; you point.
+  archivist: {
+    name: 'The Archivist', title: '', color: 'darkGray',
+    hand: 'minecraft:book',
+    nodes: {
+      arrive: { same: 'later' },
+      ch1: { same: 'later' },
+      ch2: { same: 'later' },
+      ch3: { same: 'later' },
+      ch3_end: { same: 'later' },
+      later: {
+        text: ['*A small woman in layered grey wool looks up from her shelves. She presses a finger to her lips, then taps the wool on the wall: it swallows the sound of your boots.',
+               '*She writes on a slate in neat chalk: WELCOME. NO VOICES HERE. I WRITE. YOU POINT.'],
+        opts: [['Point at her.', 'a_who'], ['Point out into the dark.', 'a_out'], ['Point at the mural outside.', 'a_mural'], ['Mime something huge, with guns.', 'a_harbinger']]
+      },
+      ch4_ilse: { same: 'later' },
+      a_who: {
+        text: ['*ARCHIVIST. THE LAST ONE. THE CITY ABOVE WAS OURS.',
+               '*She wipes the slate and writes again: WE CAME THROUGH THE MIRROR WHEN IT GOT TOO LOUD UP THERE. THEN IT GOT LOUD HERE TOO.'],
+        opts: [['Point out into the dark.', 'a_out'], ['Point at the mural outside.', 'a_mural']]
+      },
+      a_out: {
+        text: ['*SCULK HEARS. EVERYTHING HEARS. CROUCH. NO RUNNING. NO SHOUTING NAMES.',
+               '*Underneath, smaller: THE BIG THINGS ARE FROM THE OLD WORLD. THEY WERE TOOLS ONCE.'],
+        opts: [['Mime something huge, with guns.', 'a_harbinger']]
+      },
+      a_mural: {
+        text: ['*She points at the bell on her mural, then at you, then mimes pulling a rope.',
+               '*EVERY RING, IT LEARNS THE ROAD. WE STOPPED RINGING. IT CAME ANYWAY. TOO LATE.',
+               '*She underlines LEARNS twice, hard enough to snap the chalk.']
+      },
+      a_harbinger: {
+        text: ['*Her face goes still. She takes a folded drawing from a drawer and pushes it across the desk: a machine with a crown of barrels on its back.',
+               '*On the slate: HARBINGER. BUILT TO FIND BELL-WALKERS. YOUR KIND.',
+               '*Then, much smaller: SORRY.'],
+        action: 'harbinger_spec'
       }
     }
   },
@@ -354,7 +573,9 @@ const ARPG_NPCS = {
       'If the bell rings twice, that\'s someone coming back. Three times, that\'s trouble.',
       'There were lights in the forest portal last night. Grey ones. I didn\'t go and look.',
       'Somebody walked out of that portal at dawn, stood there a while, and walked back in. Had a crossbow.',
-      'Fen says not to stare into the portal after dark. Fen says a lot of things. I stopped staring anyway.'
+      'Fen says not to stare into the portal after dark. Fen says a lot of things. I stopped staring anyway.',
+      'That woman in the Wake Yard came in through the north gate without the bell ringing. I checked the log twice.',
+      'Captain Marrow told me to oil the gate hinges. Said a squeaky gate is a dinner bell. Then she laughed. I didn\'t.'
     ]
   }
 }
@@ -408,6 +629,33 @@ const ARPG_LORE = {
       'Day 31. Ash died at the gardener\'s hedge. The bell didn\'t answer. In here it can\'t. We buried him.\n\nDay 32. Ash came back.',
       'He knew my name. He knew the songs. His eyes were the colour of the Storm, and he asked me, very politely, to ring him home.',
       'By day 40 there were six of them. I burned the camp so they couldn\'t follow our things. Wren stays; someone has to wait for the next one.\n\nI go up. Then down.'
+    ]
+  },
+  quiet_murals: {
+    title: 'Murals of the Quiet City', author: 'the Ninth',
+    pages: [
+      'Copied from a wall deep in an Ancient City, by lantern light, for Brother Fen.\n\nPanel one: a city under rain. Over it, a bell the size of a hill. Tiny figures pull the rope.',
+      'Panel two: the rope again. At the edge of the city, a grey shape, like weather standing up.\n\nPanel three: the grey at the walls. People on the walls, waving. Waving it in?',
+      'Panel four: everything grey. No people. The bell still swinging.\n\nUnder it, cut later and badly, by someone in a hurry: a bell inside a circle.',
+      'Ilse\'s note in the margin, in charcoal:\n\n"They thought they were calling their dead home. They were. That was the problem."'
+    ]
+  },
+  ilse_deep: {
+    title: 'Ilse\'s Journal, the Deep', author: 'Ilse Marrow',
+    pages: [
+      'Day 302. The city is quiet the way a held breath is quiet. Every street ends in a wall with a mural on it, and every mural is the same bell.',
+      'Day 310. I don\'t sleep. Sleepers snore. I sat by the mural and counted the bell ringers. Nine, in the first panel. Always nine.',
+      'Day 331. The thing in the deep walked past me today, close enough to touch. It stopped, and listened, and I thought about Lanternfall\'s bell so hard I was sure it heard.',
+      'Day 340. Somebody new is coming. I can feel it the way you feel weather. The ninth. Let them be loud on the way in, so I know where they are.'
+    ]
+  },
+  harbinger_spec: {
+    title: 'The Hunter\'s Specification', author: 'the Archivist',
+    pages: [
+      'A folded drawing in very old ink, of a war machine with a crown of barrels. The writing around it is in the old script; the Archivist has chalked a translation on the back.',
+      '"WORK ORDER, FOR THE CHOIR OF THE GREAT BELL. One hunter, to find and end those who walk back out of the grey. It is to listen for the bell, and go where it rings."',
+      '"Its frame and its heart to be cast at the forge beneath the fire, by the Smith of Souls, who does not sleep."\n\n(The Netherite Monstrosity. The Harbinger\'s maker.)',
+      'At the bottom, in the Archivist\'s chalk:\n\nTHEY RANG. THE BELL-WALKERS CAME. THE GREY CAME AFTER. THEY BUILT THIS TO UNDO IT.\n\nIT DID NOT UNDO IT.'
     ]
   },
   tomb_marks: {
