@@ -1738,11 +1738,11 @@ hash = "cbd4884dfe41dd8055b43ba8f5d89602e38432405b11f204b0de79bcf45a14d7"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_mobpacks.js"
-hash = "5d1f4bd7e287152ebd21c99cfe6524f82a6fc3bd35414f105bfd31b51d520a96"
+hash = "af5d6f90008f5f771005b08f84aa066fc02f80e3fa3d17710f5536a633ce67d1"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_mobpacks_data.js"
-hash = "37fbbfaea3230edd70c0980a82d0829eae533ef3e540378a87193f0919200567"
+hash = "89f49c52df49ef7956cb4c1d5c20f96d1e4f3f27eeda7ec345d8d0fa21a8e53c"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_npc_ai.js"
