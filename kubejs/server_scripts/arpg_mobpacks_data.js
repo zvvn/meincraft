@@ -54,6 +54,13 @@ const ARPG_PK = {
   MIN_CHAPTER: 1,      // packs start once you've picked a class
   RARE_MIN_LEVEL: 5,   // and Rare packs at character level 5
 
+  // ---- Outlines: blue for Magic, yellow for Rare, only while the player can see the monster ----
+  GLOW: {
+    EVERY: 10,         // ticks between line-of-sight checks per player
+    RANGE: 48,         // blocks
+    TEAMS: { magic: ['arpg_pk_magic', 'BLUE'], rare: ['arpg_pk_rare', 'YELLOW'] }   // team name, ChatFormatting colour
+  },
+
   // ---- Natural spawns: some ordinary monsters become Magic or Rare on their own ----
   NATURAL_MAGIC: 0.03,
   NATURAL_RARE: 0.004,
