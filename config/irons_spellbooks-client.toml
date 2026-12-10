@@ -1,0 +1,14 @@
+# Meincraft defaults: stop spell and skill gem casts from pulling your own head into the
+# first-person view.
+# Epic Fight x Iron's Spells: Enhanced Animations plays full-body Epic Fight cast animations.
+# With these two options on (Iron's default), first person renders the animated arms/items
+# from the body's head position, so the camera ends up inside your own head. The compat
+# mod's page says to turn both off.
+# Keys checked against Iron's Spells ClientConfigs (1.21 branch). Any key not listed here
+# keeps Iron's default; NeoForge fills them in on first launch.
+# Players can still change these in game: Mods > Iron's Spells 'n Spellbooks > Config.
+
+[Animations]
+	# What to render in first person while casting.
+	showFirstPersonArms = false
+	showFirstPersonItems = false
