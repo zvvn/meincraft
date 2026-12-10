@@ -152,6 +152,7 @@ const arpgStData = (st) => {
   arpgTownWaystoneSelftest(st, check)
   arpgHideoutSelftest(st, check)
   arpgStashSelftest(st, check)
+  arpgGemsSelftest(st, check)
   arpgHollowSelftest(st, check)
   arpgCampSelftest(st, check)
   arpgAccessoriesSelftest(st, check)

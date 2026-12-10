@@ -27,4 +27,11 @@ StartupEvents.registry('item', event => {
     .displayName('Jewel')
     .maxStackSize(1)
     .rarity('uncommon')
+
+  // Skill Gem: one active skill (an Iron's Spells spell and its level, kept in the item's custom data).
+  // Made and socketed by server_scripts/arpg_gems.js; Iron's scrolls turn into these when picked up.
+  event.create('skill_gem')
+    .displayName('Skill Gem')
+    .maxStackSize(16)
+    .rarity('uncommon')
 })

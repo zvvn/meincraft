@@ -5,8 +5,8 @@
 // Item and spell ids checked against Epic Fight 1.21.1 and Iron's Spellbooks 1.21 sources.
 
 // Caster kits come with the spells already inscribed in the copper spellbook (5 slots), because
-// Iron's refuses to cast recast spells such as Raise Dead from a scroll. They also get an
-// Inscription Table so quest scrolls can be added to the book.
+// Iron's refuses to cast recast spells such as Raise Dead from a scroll. Further skills are skill gems,
+// socketed at a Gemcutter's Bench (arpg_gems.js), so kits no longer include an Inscription Table.
 const ARPG_KITS = {
   warrior:     { items: ['epicfight:stone_greatsword'], book: [] },
   paladin:     { items: ['epicfight:stone_longsword', 'minecraft:shield'], book: ['heal'] },
@@ -33,7 +33,6 @@ const arpgGiveKit = (player, cls) => {
   kit.items.forEach(i => arpgGive(player, i))
   if (kit.book.length) {
     arpgGive(player, arpgBookSpec(kit.book))
-    arpgGive(player, 'irons_spellbooks:inscription_table')
     player.tell(Text.aqua('Your spells are inscribed in your spellbook. Equip it (it goes in the spellbook slot), then cast with the spell wheel.'))
   }
   if (!player.tags.contains('arpg_compass_given')) arpgGiveCompass(player)

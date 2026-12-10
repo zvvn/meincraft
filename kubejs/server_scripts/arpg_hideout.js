@@ -145,6 +145,8 @@ const arpgHoEnsure = (server, uuid, name) => {
   }
   // every plot gets a Stash, older plots included (arpg_stash.js); a failure here never blocks the hideout
   try { arpgPsHideoutEnsure(server, level, slot) } catch (e) { console.error(`[hideout] plot ${slot} stash: ${e}`) }
+  // and a Gemcutter's Bench beside the Stash (arpg_gems.js)
+  try { arpgGmHideoutEnsure(server, level, slot) } catch (e) { console.error(`[hideout] plot ${slot} bench: ${e}`) }
   return slot
 }
 

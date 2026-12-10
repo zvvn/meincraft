@@ -102,8 +102,31 @@ KEY = [
 KEY1_PAL = {"k": (40, 40, 50), "m": (150, 160, 175), "M": (215, 225, 235)}
 KEY2_PAL = {"k": (50, 20, 50), "m": (190, 140, 40), "M": (250, 215, 90)}
 
+# Skill Gem (server_scripts/arpg_gems.js): a round-cut gem, teal, so it never looks like a jewel.
+SKILL_GEM = [
+    "................",
+    "................",
+    "......kkkk......",
+    "....kkLWLLkk....",
+    "...kLWLllLLlk...",
+    "..klLLllllLllk..",
+    "..kllMMllMMllk..",
+    ".kllmMMmmMMmllk.",
+    ".kmmmmMmmMmmmmk.",
+    "..kmmmmMMmmmmk..",
+    "..kdmmmmmmmmdk..",
+    "...kdmmmmmmdk...",
+    "....kkddddkk....",
+    "......kkkk......",
+    "................",
+    "................",
+]
+SKILL_GEM_PAL = {"k": (10, 40, 44), "L": (190, 255, 245), "W": (255, 255, 255), "l": (110, 225, 215),
+                 "m": (30, 160, 160), "M": (70, 200, 195), "d": (15, 95, 100)}
+
 ITEMS = {
     "jewel": (GEM, GEM_PAL),
+    "skill_gem": (SKILL_GEM, SKILL_GEM_PAL),
     "respec_scroll": (SCROLL, SCROLL_PAL),
     "tome_of_rebirth": (TOME, TOME_PAL),
     "trial_key_1": (KEY, KEY1_PAL),
@@ -169,7 +192,49 @@ STASH_BOTTOM = [
 STASH_PAL = {"k": (28, 22, 18), "i": (120, 124, 132), "w": (92, 60, 34), "d": (64, 41, 24),
              "g": (176, 126, 30), "G": (250, 210, 80)}
 
+# The Gemcutter's Bench (startup_scripts/arpg_blocks.js): a stone-topped workbench with a teal gem in a vice.
+BENCH_TOP = [
+    "kkkkkkkkkkkkkkkk",
+    "ksSsssSsssssSssk",
+    "ksssssssssssssSk",
+    "kssSssssiiissssk",
+    "ksssssiiTiisssSk",
+    "kSsssiiTtTiisssk",
+    "ksssssiiTiisssSk",
+    "kssssssiiisssssk",
+    "ksssSssssssssssk",
+    "kssssssssSsssssk",
+    "ksSssssssssssssk",
+    "ksssssssssSssssk",
+    "kssSsssssssssSsk",
+    "kssssssssssssssk",
+    "kSsssssSsssssssk",
+    "kkkkkkkkkkkkkkkk",
+]
+BENCH_SIDE = [
+    "kkkkkkkkkkkkkkkk",
+    "ksssssssssssssss",
+    "kkkkkkkkkkkkkkkk",
+    "kwwdwwwwdwwwwdwk",
+    "kwwdwwwwdwwwwdwk",
+    "kddddddddddddddk",
+    "kwwwwdwwwiiwwwwk",
+    "kwwwwdwwiTtiwwwk",
+    "kddddddddiiddddk",
+    "kwwdwwwwdwwwwdwk",
+    "kwwdwwwwdwwwwdwk",
+    "kddddddddddddddk",
+    "kwk..........kwk",
+    "kwk..........kwk",
+    "kwk..........kwk",
+    "kkk..........kkk",
+]
+BENCH_PAL = {"k": (28, 22, 18), "s": (140, 140, 146), "S": (115, 115, 122), "w": (150, 104, 60), "d": (104, 70, 40),
+             "i": (120, 124, 132), "T": (40, 190, 185), "t": (200, 255, 250)}
+
 BLOCKS = {
+    "gem_bench_top": (BENCH_TOP, BENCH_PAL),
+    "gem_bench_side": (BENCH_SIDE, BENCH_PAL),
     "stash_side": (STASH_SIDE, STASH_PAL),
     "stash_top": (STASH_TOP, STASH_PAL),
     "stash_bottom": (STASH_BOTTOM, STASH_PAL),
