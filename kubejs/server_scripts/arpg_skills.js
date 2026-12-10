@@ -44,8 +44,20 @@ const arpgSkGemMatch = (spellId, school, scope) => {
 }
 
 // School of an Iron's spell as 'fire', 'holy', ...
+// Tries the school id first, then the school's damage type (irons_spellbooks:<school>_magic).
+const ARPG_SK_SCHOOL_WARNED = arpgShared('school_warned', {})
 const arpgSkSchool = (spell) => {
-  try { return String(spell.getSchoolType().getId().getPath()) } catch (e) { return '' }
+  var errs = []
+  try {
+    var id = String(spell.getSchoolType().getId())
+    if (id.indexOf(':') > 0) return id.split(':')[1]
+  } catch (e) { errs.push(String(e)) }
+  try {
+    var dt = String(spell.getSchoolType().getDamageType().location())
+    if (dt.endsWith('_magic')) return dt.split(':')[1].replace(/_magic$/, '')
+  } catch (e) { errs.push(String(e)) }
+  if (!ARPG_SK_SCHOOL_WARNED.done) { ARPG_SK_SCHOOL_WARNED.done = true; console.warn(`[skills] no school for ${spell}: ${errs.join(' | ')}`) }
+  return ''
 }
 
 // Extra gem levels from ascendancy nodes ('gem_level' effects in ARPG_ASC_FX) for this spell.
