@@ -1702,7 +1702,7 @@ hash = "32624258b5f2c7723445c303087fb65bac14fc3c9b8de9a4f47ba6f290eebe67"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gems.js"
-hash = "2b60a9b58f3cf609cb77dbbd129f71e03d2a8d7432573ae8f9e04394c8e7aad9"
+hash = "b03633b509fc751661d8e637b104add360215582b94998e007400795fb6b4d7a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gems_data.js"
@@ -1794,7 +1794,7 @@ hash = "8515ab27077c9a997d97a97b8ad6b8ba48e707aaf9a64641a17f11bfef700d66"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_stash.js"
-hash = "33c0bffc14797578f2b79e1f220ad6fe7bf43f6d8dc46e5d09254cb77eb0240a"
+hash = "2bfcbbbc53f206b4ce7673073015637c6bd23e86f6b747e057ca53e2cd9efcee"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story.js"
@@ -1851,6 +1851,10 @@ hash = "efb6e28072ff0efd7744ac61c789f8083aabaec10b19699f38a3200e7e8f9c84"
 [[files]]
 file = "kubejs/startup_scripts/arpg_spawner_tag.js"
 hash = "b16fc7a605bb5051e87358221a576c3d12664d4dc8563e8cc669b94e504f9893"
+
+[[files]]
+file = "kubejs/startup_scripts/arpg_stash_tabs_client.js"
+hash = "ab1e28e3211e4dd2cca549bde5c659f820623ef5d3185a114c63e6add1e54f3f"
 
 [[files]]
 file = "mods/aether.pw.toml"
