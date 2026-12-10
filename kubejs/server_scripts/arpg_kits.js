@@ -7,13 +7,22 @@
 // Caster kits come with the spells already inscribed in the copper spellbook (5 slots), because
 // Iron's refuses to cast recast spells such as Raise Dead from a scroll. Further skills are skill gems,
 // socketed at a Gemcutter's Bench (arpg_gems.js), so kits no longer include an Inscription Table.
+// gem: [weapon, spell] = the class's starter weapon with its starter skill gem already socketed (arpg_gems.js).
 const ARPG_KITS = {
-  warrior:     { items: ['epicfight:stone_greatsword'], book: [] },
-  paladin:     { items: ['epicfight:stone_longsword', 'minecraft:shield'], book: ['heal'] },
-  rogue:       { items: ['2x epicfight:stone_dagger'], book: [] },
-  ranger:      { items: ['minecraft:bow', '64x minecraft:arrow', 'epicfight:stone_dagger'], book: [] },
+  warrior:     { items: [], gem: ['epicfight:stone_greatsword', 'flaming_strike'], book: [] },
+  paladin:     { items: ['minecraft:shield'], gem: ['epicfight:stone_longsword', 'divine_smite'], book: ['heal'] },
+  rogue:       { items: ['epicfight:stone_dagger'], gem: ['epicfight:stone_dagger', 'shadow_slash'], book: [] },
+  ranger:      { items: ['64x minecraft:arrow', 'epicfight:stone_dagger'], gem: ['minecraft:bow', 'arrow_volley'], book: [] },
   sorcerer:    { items: [], book: ['firebolt', 'icicle'] },
   necromancer: { items: [], book: ['raise_dead', 'blood_needles'] }
+}
+
+// The kit's starter weapon with its gem socketed, or null.
+const arpgKitGemWeapon = (kit) => {
+  if (!kit.gem) return null
+  const w = arpgStack(kit.gem[0])
+  if (!w) return null
+  return arpgGmSocket(w, { spell: kit.gem[1], level: 1 }).ok ? w : null
 }
 
 // Component format from Iron's SpellContainer.CODEC (1.21 branch): maxSpells, spellWheel, mustEquip, data[{id, index, level}]
@@ -31,6 +40,13 @@ const arpgGiveKit = (player, cls) => {
   if (!kit) return
   arpgGive(player, '8x minecraft:bread')
   kit.items.forEach(i => arpgGive(player, i))
+  if (kit.gem) {
+    var w = arpgKitGemWeapon(kit)
+    if (w) {
+      arpgGive(player, w)
+      player.tell(Text.aqua('Your starter weapon holds your first skill gem. Hold it and press V to use the skill (R opens the spell wheel).'))
+    } else arpgGive(player, kit.gem[0])
+  }
   if (kit.book.length) {
     arpgGive(player, arpgBookSpec(kit.book))
     player.tell(Text.aqua('Your spells are inscribed in your spellbook. Equip it (it goes in the spellbook slot), then cast with the spell wheel.'))
@@ -59,9 +75,16 @@ PlayerEvents.tick(event => {
       player.tags.add('arpg_kit_v2')
       arpgKitFix(player, cls)
     }
+    // Characters from before skill gems: their class's starter gem, once, to socket at a Gemcutter's Bench.
+    if (!player.tags.contains('arpg_kit_gem') && ARPG_KITS[cls] && ARPG_KITS[cls].gem) {
+      player.tags.add('arpg_kit_gem')
+      arpgGive(player, arpgGemSpec(ARPG_KITS[cls].gem[1], 1))
+      player.tell(Text.aqua('Skill gems are here: your class starter gem is in your inventory. Socket it into your weapon at a Gemcutter\u2019s Bench (next to every Stash).'))
+    }
     return
   }
   player.tags.add(tag)
   player.tags.add('arpg_kit_v2')
+  player.tags.add('arpg_kit_gem')
   arpgGiveKit(player, cls)
 })

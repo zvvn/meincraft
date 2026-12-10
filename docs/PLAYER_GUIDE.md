@@ -169,12 +169,12 @@ There are six classes. Your class is the first node you buy in the skill tree. I
 
 | Class | Role | Combat mode | Starter kit | Talent branches |
 | --- | --- | --- | --- | --- |
-| **Warrior** | Melee tank and bruiser | Epic Fight | Stone greatsword | Defense, Two-Handed, Command |
-| **Paladin** | Holy melee with healing | Epic Fight | Stone longsword, shield, spellbook with *Heal* | Holy, Bulwark, Zeal |
-| **Rogue** | Fast crits and dodges | Epic Fight | Two stone daggers | Shadow, Blades, Venom |
-| **Ranger** | Bow damage and mobility | Vanilla | Bow, 64 arrows, stone dagger | Marksman, Hunter, Survival |
-| **Sorcerer** | Elemental caster | Vanilla | Spellbook with *Firebolt* and *Icicle*, Inscription Table | Fire, Ice, Storm |
-| **Necromancer** | Summoner and blood/curse caster | Vanilla | Spellbook with *Raise Dead* and *Blood Needles*, Inscription Table | Bone, Blood, Curse |
+| **Warrior** | Melee tank and bruiser | Epic Fight | Stone greatsword with the *Flaming Strike* gem | Defense, Two-Handed, Command |
+| **Paladin** | Holy melee with healing | Epic Fight | Stone longsword with the *Divine Smite* gem, shield, spellbook with *Heal* | Holy, Bulwark, Zeal |
+| **Rogue** | Fast crits and dodges | Epic Fight | Two stone daggers, one with the *Shadow Slash* gem | Shadow, Blades, Venom |
+| **Ranger** | Bow damage and mobility | Vanilla | Bow with the *Arrow Volley* gem, 64 arrows, stone dagger | Marksman, Hunter, Survival |
+| **Sorcerer** | Elemental caster | Vanilla | Spellbook with *Firebolt* and *Icicle* | Fire, Ice, Storm |
+| **Necromancer** | Summoner and blood/curse caster | Vanilla | Spellbook with *Raise Dead* and *Blood Needles* | Bone, Blood, Curse |
 
 Kits are starter (T0) gear, so nothing in them is level-locked. Iron opens at level 6 (see [Gear tiers and level locks](#gear-tiers-and-level-locks)). Every kit also includes 8 bread. You get each class's kit once per character. Picking the same class again after a talent reset does not give a second kit.
 
@@ -239,7 +239,17 @@ Every active skill is a gem, like in Path of Exile. A gem is one spell at one le
 
 **How skills scale.** Spell skills scale with Spell Power and their school's Spell Power, as before. **Attack** skills (Stomp, Earthquake, Echoing Strikes, Burning Dash and the like) also add 60% of your weapon's damage to every hit. Flaming Strike, Divine Smite, Shadow Slash and Raise Hell already add your full weapon damage. **Bow** skills (Arrow Volley, Fire Arrow, Poison Arrow, Magic Arrow, Lightning Lance) need a bow or crossbow in your hand and scale with Arrow Damage. A weapon skill has the same cooldown as the same skill in a spellbook.
 
-Coming next: gems and supports from loot, a Lanternfall gem vendor and quests, then talents and ascendancies that scale skills. Until then ops can hand them out with `/gems give <player> skill <spell> <level>` or `/gems give <player> support <id> <grade>`.
+**Where gems come from.**
+
+- **Starter kit:** melee and ranger kits come with the first gem already in the weapon. Characters from before skill gems get their class's starter gem once, to socket at a Bench.
+- **Monsters:** now and then a skill gem (6 in 10 from your own class) or a support gem drops straight into your inventory, more often in higher World Tiers and from elites. Spell scrolls still drop and turn into gems of any class. Spawner mobs drop none.
+- **Bosses:** every player in range gets a skill gem one level higher than usual, and often a support one grade higher.
+- **Gem shop:** at any Gemcutter's Bench, `/gems shop` (or the **[Gem shop]** button) sells level-1 starter and early gems of your class for 250 gold, mid-tier ones for 1,500 gold from character level 24, and Lesser supports for 400 gold.
+- **Quests:** class spell rewards arrive as scrolls and become gems.
+
+Drops by World Tier: Tier 1 starter and early gems, Tier 2 early, Tier 3 early and mid, Tier 4 mid, Tiers 5 and 6 mid and late, Tier 7 late. Supports are Lesser up to Tier 3, normal from Tier 4, sometimes Greater in Tier 7.
+
+Coming next: talents and ascendancies that scale skills, then gem XP and Linking Sigils.
 
 > Iron's Spells' key names can differ between versions. If R and V don't do the above, look under **Options > Controls > Iron's Spellbooks**.
 
@@ -991,7 +1001,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 | `/arpg info` | Shows your level, class, hardcore status, opened gates, active keystone and ascendancy mechanics, World Tier, gold and respec cost |
 | `/arpg lostfound` | Lost & Found: shows and claims items that didn't fit in your inventory |
 | `/stash` | Your stash tabs. Open them at a Stash in your hideout or in Lanternfall (see [Your Stash](#your-stash-)) |
-| `/gems` | How skill gems work. `/gems take <n>` takes gem n out of the held weapon or spellbook, `/gems unlink <n>` takes support n off the held weapon (stand at a Gemcutter's Bench; see [Skill gems](#skill-gems)) |
+| `/gems` | How skill gems work. `/gems take <n>` takes gem n out of the held weapon or spellbook, `/gems unlink <n>` takes support n off the held weapon, `/gems shop` buys gems with gold (stand at a Gemcutter's Bench; see [Skill gems](#skill-gems)) |
 | `/arpg respec` | Shows the gold price of a talent reset; `/arpg respec confirm` pays it |
 | `/arpg fxdebug` | Toggles a per-hit readout of which keystone and ascendancy mechanics fired. Handy if one seems not to work |
 | `/arpg hardcore accept` | Become hardcore (up to level 5 only) |
@@ -1033,6 +1043,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-10:** Gems drop: monsters, elites and bosses now drop skill gems (mostly your class) and support gems, and every Gemcutter's Bench has a gem shop (`/gems shop`). Melee and ranger starter weapons come with their first gem socketed; existing characters get their starter gem once. Caster kits keep their spellbook.
 - **2026-12-10:** Support gems: link them to a weapon's skill at the Gemcutter's Bench (1 to 4 links by rarity). Eight supports: Empower, Concentrated Power, Efficiency, Quickened, Brutality, Leech, Kindle and Minion Might. Attack skills now add weapon damage, Bow skills scale with Arrow Damage and need a bow in hand, and weapon skills no longer get half cooldown. See [Skill gems](#skill-gems).
 - **2026-12-09:** Skill gems: every spell is now a gem you socket into a weapon (1 skill) or a spellbook at a Gemcutter's Bench, which stands next to every Stash. Spell scrolls you pick up turn into gems; two identical gems combine into one a level higher. Caster kits no longer include an Inscription Table. See [Skill gems](#skill-gems).
 - **2026-12-08:** New characters start with 1 stash tab and can buy up to 9: 2,000 gold for tab 2, then 5,000, 10,000, 50,000, 200,000, 500,000, 750,000 and 1,000,000. Tabs you already have (including the old 2 free ones) stay yours.

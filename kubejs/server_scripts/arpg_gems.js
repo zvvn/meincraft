@@ -303,7 +303,7 @@ const arpgGmHelp = (player) => {
   player.tell(Text.gold('Gemcutter’s Bench: ').append(Text.gray(
     'hold a weapon or spellbook in your main hand and a skill gem in your off hand, then right-click the Bench to socket it. ' +
     'A support gem in your off hand links to a weapon\u2019s skill. Right-click with an empty off hand to see and take out its gems. ' +
-    'Two identical gems, one in each hand, combine into one a level higher.')))
+    'Two identical gems, one in each hand, combine into one a level higher. ')).append(Text.yellow('[Gem shop]').clickRunCommand('/gems shop')))
 }
 
 // The held item's gems in chat, each with a [Take out] button.
