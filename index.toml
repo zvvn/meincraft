@@ -954,11 +954,15 @@ hash = "32624258b5f2c7723445c303087fb65bac14fc3c9b8de9a4f47ba6f290eebe67"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gems.js"
-hash = "c787744a31655ff50b90a698884a73b47bbdb345363ea2d1cef83781ecaa9a1d"
+hash = "eef523830ec751c1651e8599d29398be536bb2545a263e30d90818244ed378a5"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gems_data.js"
 hash = "562e1409972f626495ffb0408e6b1edcfa9e6848c5f29cfa310fd96527bcac06"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_gems_loot.js"
+hash = "e3264ed0cd048a3603cb22566bb8b82d2df7c52bbd11b83c92e6e5bc9d1acebc"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_guards.js"
@@ -978,7 +982,7 @@ hash = "d8581227cf6485b7252bfb29c4e36be3878893e6cf443d17d3095dc9af2ce5cb"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_kits.js"
-hash = "97837fb580cf7367676cf71be0365d4b5d69a77ef5ce4106a9f8fefce4b46120"
+hash = "9a09a5bf85c03dbb25e6ffefe5883edee9475af826bcb2a989f95a3a06674369"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_level_health.js"
@@ -998,7 +1002,7 @@ hash = "d043525d42882ef9113f01e64ba0f88eddef6fcf673a44a269eb2c05dfcb22fe"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "90add7325adbff50cac6dceca8edd3c27b76d02f932e9e83ff3b67229ba63fa2"
+hash = "f94b138905a6631dbf4f52df3b0c9d680ad483e6e7e7eed8a884ffed27008e3d"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
@@ -1046,7 +1050,7 @@ hash = "446310be29efa8b562f6e8842b9a70ffde02b53e34e87cd41eaf1c79dafeff66"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_xp.js"
-hash = "3cf6cdef61402584fbd4d1aeb0bff06bfe762e3b63213195343612808eeeb99c"
+hash = "bec728930572a0e957585137ac9d19805a966a90284d1f63a8ebaa1c58c8065e"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_aether_stats.js"
