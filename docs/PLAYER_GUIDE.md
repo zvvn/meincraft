@@ -221,7 +221,25 @@ Every active skill is a gem, like in Path of Exile. A gem is one spell at one le
 - **Class gems:** each gem's tooltip names the class it belongs to and its tags (Attack, Projectile, Area, Minion and so on). Any class can socket any gem. Teleport, Recall, Counterspell, Summon Horse, Planar Sight and Cleanse belong to every class.
 - Built-in skills on Iron's own magic weapons and unique items can't be changed. A skill can't be in your equipped spellbook and on your weapon at the same time.
 
-Coming next: support gems that link to a weapon's skill, talents and ascendancies that scale skills, and gem drops replacing scrolls in loot.
+**Support gems** link to a weapon's skill and change it. Hold the weapon in your main hand and the support in your off hand, then right-click the Bench; **[Unlink]** in the Bench list (or `/gems unlink <n>`) gives it back. Supports stay on the weapon when you swap its skill. They only work on a skill in a weapon you are holding, never on spellbook skills.
+
+- **Links:** a weapon holds 1 support, or by Apotheosis rarity: Uncommon 2, Rare 3, Epic and Mythic 4. Each support's name can be on a weapon only once.
+- **Grades:** Lesser, normal and Greater. Most supports make the skill cost more mana.
+
+| Support | Works with | Lesser / normal / Greater | Mana |
+| --- | --- | --- | --- |
+| Empower | Any skill | +1 / +1 / +2 skill level | +20% |
+| Concentrated Power | Any skill | 20 / 30 / 40% more damage | +30% |
+| Efficiency | Any skill | 20 / 30 / 40% less mana cost | none |
+| Quickened | Any skill | 20 / 25 / 30% shorter cooldown | +20% |
+| Brutality | Attack skills | adds 30 / 40 / 50% of your weapon damage to each hit | +10% |
+| Leech | Any skill | heal 3 / 4 / 5% of the damage dealt | +10% |
+| Kindle | Any skill | hits set the target on fire for 2 / 3 / 4 s | +10% |
+| Minion Might | Minion skills | minions deal 20 / 30 / 40% more damage | +20% |
+
+**How skills scale.** Spell skills scale with Spell Power and their school's Spell Power, as before. **Attack** skills (Stomp, Earthquake, Echoing Strikes, Burning Dash and the like) also add 60% of your weapon's damage to every hit. Flaming Strike, Divine Smite, Shadow Slash and Raise Hell already add your full weapon damage. **Bow** skills (Arrow Volley, Fire Arrow, Poison Arrow, Magic Arrow, Lightning Lance) need a bow or crossbow in your hand and scale with Arrow Damage. A weapon skill has the same cooldown as the same skill in a spellbook.
+
+Coming next: gems and supports from loot, a Lanternfall gem vendor and quests, then talents and ascendancies that scale skills. Until then ops can hand them out with `/gems give <player> skill <spell> <level>` or `/gems give <player> support <id> <grade>`.
 
 > Iron's Spells' key names can differ between versions. If R and V don't do the above, look under **Options > Controls > Iron's Spellbooks**.
 
@@ -973,7 +991,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 | `/arpg info` | Shows your level, class, hardcore status, opened gates, active keystone and ascendancy mechanics, World Tier, gold and respec cost |
 | `/arpg lostfound` | Lost & Found: shows and claims items that didn't fit in your inventory |
 | `/stash` | Your stash tabs. Open them at a Stash in your hideout or in Lanternfall (see [Your Stash](#your-stash-)) |
-| `/gems` | How skill gems work. `/gems take <n>` takes gem n out of the held weapon or spellbook (stand at a Gemcutter's Bench; see [Skill gems](#skill-gems)) |
+| `/gems` | How skill gems work. `/gems take <n>` takes gem n out of the held weapon or spellbook, `/gems unlink <n>` takes support n off the held weapon (stand at a Gemcutter's Bench; see [Skill gems](#skill-gems)) |
 | `/arpg respec` | Shows the gold price of a talent reset; `/arpg respec confirm` pays it |
 | `/arpg fxdebug` | Toggles a per-hit readout of which keystone and ascendancy mechanics fired. Handy if one seems not to work |
 | `/arpg hardcore accept` | Become hardcore (up to level 5 only) |
@@ -1015,6 +1033,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-10:** Support gems: link them to a weapon's skill at the Gemcutter's Bench (1 to 4 links by rarity). Eight supports: Empower, Concentrated Power, Efficiency, Quickened, Brutality, Leech, Kindle and Minion Might. Attack skills now add weapon damage, Bow skills scale with Arrow Damage and need a bow in hand, and weapon skills no longer get half cooldown. See [Skill gems](#skill-gems).
 - **2026-12-09:** Skill gems: every spell is now a gem you socket into a weapon (1 skill) or a spellbook at a Gemcutter's Bench, which stands next to every Stash. Spell scrolls you pick up turn into gems; two identical gems combine into one a level higher. Caster kits no longer include an Inscription Table. See [Skill gems](#skill-gems).
 - **2026-12-08:** New characters start with 1 stash tab and can buy up to 9: 2,000 gold for tab 2, then 5,000, 10,000, 50,000, 200,000, 500,000, 750,000 and 1,000,000. Tabs you already have (including the old 2 free ones) stay yours.
 - **2026-12-08:** Your Stash, like Path of Exile's: storage tabs that belong to you, opened at a Stash in your hideout or in Lanternfall's Gate Square. 2 tabs of 54 slots to start, up to 8 bought with gold (`/stash buy`). Existing hideouts get a Stash on your next visit; existing worlds get the town one if its spot is empty. See [Your Stash](#your-stash-). The Lost & Found command is now `/arpg lostfound`.

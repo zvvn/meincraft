@@ -124,9 +124,14 @@ SKILL_GEM = [
 SKILL_GEM_PAL = {"k": (10, 40, 44), "L": (190, 255, 245), "W": (255, 255, 255), "l": (110, 225, 215),
                  "m": (30, 160, 160), "M": (70, 200, 195), "d": (15, 95, 100)}
 
+# Support Gem: the same cut in pale silver-blue, so actives and supports are told apart at a glance.
+SUPPORT_GEM_PAL = {"k": (34, 38, 52), "L": (240, 245, 255), "W": (255, 255, 255), "l": (200, 210, 230),
+                   "m": (140, 155, 185), "M": (175, 188, 215), "d": (90, 100, 130)}
+
 ITEMS = {
     "jewel": (GEM, GEM_PAL),
     "skill_gem": (SKILL_GEM, SKILL_GEM_PAL),
+    "support_gem": (SKILL_GEM, SUPPORT_GEM_PAL),
     "respec_scroll": (SCROLL, SCROLL_PAL),
     "tome_of_rebirth": (TOME, TOME_PAL),
     "trial_key_1": (KEY, KEY1_PAL),
