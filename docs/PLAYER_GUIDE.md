@@ -786,6 +786,7 @@ Packs of tougher monsters roam every zone, in daylight and in caves. They start 
 - **Magic packs** are 2 to 5 **Magic** monsters (blue names) of one kind, each with 1 or 2 modifiers.
 - **Rare packs** are one **Rare** monster (yellow name, like *Gloom Fang (Zombie)*) with 2 to 4 modifiers, guarded by 1 to 4 escorts. Rare packs start at character level 5.
 - Now and then an ordinary monster spawns Magic or Rare on its own.
+- Magic monsters have a **blue outline** and Rare ones a **yellow outline**. The outline only shows while you can see the monster, not through walls. A monster partly behind a block still shows its whole outline.
 - The first time you hit one, its modifiers show above your hotbar.
 
 | | Magic | Rare |

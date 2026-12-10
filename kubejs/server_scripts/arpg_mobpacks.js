@@ -226,6 +226,7 @@ const arpgPkPromote = (mob, rank, tier, party) => {
   })
   mob.health = mob.maxHealth
   mob.setCustomName(arpgPkName(mob, rank, mods))
+  arpgPkJoinTeam(mob, rank)
   arpgPkTrack(mob)
   return true
 }
@@ -341,7 +342,12 @@ EntityEvents.spawned(event => {
   if (ARPG_PK_BUSY || arpgPkTesting()) return
   const e = event.entity
   if (!e.isLiving() || !e.isMonster()) return
-  if (e.tags.contains('arpg_pk')) { arpgPkTrack(e); return }   // a pack monster coming back with its chunk
+  if (e.tags.contains('arpg_pk')) {   // a pack monster coming back with its chunk
+    arpgPkTrack(e)
+    var back = arpgPkRank(e)
+    if (back) arpgPkJoinTeam(e, back)
+    return
+  }
   if (e.tags.size() > 0) return                                // scripted monsters (story, trials, spawners) are tagged
   const pd = e.persistentData
   if (pd.getBoolean('arpg_pk_done')) return
@@ -460,6 +466,127 @@ EntityEvents.death(event => {
   for (var i = 0; i < extra; i++) at(`execute as ${killer.uuid} run loot spawn ${x} ${y} ${z} kill ${e.uuid}`)
 })
 
+// ---------------------------------------------------------------- glow outlines
+// Magic monsters get a blue outline, Rare ones a yellow one, drawn only for a player who can see them: Minecraft's own
+// Glowing outline shows through walls, so it isn't switched on for the monster. Instead, every GLOW.EVERY ticks the
+// server checks each player's line of sight (eye to the monster's eyes or middle, blocks only) to the pack monsters
+// within GLOW.RANGE and sends that player alone the monster's entity flags with the glowing bit set; a monster that
+// goes out of sight gets its real flags back. The outline colour is the colour of a scoreboard team (arpg_pk_magic /
+// arpg_pk_rare) the monster joins. Side effect: monsters of one team don't target each other.
+// The outline is Minecraft's: its brightness and thickness can't be set from the server. It shows the whole
+// silhouette once any part of the check passes, so a monster half behind a wall shows its full outline.
+// Checked against NeoForge 1.21.1 source: ClientboundSetEntityDataPacket(int, List<DataValue>), SynchedEntityData
+// getNonDefaultValues() and DataValue(id, serializer, value) (entity flags: id 0, a Byte, glowing = bit 0x40),
+// Scoreboard.addPlayerTeam / addPlayerToTeam / removePlayerFromTeam, ClipContext(Vec3, Vec3, Block, Fluid, Entity).
+const ArpgPkChat = Java.loadClass('net.minecraft.ChatFormatting')
+const ArpgPkVec3 = Java.loadClass('net.minecraft.world.phys.Vec3')
+let ARPG_PK_GLOW_API = null   // the classes below, or false if any is missing (then no outlines)
+const arpgPkGlowApi = () => {
+  if (ARPG_PK_GLOW_API === null) {
+    try {
+      ARPG_PK_GLOW_API = {
+        packet: Java.loadClass('net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket'),
+        value: Java.loadClass('net.minecraft.network.syncher.SynchedEntityData$DataValue'),
+        ser: Java.loadClass('net.minecraft.network.syncher.EntityDataSerializers'),
+        byte: Java.loadClass('java.lang.Byte'),
+        list: Java.loadClass('java.util.ArrayList'),
+        clip: Java.loadClass('net.minecraft.world.level.ClipContext'),
+        block: Java.loadClass('net.minecraft.world.level.ClipContext$Block'),
+        fluid: Java.loadClass('net.minecraft.world.level.ClipContext$Fluid'),
+        miss: Java.loadClass('net.minecraft.world.phys.HitResult$Type').MISS
+      }
+    } catch (e) { console.error(`[packs] glow outlines are off, a class failed to load: ${e}`); ARPG_PK_GLOW_API = false }
+  }
+  return ARPG_PK_GLOW_API || null
+}
+const ARPG_PK_GLOWING = arpgShared('pk_glowing', {})   // player uuid -> { entity id: true } outlines sent to them
+
+const arpgPkTeam = (server, rank) => {
+  const sb = server.getScoreboard(), cfg = ARPG_PK.GLOW.TEAMS[rank]
+  var t = sb.getPlayerTeam(cfg[0])
+  if (!t) t = sb.addPlayerTeam(cfg[0])
+  if (String(t.getColor().name()) !== cfg[1]) t.setColor(ArpgPkChat.valueOf(cfg[1]))
+  return t
+}
+const arpgPkJoinTeam = (mob, rank) => {
+  try { mob.server.getScoreboard().addPlayerToTeam(mob.getScoreboardName(), arpgPkTeam(mob.server, rank)) }
+  catch (e) { console.warn(`[packs] team join failed: ${e}`) }
+}
+
+// The monster's entity flags (a byte), with or without the glowing bit, for one player.
+const arpgPkFlagsPacket = (api, mob, glow) => {
+  var flags = 0
+  const vals = mob.getEntityData().getNonDefaultValues()
+  if (vals) vals.forEach(v => { if (v.id() === 0) flags = Number(v.value()) })
+  flags = glow ? (flags | 0x40) : (flags & ~0x40)
+  const list = new api.list()
+  list.add(new api.value(0, api.ser.BYTE, api.byte.valueOf(((flags & 0xFF) << 24) >> 24)))
+  return new api.packet(mob.getId(), list)
+}
+
+const arpgPkSees = (api, p, mob) => {
+  const eye = p.getEyePosition()
+  const pts = [mob.getEyePosition(), new ArpgPkVec3(mob.x, mob.y + mob.getBbHeight() / 2, mob.z)]
+  for (var i = 0; i < pts.length; i++) {
+    var hit = p.level.clip(new api.clip(eye, pts[i], api.block.VISUAL, api.fluid.NONE, p))
+    if (hit.type === api.miss) return true   // HitResult.getType()
+  }
+  return false
+}
+
+const arpgPkGlowFor = (api, p) => {
+  const key = String(p.uuid)
+  const before = ARPG_PK_GLOWING[key] || {}, now = {}
+  const r = ARPG_PK.GLOW.RANGE
+  ARPG_PK_LIVE.forEach(e => {
+    if (e.isRemoved() || !e.isAlive() || e.level !== p.level || !arpgPkRank(e)) return
+    if (Math.abs(e.x - p.x) > r || Math.abs(e.z - p.z) > r || e.distanceToEntity(p) > r) return
+    var id = e.getId()
+    if (arpgPkSees(api, p, e)) {
+      now[id] = true
+      p.connection.send(arpgPkFlagsPacket(api, e, true))   // every time: the server's own flag updates clear it
+    } else if (before[id]) {
+      p.connection.send(arpgPkFlagsPacket(api, e, false))
+    }
+  })
+  // Out of range now but still around: take the outline off.
+  Object.keys(before).forEach(id => {
+    if (now[id]) return
+    var e = p.level.getEntity(Number(id))
+    if (e && e.isAlive() && !(e.distanceToEntity(p) <= r)) p.connection.send(arpgPkFlagsPacket(api, e, false))
+  })
+  ARPG_PK_GLOWING[key] = now
+}
+
+PlayerEvents.tick(event => {
+  const p = event.player
+  if (p.tickCount % ARPG_PK.GLOW.EVERY !== 5) return
+  const api = arpgPkGlowApi()
+  if (!api) return
+  try { arpgPkGlowFor(api, p) } catch (e) { console.error(`[packs] glow for ${p.username} failed: ${e}`) }
+})
+
+PlayerEvents.loggedOut(event => { delete ARPG_PK_GLOWING[String(event.player.uuid)] })
+
+// Teams keep a name for every monster that ever joined. Every 5 minutes, drop the ones not loaded now (a monster
+// that comes back with its chunk joins again).
+ServerEvents.tick(event => {
+  const server = event.server
+  if (server.tickCount % 6000 !== 1234) return
+  try {
+    var live = {}
+    ARPG_PK_LIVE.forEach(e => { if (!e.isRemoved()) live[String(e.getScoreboardName())] = true })
+    var sb = server.getScoreboard()
+    Object.keys(ARPG_PK.GLOW.TEAMS).forEach(rank => {
+      var t = sb.getPlayerTeam(ARPG_PK.GLOW.TEAMS[rank][0])
+      if (!t) return
+      var gone = []
+      t.getPlayers().forEach(n => { if (!live[String(n)]) gone.push(String(n)) })
+      gone.forEach(n => sb.removePlayerFromTeam(n, t))
+    })
+  } catch (e) { console.warn(`[packs] team cleanup failed: ${e}`) }
+})
+
 // ---------------------------------------------------------------- commands
 ServerEvents.commandRegistry(event => {
   const { commands: Commands } = event
@@ -508,6 +635,11 @@ const arpgPacksSelftest = (st, check) => {
   })
   ;['minecraft:generic.max_health', 'minecraft:generic.movement_speed', 'minecraft:generic.scale', 'minecraft:generic.attack_speed']
     .forEach(a => check('packs', `rank attribute ${a}`, ArpgPkBuiltIn.ATTRIBUTE.containsKey(ArpgRL.parse(a))))
+  check('packs', 'glow outline classes load', arpgPkGlowApi() != null)
+  Object.keys(ARPG_PK.GLOW.TEAMS).forEach(rank => {
+    var t = arpgPkTeam(st.server, rank)
+    check('packs', `${rank} team ${ARPG_PK.GLOW.TEAMS[rank][0]} is ${ARPG_PK.GLOW.TEAMS[rank][1]}`, t != null && String(t.getColor().name()) === ARPG_PK.GLOW.TEAMS[rank][1])
+  })
   for (var t = 1; t <= 7; t++) {
     check('packs', `World Tier ${t} has pack monsters`, (ARPG_PK_POOLS[t] || []).some(e => e[3] === 'any' && e[2] <= 1))
     var ok = true
