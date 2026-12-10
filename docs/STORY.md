@@ -2,7 +2,7 @@
 
 The story bible for Meincraft. Players see it through quest text, NPC dialogue and lore books; this file is for whoever writes the next chapter.
 
-**Status:** chapters 1 to 5 and the town of Lanternfall are in the pack. Chapters 6 and 7, their outposts, the siege of Lanternfall and the two endings are planned (outline below). Story quest rewards from chapter 4 on are placeholders (bonus XP) until the RPG systems are balanced.
+**Status:** chapters 1 to 6 and the town of Lanternfall are in the pack. Chapter 7, its outpost, the town's rebuild and the two endings are planned (outline below). Story quest rewards from chapter 4 on are placeholders (bonus XP) until the RPG systems are balanced.
 
 ## Premise
 
@@ -26,6 +26,7 @@ The conflict is a race, not a prophecy. A year ago Captain **Ilse Marrow** led t
 | Sabeline, the Trialmaster | Wake Yard | The Wake (veteran Stormborn) | Trained Ilse; trains you |
 | Ilse Marrow | Ancient City, then the Wake Yard (chapter 4) | Her crew | To silence the bell, even at the cost of every Stormborn |
 | Ysolde | Sky-dock, the Aether | The Valkyries | Keeps the dock the old world's lifeboats tied up at, and the Sun that keeps the grey below the clouds |
+| Marshal Ardith | Last Light, the Wastes | Hallowmere's survivors | Keeps two hundred refugees alive. Her town died because Lanternfall rang |
 | The Archivist | Listening post, the Otherside | The quiet city (the last of it) | Mute: writes on a slate. Keeps the old city's records, and its guilt |
 
 ## Chapters
@@ -37,7 +38,7 @@ The conflict is a race, not a prophecy. A year ago Captain **Ilse Marrow** led t
 | 3. Twilight | Twilight Forest | The old world's court, frozen at dusk. Marrow's burned base camp. The Ur-Ghast is mourning | Running fight up the Dark Tower against Marrow's turned crew | In the pack: camp, Wren, Hollow Crew, Dark Tower run, quests and lore |
 | 4. The Otherside | Deep Dark, Otherside | The silent capital: sound draws the Storm. You meet Ilse | Stealth escape with Ilse while the Warden hunts you | In the pack: Ilse, the escape, the listening post, quests and lore |
 | 5. Skyward | Aether | A lifeboat above the clouds. The Valkyrie Queen tells you what you are | Sky-dock defense against the Ledger's crew | In the pack: the sky-dock, Ysolde, the Ledger raid, the twist, quests and lore |
-| 6. The Forsaken Wastes | Outer Overworld | The Choir rings to drag Ilse back; the Storm follows the sound | The siege of Lanternfall | Planned |
+| 6. The Forsaken Wastes | Outer Overworld | Fen (Ilse's brother) rings to drag her back; the Storm follows the sound | The siege of Lanternfall | In the pack: Ilse leaves, Fen rings, the siege and the town's damage, Ilse returns without her memory, Last Light, quests and lore |
 | 7. The End of All Things | The End | The eye of the Storm and the old world's bell | Choose: Silence (break the bells) or Toll (call the Storm home) | Planned |
 
 ## Where things live
@@ -48,14 +49,15 @@ The conflict is a race, not a prophecy. A year ago Captain **Ilse Marrow** led t
 | Dialogue engine, NPC spawning, Night Watch, `/arpg talk`, `/arpg lore`, `/arpg story` | `kubejs/server_scripts/arpg_story.js` |
 | Ilse in the Ancient City and the Wake Yard, the Warden escape, story items, `/arpg ilse` (chapter 4) | `kubejs/server_scripts/arpg_otherside.js` (tuning in `ARPG_ESCAPE` at the top) |
 | The Ledger's raid on the sky-dock, `/arpg dock` (chapter 5) | `kubejs/server_scripts/arpg_skyward.js` (waves in `ARPG_DOCK`) |
-| Realm outposts (chapter 4 on: the listening post, the sky-dock), `/arpg outpost` | `kubejs/server_scripts/arpg_outposts.js`; built by `tools/gen_outposts.py` into `kubejs/data/arpg/structure/outpost/` |
+| Ilse leaving, Fen's bell, the siege of Lanternfall, the town's damage and repair, `/arpg siege` (chapter 6) | `kubejs/server_scripts/arpg_siege.js` (waves in `ARPG_SIEGE`); damage diffs from `tools/gen_siege.py` into `kubejs/data/arpg/structure/lanternfall_siege/` |
+| Realm outposts (chapter 4 on: the listening post, the sky-dock, Last Light), `/arpg outpost` | `kubejs/server_scripts/arpg_outposts.js`; built by `tools/gen_outposts.py` into `kubejs/data/arpg/structure/outpost/` |
 | Marrow's camp (chapter 3), Wren, `/arpg camp` | `kubejs/server_scripts/arpg_camp.js`; built by `tools/gen_camp.py` into `kubejs/data/arpg/structure/marrow_camp.nbt` |
 | The Hollow Crew, dog tags, Dark Tower run, `/arpg hollow` | `kubejs/server_scripts/arpg_hollow.js` (tuning in `ARPG_HOLLOW` at the top) |
 | Town placement, protection, `/arpg town` | `kubejs/server_scripts/arpg_town.js` |
 | Town buildings | `kubejs/data/arpg/structure/lanternfall/` (Player's hand-edited tiles, the source of truth). `tools/gen_town.py` writes the spots data; `tools/render_town.py` renders previews from the tiles. |
 | Quest text | `tools/gen_quests.py` (then run it, and `tools/ci/gen_selftest_ids.py`) |
 
-**Story stages.** NPCs pick what to say from the player's stage: `arrive` (no class), `ch1` (class chosen), `ch2` (after the chapter 1 finale sets `arpg_story_ch1`), `ch3` (a Sealkeeper broken), `ch3_end` (the Hydra dead), `later` (the Ur-Ghast dead: chapter 4 begins), `ch4_ilse` (out of the Ancient City with Ilse), `ch5` (late gate: the Monstrosity or the Harbinger dead), `ch5_truth` (the Valkyrie Queen dead). A reply can carry a check (`[label, node, check]`, shown only when it passes) and a node can need a check and run an action: see `arpgStoryCheck` and `arpgTalkAction`. Talking to an NPC grants `arpg:story/talk_<npc>_<stage>` for that stage and every earlier one; quests use these as tasks. New chapters add stages to `ARPG_STORY_STAGES` and `STORY_STAGES` in `tools/gen_quests.py`.
+**Story stages.** NPCs pick what to say from the player's stage: `arrive` (no class), `ch1` (class chosen), `ch2` (after the chapter 1 finale sets `arpg_story_ch1`), `ch3` (a Sealkeeper broken), `ch3_end` (the Hydra dead), `later` (the Ur-Ghast dead: chapter 4 begins), `ch4_ilse` (out of the Ancient City with Ilse), `ch5` (late gate: the Monstrosity or the Harbinger dead), `ch5_truth` (the Valkyrie Queen dead), `ch6` (the Sun Spirit dead), `ch6_after` (held Lanternfall through the siege). A reply can carry a check (`[label, node, check]`, shown only when it passes) and a node can need a check and run an action: see `arpgStoryCheck` and `arpgTalkAction`. Talking to an NPC grants `arpg:story/talk_<npc>_<stage>` for that stage and every earlier one; quests use these as tasks. New chapters add stages to `ARPG_STORY_STAGES` and `STORY_STAGES` in `tools/gen_quests.py`.
 
 ## Editing the town (the creative build pass)
 
@@ -96,7 +98,17 @@ Design draft with Player's answers: the "Chapter 3: Twilight (story draft)" doc.
 - **Lanternfall at `ch5_truth`.** Harrow sits on the tower steps, off the rope for the first time: he knew, his father told him, he has forty years of measurements of the Storm's approach under the stairs, and he chose a hundred years over one season. Sabeline has heard the crowd in the moment before the bell. Fen realises the hymns are instructions ("Ask me after. Please."). Talsin: you're what you do. Ilse packs to walk into the Storm, and tells you to kill the Sun if you have to.
 - **Quests.** Boss chain keys and class rewards unchanged. Story quests: The Sky-Dock, Hold the Dock (hexagon), The Ledger's Price, The Bellwright's Answer, The First Page.
 
-## Chapters 6 and 7 (outline)
+## Chapter 6: The Forsaken Wastes (as built)
 
-- **6. The Forsaken Wastes.** Ilse walks into the Storm to find where it begins. Brother Fen is her brother: she came back Stormborn years ago and never remembered him, and he took vows so he could stand near her without her knowing. Fen rings the bell to drag her back, against everything he preached, and the Storm follows the sound: the siege of Lanternfall. Ilse walks out of the grey afterwards missing the last year, including you, with "silence the bell" written on her forearm in her own hand. Last Light, a ruined fort of living Storm refugees out in the Wastes, gives the side quests and hates Lanternfall's bell for good reason.
+- **One town for everyone.** Chapter 6's town events are world events. The first Sun Spirit kill on the server sends Ilse into the Storm (her body leaves the Wake Yard). Until the siege is won, players still in chapters 4 and 5 can't talk to her, which holds up their Ilse quests until then.
+- **Into the grey.** Sabeline hands you *A Note from Ilse* ("If I come back wrong, tell me what I knew").
+- **Fen's secret.** Ilse was Ilse Fennick, his sister, drowned at nineteen when he was twelve. Six years later she walked out of the fields not knowing him, and Harrow named her Marrow. Fen took vows to stand near her without being a stranger she had to be polite to. "Then ring." rings the great bell once, and the grey on the horizon turns.
+- **The siege.** After a short warning, five waves come from the east and south fields: Grey Walkers, Drowned Archers, Stormwrack, the Drowned, and last the Wallbreaker (a ravager). Everyone in the overworld within 80 blocks of the town centre takes part. Dying sends you back to the bell, into the fight. Mobs are pointed at the nearest defender, and stragglers stuck outside are brought in after 75 seconds. If the town empties for 30 seconds, the grey pulls back; Harrow's "Man the walls" brings it on again. Players who reach chapter 6 after the town fell hold the breach from Harrow ("Let me hold the breach.") without new damage. Tune in `ARPG_SIEGE`.
+- **The damage.** The first won siege places `tools/gen_siege.py`'s diffs over Player's tiles: a breach in the east wall north of the gate with rubble both ways, and Ledger Row charred, windows blown out, awnings burned, two roofs fallen in, ash in the street, smoke from the rubble. Only changed blocks are in the diffs (about 1,500 over 4 tiles), so placing them is quick and the rest of the town is untouched. Re-run `gen_siege.py` after a town re-export. Player chose: the damage stays until partway through chapter 7, when the town rebuilds (`arpgSiegeRepair` puts the original blocks back; wired to the Ender Dragon with chapter 7).
+- **Ilse returns.** A short while after the win she walks back out of the fields with no memory of the last year: SILENCE THE BELL. ASK THE NINTH on her forearm. You tell her what she knew; she points you at the End. She doesn't know Fen is her brother, and he won't tell her.
+- **Last Light.** Placed once per world in the overworld at least 1,500 blocks from Lanternfall (`WASTES_DIST`), under open sky, near the first player there past the Sun Spirit. A broken palisade, a burned gatehouse, lean-tos, a lookout facing east, and Hallowmere's chapel bell bound in wool so it can never ring. Marshal Ardith: the Storm went past her town on its way to Lanternfall's bell. *The Hallowmere Register*. She wants wool for the bell (32, any colour).
+- **Quests.** Boss chain keys and rewards unchanged. Story quests: Into the Grey, Ring Once for the Lost, The Siege of Lanternfall (hexagon), A Stranger Who Knows Me, Ash on Ledger Row, Last Light, Muffled.
+
+## Chapter 7 (outline)
+
 - **7. The End of All Things.** The old world's bell hangs on the End island (outpost). The Dragon is its last bell-ringer, the Ender Guardian keeps its door, the Wither is what the old Choir became. At the bell, Ilse and you choose: Silence or Toll (two exclusive finale quests, same rewards). Every Lanternfall NPC gets epilogue dialogue for each ending; the town's epilogue looks are a build pass.

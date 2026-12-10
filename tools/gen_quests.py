@@ -247,10 +247,10 @@ QUEST_BOSSES = [
 ]
 GATES = ["early", "mid", "late", "endgame"]
 # Must match ARPG_NPCS (with dialogue nodes) and ARPG_STORY_STAGES in kubejs/server_scripts/arpg_story*.js
-STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin", "wren", "ilse_city", "ilse", "archivist", "envoy"]
-STORY_STAGES = ["arrive", "ch1", "ch2", "ch3", "ch3_end", "later", "ch4_ilse", "ch5", "ch5_truth"]
+STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin", "wren", "ilse_city", "ilse", "archivist", "envoy", "marshal"]
+STORY_STAGES = ["arrive", "ch1", "ch2", "ch3", "ch3_end", "later", "ch4_ilse", "ch5", "ch5_truth", "ch6", "ch6_after"]
 # Story beats granted by arpg_story.js / arpg_hollow.js / arpg_otherside.js
-STORY_ADVS = ["surge", "roster", "names", "tower_run", "crew_home", "murals", "escape", "waited", "knife", "harbinger_spec", "dock", "ledger", "harrow_truth"]
+STORY_ADVS = ["surge", "roster", "names", "tower_run", "crew_home", "murals", "escape", "waited", "knife", "harbinger_spec", "dock", "ledger", "harrow_truth", "ilse_note", "fen_rang", "siege", "ilse_told", "wool"]
 ADV_DIR = os.path.join(HERE, "..", "kubejs", "data", "arpg", "advancement")
 
 
@@ -652,13 +652,17 @@ def boss_chain(k, start_deps, steps, x0=0):
 
 
 def chapter_wastes():
+    """Chapter 6 (docs/STORY.md): Ilse walks into the Storm, Fen rings, the siege of Lanternfall, Last Light.
+    The boss chain keeps its old keys and rewards; story quests sit beside it and never block it. Story quest
+    rewards are placeholders (bonus XP only) until the systems are balanced."""
     k = "wastes"
     quests, prev, x = boss_chain(k, ["skyward/sunspirit"], [
         ("monument", "minecraft:elder_guardian", "The Drowned Monument",
-         ["Defeat an Elder Guardian in an ocean monument. Bring water breathing and a pickaxe with Efficiency."],
+         ["The Storm went back east and out over the deep water. Something old still keeps watch down there.",
+          "Defeat an Elder Guardian in an ocean monument. Bring water breathing and a pickaxe with Efficiency."],
          [("minecraft:sponge", 4), ("minecraft:diamond", 4)]),
         ("remnant", "cataclysm:ancient_remnant", "The Ancient Remnant",
-         ["The Ancient Remnant sleeps in the Cursed Pyramid, out in the desert."],
+         ["Out in the desert, where the Storm passed and left nothing standing, the Ancient Remnant sleeps in the Cursed Pyramid."],
          [("minecraft:netherite_scrap", 2), ("apotheosis:gem_dust", 24)]),
         ("ignis", "cataclysm:ignis", "Ignis",
          ["Ignis waits in the Burning Arena, deep in the Nether. Fire resistance helps but won't save you."],
@@ -666,12 +670,60 @@ def chapter_wastes():
     ])
     quests.append(quest(f"{k}/leviathan", x, 0, "The Leviathan",
                         ["Find the Sunken City in a deep ocean and defeat the Leviathan in its flooded halls.",
-                         "Its fall opens the End to you and your party."],
+                         "Its death tears open the way to the End, where the Storm begins."],
                         [adv_done(f"{k}/leviathan/t", "arpg:gate/endgame")],
                         [item_reward(f"{k}/leviathan/netherite", "minecraft:netherite_ingot", 2),
                          item_reward(f"{k}/leviathan/respec", "kubejs:respec_scroll"),
                          quest_xp(f"{k}/leviathan", FINALE_XP)],
                         deps=prev, shape="hexagon", size=1.5))
+    # Story quests beside the chain (rows y=2..3 and y=-2..-3)
+    quests += [
+        quest(f"{k}/gone", 0, 2, "Into the Grey",
+              ["The Sun Spirit is dead and the grey is rising. At dawn, Ilse Marrow walked out of Lanternfall's north gate and into the Storm.",
+               "Sabeline saw her go. Ask her."],
+              [talk_task(f"{k}/gone/talk", "sabeline", "ch6"),
+               adv_done(f"{k}/gone/t", "arpg:story/ilse_note")],
+              [quest_xp(f"{k}/gone", XP)],
+              deps=["skyward/sunspirit"]),
+        quest(f"{k}/rang", 2, 2, "Ring Once for the Lost",
+              ["Brother Fen has been waiting for someone to tell. Go to the Choir tower."],
+              [adv_done(f"{k}/rang/t", "arpg:story/fen_rang")],
+              [quest_xp(f"{k}/rang", XP)],
+              deps=[f"{k}/gone"]),
+        quest(f"{k}/siege", 4, 2, "The Siege of Lanternfall",
+              ["The bell rang, and the Storm heard. It is coming down the sound, through the east fields and the south fields, to Bell Hill.",
+               "Hold the town through five waves. Everyone in Lanternfall fights; if you die, the bell brings you straight back into it.",
+               "If the town empties, the grey pulls back to wait: Harrow's \"Man the walls\" brings it on again.",
+               "If the town already fell before you got here, Harrow will let you hold the breach yourself."],
+              [adv_done(f"{k}/siege/t", "arpg:story/siege")],
+              [quest_xp(f"{k}/siege", FINALE_XP)],
+              deps=[f"{k}/rang"], shape="hexagon", size=1.5),
+        quest(f"{k}/stranger", 6, 3, "A Stranger Who Knows Me",
+              ["After the siege, a woman in a grey coat walked back out of the fields. She doesn't remember the last year.",
+               "Talk to Ilse in the Wake Yard. Tell her what she knew."],
+              [talk_task(f"{k}/stranger/talk", "ilse", "ch6_after"),
+               adv_done(f"{k}/stranger/t", "arpg:story/ilse_told")],
+              [quest_xp(f"{k}/stranger", XP)],
+              deps=[f"{k}/siege"]),
+        quest(f"{k}/aftermath", 6, 1, "Ash on Ledger Row",
+              ["Walk through what the siege left. Talk to Brother Fen and to Odile."],
+              [talk_task(f"{k}/aftermath/fen", "fen", "ch6_after"),
+               talk_task(f"{k}/aftermath/odile", "odile", "ch6_after")],
+              [quest_xp(f"{k}/aftermath", XP)],
+              deps=[f"{k}/siege"]),
+        quest(f"{k}/lastlight", 1, -2, "Last Light",
+              ["The Storm came from the east and went back east. Far out in the Wastes, well over a thousand blocks from Lanternfall, living people have made a fort around a bell they will never ring.",
+               "Find Last Light and talk to its marshal."],
+              [talk_task(f"{k}/lastlight/t", "marshal", "ch6")],
+              [quest_xp(f"{k}/lastlight", XP)],
+              deps=["skyward/sunspirit"]),
+        quest(f"{k}/wool", 3, -3, "Muffled",
+              ["Last Light wraps its bell fresh every morning, and the grey rots the wool.",
+               "Bring Marshal Ardith 32 wool, any colour."],
+              [adv_done(f"{k}/wool/t", "arpg:story/wool")],
+              [quest_xp(f"{k}/wool", XP)],
+              deps=[f"{k}/lastlight"]),
+    ]
     return chapter(k, 5, "6. The Forsaken Wastes", "minecraft:trident", quests)
 
 

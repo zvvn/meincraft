@@ -856,8 +856,9 @@ Everything here needs operator permission (op level 2), except where it says oth
 | `/arpg camp info` / `here` / `wren` | Op | Where Marrow's camp is / place it on you (only if the world has none; stand in the Twilight Forest) / respawn Wren |
 | `/arpg hollow spawn <id>` / `tags` / `tower` | Op | Summon a Hollow Crew member (ash, brannagh, quell, tobiah, maren, sefa) / give yourself all six dog tags / start a Dark Tower run where you stand |
 | `/arpg ilse city` / `town` / `escape` | Op | Summon Ilse next to you as in the Ancient City / place her in the Wake Yard / start the Warden escape where you stand |
-| `/arpg outpost info` / `here <key>` / `npc <key>` | Op | Where each realm outpost is / place one on you (only if the world has none; stand in its realm; keys: listening_post, sky_dock) / respawn its NPC |
+| `/arpg outpost info` / `here <key>` / `npc <key>` | Op | Where each realm outpost is / place one on you (only if the world has none; stand in its realm; keys: listening_post, sky_dock, last_light) / respawn its NPC |
 | `/arpg dock start` / `stop` | Op | Start the Ledger's raid on the sky-dock now / end it |
+| `/arpg siege start` / `stop` / `damage` / `repair` | Op | Start a siege of Lanternfall now (never adds damage) / end it / place the siege damage / put the original blocks back |
 | `/arpg town export` | Op | Saves the town as it stands into `<world>/generated/arpg/structures/lanternfall/` (for the build pass) |
 | `/arpg lore <player> <id>` / `/arpg story <player> <flag>` | Op | Gives a lore book / sets a story flag. Quest rewards use these |
 | `/arpg ascend <player> <1\|2>` | Op | Grants ascendancy trial 1 or 2 with no challenge or arena. Still checks class, level (30 / 60) and gate (mid / late). Granting 2 directly also gives trial 1's points. |

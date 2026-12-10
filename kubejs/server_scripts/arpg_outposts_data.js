@@ -61,5 +61,30 @@ const ARPG_OUTPOST_DATA = {
     "face": "east"
    }
   }
+ },
+ "last_light": {
+  "id": "arpg:outpost/last_light",
+  "size": 25,
+  "height": 12,
+  "land": [
+   0,
+   0,
+   24,
+   24
+  ],
+  "marks": {
+   "marshal": {
+    "dx": 9,
+    "dy": 1,
+    "dz": 12,
+    "face": "west"
+   },
+   "waystone": {
+    "dx": 6,
+    "dy": 1,
+    "dz": 15,
+    "face": "east"
+   }
+  }
  }
 }

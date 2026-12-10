@@ -1,4 +1,4 @@
-// The Ninth Bell: NPC dialogue and lore books (chapters 1 to 5).
+// The Ninth Bell: NPC dialogue and lore books (chapters 1 to 6).
 // Story outline: docs/STORY.md. Dialogue is picked by story stage (arpgStoryStage in arpg_story.js):
 //   arrive  no class yet
 //   ch1     class chosen, chapter 1 not finished
@@ -9,7 +9,9 @@
 //   ch4_ilse out of the Ancient City with Ilse (arpg:story/escape); she is in the Wake Yard
 //   ch5     past the Netherite Monstrosity or the Harbinger (late gate): the Aether is open
 //   ch5_truth the Valkyrie Queen is dead: you know what Stormborn are
-// Chapter 6 dialogue comes with chapter 6. An NPC with whisper: true speaks in grey (Ilse in the city).
+//   ch6     the Sun Spirit is dead: Ilse has walked into the Storm; Fen rings; the siege (arpg_siege.js)
+//   ch6_after you held Lanternfall through the siege (arpg:story/siege)
+// Chapter 7 dialogue comes with chapter 7. An NPC with whisper: true speaks in grey (Ilse in the city).
 // A node can have an action (arpg_story.js, arpgTalkAction), a need (a check it requires, see arpgStoryCheck)
 // and opts that only show when a check passes: [label, node, check].
 // Each node: text (lines of speech; a line starting with '*' is narration), opts ([label, node] buttons).
@@ -138,6 +140,31 @@ const ARPG_NPCS = {
       h_tomb: {
         text: ['The names under the mark in the swamp are Stormborn from the first bell. Each one crossed out and written again, because they came back, and came back, until there was nothing left of them to come.',
                'That mark is ours. It will be over your name one day. Over mine too, if I\'m lucky enough to have earned it.']
+      },
+      ch6: {
+        text: ['She went at dawn. I watched her go from up here, and I didn\'t ring.',
+               'If I ring for her, the Storm hears it. It\'s close enough now to come straight down the sound and through the east wall.',
+               '*He has both hands on the rope and is very carefully not pulling it.',
+               'So I am not ringing. If someone rings for her, it won\'t be me.'],
+        opts: [['Man the walls.', 'h6_walls', 'siege_retry'], ['Let me hold the breach.', 'h6_drill', 'siege_drill']]
+      },
+      h6_walls: {
+        text: ['Then go. Bell Hill. If the bell falls, every Stormborn in this town falls with it.'],
+        need: 'siege_retry', action: 'siege_start'
+      },
+      h6_drill: {
+        text: ['The grey still pushes at the breach some nights. Go and hold it. Teach your hands what the others learned the hard way.'],
+        need: 'siege_drill', action: 'siege_drill'
+      },
+      ch6_after: {
+        text: ['*Harrow is back on the rope. Holding it, not pulling.',
+               'The east wall is open to the fields and Ledger Row is ash. Two dead. Two. It should have been all of us.',
+               'Fen rang. I want you to know something: I would have rung for her too, in the end. I was working up to it.'],
+        opts: [['Where now?', 'h6_wastes'], ['Let me hold the breach.', 'h6_drill', 'siege_drill']]
+      },
+      h6_wastes: {
+        text: ['The Storm came from the east and went back east. Follow it. Past the deserts and the old fortresses, past the deep water.',
+               'There are people out there. Living ones. They call their camp Last Light, and they will not be pleased to see anyone from here.']
       }
     }
   },
@@ -220,6 +247,18 @@ const ARPG_NPCS = {
       s_now: {
         text: ['Now you train. Knowing what you\'re made of doesn\'t change what your hands can do.',
                'And I watch Ilse. She has the face she had the day before she left last time.']
+      },
+      ch6: {
+        text: ['She left at dawn. Didn\'t say goodbye; she never does.',
+               '*Sabeline holds out a folded square of paper without looking at it.',
+               'She left this for you. I didn\'t read it. I wanted to.'],
+        action: 'ilse_note'
+      },
+      ch6_after: {
+        text: ['She came back. She didn\'t know me.',
+               'Two hundred lives, and I have never once had a student forget me.',
+               '*Sabeline looks at her own hands for a while.',
+               'Then I train her again. From the first stance. I\'ve done it before.']
       }
     }
   },
@@ -293,6 +332,21 @@ const ARPG_NPCS = {
                '*She signs something and slides it across the counter.',
                'Your fee, for showing me which investment was bad. I always pay my debts, Ninth. It\'s the only thing that makes me different from the Storm.'],
         need: 'dock_done', action: 'ledger_price'
+      },
+      ch6: {
+        text: ['The Storm has turned. It\'s coming here. I\'ve moved the ledgers to the cellar and the clerks to the walls.',
+               'Don\'t look surprised. I told you what a ledger is: what worked, and what it cost. Walls work.'],
+        opts: [['I fought your crew.', 'o_fought', 'dock_done']]
+      },
+      ch6_after: {
+        text: ['Ledger Row is ash. My counting house has no roof. I am doing the accounts in the rain.',
+               '*She doesn\'t look up from them.',
+               'Two of my clerks died holding the east wall. I\'m paying their families triple, and it doesn\'t add up to anything.'],
+        opts: [['Will it be rebuilt?', 'o6_rebuild']]
+      },
+      o6_rebuild: {
+        text: ['Talsin says the walls will take until the end of all things. I told her that was a terrible estimate.',
+               'She said she was being optimistic.']
       },
       ch5_truth: {
         text: ['Harrow told you, then. Or the Valkyrie did. You have the look.',
@@ -400,6 +454,50 @@ const ARPG_NPCS = {
       },
       f_ilse: {
         text: ['*He closes the book.', 'Ask me after. Please.']
+      },
+      ch6: {
+        text: ['*Fen is in the doorway of the Choir tower, looking at the bell. His hands are shaking.',
+               'She\'s gone. She walked into the grey at dawn. Sabeline watched her go.',
+               'I am going to tell you something, and then I am going to do something stupid, and I need one person to know why.'],
+        opts: [['Tell me.', 'f6_tell'], ['The bell already rang.', 'f6_past', 'siege_past']]
+      },
+      f6_tell: {
+        text: ['Her name was Ilse Fennick. She was my sister. She drowned in the river when she was nineteen and I was twelve.',
+               'Six years later the bell rang and she walked out of the fields, and she didn\'t know me. She didn\'t know anyone. Harrow gave her a new name, the way he does. Marrow: all bone and stubbornness.',
+               'I took vows so I could stand near the bell, near her, and never be a stranger she had to be polite to. That\'s all the Choir ever was, for me.'],
+        opts: [['What are you going to do?', 'f6_ring'], ['The bell already rang.', 'f6_past', 'siege_past']]
+      },
+      f6_ring: {
+        text: ['Ring it. Once. For the lost.',
+               'I know what it does. I know what follows it. I\'ve read every hymn in the book twice now, and there is no way to unring a bell.',
+               'But the bell brings Stormborn home. She is Stormborn. I am not losing her to the grey twice.'],
+        opts: [['Don\'t.', 'f6_dont'], ['Then ring.', 'f6_go', 'siege_ready']]
+      },
+      f6_dont: {
+        text: ['*He looks at you for a long moment.',
+               'You\'d do it too. For anyone on that roster. I\'ve watched you.'],
+        opts: [['Then ring.', 'f6_go', 'siege_ready']]
+      },
+      f6_go: {
+        text: ['*Fen climbs the tower steps past Harrow, who doesn\'t stop him. The rope creaks.',
+               '*The great bell of Lanternfall rings once, and the whole town goes quiet to listen to it.',
+               '*On the eastern horizon, the grey stops moving. Then it turns.'],
+        need: 'siege_ready', action: 'fen_rings'
+      },
+      f6_past: {
+        text: ['It did. I rang it.',
+               '*He doesn\'t say anything else for a while.',
+               'If you want to know why, ask me properly. I owe someone the whole of it.'],
+        action: 'fen_rang', opts: [['Tell me.', 'f6_tell']]
+      },
+      ch6_after: {
+        text: ['*Fen sits with his back against the bell tower, his hymnbook closed on his knees.',
+               'I rang. The Storm came. Two people died on the east wall, and my sister walked back out of the fields and called me "Brother" like it was my job title.',
+               'I\'d do it again. That\'s the part I can\'t forgive.'],
+        opts: [['Does she know?', 'f6_know']]
+      },
+      f6_know: {
+        text: ['No. And she won\'t, from me. She has enough to carry. Let her carry the bell.']
       }
     }
   },
@@ -461,6 +559,15 @@ const ARPG_NPCS = {
                '*She brings the hammer down hard enough to make the anvil ring.',
                'I don\'t care what you\'re made of. You\'re what you do. Go and do something.'],
         opts: [['I have Corin\'s knife.', 't_knife', 'has_knife']]
+      },
+      ch6: {
+        text: ['If they\'re coming, I\'m making nails. Arrowheads. Hinges for the gates.',
+               'Go and stand somewhere useful. Bell Hill, for preference.']
+      },
+      ch6_after: {
+        text: ['The east wall\'s open to the fields. Every hand I can find is hauling stone.',
+               'It\'ll take months. Longer, if you keep bringing me interesting metal instead of helping carry.'],
+        opts: [['I have Corin\'s knife.', 't_knife', 'has_knife']]
       }
     }
   },
@@ -517,6 +624,15 @@ const ARPG_NPCS = {
         text: ['*Wren is sharpening crossbow bolts.',
                'Grey at the edges. I said that to you, the first day. I didn\'t know I was describing all of us.',
                'Doesn\'t matter. I\'m still waiting for her.']
+      },
+      ch6: {
+        text: ['*Wren is on her feet with her crossbow strung.',
+               'I felt it, all the way in here, through the walls of the world. The Storm\'s moving.',
+               'She\'s gone into it, hasn\'t she. Go. I\'ll keep the camp.']
+      },
+      ch6_after: {
+        text: ['She came back. You don\'t have to tell me she didn\'t know you. It\'s all over your face.',
+               'I\'ll go to her when she\'s ready to be told who I am. Not before.']
       }
     }
   },
@@ -570,7 +686,9 @@ const ARPG_NPCS = {
         text: ['*She shakes her head and points up, toward the surface and Lanternfall.']
       },
       ch5: { same: 'ch4_ilse' },
-      ch5_truth: { same: 'ch4_ilse' }
+      ch5_truth: { same: 'ch4_ilse' },
+      ch6: { same: 'ch4_ilse' },
+      ch6_after: { same: 'ch4_ilse' }
     }
   },
 
@@ -638,6 +756,29 @@ const ARPG_NPCS = {
       il_alone: {
         text: ['Alone is the only way it works. If I take you, the bell follows you, and the Storm follows the bell.',
                'Kill the Sun if you have to. The Ledger will make you, one way or another. When the grey rises, I\'ll already be ahead of it.']
+      },
+      ch6: { same: 'ch6_after' },
+      ch6_after: {
+        text: ['*Ilse sits on her crate. She looks at you politely, the way you look at a stranger who knows your name.',
+               'They tell me I walked into the Storm. They tell me I\'d been gone a year, then back, then gone again. I don\'t remember any of it.',
+               '*She pushes up her sleeve. On her forearm, in her own handwriting, in charcoal gone faint: SILENCE THE BELL. ASK THE NINTH.',
+               'Are you the Ninth?'],
+        opts: [['Yes.', 'il6_yes'], ['Do you know Brother Fen?', 'il6_fen']]
+      },
+      il6_yes: {
+        text: ['Then I trusted you once. I can tell. I don\'t write names on myself lightly.',
+               'I don\'t know why the bell has to be silent. But I wrote it, and I\'ve never lied to myself. Tell me what I knew.'],
+        opts: [['Tell her everything.', 'il6_tell']]
+      },
+      il6_tell: {
+        text: ['*You tell her: the murals, the quiet city, the Queen in the silver halls, the drowned. She listens without moving.',
+               'So I\'d already decided. Good. That saves time.',
+               'Where it starts: the old maps call it the End. Out past the Wastes, past the deep water. Get there. I\'ll find you. I seem to be good at that.'],
+        action: 'ilse_told'
+      },
+      il6_fen: {
+        text: ['The Choir brother who rang for me? He came to the yard at dawn and sat with me for an hour and didn\'t say a word.',
+               'He cried a bit. I didn\'t know what to do, so I let him.']
       }
     }
   },
@@ -660,6 +801,8 @@ const ARPG_NPCS = {
       ch4_ilse: { same: 'later' },
       ch5: { same: 'later' },
       ch5_truth: { same: 'later' },
+      ch6: { same: 'later' },
+      ch6_after: { same: 'later' },
       a_who: {
         text: ['*ARCHIVIST. THE LAST ONE. THE CITY ABOVE WAS OURS.',
                '*She wipes the slate and writes again: WE CAME THROUGH THE MIRROR WHEN IT GOT TOO LOUD UP THERE. THEN IT GOT LOUD HERE TOO.'],
@@ -739,6 +882,65 @@ const ARPG_NPCS = {
         text: ['The grey comes up through the clouds, and this lifeboat sinks like the others did.',
                '*She grips the lance.',
                'You\'ll go and kill it anyway, I think. Your Ledger has a buyer for its heart. Do me one courtesy: when you do, don\'t stand on my pier.']
+      },
+      ch6: {
+        text: ['The grey rose to the roots of the islands the day the Sun fell. Then it turned and went down again, toward a bell. Yours, I think.',
+               'We are still here. Thank you for not standing on my pier.'],
+        opts: [['Tell me again. Slowly.', 'e_again']]
+      },
+      ch6_after: { same: 'ch6' }
+    }
+  },
+
+  // Marshal Ardith keeps Last Light, the refugee fort out in the Wastes (chapter 6, an outpost).
+  marshal: {
+    name: 'Marshal Ardith', title: 'of Last Light', color: 'darkGreen',
+    hand: 'minecraft:crossbow',
+    nodes: {
+      arrive: { same: 'ch6' },
+      ch1: { same: 'ch6' },
+      ch2: { same: 'ch6' },
+      ch3: { same: 'ch6' },
+      ch3_end: { same: 'ch6' },
+      later: { same: 'ch6' },
+      ch4_ilse: { same: 'ch6' },
+      ch5: { same: 'ch6' },
+      ch5_truth: { same: 'ch6' },
+      ch6: {
+        text: ['*A grey-haired woman in a patched militia coat watches you come in through the gap in the palisade, a crossbow resting on her arm.',
+               'Stormborn. We can always tell. You walk like the weather\'s on your side.',
+               'This is Last Light. Two hundred people, give or take the ones the grey took last month. I\'m Marshal Ardith. I keep them alive.'],
+        opts: [['What happened here?', 'm_what'], ['What\'s that bell?', 'm_bell'], ['Can I help?', 'm_help'], ['Here. Wool.', 'm_wool', 'has_wool']]
+      },
+      m_what: {
+        text: ['We were Hallowmere, once. A river town east of here, with a mill and a fair and no bell worth the name.',
+               'Then one autumn the Storm came by on its way to you. It wasn\'t even after us. Your bell rang, and it went past toward the sound, and took everything in its way.',
+               'We ran ahead of it. We\'ve been running ahead of it for eleven years.'],
+        opts: [['What\'s that bell?', 'm_bell'], ['Can I help?', 'm_help']]
+      },
+      m_bell: {
+        text: ['*She nods at the bell in the middle of the fort, bound in wool and rope so thick it couldn\'t ring if you hit it with an anvil.',
+               'Hallowmere\'s chapel bell. We carried it all the way here so nobody could ever ring it again.',
+               'We wrap it fresh every morning. Some of us think the Storm can hear it anyway. Some of us think it can hear us thinking about it.'],
+        action: 'hallowmere',
+        opts: [['Can I help?', 'm_help']]
+      },
+      m_help: {
+        text: ['Wool. Always wool. The bell\'s wrappings rot out here; the grey gets into everything.',
+               'Bring me a good bale of it, and you\'ll eat with us tonight.',
+               'And when you go to the end of everything, which you will, because your kind always does: break whatever started this.'],
+        opts: [['Here. Wool.', 'm_wool', 'has_wool']]
+      },
+      m_wool: {
+        text: ['*Ardith weighs the bale in her arms like it\'s worth more than gold. Out here, it is.',
+               'Good. That\'s a month of mornings. Sit. Eat. Nobody here will thank you out loud, but they\'ll remember.'],
+        need: 'has_wool', action: 'wool'
+      },
+      ch6_after: {
+        text: ['*Ardith looks at you differently now.',
+               'We saw the Storm turn west a few nights back. Toward your town. Your bell rang, didn\'t it.',
+               'Lanternfall\'s still standing, I hear. Good for Lanternfall.'],
+        opts: [['What happened here?', 'm_what'], ['What\'s that bell?', 'm_bell'], ['Can I help?', 'm_help']]
       }
     }
   },
@@ -757,6 +959,8 @@ const ARPG_NPCS = {
       'Somebody walked out of that portal at dawn, stood there a while, and walked back in. Had a crossbow.',
       'Fen says not to stare into the portal after dark. Fen says a lot of things. I stopped staring anyway.',
       'That woman in the Wake Yard came in through the north gate without the bell ringing. I checked the log twice.',
+      'Brother Fen rang the bell. Brother Fen. I\'d have bet my pension on anyone else in town first.',
+      'They say the bellwright measures how close the Storm gets. I measured it myself last night. Close.',
       'A Ledger crew went out last week with crossbows and climbing hooks. Odile said "survey". Nobody surveys with crossbows.',
       'The bellwright\'s sitting on the tower steps. Forty years I\'ve been on this gate, never seen him sit.',
       'Captain Marrow told me to oil the gate hinges. Said a squeaky gate is a dinner bell. Then she laughed. I didn\'t.'
@@ -858,6 +1062,23 @@ const ARPG_LORE = {
       '"That is your town\'s word. Ours is older. You are the drowned, come home early. Your bell opened the door, and a handful of the dead came through it first, and put on a person."',
       '"Every time it rings, the rest of them learn the road. Your old world rang until the road was all there was. We sealed the realms so the grey would forget the way."',
       '"You have been breaking our seals, little drowned one. I do not blame you. Somebody rang for you. Go home and ask him why."'
+    ]
+  },
+  ilse_note: {
+    title: 'A Note from Ilse', author: 'Ilse Marrow',
+    pages: [
+      'Ninth.\n\nDon\'t follow me. If the bell rings while I\'m gone, it isn\'t me asking. Whoever rings it, don\'t let them.',
+      'If I come back wrong, tell me what I knew. I\'ll believe you. I\'m writing it on my arm too, in case.\n\nTell Wren I\'m sorry I didn\'t come.',
+      'And tell Brother Fen he can stop looking at the floor whenever I walk past. Whatever I did to him, I\'ve forgotten it.\n\n-I.'
+    ]
+  },
+  hallowmere: {
+    title: 'The Hallowmere Register', author: 'Marshal Ardith',
+    pages: [
+      'The register of Hallowmere, a river town of four hundred souls, kept by its marshal since the autumn the grey came past.\n\nThe first page is a list of names. It is a long page.',
+      'Year one: 212 walked out ahead of the Storm. Year three: 198. Year seven: we stopped at the old fort and called it Last Light, because it was the last we\'d seen.',
+      'Rules of Last Light:\nNo bells.\nNo horns.\nNo shouting names after dark.\nWrap the bell every morning.\nStormborn are served, not welcomed.',
+      'Underneath, in a different hand: "Unless they ring it themselves for us. Then they can have the good chair."'
     ]
   },
   tomb_marks: {

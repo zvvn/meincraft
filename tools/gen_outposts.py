@@ -11,6 +11,7 @@ Outposts:
   sky_dock         chapter 5, the Aether. Where the old world's lifeboats tied up: a pier running off the edge of
                    an island, a lifeboat moored beside it, the Valkyrie envoy's pavilion. The Ledger's raid
                    comes over the far end of the pier (arpg_skyward.js).
+  last_light       chapter 6, the outer overworld. A ruined refugee fort around a bell bound in wool.
   listening_post   chapter 4, the Otherside. The mute archivist's post: a wool-lined deepslate hut inside a
                    ring of wool (wool swallows vibrations, so the sculk can't hear you inside), a copied
                    mural of the bell, a chalk board.
@@ -331,9 +332,123 @@ def sky_dock(seed=5):
     return w, SIZE, HEIGHT, (min(xs) + 1, min(zs) + 1, max(xs) - 1, max(zs) - 1)
 
 
+# ---------------------------------------------------------------- chapter 6: Last Light
+def last_light(seed=6):
+    """A ruined fort of living Storm refugees out in the Wastes. A broken stone-and-timber palisade, a burned
+    gatehouse, tents and lean-tos, a cookfire, a lookout platform facing east (where the Storm went), and in
+    the middle the bell they carried from home, bound in wool and rope so thick it can never ring."""
+    SIZE, HEIGHT = 25, 12
+    w = World(SIZE, HEIGHT, SIZE, seed=seed)
+    rng = w.rng
+    c = SIZE // 2
+    put = lambda x, y, z, st, nbt=None: w.set(x, y, z, pick(st, rng), nbt)
+    ground = [(MC + "coarse_dirt", 5), (MC + "gravel", 3), (MC + "packed_mud", 2), (MC + "dirt_path", 2), (MC + "tuff", 1)]
+    inside = disc(w, SIZE, HEIGHT, ground, rng, ragged=0.8)
+
+    # palisade: a ring of spruce logs on a stone footing, with gaps where it burned or fell; gate to the west
+    for x in range(SIZE):
+        for z in range(SIZE):
+            d = ((x - c) ** 2 + (z - c) ** 2) ** 0.5
+            if (x, z) not in inside or not (10.5 <= d < 11.5):
+                continue
+            if x < c - 8 and abs(z - c) <= 1:          # the gate gap (west)
+                continue
+            if rng.random() < 0.12:                    # fallen sections
+                put(x, 1, z, [(MC + "cobblestone", 2), (MC + "spruce_log[axis=x]", 1)])
+                continue
+            put(x, 0, z, [(MC + "cobblestone", 2), (MC + "stone_bricks", 1)])
+            h = 3 + (1 if (x + z) % 3 == 0 else 0) - (1 if rng.random() < 0.2 else 0)
+            for y in range(1, h + 1):
+                put(x, y, z, [(MC + "spruce_log[axis=y]", 5), (MC + "stripped_spruce_log[axis=y]", 2), (MC + "dark_oak_log[axis=y]", 1)])
+            put(x, h + 1, z, MC + "spruce_fence" if rng.random() < 0.6 else None)
+    # the burned gatehouse: two towers of stone either side of the west gap, a charred beam across
+    for gz in (c - 2, c + 2):
+        for y in range(1, 6):
+            put(1, y, gz, [(MC + "stone_bricks", 3), (MC + "cracked_stone_bricks", 2), (MC + "mossy_stone_bricks", 1)])
+            put(2, y, gz, [(MC + "stone_bricks", 3), (MC + "cracked_stone_bricks", 2)])
+    for z in range(c - 2, c + 3):
+        put(1, 6, z, MC + "stripped_dark_oak_log[axis=z]" if z != c + 1 else None)
+    put(2, 6, c - 2, MC + "lantern[hanging=false]")
+
+    # the bound bell: a timber frame, the bell inside, wrapped in wool, rope (chains) over it
+    bx, bz = c, c
+    for dx, dz in ((-2, -1), (-2, 1), (2, -1), (2, 1)):
+        for y in range(1, 6):
+            put(bx + dx, y, bz + dz, MC + "stripped_spruce_log[axis=y]")
+    for x in range(bx - 2, bx + 3):
+        put(x, 6, bz, MC + "spruce_log[axis=x]")
+    for x in range(bx - 1, bx + 2):
+        for y in (2, 3, 4):
+            for z in (bz - 1, bz, bz + 1):
+                if (x, z) == (bx, bz) and y == 3:
+                    put(x, y, z, MC + "bell[attachment=ceiling,facing=north]")
+                elif (x, z) == (bx, bz) and y == 4:
+                    put(x, y, z, MC + "white_wool")
+                else:
+                    put(x, y, z, [(MC + "white_wool", 3), (MC + "light_gray_wool", 2), (MC + "brown_wool", 1)])
+    put(bx, 5, bz, MC + "chain[axis=y]")
+    for x in (bx - 1, bx + 1):
+        put(x, 5, bz, MC + "chain[axis=y]")
+    put(bx, 1, bz - 2, MC + "candle[candles=4,lit=true]")
+    vow = sign_nbt(["HALLOWMERE", "we carried it", "so no one", "rings it again"], color="black", glow=False)
+    put(bx, 1, bz + 2, MC + "spruce_sign[rotation=0]", vow)
+
+    def lean_to(x0, z0, cloth):
+        for dz in range(3):
+            put(x0, 1, z0 + dz, MC + "spruce_fence")
+            put(x0, 2, z0 + dz, MC + "spruce_fence")
+            put(x0, 3, z0 + dz, cloth)
+            put(x0 + 1, 3, z0 + dz, cloth)
+            put(x0 + 2, 2, z0 + dz, cloth)
+        put(x0 + 1, 1, z0 + 1, [(MC + "brown_carpet", 1), (MC + "gray_carpet", 1)])
+
+    lean_to(4, 5, MC + "brown_wool")
+    lean_to(5, 16, MC + "gray_wool")
+    lean_to(16, 4, MC + "green_wool")
+    lean_to(17, 16, MC + "brown_wool")
+    # cookfire and benches (south of the bell)
+    put(c - 4, 1, c + 5, MC + "campfire[lit=true,signal_fire=false,facing=north]")
+    put(c - 5, 1, c + 6, MC + "stripped_spruce_log[axis=x]")
+    put(c - 3, 1, c + 6, MC + "barrel[facing=up]")
+    put(c - 4, 1, c + 3, MC + "cauldron")
+    # stores (north-west)
+    for (x, z) in ((7, 9), (8, 9), (7, 10)):
+        put(x, 1, z, MC + "barrel[facing=up]")
+    put(8, 2, 9, MC + "barrel[facing=up]")
+    put(9, 1, 10, MC + "chest[facing=east]")
+    # lookout platform on the east side: stilts, a deck, ladder, facing the Storm
+    lx0, lz0 = 18, c - 2
+    for dx in (0, 3):
+        for dz in (0, 3):
+            for y in range(1, 6):
+                put(lx0 + dx, y, lz0 + dz, MC + "spruce_log[axis=y]")
+    for dx in range(4):
+        for dz in range(4):
+            put(lx0 + dx, 6, lz0 + dz, MC + "spruce_planks")
+    for dx in range(4):
+        put(lx0 + dx, 7, lz0, MC + "spruce_fence")
+        put(lx0 + dx, 7, lz0 + 3, MC + "spruce_fence")
+    for dz in range(4):
+        put(lx0 + 3, 7, lz0 + dz, MC + "spruce_fence")
+    for y in range(1, 7):
+        put(lx0 - 1, y, lz0 + 1, MC + "ladder[facing=west]")
+    put(lx0 + 1, 7, lz0 + 1, MC + "spyglass" if False else MC + "lantern[hanging=false]")
+    # dead bushes and ash: this is the Wastes
+    for _ in range(14):
+        x, z = rng.randrange(SIZE), rng.randrange(SIZE)
+        if (x, z) in inside and (x, 1, z) not in w.b:
+            put(x, 1, z, [(MC + "dead_bush", 2), (MC + "gray_carpet", 1), (MC + "light_gray_carpet", 1)])
+    w.marks["marshal"] = (c - 3, 1, c, "west")
+    w.marks["waystone"] = (6, 1, c + 3, "east")
+    put(6, 1, c + 3, MC + "air"); put(6, 2, c + 3, MC + "air")
+    fill_air(w, SIZE, HEIGHT)
+    return w, SIZE, HEIGHT
+
+
 OUTPOSTS = {
     "listening_post": listening_post,
     "sky_dock": sky_dock,
+    "last_light": last_light,
 }
 
 
