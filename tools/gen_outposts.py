@@ -8,6 +8,9 @@ Writes:
 With --render: tools/out/<key>_iso.png and <key>_top.png previews.
 
 Outposts:
+  sky_dock         chapter 5, the Aether. Where the old world's lifeboats tied up: a pier running off the edge of
+                   an island, a lifeboat moored beside it, the Valkyrie envoy's pavilion. The Ledger's raid
+                   comes over the far end of the pier (arpg_skyward.js).
   listening_post   chapter 4, the Otherside. The mute archivist's post: a wool-lined deepslate hut inside a
                    ring of wool (wool swallows vibrations, so the sculk can't hear you inside), a copied
                    mural of the bell, a chalk board.
@@ -209,22 +212,144 @@ def listening_post(seed=4):
     return w, SIZE, HEIGHT
 
 
+# ---------------------------------------------------------------- chapter 5: the sky-dock
+def sky_dock(seed=5):
+    """Where the old world's lifeboats tied up. Land on the west half (the footprint that has to fit on an
+    island), a pier running east off the edge of the island, an old lifeboat moored beside it, and the
+    Valkyrie envoy's pavilion. The pier and boat hang over open sky: only the land box is checked for ground."""
+    SIZE, HEIGHT = 27, 12
+    w = World(SIZE, HEIGHT, SIZE, seed=seed)
+    rng = w.rng
+    put = lambda x, y, z, st, nbt=None: w.set(x, y, z, pick(st, rng), nbt)
+    cx, cz, R = 8, 13, 8.2
+    lawn = [(MC + "grass_block", 6), (MC + "moss_block", 1)]
+    path = [(MC + "smooth_quartz", 3), (MC + "quartz_bricks", 1), (MC + "calcite", 1)]
+    land = set()
+    for x in range(SIZE):
+        for z in range(SIZE):
+            if ((x - cx) ** 2 + (z - cz) ** 2) ** 0.5 <= R - rng.random() * 0.8:
+                land.add((x, z))
+                put(x, 0, z, lawn)
+    # the pier: 3 wide, from the middle of the land out to the east edge
+    pz = cz
+    for x in range(cx, SIZE):
+        for z in (pz - 1, pz, pz + 1):
+            put(x, 0, z, path if (x, z) in land else [(MC + "spruce_planks", 4), (MC + "stripped_spruce_wood[axis=x]", 1)])
+        if x > cx + R - 1 and (x - cx) % 3 == 0:
+            for z in (pz - 2, pz + 2):
+                put(x, 0, z, MC + "stripped_spruce_wood[axis=y]")
+                put(x, 1, z, MC + "spruce_fence")
+                put(x, 2, z, MC + "spruce_fence")
+                put(x, 3, z, MC + "lantern[hanging=false]" if (x - cx) % 6 == 0 else MC + "chain[axis=y]")
+            # rope rails between posts
+        elif x > cx + R - 1:
+            for z in (pz - 2, pz + 2):
+                put(x, 1, z, MC + "spruce_fence")
+    # the pier's far end: a wider landing, where boats came in
+    for x in range(SIZE - 3, SIZE):
+        for z in range(pz - 2, pz + 3):
+            put(x, 0, z, MC + "spruce_planks")
+    put(SIZE - 1, 1, pz - 2, MC + "spruce_fence")
+    put(SIZE - 1, 1, pz + 2, MC + "spruce_fence")
+    put(SIZE - 1, 2, pz - 2, MC + "lantern[hanging=false]")
+    put(SIZE - 1, 2, pz + 2, MC + "lantern[hanging=false]")
+    w.marks["pier"] = (cx + 8, 1, pz, "east")
+    w.marks["skiff"] = (SIZE - 2, 1, pz, "west")
+
+    # the lifeboat, moored on the south side of the pier: a dark oak hull with a broken mast and a torn sail
+    bx0, bx1, bz0, bz1 = 15, 24, pz + 3, pz + 6
+    bmid = (bz0 + bz1) / 2
+    for x in range(bx0, bx1 + 1):
+        taper = 1 if x in (bx0, bx1) else 0
+        for z in range(bz0 + taper, bz1 + 1 - taper):
+            side = z in (bz0 + taper, bz1 - taper)
+            put(x, 0, z, MC + "dark_oak_planks")
+            if side or x in (bx0, bx1):
+                put(x, 1, z, MC + "dark_oak_planks")
+                put(x, 2, z, MC + "dark_oak_slab[type=bottom]")
+            else:
+                put(x, 1, z, MC + "air")
+        put(x, -1, int(bmid), MC + "dark_oak_log[axis=x]")
+    put(bx1 + 1, 1, int(bmid), MC + "dark_oak_fence")   # bowsprit
+    put(bx1 + 1, 2, int(bmid), MC + "dark_oak_fence")
+    mx = (bx0 + bx1) // 2
+    for y in range(1, 9):
+        put(mx, y, int(bmid), MC + "stripped_dark_oak_log[axis=y]" if y < 7 else MC + "dark_oak_fence")
+    for y in range(3, 8):
+        for z in range(bz0, bz1 + 1):
+            if rng.random() < (0.85 if y > 4 else 0.45):
+                put(mx + 1, y, z, [(MC + "white_wool", 4), (MC + "light_gray_wool", 1)])
+    put(bx0 + 1, 1, int(bmid), MC + "barrel[facing=up]")
+    put(bx1 - 1, 1, int(bmid), MC + "chain[axis=y]")
+    put(bx0 + 2, 1, bz0 + 1, MC + "white_carpet")
+    # mooring lines from the pier to the hull
+    for x in (bx0 + 1, bx1 - 1):
+        put(x, 1, pz + 2, MC + "lead_post" if False else MC + "spruce_fence")
+
+    # the envoy's pavilion: open sides, quartz pillars, a white canopy with gold trim
+    px0, px1, pz0, pz1 = 3, 9, 4, 9
+    for x in range(px0, px1 + 1):
+        for z in range(pz0, pz1 + 1):
+            put(x, 0, z, MC + "smooth_quartz")
+            corner = x in (px0, px1) and z in (pz0, pz1)
+            if corner:
+                for y in range(1, 5):
+                    put(x, y, z, MC + "quartz_pillar[axis=y]")
+            edge = x in (px0, px1) or z in (pz0, pz1)
+            put(x, 5, z, MC + "gold_block" if corner else (MC + "smooth_quartz_slab[type=bottom]" if edge else MC + "white_wool"))
+            if not edge:
+                put(x, 6, z, MC + "smooth_quartz_slab[type=bottom]")
+    put((px0 + px1) // 2, 4, (pz0 + pz1) // 2, MC + "lantern[hanging=true]")
+    put(px0 + 1, 1, pz0 + 1, MC + "lectern[facing=south]")
+    put(px1 - 1, 1, pz0 + 1, MC + "armor_stand" if False else MC + "barrel[facing=up]")
+    put(px1 - 1, 2, pz0 + 1, MC + "lantern[hanging=false]")
+    for x in range(px0 + 1, px1):
+        put(x, 1, pz1 + 1, MC + "white_carpet") if (x, pz1 + 1) in land else None
+    w.marks["envoy"] = ((px0 + px1) // 2, 1, pz1 - 1, "south")
+    # a quartz path from the pavilion to the pier
+    for z in range(pz1 + 1, pz - 1):
+        for x in ((px0 + px1) // 2, (px0 + px1) // 2 + 1):
+            put(x, 0, z, path)
+    notice = sign_nbt(["NO TRADE", "NO SALE", "NO EXCEPTIONS", "- by order"], color="black", glow=False)
+    put(cx + 6, 1, pz - 2, MC + "birch_sign[rotation=4]", notice) if (cx + 6, pz - 2) in land else None
+    # flower beds and a bench near the land's edge
+    for (x, z) in ((2, 13), (3, 16), (5, 18), (12, 7), (13, 19)):
+        if (x, z) in land:
+            put(x, 1, z, [(MC + "white_tulip", 2), (MC + "azure_bluet", 2), (MC + "lily_of_the_valley", 1), (MC + "oxeye_daisy", 1)])
+    w.marks["waystone"] = (4, 1, 17, "east")
+    put(4, 1, 17, MC + "air"); put(4, 2, 17, MC + "air")
+
+    # air above the land and pier; everything else stays as the sky left it
+    for x in range(SIZE):
+        for z in range(SIZE):
+            if (x, 0, z) in w.b:
+                for y in range(1, HEIGHT):
+                    if (x, y, z) not in w.b:
+                        put(x, y, z, MC + "air")
+    # the land box the placer checks for ground (x0, z0, x1, z1)
+    xs = [x for x, _ in land]; zs = [z for _, z in land]
+    return w, SIZE, HEIGHT, (min(xs) + 1, min(zs) + 1, max(xs) - 1, max(zs) - 1)
+
+
 OUTPOSTS = {
     "listening_post": listening_post,
+    "sky_dock": sky_dock,
 }
 
 
 def main():
     data = {}
     for key, fn in OUTPOSTS.items():
-        w, size, height = fn()
+        out = fn()
+        w, size, height = out[:3]
+        land = out[3] if len(out) > 3 else (0, 0, size - 1, size - 1)
         root = structure(w, 0, 0, 0, size, height, size)
         void = [i for i, e in enumerate(root["palette"]) if e["Name"] == VOID]
         root["blocks"] = [b for b in root["blocks"] if int(b["state"]) not in void]
         os.makedirs(os.path.join(ROOT, "kubejs", "data", "arpg", "structure", "outpost"), exist_ok=True)
         write_nbt(os.path.join(ROOT, "kubejs", "data", "arpg", "structure", "outpost", key + ".nbt"), root)
         marks = {k: {"dx": v[0], "dy": v[1], "dz": v[2], "face": v[3]} for k, v in w.marks.items()}
-        data[key] = {"id": f"arpg:outpost/{key}", "size": size, "height": height, "marks": marks}
+        data[key] = {"id": f"arpg:outpost/{key}", "size": size, "height": height, "land": list(land), "marks": marks}
         print(f"{key}: {size}x{height}x{size}, {len(w.b)} blocks, marks {sorted(marks)}")
         if "--render" in sys.argv:
             import render as R

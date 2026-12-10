@@ -4,6 +4,12 @@ const ARPG_OUTPOST_DATA = {
   "id": "arpg:outpost/listening_post",
   "size": 19,
   "height": 9,
+  "land": [
+   0,
+   0,
+   18,
+   18
+  ],
   "marks": {
    "archivist": {
     "dx": 9,
@@ -16,6 +22,43 @@ const ARPG_OUTPOST_DATA = {
     "dy": 1,
     "dz": 12,
     "face": "west"
+   }
+  }
+ },
+ "sky_dock": {
+  "id": "arpg:outpost/sky_dock",
+  "size": 27,
+  "height": 12,
+  "land": [
+   1,
+   7,
+   14,
+   19
+  ],
+  "marks": {
+   "pier": {
+    "dx": 16,
+    "dy": 1,
+    "dz": 13,
+    "face": "east"
+   },
+   "skiff": {
+    "dx": 25,
+    "dy": 1,
+    "dz": 13,
+    "face": "west"
+   },
+   "envoy": {
+    "dx": 6,
+    "dy": 1,
+    "dz": 8,
+    "face": "south"
+   },
+   "waystone": {
+    "dx": 4,
+    "dy": 1,
+    "dz": 17,
+    "face": "east"
    }
   }
  }

@@ -166,6 +166,7 @@ const arpgStData = (st) => {
   arpgCampSelftest(st, check)
   arpgOutpostSelftest(st, check)
   arpgOthersideSelftest(st, check)
+  arpgSkywardSelftest(st, check)
   arpgAccessoriesSelftest(st, check)
   arpgStSay(st, `data: ${st.pass - before} ids found`, 'green')
 }

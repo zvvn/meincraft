@@ -11,7 +11,11 @@
 
 const ARPG_OUTPOSTS = {
   // chapter 4: the mute archivist's post in the Otherside (arpg_otherside.js)
-  listening_post: { dim: 'deeperdarker:otherside', npc: 'archivist', when: (p) => p.tags.contains('arpg_gate_mid') }
+  listening_post: { dim: 'deeperdarker:otherside', npc: 'archivist', fill: 'minecraft:cobbled_deepslate',
+    when: (p) => p.tags.contains('arpg_gate_mid') },
+  // chapter 5: the Valkyrie envoy's sky-dock in the Aether (arpg_skyward.js). Its pier hangs off the island.
+  sky_dock: { dim: 'aether:the_aether', npc: 'envoy', fill: 'aether:holystone',
+    when: (p) => p.tags.contains('arpg_gate_late') }
 }
 const ARPG_OUTPOST_CFG = {
   MIN_DIST: 12, MAX_DIST: 28,   // from the player who triggers it
@@ -52,10 +56,12 @@ const arpgOutpostGround = (level, x, y0, z) => {
   return null
 }
 
+// Only the outpost's land box (d.land: x0, z0, x1, z1 in template coordinates) needs ground under it.
 const arpgOutpostFits = (level, d, x0, y0, z0) => {
   var lo = 9999, hi = -9999
-  for (var dx = 0; dx < d.size; dx += 3) {
-    for (var dz = 0; dz < d.size; dz += 3) {
+  const L = d.land || [0, 0, d.size - 1, d.size - 1]
+  for (var dx = L[0]; dx <= L[2]; dx += 3) {
+    for (var dz = L[1]; dz <= L[3]; dz += 3) {
       var g = arpgOutpostGround(level, x0 + dx, y0, z0 + dz)
       if (g == null) return null
       lo = Math.min(lo, g); hi = Math.max(hi, g)
@@ -70,14 +76,17 @@ const arpgOutpostBuild = (server, key, level, x0, y0, z0) => {
   const n = d.size
   for (var cx = (x0 >> 4); cx <= ((x0 + n) >> 4); cx++) for (var cz = (z0 >> 4); cz <= ((z0 + n) >> 4); cz++) level.getChunk(cx, cz)
   arpgRun(server, `execute in ${def.dim} run place template ${d.id} ${x0} ${y0} ${z0}`)
+  // Fill holes under the land (not under a pier hanging over open sky)
   const c = (n - 1) / 2
-  for (var dx = 0; dx < n; dx++) {
-    for (var dz = 0; dz < n; dz++) {
+  const L = d.land || [0, 0, n - 1, n - 1]
+  const fill = ArpgStoryBuiltIn.BLOCK.containsKey(ArpgRL.parse(def.fill)) ? def.fill : 'minecraft:cobblestone'
+  for (var dx = L[0]; dx <= L[2]; dx++) {
+    for (var dz = L[1]; dz <= L[3]; dz++) {
       if (Math.hypot(dx - c, dz - c) > c) continue
       for (var k = 1; k <= ARPG_OUTPOST_CFG.FILL_DEPTH; k++) {
         var b = level.getBlock(x0 + dx, y0 - k, z0 + dz)
         if (arpgCampIsGround(b.blockState)) break
-        b.set('minecraft:cobbled_deepslate')
+        b.set(fill)
       }
     }
   }
@@ -189,5 +198,6 @@ const arpgOutpostSelftest = (st, check) => {
     check('outpost', `${key} mark ${def.npc}`, !!d.marks[def.npc])
     check('outpost', `${key} npc ${def.npc}`, !!ARPG_NPCS[def.npc])
     check('outpost', `${key} dimension ${def.dim}`, arpgOutpostLevel(st.server, def.dim) != null)
+    check('outpost', `${key} fill ${def.fill}`, ArpgStoryBuiltIn.BLOCK.containsKey(ArpgRL.parse(def.fill)))
   })
 }
