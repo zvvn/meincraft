@@ -191,6 +191,7 @@ The pack sets your combat mode from your class and checks it every second. The E
 - **Guard:** hold right click with a weapon that can block.
 - **Weapon skill:** most Epic Fight weapons have a special move. Check **Options > Controls > Epic Fight** for your key.
 - The camera stays vanilla. The pack turns off Epic Fight's automatic third-person switch and over-the-shoulder camera. You can change that in **Mods > Epic Fight > Config**.
+- Casting a spell or skill gem doesn't draw your arms in first person, so the view isn't blocked by your own head. You can turn them back on in **Mods > Iron's Spells 'n Spellbooks > Config** (Animations), but the camera will clip during casts.
 
 ### Ranged and caster classes (Ranger, Sorcerer, Necromancer): vanilla mode
 
