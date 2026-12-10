@@ -523,15 +523,7 @@ const arpgStFxCheck = (ctx, tag, e) => {
   if (type === 'undying') return ['SKIP', 'undying is a manual test (it needs a lethal hit)']
   if (type === 'gem_level') {
     var gk = arpgStGemFor(e[2])
-    if (!gk) {
-      var fb = arpgGmSpell('fireball'), dbg = []
-      try { dbg.push('school=' + fb.getSchoolType()) } catch (x) { dbg.push('school! ' + x) }
-      try { dbg.push('id=' + fb.getSchoolType().getId()) } catch (x) { dbg.push('id! ' + x) }
-      try { dbg.push('dt=' + fb.getSchoolType().getDamageType()) } catch (x) { dbg.push('dt! ' + x) }
-      dbg.push('arpgSkSchool=' + JSON.stringify(arpgSkSchool(fb)))
-      dbg.push('match=' + arpgSkGemMatch('irons_spellbooks:fireball', arpgSkSchool(fb), 'fire'))
-      return ['FAIL', `no skill gem matches '${e[2]}' (${dbg.join(', ')})`]
-    }
+    if (!gk) return ['FAIL', `no skill gem matches '${e[2]}'`]
     var gsp = arpgGmSpell(gk)
     var withTag = Number(gsp.getLevelFor(1, p))
     p.removeTag(tag)

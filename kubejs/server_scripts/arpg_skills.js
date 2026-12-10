@@ -44,20 +44,15 @@ const arpgSkGemMatch = (spellId, school, scope) => {
 }
 
 // School of an Iron's spell as 'fire', 'holy', ...
-// Tries the school id first, then the school's damage type (irons_spellbooks:<school>_magic).
-const ARPG_SK_SCHOOL_WARNED = arpgShared('school_warned', {})
+// The spell's own default school (DefaultConfig.schoolResource). getSchoolType() reads Iron's spell config,
+// which is only built once a player has joined (before that every spell reports evocation, as in the CI
+// self-test). The pack does not move spells between schools, so the default is the school in play.
 const arpgSkSchool = (spell) => {
-  var errs = []
   try {
-    var id = String(spell.getSchoolType().getId())
-    if (id.indexOf(':') > 0) return id.split(':')[1]
-  } catch (e) { errs.push(String(e)) }
-  try {
-    var dt = String(spell.getSchoolType().getDamageType().location())
-    if (dt.endsWith('_magic')) return dt.split(':')[1].replace(/_magic$/, '')
-  } catch (e) { errs.push(String(e)) }
-  if (!ARPG_SK_SCHOOL_WARNED.done) { ARPG_SK_SCHOOL_WARNED.done = true; console.warn(`[skills] no school for ${spell}: ${errs.join(' | ')}`) }
-  return ''
+    var rl = spell.getDefaultConfig().schoolResource
+    if (rl) return String(rl).split(':').pop()
+  } catch (e) { /* fall through */ }
+  try { return String(spell.getSchoolType().getId()).split(':').pop() } catch (e) { return '' }
 }
 
 // Extra gem levels from ascendancy nodes ('gem_level' effects in ARPG_ASC_FX) for this spell.
