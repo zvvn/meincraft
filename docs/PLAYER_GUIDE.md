@@ -72,7 +72,7 @@ Ascendancy trials (level 30 and 60) and bounties run alongside the chapters.
 
 1. ***The Ledger's Offer:*** talk to **Odile Venn** at the counting house on Ledger Row (east). The Ledger wants a Sealkeeper broken.
 2. ***The Choir's Warning:*** talk to Brother Fen, who would rather you didn't.
-3. ***Storm-Touched:*** kill 3 elites (monsters with a name over their head). Kills by anyone within 100 blocks count.
+3. ***Storm-Touched:*** kill 3 elites (Apotheosis elites, not the blue and yellow pack monsters). Kills by anyone within 100 blocks count.
 4. ***Gem Cutter:*** find an Apotheosis gem and socket it in a smithing table. See [Gear, loot and gems](#8-gear-loot-and-gems).
 5. ***The Old Roads:*** activate 3 waystones.
 6. ***Break a Seal:*** kill one Sealkeeper: the **Ferrous Wroughtnaut** (deep underground, in a stone hall), **Frostmaw** (snowy biomes) or **Umvuthi** (savanna, sun temple). This is the **early gate**. It opens the Twilight Forest for everyone within 100 blocks.
@@ -376,7 +376,9 @@ All XP is pack XP shown in the *Character* tab of the skill screen (K). Vanilla 
 | Rank | XP multiplier |
 | --- | --- |
 | Normal monster | ×1 |
-| Elite (any monster with a name, such as Apotheosis elites) | ×3 |
+| Magic monster (blue name, see [Monster packs](#monster-packs-magic-and-rare)) | ×3 (200% increased) |
+| Rare monster (yellow name) | ×5 (400% increased) |
+| Elite (Apotheosis elites, and other named monsters that aren't Magic or Rare) | ×3 |
 | Boss | ×20 |
 
 - **Quests** give bonus XP as a percentage of your current level (20% for most quests, 35% for chapter finales), so quest rewards stay useful at every level.
@@ -777,6 +779,54 @@ Progress is gated by bosses. Killing a **gate boss** opens the next dimension fo
 
 **Other bosses.** These count for quests and give big XP, but don't open gates: Twilight's Naga, Lich, Minoshroom, Hydra, Knight Phantoms, Alpha Yeti and Snow Queen; Cataclysm's Ignis, Ender Guardian and Ancient Remnant; the Aether's Slider, Valkyrie Queen and Sun Spirit; and the Wither, Ender Dragon, Elder Guardian and Warden.
 
+### Monster packs: Magic and Rare
+
+Packs of tougher monsters roam every zone, in daylight and in caves. They start once you've picked a class.
+
+- **Magic packs** are 2 to 5 **Magic** monsters (blue names) of one kind, each with 1 or 2 modifiers.
+- **Rare packs** are one **Rare** monster (yellow name, like *Gloom Fang (Zombie)*) with 2 to 4 modifiers, guarded by 1 to 4 escorts. Rare packs start at character level 5.
+- Now and then an ordinary monster spawns Magic or Rare on its own.
+- The first time you hit one, its modifiers show above your hotbar.
+
+| | Magic | Rare |
+| --- | --- | --- |
+| Maximum life | 130% more | 200% more |
+| Damage | 25% more | 50% more |
+| Movement speed | 10% increased | 20% increased |
+| Attack speed | 5% increased | 10% increased |
+| Size | 5% increased | 12% increased |
+| Item quantity | 200% increased (loot rolls 3 times) | 400% increased (5 times) |
+| Item rarity | 150% increased: gear is Uncommon or better, gems +1 level half the time | 300% increased: gear is Rare or better, gems +1 level, jewels at full zone tier |
+| Experience | 200% increased | 400% increased |
+| Modifiers | 1 to 2 | 2 to 3 (World Tiers 1 to 3), 3 to 4 (World Tier 4 and up) |
+
+Attack speed only applies to monsters whose attacks use an attack speed or cast speed stat. Vanilla monsters attack on a fixed timer, so for them it does nothing. Gold from a Magic or Rare monster is multiplied by its item quantity (×3 or ×5). In a party, Magic and Rare monsters get 25% more life for each extra player within 48 blocks of you when the pack appears.
+
+**Harder the further you go.** Each zone has its own monsters, and your story chapter adds the nastier ones: pillagers and vindicators in the overworld from chapter 2, trolls, yetis and minotaurs leading Twilight packs later on, Valkyries in the Aether. Higher World Tiers bring more Rare packs, bigger packs, more modifiers, and modifiers that never appear early. Out in the overworld, 1000+ blocks from Lanternfall, Rare packs are a little more common and Magic packs a little bigger.
+
+| Modifier | From World Tier | Effect |
+| --- | --- | --- |
+| Hasted | 1 | +25% movement speed |
+| Armoured | 1 | takes 25% less damage from hits |
+| Vampiric | 1 | heals 25% of the damage it deals |
+| Flaming | 1 | hits set you on fire; immune to fire |
+| Chilling | 1 | hits slow you |
+| Unstoppable | 1 | cannot be knocked back |
+| Regenerating | 2 | regenerates 1.5% life per second |
+| Toxic | 2 | hits poison you |
+| Enfeebling | 2 | hits weaken you |
+| Berserk | 3 | 40% more damage below half life |
+| Spiked | 3 | reflects 15% of melee damage |
+| Spellwarded | 3 | takes 40% less spell damage |
+| Deflecting | 3 | takes 40% less projectile damage |
+| Volatile | 3 | explodes 1 second after death (step away from the smoke) |
+| Rallying / Shielding aura | 4 | its pack moves faster / takes less damage |
+| Blinding | 4 | hits blind you briefly |
+| Withering | 5 | hits wither you |
+| Empowering aura | 5 | its pack hits harder |
+
+**Where they don't spawn:** inside and within 64 blocks of Lanternfall, Marrow's camp and the outposts, in hideouts, trial arenas and claimed chunks. Packs keep at least 40 blocks apart, never appear within 24 blocks of a player, and despawn like ordinary monsters when nobody is near. `/arpg packs info` shows how many are around you.
+
 **Boss scaling.** A boss gets +60% health for each extra player within 100 blocks when it spawns. Three players means about 2.2× health.
 
 **Boss drops (gate bosses):** 25% chance per nearby player for a Scroll of Unlearning. Late and endgame gate bosses and anything killed in the End have a 10% chance per player for a Tome of Rebirth.
@@ -879,6 +929,7 @@ Every command the pack adds, then the vanilla and mod commands an op needs most.
 
 | Command | What it does |
 | --- | --- |
+| `/arpg packs info` | How many Magic, Rare and Normal pack monsters are within 96 blocks, your World Tier and chapter |
 | `/arpg info` | Your level, class, hardcore status, opened gates, active keystone and ascendancy mechanics, World Tier, gold and respec cost |
 | `/arpg hardcore accept` | Turns on hardcore. Only up to level 5, once per character |
 | `/arpg respec` | Shows the gold price of a talent reset (50 gold × your level) |
@@ -911,6 +962,8 @@ Every command the pack adds, then the vanilla and mod commands an op needs most.
 | Command | What it does |
 | --- | --- |
 | `/arpg ascend <player> <1\|2>` | Grants ascendancy trial 1 or 2 with no challenge or arena. Still checks class, level (30 / 60) and gate (mid / late). Granting 2 directly also gives trial 1's points |
+| `/arpg packs spawn magic` / `rare` | Places a Magic or Rare pack 32 to 56 blocks from you now (ignores the caps and chance) |
+| `/arpg packs clear` | Removes every loaded Magic, Rare and escort pack monster |
 | `/arpg gold <player> <amount>` | Adds gold. A negative amount takes it away |
 | `/arpg questxp <player> <percent>` | XP worth that percent of the player's current level |
 | `/arpg questreward <player> <reward>` | A class reward: `learn` (ch. 1), `book` (ch. 4), `sky1`, `sky2`, `sky3` (ch. 5 bosses), `bounty_boss` (boss bounties), `final` (ch. 7). Needs a class |

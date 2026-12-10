@@ -20,10 +20,14 @@ EntityEvents.death(event => {
   if (!isBoss && !entity.isMonster()) return
 
   const dimMult = cfg.DIMENSION_XP[arpgDim(entity)] || 1.0
+  // Magic and Rare pack monsters (arpg_mobpacks.js) carry a coloured name but aren't elites: their XP is
+  // their life before the rank bonus x the rank's XP multiplier (200% / 400% increased).
+  const pack = isBoss ? null : arpgPkRank(entity)
   let rank = 1.0
   if (isBoss) rank = cfg.BOSS_XP
+  else if (pack) rank = arpgPkXpMult(entity)
   else if (entity.hasCustomName()) rank = cfg.ELITE_XP
-  const base = entity.maxHealth * dimMult * rank * (cfg.XP_MULT || 1)
+  const base = arpgPkBaseHealth(entity) * dimMult * rank * (cfg.XP_MULT || 1)
 
   // Party: killer plus FTB Teams party members within range
   const receivers = [killer]
@@ -46,7 +50,8 @@ EntityEvents.death(event => {
   const n = receivers.length
   const share = base * (1 + cfg.PARTY_BONUS * (n - 1)) / n
   const cat = arpgCat(cfg.CATEGORY)
-  const isElite = !isBoss && (entity.hasCustomName() || arpgIsElite(entity))
+  const isElite = !isBoss && !pack && (entity.hasCustomName() || arpgIsElite(entity))
+  const quantity = pack ? arpgPkQuantity(entity) : 1   // item quantity: drop chances below x this
   const gold = arpgKillGold(entity, isBoss, isElite)
   const tier = arpgZoneTier(entity).tier
   const fromSpawner = entity.tags.contains('arpg_spawner')   // set by startup_scripts/arpg_spawner_tag.js
@@ -64,11 +69,13 @@ EntityEvents.death(event => {
     else if (!isBoss && !isElite && p === killer && !fromSpawner) {
       // Normal monsters: rare jewels (one tier weaker) and Scrolls of Unlearning. The rest of their loot is data
       // (tools/gen_mob_loot.py).
-      if (Math.random() < cfg.JEWEL_NORMAL_CHANCE[tier - 1]) arpgGiveJewel(p, Math.max(1, tier - 1))
-      if (tier >= 2 && Math.random() < cfg.RESPEC_NORMAL_CHANCE) arpgGive(p, 'kubejs:respec_scroll')
+      // Magic and Rare monsters: item quantity multiplies the chances; item rarity rolls their jewels at the full
+      // zone tier (Rare always, Magic half the time).
+      if (Math.random() < cfg.JEWEL_NORMAL_CHANCE[tier - 1] * quantity) arpgGiveJewel(p, arpgPkGemBonus(pack) ? tier : Math.max(1, tier - 1))
+      if (tier >= 2 && Math.random() < cfg.RESPEC_NORMAL_CHANCE * quantity) arpgGive(p, 'kubejs:respec_scroll')
     }
     // Skill and support gems (arpg_gems_loot.js)
-    arpgGemDrops(p, p === killer, isBoss, isElite, fromSpawner, tier)
+    arpgGemDrops(p, p === killer, isBoss, isElite, fromSpawner, tier, pack)
     arpgGemXp(p, xp)
   })
 })

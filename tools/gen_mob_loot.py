@@ -36,6 +36,13 @@ SCROLL_QUALITY = [(0.0, 0.3), (0.0, 0.35), (0.1, 0.45), (0.2, 0.55), (0.25, 0.7)
 
 # Gear rarities normal mobs can roll (Mythic stays an elite, boss and chest drop). Ids of kubejs/data/apotheosis/rarities.
 GEAR_RARITIES = ["apotheosis:common", "apotheosis:uncommon", "apotheosis:rare", "apotheosis:epic"]
+# Item rarity of Magic and Rare pack monsters (kubejs/server_scripts/arpg_mobpacks.js, entity tags arpg_pk_magic and
+# arpg_pk_rare): their gear skips the low rarities. Item quantity is done by the script (extra rolls of the kill's
+# loot), and those extra rolls pass through these same modifiers.
+PACK_RARITIES = {
+    "magic": ["apotheosis:uncommon", "apotheosis:rare", "apotheosis:epic"],   # 150% increased rarity
+    "rare": ["apotheosis:rare", "apotheosis:epic"],                          # 300% increased rarity
+}
 
 # ---- Pools: (item, weight, tiers, count or (min, max), extra functions) ----
 def potion(p):
@@ -166,6 +173,10 @@ def conditions(dims):
     ]
 
 
+def has_tag(tag):
+    return {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"nbt": "{Tags:[\"%s\"]}" % tag}}
+
+
 def write(path, obj):
     path = os.path.join(DATA, path)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -181,7 +192,7 @@ def main():
     mods_dir = os.path.join(DATA, "arpg", "loot_modifiers")
     if os.path.isdir(mods_dir):
         for f in os.listdir(mods_dir):
-            if re.fullmatch(r"mob_(gear|loot)_t\d+\.json", f):
+            if re.fullmatch(r"mob_(gear|loot)_t\d+(_magic|_rare)?\.json", f):
                 os.remove(os.path.join(mods_dir, f))
 
     modifiers = []
@@ -191,9 +202,15 @@ def main():
         if not d:
             continue  # zone not built yet: nothing drops there
         cond = conditions(d)
+        not_pack = [{"condition": "minecraft:inverted", "term": has_tag("arpg_pk_" + r)} for r in PACK_RARITIES]
         write(f"arpg/loot_modifiers/mob_gear_t{t}.json", {
-            "type": "apotheosis:affix_loot", "conditions": cond,
+            "type": "apotheosis:affix_loot", "conditions": cond + not_pack,
             "entries": [{"pattern": {"path_regex": "entities/.*"}, "chance": GEAR[t - 1], "rarities": GEAR_RARITIES}]})
+        for r, rarities in PACK_RARITIES.items():
+            write(f"arpg/loot_modifiers/mob_gear_t{t}_{r}.json", {
+                "type": "apotheosis:affix_loot", "conditions": cond + [has_tag("arpg_pk_" + r)],
+                "entries": [{"pattern": {"path_regex": "entities/.*"}, "chance": GEAR[t - 1], "rarities": rarities}]})
+            modifiers.append(f"arpg:mob_gear_t{t}_{r}")
         write(f"arpg/loot_modifiers/mob_loot_t{t}.json", {
             "type": "neoforge:add_table", "conditions": cond + [
                 {"condition": "apotheosis:loot_table_pattern_matcher", "path_regex": "entities/.*"}],

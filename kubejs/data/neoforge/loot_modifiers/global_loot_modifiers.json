@@ -1,16 +1,28 @@
 {
   "replace": false,
   "entries": [
+    "arpg:mob_gear_t1_magic",
+    "arpg:mob_gear_t1_rare",
     "arpg:mob_gear_t1",
     "arpg:mob_loot_t1",
+    "arpg:mob_gear_t2_magic",
+    "arpg:mob_gear_t2_rare",
     "arpg:mob_gear_t2",
     "arpg:mob_loot_t2",
+    "arpg:mob_gear_t3_magic",
+    "arpg:mob_gear_t3_rare",
     "arpg:mob_gear_t3",
     "arpg:mob_loot_t3",
+    "arpg:mob_gear_t4_magic",
+    "arpg:mob_gear_t4_rare",
     "arpg:mob_gear_t4",
     "arpg:mob_loot_t4",
+    "arpg:mob_gear_t5_magic",
+    "arpg:mob_gear_t5_rare",
     "arpg:mob_gear_t5",
     "arpg:mob_loot_t5",
+    "arpg:mob_gear_t7_magic",
+    "arpg:mob_gear_t7_rare",
     "arpg:mob_gear_t7",
     "arpg:mob_loot_t7"
   ]

@@ -77,8 +77,9 @@ const arpgGlGiveSigil = (player) => {
   player.tell(Text.lightPurple('Found a Linking Sigil! Use it at a Gemcutter’s Bench for +1 support link on a weapon.'))
 }
 
-// Called from arpg_xp.js for each player that gets XP from a kill.
-const arpgGemDrops = (player, isKiller, isBoss, isElite, fromSpawner, tier) => {
+// Called from arpg_xp.js for each player that gets XP from a kill. pack = 'magic' / 'rare' for pack monsters
+// (arpg_mobpacks.js): item quantity multiplies the chances, item rarity gives gems +1 level (Rare always, Magic half).
+const arpgGemDrops = (player, isKiller, isBoss, isElite, fromSpawner, tier, pack) => {
   try {
     if (isBoss) {
       arpgGlGiveGem(player, tier, 1)
@@ -87,9 +88,10 @@ const arpgGemDrops = (player, isKiller, isBoss, isElite, fromSpawner, tier) => {
       return
     }
     if (!isKiller || fromSpawner) return
-    var gemChance = isElite ? ARPG_GL.GEM_ELITE : ARPG_GL.GEM_NORMAL[tier - 1]
-    var supChance = isElite ? ARPG_GL.SUPPORT_ELITE : ARPG_GL.SUPPORT_NORMAL[tier - 1]
-    if (Math.random() < gemChance) arpgGlGiveGem(player, tier, 0)
+    var q = pack ? 1 + ARPG_PK.RANKS[pack].quantity : 1
+    var gemChance = isElite ? ARPG_GL.GEM_ELITE : ARPG_GL.GEM_NORMAL[tier - 1] * q
+    var supChance = isElite ? ARPG_GL.SUPPORT_ELITE : ARPG_GL.SUPPORT_NORMAL[tier - 1] * q
+    if (Math.random() < gemChance) arpgGlGiveGem(player, tier, arpgPkGemBonus(pack))
     if (Math.random() < supChance) arpgGlGiveSupport(player, tier, false)
     if (isElite && Math.random() < ARPG_GL.SIGIL_ELITE) arpgGlGiveSigil(player)
   } catch (e) { console.error(`[gems] drop for ${player.username} failed: ${e}`) }

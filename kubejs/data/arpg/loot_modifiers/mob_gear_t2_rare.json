@@ -1,0 +1,65 @@
+{
+  "type": "apotheosis:affix_loot",
+  "conditions": [
+    {
+      "condition": "apotheosis:killed_by_real_player"
+    },
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "type_specific": {
+          "type": "apotheosis:is_monster"
+        }
+      }
+    },
+    {
+      "condition": "minecraft:inverted",
+      "term": {
+        "condition": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {
+          "type": "#arpg:bosses"
+        }
+      }
+    },
+    {
+      "condition": "minecraft:inverted",
+      "term": {
+        "condition": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {
+          "nbt": "{Tags:[\"arpg_spawner\"]}"
+        }
+      }
+    },
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "location": {
+          "dimension": "minecraft:the_nether"
+        }
+      }
+    },
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "nbt": "{Tags:[\"arpg_pk_rare\"]}"
+      }
+    }
+  ],
+  "entries": [
+    {
+      "pattern": {
+        "path_regex": "entities/.*"
+      },
+      "chance": 0.02,
+      "rarities": [
+        "apotheosis:rare",
+        "apotheosis:epic"
+      ]
+    }
+  ]
+}
