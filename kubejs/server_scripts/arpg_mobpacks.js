@@ -252,8 +252,12 @@ const arpgPkSpawnOne = (level, id, s) => {
 
 // ---------------------------------------------------------------- placing a pack
 // Places a pack near player p. force: skip the chance, the caps and the chapter/level gates; rank: 'magic' or 'rare'.
+// While /arpg selftest runs, no packs and no natural Magic/Rare rolls: the test mobs and hits must stay as the test made them.
+const arpgPkTesting = () => { try { return !!ARPG_ST_STATE.run } catch (e) { return false } }
+
 const arpgPkTryPack = (p, force, forceRank) => {
   const level = p.level
+  if (!force && arpgPkTesting()) return 0
   if (!force && (p.isSpectator() || p.isCreative() || String(level.getDifficulty()) === 'PEACEFUL')) return 0
   const chapter = arpgPkChapter(p)
   if (!force && chapter < ARPG_PK.MIN_CHAPTER) return 0
@@ -334,7 +338,7 @@ PlayerEvents.tick(event => {
 
 // ---------------------------------------------------------------- natural spawns, and packs loaded from disk
 EntityEvents.spawned(event => {
-  if (ARPG_PK_BUSY) return
+  if (ARPG_PK_BUSY || arpgPkTesting()) return
   const e = event.entity
   if (!e.isLiving() || !e.isMonster()) return
   if (e.tags.contains('arpg_pk')) { arpgPkTrack(e); return }   // a pack monster coming back with its chunk
