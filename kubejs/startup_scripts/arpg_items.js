@@ -40,4 +40,10 @@ StartupEvents.registry('item', event => {
     .displayName('Support Gem')
     .maxStackSize(16)
     .rarity('uncommon')
+
+  // Linking Sigil: +1 support link on a weapon, used at a Gemcutter's Bench (server_scripts/arpg_gems.js).
+  event.create('linking_sigil')
+    .displayName('Linking Sigil')
+    .maxStackSize(16)
+    .rarity('epic')   // tooltip: client_scripts/arpg_gear_tooltip.js
 })

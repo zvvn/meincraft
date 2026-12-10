@@ -23,6 +23,17 @@ const ArpgSkRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRe
 const ArpgSkHand = Java.loadClass('net.minecraft.world.InteractionHand')
 const ARPG_SK_HOOKS = arpgShared('skill_hooks', {})
 const ARPG_SK_MIGHT_ID = ArpgRL.parse('arpg:support_minion_might')
+const ARPG_SK_VIGOR_ID = ArpgRL.parse('arpg:support_minion_vigor')
+const ARPG_SK_SWIFT_ID = ArpgRL.parse('arpg:support_swift_minions')
+// Fixed numbers of the on-hit supports (values per grade are in ARPG_SUPPORTS).
+const ARPG_SK = {
+  ARC_TARGETS: 2, ARC_RADIUS: 4,
+  LOW_HP: 0.35,                 // Executioner: target below this share of its health
+  CULL_MAX_HEALTH: 150,         // Culling Strike: never on monsters with more max health (bosses), or elites
+  DETONATE_RADIUS: 4, DETONATE_CAP: 50,
+  LIFE_PER_MANA: 0.1,           // Lifetap: health paid per point of mana
+  RALLY_RADIUS: 8
+}
 const ARPG_SK_EVENTS = 'io.redspace.ironsspellbooks.api.events.'
 
 // Gem tags of a spell id (empty if it isn't in the gem table).
@@ -77,6 +88,9 @@ const arpgSkWeaponWith = (player, spellId) => {
   return null
 }
 
+// Does a support work with a gem of these tags? works: 'any', a tag, or tags joined by '|'.
+const arpgSkWorks = (works, tags) => works === 'any' || works.split('|').some(t => tags.indexOf(t) >= 0)
+
 // The supports that apply to this spell cast by this player: { id: value }, from the weapon holding it.
 const arpgSkActive = (player, spellId) => {
   const out = {}
@@ -85,27 +99,36 @@ const arpgSkActive = (player, spellId) => {
   const tags = arpgSkTags(spellId)
   arpgGmSupports(w).forEach(s => {
     var def = ARPG_SUPPORTS[s.id]
-    if (def.works === 'any' || tags.indexOf(def.works) >= 0) out[s.id] = def.vals[s.grade - 1]
+    if (arpgSkWorks(def.works, tags)) out[s.id] = def.vals[s.grade - 1]
   })
   return out
 }
 
-// Cast changes from supports: { levels, mana } (mana = cost multiplier).
+// Cast changes from supports: { levels, mana, life } (mana = cost multiplier, life = share of that cost paid
+// with health instead, by Lifetap).
 const arpgSkCastMods = (active) => {
   var mana = 1
   Object.keys(active).forEach(id => { mana *= 1 + ARPG_SUPPORTS[id].mana / 100 })
   if (active.efficiency) mana *= 1 - active.efficiency / 100
-  return { levels: active.empower || 0, mana: mana }
+  return { levels: active.empower || 0, mana: mana, life: (active.lifetap || 0) / 100 }
+}
+
+// Lifetap split of a mana cost: { mana, health } (health never takes you below 1, see the cast hook).
+const arpgSkLifetap = (cost, life) => {
+  const paid = Math.round(cost * life)
+  return { mana: cost - paid, health: paid * ARPG_SK.LIFE_PER_MANA }
 }
 
 // Hit damage after the stat bridge and damage supports. weaponDmg = the caster's weapon damage, arrowMult = Arrow Damage.
-const arpgSkHitDamage = (amount, spellId, active, weaponDmg, arrowMult) => {
+// targetLow: the target is below ARPG_SK.LOW_HP health (Executioner).
+const arpgSkHitDamage = (amount, spellId, active, weaponDmg, arrowMult, targetLow) => {
   const g = arpgGmInfo(spellId)
   var dmg = amount
   if (g && g.tags.indexOf('attack') >= 0 && g.weapon) dmg += weaponDmg * g.weapon
   if (active.brutality) dmg += weaponDmg * active.brutality / 100
   if (g && g.tags.indexOf('bow') >= 0 && arrowMult > 0) dmg *= arrowMult
   if (active.concentrated) dmg *= 1 + active.concentrated / 100
+  if (active.executioner && targetLow) dmg *= 1 + active.executioner / 100
   return dmg
 }
 
@@ -156,7 +179,18 @@ arpgSkHook('cast', 'SpellOnCastEvent', e => {
   if (!Object.keys(active).length) return
   const m = arpgSkCastMods(active)
   if (m.levels) e.setSpellLevel(e.getSpellLevel() + m.levels)
-  if (m.mana !== 1) e.setManaCost(Math.max(0, Math.round(e.getManaCost() * m.mana)))
+  var cost = Math.max(0, Math.round(e.getManaCost() * m.mana))
+  if (m.life > 0) {
+    var split = arpgSkLifetap(cost, m.life)
+    cost = split.mana
+    if (split.health > 0) p.setHealth(Math.max(1, p.health - split.health))
+  }
+  if (cost !== e.getManaCost()) e.setManaCost(cost)
+  if (active.rallying) {
+    p.level.getEntitiesWithin(p.getBoundingBox().inflate(ARPG_SK.RALLY_RADIUS)).forEach(x => {
+      if (x.isPlayer()) arpgRun(p.server, `effect give ${x.uuid} minecraft:strength ${active.rallying} 0 true`)
+    })
+  }
 })
 
 arpgSkHook('cooldown', 'SpellCooldownAddedEvent$Pre', e => {
@@ -174,20 +208,52 @@ arpgSkHook('damage', 'SpellDamageEvent', e => {
   const g = arpgGmInfo(spellId)
   const active = arpgSkActive(p, spellId)
   if (!g && !Object.keys(active).length) return
+  const victim = e.entity
   const weaponDmg = Number(ArpgSkUtils.getWeaponDamage(p))
-  const dmg = arpgSkHitDamage(e.getAmount(), spellId, active, weaponDmg, arpgSkArrowMult(p))
+  const low = !!victim && victim.health < victim.maxHealth * ARPG_SK.LOW_HP
+  var dmg = arpgSkHitDamage(e.getAmount(), spellId, active, weaponDmg, arpgSkArrowMult(p), low)
+  if (victim && active.culling && arpgSkCulls(victim, dmg, active.culling)) dmg = victim.health + victim.maxHealth
   if (dmg !== e.getAmount()) e.setAmount(dmg)
   if (active.leech && dmg > 0) p.heal(dmg * active.leech / 100)
-  if (active.kindle) { try { e.entity.igniteForSeconds(active.kindle) } catch (err) { /* fire-immune or not living */ } }
+  if (!victim) return
+  if (active.kindle) { try { victim.igniteForSeconds(active.kindle) } catch (err) { /* fire-immune or not living */ } }
+  const server = p.server
+  if (active.chill) arpgRun(server, `effect give ${victim.uuid} minecraft:slowness ${active.chill} 1 true`)
+  if (active.venom) arpgRun(server, `effect give ${victim.uuid} minecraft:poison ${active.venom} 1 true`)
+  if (active.arc && dmg > 0) arpgSkArc(server, p, victim, dmg * active.arc / 100)
+  if (active.detonate && dmg >= victim.health && !victim.isPlayer()) {
+    arpgAreaDamage(server, p, victim, ARPG_SK.DETONATE_RADIUS, Math.min(ARPG_SK.DETONATE_CAP, victim.maxHealth * active.detonate / 100))
+  }
 })
+
+// Culling Strike: this hit leaves a normal monster (not a boss or elite) below `pct`% health.
+const arpgSkCulls = (victim, dmg, pct) => {
+  if (victim.isPlayer() || victim.maxHealth > ARPG_SK.CULL_MAX_HEALTH || arpgIsElite(victim)) return false
+  const left = victim.health - dmg
+  return left > 0 && left < victim.maxHealth * pct / 100
+}
+
+// Arc: `amount` to up to ARC_TARGETS other monsters near the target, one tick later, as thorns damage (which
+// no support or node boosts again, so it can't chain).
+const arpgSkArc = (server, player, victim, amount) => {
+  const near = arpgNearbyMonsters(victim, ARPG_SK.ARC_RADIUS).slice(0, ARPG_SK.ARC_TARGETS)
+  if (!near.length || amount <= 0) return
+  const dmg = Math.round(amount * 10) / 10
+  server.scheduleInTicks(1, () => near.forEach(t => { if (t.isAlive()) arpgRun(server, `damage ${t.uuid} ${dmg} minecraft:thorns by ${player.uuid}`) }))
+}
 
 arpgSkHook('summon', 'SpellSummonEvent', e => {
   const caster = e.getCaster()
   if (!caster || !caster.isPlayer()) return
   const active = arpgSkActive(caster, String(e.getSpellId()))
-  if (!active.minion_might) return
-  const inst = e.getCreature().getAttribute(ArpgSkAttributes.ATTACK_DAMAGE)
-  if (inst) inst.addOrReplacePermanentModifier(new ArpgSkModifier(ARPG_SK_MIGHT_ID, active.minion_might / 100, ArpgSkOperation.ADD_MULTIPLIED_BASE))
+  const mob = e.getCreature()
+  const boost = (attr, id, pct) => {
+    var inst = mob.getAttribute(attr)
+    if (inst) inst.addOrReplacePermanentModifier(new ArpgSkModifier(id, pct / 100, ArpgSkOperation.ADD_MULTIPLIED_BASE))
+  }
+  if (active.minion_might) boost(ArpgSkAttributes.ATTACK_DAMAGE, ARPG_SK_MIGHT_ID, active.minion_might)
+  if (active.swift_minions) boost(ArpgSkAttributes.MOVEMENT_SPEED, ARPG_SK_SWIFT_ID, active.swift_minions)
+  if (active.minion_vigor) { boost(ArpgSkAttributes.MAX_HEALTH, ARPG_SK_VIGOR_ID, active.minion_vigor); mob.setHealth(mob.getMaxHealth()) }
 })
 
 arpgSkHook('bow', 'SpellPreCastEvent', e => {
@@ -226,6 +292,12 @@ const arpgSkillsSelftest = (st, check) => {
   check('skills', 'Brutality and Concentrated Power on an Attack gem', near(arpgSkHitDamage(10, 'stomp', { brutality: 40, concentrated: 30 }, 10, 1), (10 + 6 + 4) * 1.3))
   check('skills', 'a Bow gem scales with Arrow Damage', near(arpgSkHitDamage(10, 'arrow_volley', {}, 0, 1.5), 15))
   check('skills', 'a Spell gem is unchanged without supports', near(arpgSkHitDamage(10, 'fireball', {}, 10, 2), 10))
+  check('skills', 'Executioner only on low targets', near(arpgSkHitDamage(10, 'fireball', { executioner: 25 }, 0, 1, true), 12.5) && near(arpgSkHitDamage(10, 'fireball', { executioner: 25 }, 0, 1, false), 10))
+  const lt = arpgSkLifetap(40, 0.5)
+  check('skills', `Lifetap 50% of 40 mana: ${lt.mana} mana, ${lt.health} health`, lt.mana === 20 && near(lt.health, 2))
+  check('skills', 'Lifetap and Efficiency add no mana cost', near(arpgSkCastMods({ lifetap: 50 }).mana, 1) && arpgSkCastMods({ lifetap: 50 }).life === 0.5)
+  check('skills', 'Rallying works with Buff and Heal skills only', arpgSkWorks('buff|heal', ['heal']) && arpgSkWorks('buff|heal', ['buff', 'party']) && !arpgSkWorks('buff|heal', ['attack']))
+  check('skills', 'every support works with at least one gem', Object.keys(ARPG_SUPPORTS).every(id => Object.keys(ARPG_GEMS).some(k => arpgSkWorks(ARPG_SUPPORTS[id].works, ARPG_GEMS[k].tags))))
   var mult = 1
   try { mult = Number(ArpgSkServerConfigs.SWORDS_CD_MULTIPLIER.get()) } catch (e) { mult = -1 }
   check('skills', `Iron's swordsCooldownMultiplier readable (${mult})`, mult >= 0)

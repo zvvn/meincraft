@@ -218,13 +218,15 @@ Every active skill is a gem, like in Path of Exile. A gem is one spell at one le
 - **Weapons** (swords, axes, Epic Fight weapons, bows, crossbows, tridents, shields, staves) hold **1 skill**, cast while you hold the weapon in either hand. A new gem pushes the old one back into your inventory.
 - **Spellbooks** hold one skill per slot (copper 5, gold 8, netherite 12). Equip the book in its slot to use them.
 - **Level requirement:** a gem needs your character to be at least the level on its tooltip: level 1 gems at 1, level 2 at 8, then 16, 24, 34, 45, 56, 68, 80 and 92.
-- **Levelling a gem:** at the Bench, hold two identical gems (same skill, same level), one in each hand, and right-click: they combine into one gem a level higher, up to the skill's maximum.
+- **Gem XP:** socketed gems in the weapons or books you hold and in your equipped spellbook get 10% of the XP you earn from kills, and level up on their own. A gem stops at the level your character allows (see the level requirement) and waits there, with up to one level's worth of XP saved, until you level. Progress is kept per skill, so moving a gem to another item keeps it. A gem socketed from the start reaches each new level at about the character level that unlocks it.
+- **Combining gems:** at the Bench, hold two identical gems (same skill, same level), one in each hand, and right-click: they combine into one gem a level higher, up to the skill's maximum.
 - **Class gems:** each gem's tooltip names the class it belongs to and its tags (Attack, Projectile, Area, Minion and so on). Any class can socket any gem. Teleport, Recall, Counterspell, Summon Horse, Planar Sight and Cleanse belong to every class.
 - Built-in skills on Iron's own magic weapons and unique items can't be changed. A skill can't be in your equipped spellbook and on your weapon at the same time.
 
 **Support gems** link to a weapon's skill and change it. Hold the weapon in your main hand and the support in your off hand, then right-click the Bench; **[Unlink]** in the Bench list (or `/gems unlink <n>`) gives it back. Supports stay on the weapon when you swap its skill. They only work on a skill in a weapon you are holding, never on spellbook skills.
 
 - **Links:** a weapon holds 1 support, or by Apotheosis rarity: Uncommon 2, Rare 3, Epic and Mythic 4. Each support's name can be on a weapon only once.
+- **Linking Sigils** add one more link, up to 5 on any weapon: hold the weapon in your main hand and the sigil in your off hand, then right-click the Bench. They drop from bosses (15% per player in range) and rarely from elites, and the gem shop sells them for 5,000 gold.
 - **Grades:** Lesser, normal and Greater. Most supports make the skill cost more mana.
 
 | Support | Works with | Lesser / normal / Greater | Mana |
@@ -237,6 +239,16 @@ Every active skill is a gem, like in Path of Exile. A gem is one spell at one le
 | Leech | Any skill | heal 3 / 4 / 5% of the damage dealt | +10% |
 | Kindle | Any skill | hits set the target on fire for 2 / 3 / 4 s | +10% |
 | Minion Might | Minion skills | minions deal 20 / 30 / 40% more damage | +20% |
+| Chill | Any skill | hits apply Slowness 2 for 1 / 2 / 3 s | +10% |
+| Arc | Any skill | 15 / 25 / 35% of each hit also strikes up to 2 enemies within 4 blocks | +20% |
+| Venom | Any skill | hits apply Poison 2 for 2 / 3 / 4 s | +10% |
+| Culling Strike | Any skill | kills normal enemies left below 5 / 10 / 15% health (not bosses or elites) | +10% |
+| Executioner | Any skill | 15 / 25 / 35% more damage against enemies below 35% health | +10% |
+| Detonate | Area skills | kills explode for 10 / 15 / 20% of the victim's max health (up to 50) within 4 blocks | +20% |
+| Minion Vigor | Minion skills | minions have 25 / 40 / 55% more health | +20% |
+| Swift Minions | Minion skills | minions move 10 / 20 / 30% faster | +10% |
+| Lifetap | Any skill | 30 / 50 / 70% of the mana cost is paid with health instead (1 health per 10 mana, never below 1 health) | none |
+| Rallying | Buff and Heal skills | casting gives you and players within 8 blocks Strength 1 for 3 / 4 / 6 s | +20% |
 
 **How skills scale.** Spell skills scale with Spell Power and their school's Spell Power, as before. **Attack** skills (Stomp, Earthquake, Echoing Strikes, Burning Dash and the like) also add 60% of your weapon's damage to every hit. Flaming Strike, Divine Smite, Shadow Slash and Raise Hell already add your full weapon damage. **Bow** skills (Arrow Volley, Fire Arrow, Poison Arrow, Magic Arrow, Lightning Lance) need a bow or crossbow in your hand and scale with Arrow Damage. A weapon skill has the same cooldown as the same skill in a spellbook.
 
@@ -258,12 +270,12 @@ The extra level applies when you cast (damage, duration and mana cost); the gem'
 - **Starter kit:** melee and ranger kits come with the first gem already in the weapon. Characters from before skill gems get their class's starter gem once, to socket at a Bench.
 - **Monsters:** now and then a skill gem (6 in 10 from your own class) or a support gem drops straight into your inventory, more often in higher World Tiers and from elites. Spell scrolls still drop and turn into gems of any class. Spawner mobs drop none.
 - **Bosses:** every player in range gets a skill gem one level higher than usual, and often a support one grade higher.
-- **Gem shop:** at any Gemcutter's Bench, `/gems shop` (or the **[Gem shop]** button) sells level-1 starter and early gems of your class for 250 gold, mid-tier ones for 1,500 gold from character level 24, and Lesser supports for 400 gold.
+- **Gem shop:** at any Gemcutter's Bench, `/gems shop` (or the **[Gem shop]** button) sells level-1 starter and early gems of your class for 250 gold, mid-tier ones for 1,500 gold from character level 24, Lesser supports for 400 gold, and Linking Sigils for 5,000 gold.
 - **Quests:** class spell rewards arrive as scrolls and become gems.
 
 Drops by World Tier: Tier 1 starter and early gems, Tier 2 early, Tier 3 early and mid, Tier 4 mid, Tiers 5 and 6 mid and late, Tier 7 late. Supports are Lesser up to Tier 3, normal from Tier 4, sometimes Greater in Tier 7.
 
-Coming next: gem XP and Linking Sigils.
+Damage from Arc and Detonate is never boosted again by supports or tree nodes, so it can't chain.
 
 > Iron's Spells' key names can differ between versions. If R and V don't do the above, look under **Options > Controls > Iron's Spellbooks**.
 
@@ -1017,7 +1029,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 | `/arpg info` | Shows your level, class, hardcore status, opened gates, active keystone and ascendancy mechanics, World Tier, gold and respec cost |
 | `/arpg lostfound` | Lost & Found: shows and claims items that didn't fit in your inventory |
 | `/stash` | Your stash tabs. Open them at a Stash in your hideout or in Lanternfall (see [Your Stash](#your-stash-)) |
-| `/gems` | How skill gems work. `/gems take <n>` takes gem n out of the held weapon or spellbook, `/gems unlink <n>` takes support n off the held weapon, `/gems shop` buys gems with gold (stand at a Gemcutter's Bench; see [Skill gems](#skill-gems)) |
+| `/gems` | How skill gems work. `/gems take <n>` takes gem n out of the held weapon or spellbook, `/gems unlink <n>` takes support n off the held weapon, `/gems shop` buys gems and Linking Sigils with gold (stand at a Gemcutter's Bench; see [Skill gems](#skill-gems)) |
 | `/arpg respec` | Shows the gold price of a talent reset; `/arpg respec confirm` pays it |
 | `/arpg fxdebug` | Toggles a per-hit readout of which keystone and ascendancy mechanics fired. Handy if one seems not to work |
 | `/arpg hardcore accept` | Become hardcore (up to level 5 only) |
@@ -1059,6 +1071,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-10:** Gems level up from 10% of your kill XP. Linking Sigils add support links (up to 5 per weapon). Ten new supports: Chill, Arc, Venom, Culling Strike, Executioner, Detonate, Minion Vigor, Swift Minions, Lifetap and Rallying. See [Skill gems](#skill-gems).
 - **2026-12-10:** The skill tree scales skill gems: Attack skills count as melee and Bow skills as arrows for every tree node, each mastery ring has a new "10% more damage with <region> skills" option, and ascendancy capstones give +1 level to themed gems. See [Skill gems](#skill-gems).
 - **2026-12-10:** Fix: spell scrolls could still be cast (free and endless in creative). No spell casts from a scroll any more, in any game mode; right-clicking a scroll turns it into its gem.
 - **2026-12-10:** Gems drop: monsters, elites and bosses now drop skill gems (mostly your class) and support gems, and every Gemcutter's Bench has a gem shop (`/gems shop`). Melee and ranger starter weapons come with their first gem socketed; existing characters get their starter gem once. Caster kits keep their spellbook.

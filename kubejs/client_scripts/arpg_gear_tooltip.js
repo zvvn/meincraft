@@ -21,4 +21,7 @@ ItemEvents.modifyTooltips(event => {
     const tier = ARPG_GEAR_TIERS[Number(t)]
     event.add(byTier[t], [Text.gold(`Requires level ${tier.level}`).append(Text.gray(` · ${tier.name} tier (T${tier.tier})`))])
   })
+  // Linking Sigil (server_scripts/arpg_gems.js)
+  event.add('kubejs:linking_sigil', [Text.gray('Main hand: a weapon. Off hand: this. Use a Gemcutter\'s Bench.'),
+    Text.lightPurple('+1 support link on the weapon (up to 5).')])
 })

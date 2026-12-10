@@ -128,10 +128,33 @@ SKILL_GEM_PAL = {"k": (10, 40, 44), "L": (190, 255, 245), "W": (255, 255, 255), 
 SUPPORT_GEM_PAL = {"k": (34, 38, 52), "L": (240, 245, 255), "W": (255, 255, 255), "l": (200, 210, 230),
                    "m": (140, 155, 185), "M": (175, 188, 215), "d": (90, 100, 130)}
 
+# Linking Sigil (server_scripts/arpg_gems.js): two linked rings, violet, +1 support link.
+SIGIL = [
+    "................",
+    "................",
+    "................",
+    "...kkkk..kkkk...",
+    "..kLllk.kMmmk...",
+    ".kLk..kkMk..mk..",
+    ".klk..kLMk..mk..",
+    ".klk..kLMk..mk..",
+    ".klk..kLMk..mk..",
+    ".kdk..kkdk..dk..",
+    "..kdddk.kddddk..",
+    "...kkkk..kkkk...",
+    "................",
+    "................",
+    "................",
+    "................",
+]
+SIGIL_PAL = {"k": (40, 16, 60), "L": (240, 200, 255), "l": (190, 120, 240), "M": (220, 170, 255),
+             "m": (160, 90, 220), "d": (100, 50, 150)}
+
 ITEMS = {
     "jewel": (GEM, GEM_PAL),
     "skill_gem": (SKILL_GEM, SKILL_GEM_PAL),
     "support_gem": (SKILL_GEM, SUPPORT_GEM_PAL),
+    "linking_sigil": (SIGIL, SIGIL_PAL),
     "respec_scroll": (SCROLL, SCROLL_PAL),
     "tome_of_rebirth": (TOME, TOME_PAL),
     "trial_key_1": (KEY, KEY1_PAL),

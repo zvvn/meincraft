@@ -12,8 +12,12 @@
 // /gems give <player> skill <spell> <level> | support <id> <grade>   ops only, for testing
 //
 // Supports live on the weapon (custom data arpg_supports: [{id, grade}]) and modify only that weapon's skill;
-// swapping the skill keeps them. Links per weapon by Apotheosis rarity (ARPG_GM.LINKS), plus arpg_links (Linking
-// Sigils, later), up to ARPG_GM.MAX_LINKS. Their effects and the stat bridge are in arpg_skills.js.
+// swapping the skill keeps them. Links per weapon by Apotheosis rarity (ARPG_GM.LINKS), plus arpg_links (one per
+// Linking Sigil used at the Bench), up to ARPG_GM.MAX_LINKS.
+//
+// Gem XP: socketed gems in your hands and equipped spellbook get ARPG_GEM_XP_SHARE of your kill XP and level up
+// (ARPG_GEM_XP per level) while your character level allows the next level. Progress is kept per player and
+// spell (persistent data arpg_gem_xp), so it is not lost when a gem moves between items. Their effects and the stat bridge are in arpg_skills.js.
 //
 // Iron's spell scrolls turn into gems as soon as they land in a player's inventory (loot, quests, kits, old
 // worlds), so there is one system: gems. Scrolls are no longer read or cast.
@@ -60,7 +64,8 @@ const ARPG_GM = {
   // Support links on a weapon by Apotheosis rarity id (path); anything else (crafted, vanilla) gets BASE_LINKS.
   LINKS: { common: 1, uncommon: 2, rare: 3, epic: 4, mythic: 4 },
   BASE_LINKS: 1,
-  MAX_LINKS: 5
+  MAX_LINKS: 5,
+  SIGIL: 'kubejs:linking_sigil'
 }
 
 // In memory only: uuid -> { dim, x, y, z } of the last Bench the player used; uuids waiting for a scroll check.
@@ -137,7 +142,7 @@ const arpgSupportSpec = (id, grade, count) => {
   const s = ARPG_SUPPORTS[id]
   const name = JSON.stringify({ text: `${arpgSupName(id, grade)} Support`, color: 'white', italic: false }).replace(/'/g, "\\'")
   const lore = [arpgGmJson(arpgGmCap(arpgSupText(id, grade)) + '.', 'yellow'),
-    arpgGmJson(s.works === 'any' ? 'Supports any skill.' : `Supports ${arpgGmCap(s.works)} skills.`, 'gold')]
+    arpgGmJson(s.works === 'any' ? 'Supports any skill.' : `Supports ${s.works.split('|').map(arpgGmCap).join(' and ')} skills.`, 'gold')]
   if (s.mana) lore.push(arpgGmJson(`Linked skill costs ${s.mana}% more mana.`))
   lore.push(arpgGmJson('Link it at a Gemcutter’s Bench: weapon in your main'))
   lore.push(arpgGmJson('hand, this gem in your off hand. Weapons only.'))
@@ -353,6 +358,7 @@ const arpgGmUseBench = (player) => {
   if (arpgGemOf(main) && arpgGemOf(off)) return arpgGmCombine(player, main, off)
   const kind = arpgGmKind(main)
   if (!kind) { arpgGmHelp(player); return 0 }
+  if (String(off.id) === ARPG_GM.SIGIL) return arpgGmUseSigil(player, main, off)
   const sup = arpgSupportOf(off)
   if (sup) {
     var lr = arpgGmLink(main, sup)
@@ -486,6 +492,92 @@ ServerEvents.commandRegistry(event => {
           .executes(ctx => safe(ctx, p => arpgGmCmdUnlink(p, Arguments.INTEGER.getResult(ctx, 'link'))))))
   )
 })
+
+// ---------------------------------------------------------------- Linking Sigils
+// +1 support link on a weapon, up to ARPG_GM.MAX_LINKS in all. Returns { ok, msg }.
+const arpgGmAddLink = (holder) => {
+  if (arpgGmKind(holder) !== 'weapon') return { ok: false, msg: 'Linking Sigils go on weapons only.' }
+  const links = arpgGmLinks(holder)
+  if (links >= ARPG_GM.MAX_LINKS) return { ok: false, msg: `This weapon already has ${ARPG_GM.MAX_LINKS} links, the most a weapon can have.` }
+  const tag = arpgGmData(holder)
+  tag.putInt('arpg_links', Math.max(0, tag.getInt('arpg_links')) + 1)
+  arpgGmSetData(holder, tag)
+  return { ok: true, msg: '' }
+}
+const arpgGmUseSigil = (player, main, off) => {
+  const r = arpgGmAddLink(main)
+  if (!r.ok) { player.tell(Text.yellow(r.msg)); return 0 }
+  off.shrink(1)
+  arpgGmResync(player)
+  player.tell(Text.green(`The weapon now has ${arpgGmLinks(main)} support links.`))
+  console.info(`[gems] ${player.username} used a Linking Sigil on ${main.id}`)
+  arpgGmPanel(player, main)
+  return 1
+}
+
+// ---------------------------------------------------------------- gem XP
+// XP to go from gem level `level` to the next (0 when there is no next level in the table).
+const arpgGmXpNeed = (level) => level >= 1 && level <= ARPG_GEM_XP.length ? ARPG_GEM_XP[level - 1] : 0
+
+// One gem gaining `xp`: returns { level, xp } after levelling as far as `max` (the spell's max level) and the
+// character level allow. Progress waits, capped at one level's worth, while the character level is too low.
+const arpgGmXpStep = (level, have, xp, charLevel, max) => {
+  var lvl = level, cur = have + xp
+  while (lvl < max && arpgGmXpNeed(lvl) > 0 && charLevel >= arpgGmReq(lvl + 1) && cur >= arpgGmXpNeed(lvl)) {
+    cur -= arpgGmXpNeed(lvl)
+    lvl++
+  }
+  var need = arpgGmXpNeed(lvl)
+  cur = lvl >= max || !need ? 0 : Math.min(cur, need)
+  return { level: lvl, xp: cur }
+}
+
+// Items whose socketed gems gain XP: weapons or books in either hand, and the equipped spellbook.
+const arpgGmXpHolders = (player) => {
+  const out = []
+  ;[player.getMainHandItem(), player.getOffhandItem()].forEach(st => { if (arpgGmKind(st) === 'weapon' || arpgGmKind(st) === 'book') out.push(st) })
+  try {
+    var book = ArpgGmIronsUtils.getPlayerSpellbookStack(player)
+    if (book && !book.isEmpty() && out.indexOf(book) < 0) out.push(book)
+  } catch (e) { /* no Curios slot */ }
+  return out
+}
+
+// Sets the level of the gem at `index` in `holder`.
+const arpgGmSetLevel = (holder, index, spell, level) => {
+  const m = ArpgGmContainer.get(holder).mutableCopy()
+  m.removeSpellAtIndex(index)
+  m.addSpellAtIndex(spell, level, index, false)
+  ArpgGmContainer.set(holder, m.toImmutable())
+}
+
+// Gives the player's socketed gems their share of `charXp` kill XP. Called from arpg_xp.js.
+const arpgGemXp = (player, charXp) => {
+  const xp = charXp * ARPG_GEM_XP_SHARE
+  if (xp <= 0) return
+  const holders = arpgGmXpHolders(player)
+  if (!holders.length) return
+  const pd = player.persistentData
+  const store = pd.getCompound('arpg_gem_xp')
+  const charLevel = arpgLevel(player)
+  var changed = false
+  holders.forEach(h => {
+    arpgGmList(h).forEach(g => {
+      if (g.locked) return
+      var spell = arpgGmSpell(g.spell)
+      if (!spell) return
+      var r = arpgGmXpStep(g.level, store.getDouble(g.spell), xp, charLevel, arpgGmMaxLevel(spell))
+      store.putDouble(g.spell, r.xp)
+      if (r.level !== g.level) {
+        arpgGmSetLevel(h, g.index, spell, r.level)
+        changed = true
+        player.tell(Text.aqua('Your ').append(arpgGmName(g.spell)).append(Text.aqua(` gem reached level ${r.level}!`)))
+      }
+    })
+  })
+  pd.put('arpg_gem_xp', store)
+  if (changed) arpgGmResync(player)
+}
 
 // ---------------------------------------------------------------- scrolls become gems
 // The gem spec for a scroll stack (same spell, level and count), or null if it holds no known spell.
@@ -668,6 +760,32 @@ const arpgGemsSelftest = (st, check) => {
     check('gems', 'unlinking gives the support back', u.ok && u.sup.id === 'leech' && u.sup.grade === 2 && arpgGmSupports(w).length === 0)
     check('gems', 'spellbooks take no supports', !arpgGmLink(Item.of('irons_spellbooks:copper_spell_book'), { id: 'leech', grade: 1 }).ok)
     check('gems', 'Apotheosis AffixHelper loads', ArpgGmAffixHelper !== null)
+  })
+  step('linking sigils', () => {
+    var w = Item.of('minecraft:iron_sword')
+    var r = [1, 2, 3, 4, 5].map(() => arpgGmAddLink(w).ok)
+    check('gems', `sigils add links up to ${ARPG_GM.MAX_LINKS} (${arpgGmLinks(w)})`, arpgGmLinks(w) === ARPG_GM.MAX_LINKS && r.filter(x => x).length === ARPG_GM.MAX_LINKS - ARPG_GM.BASE_LINKS)
+    check('gems', 'sigils go on weapons only', !arpgGmAddLink(Item.of('irons_spellbooks:copper_spell_book')).ok)
+    check('gems', 'the Linking Sigil item exists', !Item.of(ARPG_GM.SIGIL).isEmpty())
+  })
+  step('gem XP', () => {
+    check('gems', `gem XP table covers levels 1 to ${ARPG_GEM_LEVELS.length}`, ARPG_GEM_XP.length === ARPG_GEM_LEVELS.length - 1 && ARPG_GEM_XP.every(x => x > 0))
+    var need = arpgGmXpNeed(1)
+    var a = arpgGmXpStep(1, 0, need - 1, 50, 10)
+    check('gems', 'a gem short of the XP stays', a.level === 1 && a.xp === need - 1)
+    var b = arpgGmXpStep(1, need - 1, 1, 50, 10)
+    check('gems', 'a gem with enough XP levels up', b.level === 2 && b.xp === 0)
+    var c = arpgGmXpStep(1, 0, need * 5, arpgGmReq(2) - 1, 10)
+    check('gems', 'a gem waits for the character level, keeping at most one level of XP', c.level === 1 && c.xp === need)
+    var d = arpgGmXpStep(5, 0, 1e12, 100, 5)
+    check('gems', 'a gem at the spell max level stops', d.level === 5 && d.xp === 0)
+    var e = arpgGmXpStep(1, 0, arpgGmXpNeed(1) + arpgGmXpNeed(2), 100, 10)
+    check('gems', 'a big XP gain can give two levels', e.level === 3)
+    var w = Item.of('minecraft:iron_sword')
+    arpgGmSocket(w, { spell: 'stomp', level: 1 })
+    arpgGmSetLevel(w, 0, arpgGmSpell('stomp'), 2)
+    var l = arpgGmList(w)[0]
+    check('gems', 'setting a socketed gem level keeps the skill', !!l && l.spell === 'irons_spellbooks:stomp' && l.level === 2)
   })
   step('scroll conversion', () => {
     var s = Item.of('irons_spellbooks:scroll')
