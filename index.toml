@@ -93,6 +93,10 @@ file = "kubejs/assets/kubejs/textures/item/skill_gem.png"
 hash = "876b539d1f394da331705160ada813685357080479ece71e6014e542791e9475"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/item/support_gem.png"
+hash = "02e549cc996674f2c7ce9e6938f6ffc66e2da9c16f3f13282c648a178b0b8ac8"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/item/tome_of_rebirth.png"
 hash = "b8add62c02f9a52c550e8ff7f18f8665c37adf836468d988874a3e00132cacd3"
 
@@ -950,11 +954,11 @@ hash = "32624258b5f2c7723445c303087fb65bac14fc3c9b8de9a4f47ba6f290eebe67"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gems.js"
-hash = "9138593dce81541565b087c51b11aca62cedf8e29055701eb6417788dce62d43"
+hash = "c787744a31655ff50b90a698884a73b47bbdb345363ea2d1cef83781ecaa9a1d"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gems_data.js"
-hash = "bcb81fcf546fd830c7dbbc03b8fa2ec8ceecc7ddccaf0f06f3bc8f39e2bbad32"
+hash = "562e1409972f626495ffb0408e6b1edcfa9e6848c5f29cfa310fd96527bcac06"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_guards.js"
@@ -994,11 +998,15 @@ hash = "d043525d42882ef9113f01e64ba0f88eddef6fcf673a44a269eb2c05dfcb22fe"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "6e2d0892d3164d92ff25bfc06b4df94dcf8307c4750227281a2537c47ceca4c1"
+hash = "90add7325adbff50cac6dceca8edd3c27b76d02f932e9e83ff3b67229ba63fa2"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
 hash = "314e6422b8b48c9ed12b40776743868332c29449a6aded35cf75c60a4ea013b6"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_skills.js"
+hash = "703360be74aee494fc61e0b8fa5c6d0d78dea121d966a93a0f60476c15d2505e"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_stash.js"
@@ -1050,7 +1058,7 @@ hash = "60312f08dd3c2666fdfaef671b627ec25b45970e8e6f462230a668fd01dbbd3b"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_items.js"
-hash = "dab9a1e4727a74b249071736167e65f69e27a0214c1d16265a6498146f3cfa90"
+hash = "d59a74661803ec0879959e26ba40fae37363526d9c5c711b19b90c62e3d0272d"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_shared_state.js"
