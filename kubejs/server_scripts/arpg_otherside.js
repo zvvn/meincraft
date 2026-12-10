@@ -158,7 +158,11 @@ const arpgEscapeWin = (player, how) => {
     ? 'The Warden goes down like a building. Ilse stares at it, then at you, as if you have done something unforgivable in a church.'
     : 'The heartbeat fades behind you. Ilse sags against the rock, shaking with laughter she won\'t let make a sound.'))
   player.tell(Text.gray('"Lanternfall," she mouths. "I\'ll find you there. I want a word with your bellwright."').italic())
-  if (!server.persistentData.getBoolean('arpg_ilse_town')) arpgIlseTownSpawn(server)
+  // (Not while she is out in the Storm in chapter 6: she comes back after the siege, arpg_siege.js)
+  if (!server.persistentData.getBoolean('arpg_ilse_town')) {
+    if (server.persistentData.getBoolean('arpg_siege_ilse_gone')) server.persistentData.putBoolean('arpg_ilse_town', true)
+    else arpgIlseTownSpawn(server)
+  }
 }
 
 const arpgEscapeEnd = (server, id) => {
@@ -243,7 +247,7 @@ PlayerEvents.tick(event => {
   const p = event.player
   if (p.tickCount % 1200 !== 77 || arpgDim(p) !== 'minecraft:overworld') return
   const server = p.server
-  if (!server.persistentData.getBoolean('arpg_ilse_town')) return
+  if (!server.persistentData.getBoolean('arpg_ilse_town') || server.persistentData.getBoolean('arpg_siege_ilse_gone')) return
   const t = arpgTownState(server)
   if (!t) return
   const s = ARPG_ILSE_TOWN_SPOT

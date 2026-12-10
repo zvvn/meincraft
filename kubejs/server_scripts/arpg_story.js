@@ -13,10 +13,10 @@
 
 const ARPG_NPC_ENTITY = 'easy_npc:humanoid'
 const ARPG_NPC_FALLBACK = 'minecraft:villager'
-const ARPG_STORY_STAGES = ['arrive', 'ch1', 'ch2', 'ch3', 'ch3_end', 'later', 'ch4_ilse', 'ch5', 'ch5_truth']
+const ARPG_STORY_STAGES = ['arrive', 'ch1', 'ch2', 'ch3', 'ch3_end', 'later', 'ch4_ilse', 'ch5', 'ch5_truth', 'ch6', 'ch6_after']
 const ARPG_TALK_RANGE = 8
-const ARPG_STORY_CHECKS = ['has_roster', 'has_tags', 'has_murals', 'has_knife', 'told_wren', 'escape_ready', 'dock_done']
-const ARPG_STORY_ACTIONS = ['surge_ready', 'roster', 'names', 'crew_home', 'murals', 'escape', 'waited', 'knife', 'knife_home', 'harbinger_spec', 'lifeboat', 'dock_ready', 'ledger_price', 'harrow_truth']
+const ARPG_STORY_CHECKS = ['has_roster', 'has_tags', 'has_murals', 'has_knife', 'told_wren', 'escape_ready', 'dock_done', 'siege_ready', 'siege_retry', 'siege_drill', 'siege_past', 'has_wool']
+const ARPG_STORY_ACTIONS = ['surge_ready', 'roster', 'names', 'crew_home', 'murals', 'escape', 'waited', 'knife', 'knife_home', 'harbinger_spec', 'lifeboat', 'dock_ready', 'ledger_price', 'harrow_truth', 'ilse_note', 'fen_rings', 'fen_rang', 'siege_start', 'siege_drill', 'ilse_told', 'hallowmere', 'wool']
 const ArpgStoryBuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 
 // Which NPC stands on which town spot (spots come from tools/gen_town.py)
@@ -26,6 +26,7 @@ const ARPG_NPC_SPOTS = {
 }
 
 const arpgStoryStage = (player) => {
+  if (player.tags.contains('arpg_gate_late') && arpgAdvDone(player, 'arpg:boss/aether_sun_spirit')) return arpgAdvDone(player, 'arpg:story/siege') ? 'ch6_after' : 'ch6'
   if (player.tags.contains('arpg_gate_late')) return arpgAdvDone(player, 'arpg:boss/aether_valkyrie_queen') ? 'ch5_truth' : 'ch5'
   if (player.tags.contains('arpg_gate_mid')) return arpgAdvDone(player, 'arpg:story/escape') ? 'ch4_ilse' : 'later'
   if (player.tags.contains('arpg_gate_early')) return arpgAdvDone(player, 'arpg:boss/twilightforest_hydra') ? 'ch3_end' : 'ch3'
@@ -74,6 +75,11 @@ const arpgTownSpawnNpcs = (server) => {
 //   has_murals  copied the murals in the Ancient City (Ilse, chapter 4)
 //   has_knife   carries Corin's knife (from Ilse in the Wake Yard)
 //   told_wren   talked to Wren after getting Ilse out
+//   has_wool    carries ARPG_STORY_WOOL wool (any colour) for Last Light, not given yet
+//   siege_ready nobody has rung for the siege yet and none is running (Fen, chapter 6; arpg_siege.js)
+//   siege_retry the bell rang, the siege was given up, the town hasn't fallen: Harrow restarts it
+//   siege_drill the town already fell but this player wasn't there: Harrow lets them hold the breach
+//   siege_past  the town already fell (someone else's Fen rang)
 //   dock_done   held the sky-dock against the Ledger and hasn't told Odile yet (chapter 5)
 //   escape_ready  next to city Ilse, not out yet and not already running (arpg_otherside.js)
 const arpgStoryCheck = (player, check) => {
@@ -84,6 +90,11 @@ const arpgStoryCheck = (player, check) => {
   if (check === 'has_knife') return arpgStoryItemSlot(player, 'corin_knife') >= 0
   if (check === 'told_wren') return arpgAdvDone(player, 'arpg:story/talk_wren_ch4_ilse')
   if (check === 'escape_ready') return arpgEscapeReady(player)
+  if (check === 'has_wool') return !arpgAdvDone(player, 'arpg:story/wool') && arpgStoryWoolCount(player) >= ARPG_STORY_WOOL
+  if (check === 'siege_ready') return arpgSiegeReady(player)
+  if (check === 'siege_retry') return arpgSiegeRetry(player)
+  if (check === 'siege_drill') return arpgSiegeDrill(player)
+  if (check === 'siege_past') return arpgSiegeFlag(player.server, 'done')
   if (check === 'dock_done') return arpgAdvDone(player, 'arpg:story/dock') && !arpgAdvDone(player, 'arpg:story/ledger')
   return false
 }
@@ -149,7 +160,54 @@ const arpgTalkAction = (player, action) => {
     grant('ledger')
   } else if (action === 'harrow_truth') {
     grant('harrow_truth')
+  } else if (action === 'ilse_note') {
+    if (!player.tags.contains('arpg_ilse_note')) {
+      arpgGiveLore(player, 'ilse_note')
+      player.tags.add('arpg_ilse_note')
+    }
+    grant('ilse_note')
+  } else if (action === 'fen_rings') {
+    grant('fen_rang')
+    arpgSiegeRing(server)
+  } else if (action === 'fen_rang') {
+    grant('fen_rang')
+  } else if (action === 'siege_start') {
+    arpgSiegeStart(server, false)
+  } else if (action === 'siege_drill') {
+    arpgSiegeStart(server, true)
+  } else if (action === 'ilse_told') {
+    grant('ilse_told')
+  } else if (action === 'wool') {
+    if (arpgStoryWoolTake(player, ARPG_STORY_WOOL)) grant('wool')
+  } else if (action === 'hallowmere') {
+    if (!player.tags.contains('arpg_hallowmere')) {
+      arpgGiveLore(player, 'hallowmere')
+      player.tags.add('arpg_hallowmere')
+    }
   }
+}
+
+// Wool for Last Light's bell (chapter 6): any colour of wool block.
+const ARPG_STORY_WOOL = 32
+const arpgStoryIsWool = (st) => !st.isEmpty() && /^minecraft:[a-z_]+_wool$/.test(String(st.id))
+const arpgStoryWoolCount = (player) => {
+  const inv = player.inventory
+  var n = 0
+  for (var i = 0; i < inv.getContainerSize(); i++) { var st = inv.getItem(i); if (arpgStoryIsWool(st)) n += st.count }
+  return n
+}
+const arpgStoryWoolTake = (player, want) => {
+  if (arpgStoryWoolCount(player) < want) return false
+  const inv = player.inventory
+  for (var i = 0; i < inv.getContainerSize() && want > 0; i++) {
+    var st = inv.getItem(i)
+    if (!arpgStoryIsWool(st)) continue
+    var k = Math.min(want, st.count)
+    st.shrink(k)
+    want -= k
+  }
+  player.inventoryMenu.broadcastChanges()
+  return true
 }
 
 const arpgNode = (npc, id) => {

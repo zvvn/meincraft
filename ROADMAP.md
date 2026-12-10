@@ -19,9 +19,9 @@ Story, towns, NPCs and the world itself. Story bible: [docs/STORY.md](docs/STORY
 | Lanternfall, generated version, with townsfolk and dialogue | Done |
 | Chapters 1 and 2 story text, Night Watch, lore books | Done |
 | Creative build pass on Lanternfall (Player), then re-export | First pass in (0.4.1) |
-| Chapters 3 to 5: text, outposts, set pieces (Dark Tower, Warden escape, sky-dock) | Done |
-| Chapters 6 and 7: text, outposts, siege, endings | Planned |
-| Tier 6 zone for the Forsaken Wastes | Planned |
+| Chapters 3 to 6: text, outposts, set pieces (Dark Tower, Warden escape, sky-dock, siege) | Done |
+| Chapter 7: text, the old bell, town rebuild, endings | Planned |
+| Tier 6 zone for the Forsaken Wastes | Planned (Last Light uses a 1,500-block distance for now) |
 
 ## Planned: after Phase 5 — evaluate small custom mods
 

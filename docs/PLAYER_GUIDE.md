@@ -911,8 +911,10 @@ Every command the pack adds, then the vanilla and mod commands an op needs most.
 | `/arpg hollow tower` | Starts a Dark Tower wave run where you stand |
 | `/arpg ilse city` / `town` / `escape` | Summons Ilse next to you as in the Ancient City / places her in the Wake Yard / starts the Warden escape where you stand |
 | `/arpg outpost info` | Where each realm outpost is |
-| `/arpg outpost here <key>` / `npc <key>` | Builds an outpost on you (stand in its realm, only if the world has none) / respawns its NPC. Keys: `listening_post` (Otherside), `sky_dock` (Aether) |
+| `/arpg outpost here <key>` / `npc <key>` | Builds an outpost on you (stand in its realm, only if the world has none) / respawns its NPC. Keys: `listening_post` (Otherside), `sky_dock` (Aether), `last_light` (overworld, 1,500+ blocks from Lanternfall) |
 | `/arpg dock start` / `stop` | Starts the Ledger's raid on the sky-dock now / ends it |
+| `/arpg siege start` / `stop` | Starts a siege of Lanternfall now (a drill: never adds damage) / ends it |
+| `/arpg siege damage` / `repair` | Places the siege damage on the east wall and Ledger Row / puts the original blocks back |
 | `/arpg selftest [part]` | Runs the in-game self-test. Parts: `all`, `data`, `story`, `hideout`, `safety`, `guards`, `npc`, `compass`, `fire`, `fx`, `cross`, `uniques`, `jewels`, `cleanup`. See [Admin and testing](#16-admin-and-testing) |
 
 The FTB Quests rewards run `/arpg questxp`, `/arpg questreward`, `/arpg lore`, `/arpg story` and `/puffish_skills points add` for you. You only need them by hand to fix or test something.

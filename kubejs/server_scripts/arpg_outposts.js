@@ -15,13 +15,23 @@ const ARPG_OUTPOSTS = {
     when: (p) => p.tags.contains('arpg_gate_mid') },
   // chapter 5: the Valkyrie envoy's sky-dock in the Aether (arpg_skyward.js). Its pier hangs off the island.
   sky_dock: { dim: 'aether:the_aether', npc: 'envoy', fill: 'aether:holystone',
-    when: (p) => p.tags.contains('arpg_gate_late') }
+    when: (p) => p.tags.contains('arpg_gate_late') },
+  // chapter 6: Last Light, the refugee fort out in the Wastes (the overworld far from Lanternfall), under open sky
+  last_light: { dim: 'minecraft:overworld', npc: 'marshal', fill: 'minecraft:coarse_dirt',
+    when: (p) => arpgAdvDone(p, 'arpg:boss/aether_sun_spirit') && arpgOutpostFarFromTown(p, ARPG_OUTPOST_CFG.WASTES_DIST) &&
+      p.level.canSeeSky(p.blockPosition()) }
 }
 const ARPG_OUTPOST_CFG = {
   MIN_DIST: 12, MAX_DIST: 28,   // from the player who triggers it
   MAX_SLOPE: 3,                 // highest minus lowest ground across the footprint
   FILL_DEPTH: 6,                // how far down holes under the ground layer get filled
-  SCAN_UP: 6, SCAN_DOWN: 20     // ground search around the player's height
+  SCAN_UP: 6, SCAN_DOWN: 20,    // ground search around the player's height
+  WASTES_DIST: 1500             // Last Light is placed at least this far (blocks) from Lanternfall
+}
+
+const arpgOutpostFarFromTown = (p, dist) => {
+  const t = arpgTownState(p.server)
+  return !t || Math.hypot(p.x - t.x, p.z - t.z) >= dist
 }
 
 const arpgOutpostState = (server, key) => {

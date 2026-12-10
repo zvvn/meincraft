@@ -16,6 +16,7 @@
 			y: 0.0d
 			title: "The Drowned Monument"
 			description: [
+				"The Storm went back east and out over the deep water. Something old still keeps watch down there."
 				"Defeat an Elder Guardian in an ocean monument. Bring water breathing and a pickaxe with Efficiency."
 			]
 			dependencies: [
@@ -66,7 +67,7 @@
 			y: -1.0d
 			title: "The Ancient Remnant"
 			description: [
-				"The Ancient Remnant sleeps in the Cursed Pyramid, out in the desert."
+				"Out in the desert, where the Storm passed and left nothing standing, the Ancient Remnant sleeps in the Cursed Pyramid."
 			]
 			dependencies: [
 				"1BB63422DD028D37"
@@ -167,7 +168,7 @@
 			title: "The Leviathan"
 			description: [
 				"Find the Sunken City in a deep ocean and defeat the Leviathan in its flooded halls."
-				"Its fall opens the End to you and your party."
+				"Its death tears open the way to the End, where the Storm begins."
 			]
 			dependencies: [
 				"08AD70060895F09B"
@@ -211,6 +212,299 @@
 			]
 			shape: "hexagon"
 			size: 1.5d
+		}
+		{
+			id: "030CE5C29E0BA7D8"
+			x: 0.0d
+			y: 2.0d
+			title: "Into the Grey"
+			description: [
+				"The Sun Spirit is dead and the grey is rising. At dawn, Ilse Marrow walked out of Lanternfall's north gate and into the Storm."
+				"Sabeline saw her go. Ask her."
+			]
+			dependencies: [
+				"2065063592190151"
+			]
+			tasks: [
+				{
+					id: "0D01571746F054E8"
+					type: "advancement"
+					advancement: "arpg:story/talk_sabeline_ch6"
+					criterion: "done"
+				}
+				{
+					id: "7C6554A2BBA76231"
+					type: "advancement"
+					advancement: "arpg:story/ilse_note"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "76A80B0BE9673918"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "57262AD1E8D69EBE"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "5E91E54A2641385E"
+			x: 2.0d
+			y: 2.0d
+			title: "Ring Once for the Lost"
+			description: [
+				"Brother Fen has been waiting for someone to tell. Go to the Choir tower."
+			]
+			dependencies: [
+				"030CE5C29E0BA7D8"
+			]
+			tasks: [
+				{
+					id: "3F07E62031D870E6"
+					type: "advancement"
+					advancement: "arpg:story/fen_rang"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "2819B97D827D6E9F"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "21C876BA9679025D"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "5EF837AA4A848817"
+			x: 4.0d
+			y: 2.0d
+			title: "The Siege of Lanternfall"
+			description: [
+				"The bell rang, and the Storm heard. It is coming down the sound, through the east fields and the south fields, to Bell Hill."
+				"Hold the town through five waves. Everyone in Lanternfall fights; if you die, the bell brings you straight back into it."
+				"If the town empties, the grey pulls back to wait: Harrow's \"Man the walls\" brings it on again."
+				"If the town already fell before you got here, Harrow will let you hold the breach yourself."
+			]
+			dependencies: [
+				"5E91E54A2641385E"
+			]
+			tasks: [
+				{
+					id: "25DFA1A06EC91199"
+					type: "advancement"
+					advancement: "arpg:story/siege"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "62B464185C90505C"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+				{
+					id: "2F1E983984E21FB1"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 2"
+					permission_level: 2
+					silent: true
+					title: "+2 skill points"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "256E9844C8AE41EF"
+			x: 6.0d
+			y: 3.0d
+			title: "A Stranger Who Knows Me"
+			description: [
+				"After the siege, a woman in a grey coat walked back out of the fields. She doesn't remember the last year."
+				"Talk to Ilse in the Wake Yard. Tell her what she knew."
+			]
+			dependencies: [
+				"5EF837AA4A848817"
+			]
+			tasks: [
+				{
+					id: "423A73A2E83DA498"
+					type: "advancement"
+					advancement: "arpg:story/talk_ilse_ch6_after"
+					criterion: "done"
+				}
+				{
+					id: "7DDB4542DFF730BC"
+					type: "advancement"
+					advancement: "arpg:story/ilse_told"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "4712D5BD0403F500"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "422771D71831F394"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "432391D8BD9582E1"
+			x: 6.0d
+			y: 1.0d
+			title: "Ash on Ledger Row"
+			description: [
+				"Walk through what the siege left. Talk to Brother Fen and to Odile."
+			]
+			dependencies: [
+				"5EF837AA4A848817"
+			]
+			tasks: [
+				{
+					id: "5EEDE2DBDFD6D498"
+					type: "advancement"
+					advancement: "arpg:story/talk_fen_ch6_after"
+					criterion: "done"
+				}
+				{
+					id: "12398745B1BD08E3"
+					type: "advancement"
+					advancement: "arpg:story/talk_odile_ch6_after"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "1E3B1122DBAC2786"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "7B8BB4CC106762F1"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "65A18E201E9D0C8C"
+			x: 1.0d
+			y: -2.0d
+			title: "Last Light"
+			description: [
+				"The Storm came from the east and went back east. Far out in the Wastes, well over a thousand blocks from Lanternfall, living people have made a fort around a bell they will never ring."
+				"Find Last Light and talk to its marshal."
+			]
+			dependencies: [
+				"2065063592190151"
+			]
+			tasks: [
+				{
+					id: "63B664559E042459"
+					type: "advancement"
+					advancement: "arpg:story/talk_marshal_ch6"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "40EA83FAFA7C22C2"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "6F7484F48BE9C5D8"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "5B25A4207B507153"
+			x: 3.0d
+			y: -3.0d
+			title: "Muffled"
+			description: [
+				"Last Light wraps its bell fresh every morning, and the grey rots the wool."
+				"Bring Marshal Ardith 32 wool, any colour."
+			]
+			dependencies: [
+				"65A18E201E9D0C8C"
+			]
+			tasks: [
+				{
+					id: "447B40E529C46D03"
+					type: "advancement"
+					advancement: "arpg:story/wool"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "4DF68C89EF4AB876"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "77A256CB6D8647AD"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
 		}
 	]
 	quest_links: [ ]
