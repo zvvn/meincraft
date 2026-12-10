@@ -34,4 +34,10 @@ StartupEvents.registry('item', event => {
     .displayName('Skill Gem')
     .maxStackSize(16)
     .rarity('uncommon')
+
+  // Support Gem: linked to a weapon's skill gem to modify it (server_scripts/arpg_gems.js, arpg_skills.js).
+  event.create('support_gem')
+    .displayName('Support Gem')
+    .maxStackSize(16)
+    .rarity('uncommon')
 })

@@ -5,8 +5,15 @@
 // At a Gemcutter's Bench (one stands next to every Stash):
 //   weapon or spellbook in your main hand, gem in your off hand, right-click  socket the gem
 //   weapon or spellbook in your main hand, off hand empty, right-click       list its gems; click [Take out]
+//   weapon in your main hand, support gem in your off hand, right-click         link the support to the weapon
 //   two identical gems (same skill and level), one in each hand, right-click combine into one gem a level higher
 // /gems take <n>        take gem n out of the held weapon or book (only while you stand at a Bench)
+// /gems unlink <n>      take support n off the held weapon (same)
+// /gems give <player> skill <spell> <level> | support <id> <grade>   ops only, for testing
+//
+// Supports live on the weapon (custom data arpg_supports: [{id, grade}]) and modify only that weapon's skill;
+// swapping the skill keeps them. Links per weapon by Apotheosis rarity (ARPG_GM.LINKS), plus arpg_links (Linking
+// Sigils, later), up to ARPG_GM.MAX_LINKS. Their effects and the stat bridge are in arpg_skills.js.
 //
 // Iron's spell scrolls turn into gems as soon as they land in a player's inventory (loot, quests, kits, old
 // worlds), so there is one system: gems. Scrolls are no longer read or cast.
@@ -36,13 +43,24 @@ const ArpgGmRanged = Java.loadClass('net.minecraft.world.item.ProjectileWeaponIt
 const ArpgGmTrident = Java.loadClass('net.minecraft.world.item.TridentItem')
 const ArpgGmShield = Java.loadClass('net.minecraft.world.item.ShieldItem')
 const ArpgGmDC = Java.loadClass('net.minecraft.core.component.DataComponents')
+const ArpgGmCustomData = Java.loadClass('net.minecraft.world.item.component.CustomData')
+const ArpgGmCompound = Java.loadClass('net.minecraft.nbt.CompoundTag')
+const ArpgGmListTag = Java.loadClass('net.minecraft.nbt.ListTag')
+// Apotheosis 8.9.0: AffixHelper.getRarity(stack) -> DynamicHolder<LootRarity> (isBound, getId).
+let ArpgGmAffixHelper = null
+try { ArpgGmAffixHelper = Java.loadClass('dev.shadowsoffire.apotheosis.affix.AffixHelper') } catch (e) { ArpgGmAffixHelper = null }
 
 const ARPG_GM = {
   BLOCK: 'kubejs:gem_bench',
   ITEM: 'kubejs:skill_gem',
   SCROLL: 'irons_spellbooks:scroll',
   REACH: 6,               // blocks from the Bench you used: /gems take works
-  WEAPON_SKILLS: 1        // active gems on a weapon (supports come later)
+  SUPPORT: 'kubejs:support_gem',
+  WEAPON_SKILLS: 1,       // active gems on a weapon
+  // Support links on a weapon by Apotheosis rarity id (path); anything else (crafted, vanilla) gets BASE_LINKS.
+  LINKS: { common: 1, uncommon: 2, rare: 3, epic: 4, mythic: 4 },
+  BASE_LINKS: 1,
+  MAX_LINKS: 5
 }
 
 // In memory only: uuid -> { dim, x, y, z } of the last Bench the player used; uuids waiting for a scroll check.
@@ -102,6 +120,109 @@ const arpgGemOf = (stack) => {
   const spell = String(t.getString('spell'))
   if (!spell || !arpgGmSpell(spell)) return null
   return { spell: spell, level: Math.max(1, t.getInt('level')) }
+}
+
+// ---------------------------------------------------------------- support gems
+const arpgSupName = (id, grade) => {
+  const g = ARPG_SUPPORT_GRADES[grade - 1]
+  return `${g ? g + ' ' : ''}${ARPG_SUPPORTS[id].name}`
+}
+const arpgSupText = (id, grade) => {
+  const s = ARPG_SUPPORTS[id]
+  return s.text.replace('{v}', String(s.vals[grade - 1]))
+}
+
+// Give spec of a support gem. grade 1 Lesser, 2 normal, 3 Greater.
+const arpgSupportSpec = (id, grade, count) => {
+  const s = ARPG_SUPPORTS[id]
+  const name = JSON.stringify({ text: `${arpgSupName(id, grade)} Support`, color: 'white', italic: false }).replace(/'/g, "\\'")
+  const lore = [arpgGmJson(arpgGmCap(arpgSupText(id, grade)) + '.', 'yellow'),
+    arpgGmJson(s.works === 'any' ? 'Supports any skill.' : `Supports ${arpgGmCap(s.works)} skills.`, 'gold')]
+  if (s.mana) lore.push(arpgGmJson(`Linked skill costs ${s.mana}% more mana.`))
+  lore.push(arpgGmJson('Link it at a Gemcutter’s Bench: weapon in your main'))
+  lore.push(arpgGmJson('hand, this gem in your off hand. Weapons only.'))
+  return `${count && count > 1 ? count + 'x ' : ''}${ARPG_GM.SUPPORT}[custom_data={arpg_support:{id:"${id}",grade:${grade}}},item_name='${name}',lore=[${lore.join(',')}]]`
+}
+
+// { id, grade } for a support gem stack, else null.
+const arpgSupportOf = (stack) => {
+  if (!stack || stack.isEmpty() || String(stack.id) !== ARPG_GM.SUPPORT) return null
+  const cd = stack.get(ArpgGmDC.CUSTOM_DATA)
+  if (!cd) return null
+  const t = cd.copyTag().getCompound('arpg_support')
+  const id = String(t.getString('id'))
+  if (!ARPG_SUPPORTS[id]) return null
+  return { id: id, grade: Math.max(1, Math.min(3, t.getInt('grade'))) }
+}
+
+// The item's custom data as a CompoundTag copy (empty if none).
+const arpgGmData = (stack) => {
+  const cd = stack.get(ArpgGmDC.CUSTOM_DATA)
+  return cd ? cd.copyTag() : new ArpgGmCompound()
+}
+const arpgGmSetData = (stack, tag) => {
+  if (tag.isEmpty()) stack.remove(ArpgGmDC.CUSTOM_DATA)
+  else stack.set(ArpgGmDC.CUSTOM_DATA, ArpgGmCustomData.of(tag))
+}
+
+// Supports linked to a weapon: [{ id, grade }].
+const arpgGmSupports = (stack) => {
+  const out = []
+  if (!stack || stack.isEmpty()) return out
+  const list = arpgGmData(stack).getList('arpg_supports', 10)
+  for (var i = 0; i < list.size(); i++) {
+    var t = list.getCompound(i), id = String(t.getString('id'))
+    if (ARPG_SUPPORTS[id]) out.push({ id: id, grade: Math.max(1, Math.min(3, t.getInt('grade'))) })
+  }
+  return out
+}
+const arpgGmSetSupports = (stack, sups) => {
+  const tag = arpgGmData(stack)
+  if (!sups.length) tag.remove('arpg_supports')
+  else {
+    var list = new ArpgGmListTag()
+    sups.forEach(x => { var c = new ArpgGmCompound(); c.putString('id', x.id); c.putInt('grade', x.grade); list.add(c) })
+    tag.put('arpg_supports', list)
+  }
+  arpgGmSetData(stack, tag)
+}
+
+// The Apotheosis rarity id path of an item ('rare'), or null.
+const arpgGmRarity = (stack) => {
+  if (!ArpgGmAffixHelper) return null
+  try {
+    var h = ArpgGmAffixHelper.getRarity(stack)
+    return h && h.isBound() ? String(h.getId().getPath()) : null
+  } catch (e) { return null }
+}
+
+// How many supports a weapon can hold.
+const arpgGmLinks = (stack) => {
+  const r = arpgGmRarity(stack)
+  const base = r && ARPG_GM.LINKS[r] ? ARPG_GM.LINKS[r] : ARPG_GM.BASE_LINKS
+  return Math.min(ARPG_GM.MAX_LINKS, base + Math.max(0, arpgGmData(stack).getInt('arpg_links')))
+}
+
+// Link support `sup` ({id, grade}) to weapon `holder`. Returns { ok, msg }.
+const arpgGmLink = (holder, sup) => {
+  const kind = arpgGmKind(holder)
+  if (kind !== 'weapon') return { ok: false, msg: kind === 'book' ? 'Supports go on weapons only, not spellbooks.' : 'Supports go on weapons only.' }
+  const have = arpgGmSupports(holder)
+  if (have.some(x => x.id === sup.id)) return { ok: false, msg: `This weapon already has ${ARPG_SUPPORTS[sup.id].name}. Unlink it first to change its grade.` }
+  const links = arpgGmLinks(holder)
+  if (have.length >= links) return { ok: false, msg: `This weapon has ${links} support link${links > 1 ? 's' : ''}, all used. Better rarity gives more links.` }
+  have.push({ id: sup.id, grade: sup.grade })
+  arpgGmSetSupports(holder, have)
+  return { ok: true, msg: '' }
+}
+
+// Take support n (0-based) off a weapon. Returns { ok, msg, sup }.
+const arpgGmUnlink = (holder, n) => {
+  const have = arpgGmSupports(holder)
+  if (n < 0 || n >= have.length) return { ok: false, msg: 'There is no support in that link.' }
+  const sup = have.splice(n, 1)[0]
+  arpgGmSetSupports(holder, have)
+  return { ok: true, sup: sup, msg: '' }
 }
 
 // ---------------------------------------------------------------- holders
@@ -181,7 +302,8 @@ const arpgGmName = (spellId) => Text.translate(`spell.${arpgGmFull(spellId).repl
 const arpgGmHelp = (player) => {
   player.tell(Text.gold('Gemcutter’s Bench: ').append(Text.gray(
     'hold a weapon or spellbook in your main hand and a skill gem in your off hand, then right-click the Bench to socket it. ' +
-    'Right-click with an empty off hand to see and take out its gems. Two identical gems, one in each hand, combine into one a level higher.')))
+    'A support gem in your off hand links to a weapon\u2019s skill. Right-click with an empty off hand to see and take out its gems. ' +
+    'Two identical gems, one in each hand, combine into one a level higher.')))
 }
 
 // The held item's gems in chat, each with a [Take out] button.
@@ -196,6 +318,15 @@ const arpgGmPanel = (player, holder) => {
     else msg = msg.append(Text.yellow('[Take out]').clickRunCommand(`/gems take ${g.index + 1}`).hover(Text.gray('Gives the gem back at its level.'))).append(' ')
   })
   player.tell(msg)
+  if (kind !== 'weapon') return
+  const sups = arpgGmSupports(holder)
+  var line = Text.gold(`Supports (${sups.length}/${arpgGmLinks(holder)} links): `)
+  if (!sups.length) line = line.append(Text.gray('none. Hold a support gem in your off hand to link one.'))
+  sups.forEach((x, i) => {
+    line = line.append(Text.white(arpgSupName(x.id, x.grade)).hover(Text.gray(arpgGmCap(arpgSupText(x.id, x.grade)))))
+      .append(' ').append(Text.yellow('[Unlink]').clickRunCommand(`/gems unlink ${i + 1}`)).append(' ')
+  })
+  player.tell(line)
 }
 
 const arpgGmResync = (player) => { player.inventoryMenu.broadcastChanges() }
@@ -222,6 +353,17 @@ const arpgGmUseBench = (player) => {
   if (arpgGemOf(main) && arpgGemOf(off)) return arpgGmCombine(player, main, off)
   const kind = arpgGmKind(main)
   if (!kind) { arpgGmHelp(player); return 0 }
+  const sup = arpgSupportOf(off)
+  if (sup) {
+    var lr = arpgGmLink(main, sup)
+    if (!lr.ok) { player.tell(Text.yellow(lr.msg)); return 0 }
+    off.shrink(1)
+    arpgGmResync(player)
+    player.tell(Text.green(`Linked ${arpgSupName(sup.id, sup.grade)}: ${arpgSupText(sup.id, sup.grade)}.`))
+    console.info(`[gems] ${player.username} linked ${sup.id} ${sup.grade} to ${main.id}`)
+    arpgGmPanel(player, main)
+    return 1
+  }
   const gem = arpgGemOf(off)
   if (!gem) { arpgGmPanel(player, main); return 1 }
   const need = arpgGmReq(gem.level)
@@ -292,6 +434,20 @@ const arpgGmCmdTake = (player, n) => {
   return 1
 }
 
+const arpgGmCmdUnlink = (player, n) => {
+  if (!arpgGmAtBench(player)) { player.tell(Text.gray('Stand at a Gemcutter\u2019s Bench first: there is one next to every Stash.')); return 0 }
+  const held = player.getMainHandItem()
+  if (arpgGmKind(held) !== 'weapon') { player.tell(Text.gray('Hold the weapon in your main hand.')); return 0 }
+  const r = arpgGmUnlink(held, n - 1)
+  if (!r.ok) { player.tell(Text.yellow(r.msg)); return 0 }
+  arpgGive(player, arpgSupportSpec(r.sup.id, r.sup.grade))
+  arpgGmResync(player)
+  player.tell(Text.green(`Unlinked ${arpgSupName(r.sup.id, r.sup.grade)}.`))
+  console.info(`[gems] ${player.username} unlinked ${r.sup.id} ${r.sup.grade} from ${held.id}`)
+  arpgGmPanel(player, held)
+  return 1
+}
+
 ServerEvents.commandRegistry(event => {
   const { commands: Commands, arguments: Arguments } = event
   const safe = (ctx, fn) => {
@@ -308,6 +464,26 @@ ServerEvents.commandRegistry(event => {
       .then(Commands.literal('take')
         .then(Commands.argument('socket', Arguments.INTEGER.create(event))
           .executes(ctx => safe(ctx, p => arpgGmCmdTake(p, Arguments.INTEGER.getResult(ctx, 'socket'))))))
+      // Ops: hand out gems for testing until loot, vendor and quests give them.
+      .then(Commands.literal('give').requires(src => src.hasPermission(2))
+        .then(Commands.argument('player', Arguments.PLAYER.create(event))
+          .then(Commands.literal('skill').then(Commands.argument('spell', Arguments.STRING.create(event))
+            .then(Commands.argument('level', Arguments.INTEGER.create(event)).executes(ctx => safe(ctx, p => {
+              var to = Arguments.PLAYER.getResult(ctx, 'player'), sp = String(Arguments.STRING.getResult(ctx, 'spell'))
+              if (!arpgGmSpell(sp)) { p.tell(Text.red(`Unknown spell ${sp}.`)); return 0 }
+              arpgGive(to, arpgGemSpec(sp, arpgGmClamp(arpgGmSpell(sp), Arguments.INTEGER.getResult(ctx, 'level'))))
+              return 1
+            })))))
+          .then(Commands.literal('support').then(Commands.argument('id', Arguments.STRING.create(event))
+            .then(Commands.argument('grade', Arguments.INTEGER.create(event)).executes(ctx => safe(ctx, p => {
+              var to = Arguments.PLAYER.getResult(ctx, 'player'), id = String(Arguments.STRING.getResult(ctx, 'id'))
+              if (!ARPG_SUPPORTS[id]) { p.tell(Text.red(`Unknown support ${id}. Known: ${Object.keys(ARPG_SUPPORTS).join(', ')}`)); return 0 }
+              arpgGive(to, arpgSupportSpec(id, Math.max(1, Math.min(3, Arguments.INTEGER.getResult(ctx, 'grade')))))
+              return 1
+            })))))))
+      .then(Commands.literal('unlink')
+        .then(Commands.argument('link', Arguments.INTEGER.create(event))
+          .executes(ctx => safe(ctx, p => arpgGmCmdUnlink(p, Arguments.INTEGER.getResult(ctx, 'link'))))))
   )
 })
 
@@ -474,6 +650,22 @@ const arpgGemsSelftest = (st, check) => {
     var t = arpgGmTake(b, 2)
     check('gems', 'taking one out frees its slot', t.ok && t.gem.spell === 'irons_spellbooks:heal' && arpgGmList(b).length === 4 &&
       arpgGmSocket(b, { spell: 'fireball', level: 1 }).ok)
+  })
+  step('supports', () => {
+    var sp = arpgSupportOf(arpgStack(arpgSupportSpec('leech', 3)))
+    check('gems', 'a support gem keeps its id and grade', !!sp && sp.id === 'leech' && sp.grade === 3)
+    var w = Item.of('minecraft:iron_sword')
+    check('gems', `a plain weapon has ${ARPG_GM.BASE_LINKS} link (${arpgGmLinks(w)})`, arpgGmLinks(w) === ARPG_GM.BASE_LINKS)
+    var a = arpgGmLink(w, { id: 'leech', grade: 2 })
+    var b = arpgGmLink(w, { id: 'kindle', grade: 1 })
+    check('gems', 'a support links until the links are full', a.ok && !b.ok && arpgGmSupports(w).length === 1)
+    arpgGmSocket(w, { spell: 'flaming_strike', level: 1 })
+    arpgGmSocket(w, { spell: 'shadow_slash', level: 1 })
+    check('gems', 'swapping the skill keeps the supports', arpgGmSupports(w).length === 1 && arpgGmSupports(w)[0].id === 'leech')
+    var u = arpgGmUnlink(w, 0)
+    check('gems', 'unlinking gives the support back', u.ok && u.sup.id === 'leech' && u.sup.grade === 2 && arpgGmSupports(w).length === 0)
+    check('gems', 'spellbooks take no supports', !arpgGmLink(Item.of('irons_spellbooks:copper_spell_book'), { id: 'leech', grade: 1 }).ok)
+    check('gems', 'Apotheosis AffixHelper loads', ArpgGmAffixHelper !== null)
   })
   step('scroll conversion', () => {
     var s = Item.of('irons_spellbooks:scroll')
