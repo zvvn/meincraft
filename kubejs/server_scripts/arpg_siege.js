@@ -10,7 +10,7 @@
 //     Nobody in town for GIVE_UP seconds: it stops, and Harrow's "Man the walls" starts it again.
 //   - Afterwards: the first won siege breaks the east wall and burns Ledger Row (tools/gen_siege.py diffs,
 //     ARPG_SIEGE_TILES), and Ilse walks back out of the fields with no memory of the last year.
-//     The damage stays until chapter 7, when the town rebuilds (arpgSiegeRepair).
+//     The damage stays until the Ender Dragon falls in chapter 7, when the town rebuilds (arpg_end.js).
 //   - Players who reach chapter 6 after the town already fell can hold the walls again from Harrow
 //     ("Drill the walls"): the same waves, no new damage.
 //
@@ -160,6 +160,7 @@ const arpgSiegeEnd = (server, won) => {
   if (!run.drill && !arpgSiegeFlag(server, 'done')) {
     arpgSiegeSetFlag(server, 'done', true)
     arpgSiegeDamage(server)
+    arpgEndSiegeFell(server)
     server.scheduleInTicks(ARPG_SIEGE.ILSE_RETURN, () => arpgSiegeIlseReturns(server))
   }
 }

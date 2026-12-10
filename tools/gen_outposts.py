@@ -12,6 +12,7 @@ Outposts:
                    an island, a lifeboat moored beside it, the Valkyrie envoy's pavilion. The Ledger's raid
                    comes over the far end of the pier (arpg_skyward.js).
   last_light       chapter 6, the outer overworld. A ruined refugee fort around a bell bound in wool.
+  old_bell         chapter 7, the End. The old world's bell, the size of a house, on two pillars; Ilse waits below.
   listening_post   chapter 4, the Otherside. The mute archivist's post: a wool-lined deepslate hut inside a
                    ring of wool (wool swallows vibrations, so the sculk can't hear you inside), a copied
                    mural of the bell, a chalk board.
@@ -445,10 +446,81 @@ def last_light(seed=6):
     return w, SIZE, HEIGHT
 
 
+# ---------------------------------------------------------------- chapter 7: the old bell
+def old_bell(seed=7):
+    """The old world's own bell, on the End's main island. A plaza of cracked end stone brick, two great
+    pillars and a purpur beam, and hanging from it on chains a bell the size of a house, gone green with age.
+    Ilse waits on the steps below it."""
+    SIZE, HEIGHT = 25, 26
+    w = World(SIZE, HEIGHT, SIZE, seed=seed)
+    rng = w.rng
+    c = SIZE // 2
+    put = lambda x, y, z, st, nbt=None: w.set(x, y, z, pick(st, rng), nbt)
+    plaza = [(MC + "end_stone_bricks", 5), (MC + "end_stone", 2), (MC + "purpur_block", 1), (MC + "obsidian", 1)]
+    inside = disc(w, SIZE, HEIGHT, plaza, rng, ragged=1.5)
+    # broken rings in the plaza floor
+    for x in range(SIZE):
+        for z in range(SIZE):
+            d = ((x - c) ** 2 + (z - c) ** 2) ** 0.5
+            if (x, z) in inside and (abs(d - 6) < 0.5 or abs(d - 10) < 0.5) and rng.random() < 0.8:
+                put(x, 0, z, MC + "purpur_pillar[axis=y]")
+    # the pillars (west and east) and the beam
+    top = 21
+    for px in (c - 7, c + 7):
+        for dx in (0, 1):
+            for dz in (0, 1):
+                for y in range(1, top + 1):
+                    put(px + dx - (1 if px > c else 0), y, c - 1 + dz,
+                        [(MC + "end_stone_bricks", 4), (MC + "purpur_pillar[axis=y]", 2), (MC + "obsidian", 1)] if y % 6 else MC + "purpur_block")
+    for x in range(c - 8, c + 9):
+        for dz in (0, 1):
+            put(x, top + 1, c - 1 + dz, MC + "purpur_block")
+        put(x, top + 2, c - 1, MC + "purpur_slab[type=bottom]")
+        put(x, top + 2, c, MC + "purpur_slab[type=bottom]")
+    # the bell: weathered copper, a bell silhouette turned round its axis (round in plan), hanging on chains
+    copper = [(MC + "weathered_copper", 4), (MC + "oxidized_copper", 3), (MC + "exposed_copper", 1), (MC + "weathered_cut_copper", 2)]
+    profile = [(17, 1.5), (16, 2.5), (15, 3.0), (14, 3.2), (13, 3.4), (12, 3.6), (11, 3.9), (10, 4.3), (9, 4.9), (8, 5.4)]
+    for y, r in profile:
+        for x in range(c - 6, c + 7):
+            for z in range(c - 6, c + 7):
+                d = ((x - c) ** 2 + (z - c + 0.5) ** 2) ** 0.5
+                if d <= r and (d > r - 1.3 or y >= 16):   # a shell, closed at the crown
+                    put(x, y, z, copper)
+    # a crack up one side (it has rung itself to pieces once already)
+    for y in range(8, 14):
+        put(c + int(round(4.8 - (y - 8) * 0.25)), y, c, MC + "air")
+    # chains from the beam to the crown, the clapper inside
+    for y in range(18, top + 1):
+        put(c, y, c, MC + "chain[axis=y]")
+        put(c, y, c - 1, MC + "chain[axis=y]") if y > 19 else None
+    for y in range(10, 16):
+        put(c, y, c, MC + "chain[axis=y]")
+    put(c, 9, c, MC + "raw_iron_block")
+    # steps up to the bell's lip from the south, where Ilse sits
+    for i, z in enumerate(range(c + 8, c + 5, -1)):
+        for x in range(c - 2, c + 3):
+            put(x, 1 + i, z, MC + "end_stone_brick_stairs[facing=south]")
+    w.marks["ilse_end"] = (c + 3, 1, c + 7, "south")
+    # broken crystal stands at the plaza's edge: what the Dragon was guarding
+    for (x, z) in ((3, 6), (21, 7), (5, 20), (20, 19)):
+        if (x, z) in inside:
+            for y in range(1, 3 + rng.randrange(3)):
+                put(x, y, z, MC + "obsidian")
+            put(x, 4, z, MC + "end_rod[facing=up]") if rng.random() < 0.5 else None
+    sign = sign_nbt(["THE FIRST BELL", "rung for the lost", "by the Choir of", "the Great City"], color="black", glow=False)
+    put(c - 3, 1, c + 9, MC + "end_stone_brick_wall")
+    put(c - 3, 2, c + 9, MC + "birch_sign[rotation=0]", sign)
+    w.marks["waystone"] = (c + 9, 1, c + 4, "west")
+    put(c + 9, 1, c + 4, MC + "air"); put(c + 9, 2, c + 4, MC + "air")
+    fill_air(w, SIZE, HEIGHT)
+    return w, SIZE, HEIGHT
+
+
 OUTPOSTS = {
     "listening_post": listening_post,
     "sky_dock": sky_dock,
     "last_light": last_light,
+    "old_bell": old_bell,
 }
 
 

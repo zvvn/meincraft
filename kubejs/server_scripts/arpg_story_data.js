@@ -1,4 +1,4 @@
-// The Ninth Bell: NPC dialogue and lore books (chapters 1 to 6).
+// The Ninth Bell: NPC dialogue and lore books (chapters 1 to 7).
 // Story outline: docs/STORY.md. Dialogue is picked by story stage (arpgStoryStage in arpg_story.js):
 //   arrive  no class yet
 //   ch1     class chosen, chapter 1 not finished
@@ -11,7 +11,10 @@
 //   ch5_truth the Valkyrie Queen is dead: you know what Stormborn are
 //   ch6     the Sun Spirit is dead: Ilse has walked into the Storm; Fen rings; the siege (arpg_siege.js)
 //   ch6_after you held Lanternfall through the siege (arpg:story/siege)
-// Chapter 7 dialogue comes with chapter 7. An NPC with whisper: true speaks in grey (Ilse in the city).
+//   ch7     past the Leviathan (endgame gate): the End is open, Ilse waits at the first bell
+//   ch7_bell the Wither (the old Choir) is dead: Silence or Toll, chosen with Ilse at the bell (arpg_end.js)
+//   end_silence / end_toll  the ending this player chose, for good: every NPC has an epilogue for each
+// An NPC with whisper: true speaks in grey (Ilse in the city).
 // A node can have an action (arpg_story.js, arpgTalkAction), a need (a check it requires, see arpgStoryCheck)
 // and opts that only show when a check passes: [label, node, check].
 // Each node: text (lines of speech; a line starting with '*' is narration), opts ([label, node] buttons).
@@ -165,6 +168,45 @@ const ARPG_NPCS = {
       h6_wastes: {
         text: ['The Storm came from the east and went back east. Follow it. Past the deserts and the old fortresses, past the deep water.',
                'There are people out there. Living ones. They call their camp Last Light, and they will not be pleased to see anyone from here.']
+      },
+      ch7: {
+        text: ['*Harrow has his measuring cord out on the tower steps, knotted every yard. He doesn\'t look up.',
+                     'The Storm hasn\'t moved since the siege. Not a field nearer, not a field back. Forty years of measurements and I have never once seen it hold still.',
+                     'It\'s listening. For whatever is out at the end of the world, or for you.'],
+        opts: [['What\'s out there?', 'h7_out'], ['Will you ring for me?', 'h7_ring']]
+      },
+      h7_out: {
+        text: ['My father said the first bell is still hanging somewhere past the deep water, in a place with no sky. Every bell since was cast from a drawing of it. Ours too.',
+                     'He said the bellwright who rang it is still there, keeping it company. I always thought he meant a grave.']
+      },
+      h7_ring: {
+        text: ['If you die out there? Yes. Every time. That\'s the job, and you\'re the last one I\'ll have to do it for, one way or another.',
+                     '*He winds the cord back up, slowly.',
+                     'Whatever you choose at the end, Ninth: I rang for you. That part was mine. Don\'t carry it for me.']
+      },
+      ch7_bell: { same: 'ch7' },
+      end_silence: {
+        text: ['*The bell rope has been cut and coiled neatly on the steps. Harrow sits next to it with his hands in his lap.',
+                     'It doesn\'t ring. I tried at dawn, out of habit. The clapper swung and nothing came out at all. Not a sound.',
+                     'I\'ve given the tower to Sabeline. She has plans for it.',
+                     'I\'m going to walk out to the edge of the fields and measure the Storm one more time. If it hasn\'t moved, I\'m going to stop measuring.'],
+        opts: [['Do you regret it?', 'h_end_regret']]
+      },
+      h_end_regret: {
+        text: ['Ringing? No. Stopping? No. I get to have both, it turns out. That\'s the surprise of being old.',
+                     '*He almost smiles.',
+                     'Go and see Sabeline. And come back now and then. I\'ll be the one on the steps, not holding anything.']
+      },
+      end_toll: {
+        text: ['*Harrow is ringing the bell. Not the slow call for the dead: quick and ragged and far too loud, like a wedding.',
+                     'They\'re coming out of the fields! Hundreds of them, and they know their own names. Nobody has to give them new ones.',
+                     '*He lets go of the rope, and his hands are shaking.',
+                     'One of them stopped at the gate and asked for me by name. He had my father\'s coat on.'],
+        opts: [['What happens now?', 'h_end_now']]
+      },
+      h_end_now: {
+        text: ['Now Lanternfall is the biggest town in the world, and I have no idea how to feed it.',
+                     'I don\'t care. Let it ring. It\'s never going to be quiet again, and I don\'t care.']
       }
     }
   },
@@ -259,6 +301,24 @@ const ARPG_NPCS = {
                'Two hundred lives, and I have never once had a student forget me.',
                '*Sabeline looks at her own hands for a while.',
                'Then I train her again. From the first stance. I\'ve done it before.']
+      },
+      ch7: {
+        text: ['*Sabeline is drilling Ilse in the yard, first stance, the way she would a new arrival. Ilse is very good at it, and doesn\'t know why.',
+                     'You\'re going to the end of the world. Good. Go the way I taught you: slowly at the door, quickly through it.',
+                     'Two hundred lives I\'ve trained. The only trial I care about now is whether you come back the same person who left.']
+      },
+      ch7_bell: { same: 'ch7' },
+      end_silence: {
+        text: ['Harrow gave me the tower. I\'m making it a memorial.',
+                     'Every Stormborn who ever walked out of those fields gets a name on the stairs. One per step, their old name if anyone remembers it, the one Harrow gave them if not.',
+                     '*She looks up at the tower.',
+                     'It\'s going to be a very tall tower. Yours goes at the top. The last step.']
+      },
+      end_toll: {
+        text: ['*The Wake Yard is empty. The practice dummies stand in their rows with nobody to hit them.',
+                     'They all went out to the fields this morning. Every Stormborn I ever trained, gone to meet somebody.',
+                     '*Sabeline buckles her sword belt and looks at the gate.',
+                     'I\'m going too. I\'d like to know if anyone out there is looking for me.']
       }
     }
   },
@@ -353,6 +413,23 @@ const ARPG_NPCS = {
                'Do you want to know what the Ledger knew? Nothing. We knew the bell worked and the walls held. That is all a ledger is: what worked, and what it cost.',
                'Now we know what it cost. I\'m not sure we can pay it. I\'m not sure we can stop.'],
         opts: [['I fought your crew.', 'o_fought', 'dock_done']]
+      },
+      ch7: {
+        text: ['*Odile has a new map pinned to the counting house wall. It ends in a black circle labelled, in her neat hand, NOT YET PRICED.',
+                     'The Ledger has a professional interest in the end of all things. Mostly in what\'s left over afterwards.',
+                     'Whatever you do out there, try to leave me something to sell.']
+      },
+      ch7_bell: { same: 'ch7' },
+      end_silence: {
+        text: ['No more Stormborn means no more expeditions. No more realm metals, no more cloud-silver, no more salvage. Half my book closed overnight.',
+                     '*She turns a page.',
+                     'The Ledger is in wool now. Last Light is my best customer. Apparently the grey still gets into it.',
+                     'It isn\'t a very exciting ledger. I find I sleep better.']
+      },
+      end_toll: {
+        text: ['Four thousand people have walked in from the fields this week. Every one of them hungry, and every one of them with opinions about who owned which field a thousand years ago.',
+                     '*She has three ledgers open at once, and she is smiling.',
+                     'The Ledger is going to be very, very busy. Sit down. I\'m hiring.']
       }
     }
   },
@@ -498,6 +575,30 @@ const ARPG_NPCS = {
       },
       f6_know: {
         text: ['No. And she won\'t, from me. She has enough to carry. Let her carry the bell.']
+      },
+      ch7: {
+        text: ['*Fen is in the Choir tower with every hymnbook it owns open on the floor around him.',
+                     'The oldest hymn in the book isn\'t a hymn. It\'s a warning set to music, so people would keep singing it after they forgot what it meant.',
+                     'Three voices. Sing over the bell, never let it ring. The old Choir sang it until there was nothing left of them but the song.'],
+        opts: [['If I see Ilse out there?', 'f7_ilse']]
+      },
+      f7_ilse: {
+        text: ['Don\'t tell her. Please. Let her get to the end of it with nothing extra to carry.',
+                     'If she comes home, I\'ll decide then. I have been deciding for twenty years. I can do it a little longer.']
+      },
+      ch7_bell: { same: 'ch7' },
+      end_silence: {
+        text: ['*Fen sits on Ilse\'s crate in the Wake Yard. He isn\'t wearing his Choir robe.',
+                     'I told her. You cracked the bell, and nothing is ever going to bring back what she forgot, so I sat down here and told her all of it. The river. The fields. The vows.',
+                     'She listened to the whole thing without a word. Then she said "Fen". Not "Brother". Just Fen.',
+                     '*He wipes his face with the back of his hand.',
+                     'I took my vows off this morning. Turns out I only ever made them to one person.']
+      },
+      end_toll: {
+        text: ['She remembered.',
+                     'She came across the yard at a run and punched me in the arm, hard, the way she did when I was twelve and following her everywhere.',
+                     '*He is grinning, and crying, and doesn\'t seem to know about either.',
+                     'The Choir is going to need a new hymn. I\'m writing it. So far it\'s mostly her name.']
       }
     }
   },
@@ -568,6 +669,24 @@ const ARPG_NPCS = {
         text: ['The east wall\'s open to the fields. Every hand I can find is hauling stone.',
                'It\'ll take months. Longer, if you keep bringing me interesting metal instead of helping carry.'],
         opts: [['I have Corin\'s knife.', 't_knife', 'has_knife']]
+      },
+      ch7: {
+        text: ['The east wall won\'t stay up. Every night the grey sits in the fields, and every morning the new stones are on the ground again.',
+                     'Ilse says something out at the end of the world is still keeping it there. A ringer, she says. Stop that, and I\'ll have the wall closed in a day.'],
+        opts: [['I have Corin\'s knife.', 't_knife', 'has_knife']]
+      },
+      ch7_bell: { same: 'ch7' },
+      end_silence: {
+        text: ['*Talsin is polishing a bronze plaque. A short kitchen knife is set into it, blade down, like a sword in a stone.',
+                     'For Sabeline\'s stairs. Corin gets the first step. He\'d have hated that, so it\'s only fair.',
+                     'You can\'t have him back, and I can\'t have him back, and the stairs will be there when we\'re both gone. That\'ll do.']
+      },
+      end_toll: {
+        text: ['*A young man is at the second anvil, burning a pot of soup on the forge coals. Talsin is very carefully not watching him.',
+                     'Corin. He walked in this morning and asked me where his knife was, like he\'d left it on the bench yesterday.',
+                     'I gave it him. I\'ll make you one of your own.',
+                     '*She lowers her voice.',
+                     'Don\'t tell him I cried. He\'ll never let it go.']
       }
     }
   },
@@ -633,6 +752,23 @@ const ARPG_NPCS = {
       ch6_after: {
         text: ['She came back. You don\'t have to tell me she didn\'t know you. It\'s all over your face.',
                'I\'ll go to her when she\'s ready to be told who I am. Not before.']
+      },
+      ch7: {
+        text: ['*Wren has packed the camp. Everything she owns is in one bag, and the bag is by her feet.',
+                     'Whatever you decide out there, I\'m going to Lanternfall afterwards. I\'ve waited a year in this forest for her to come to me.',
+                     'Turns out I can walk too.']
+      },
+      ch7_bell: { same: 'ch7' },
+      end_silence: {
+        text: ['She came. Ilse. She walked through that portal and sat down on the stump next to me, and said "Fen says you waited".',
+                     'She doesn\'t remember me. Not one day of it.',
+                     '*Wren looks at her hands.',
+                     'She stayed anyway. We\'re going to start over. I\'m good at waiting. Turns out I\'m good at starting over too.']
+      },
+      end_toll: {
+        text: ['I remember my name. My real one, from before the Storm. I had a mother who sang badly and a dog called Button.',
+                     '*She laughs, and the grey at the edges of her has gone.',
+                     'I\'m still going to answer to Wren. Ilse gave me that one. I like it better.']
       }
     }
   },
@@ -688,7 +824,11 @@ const ARPG_NPCS = {
       ch5: { same: 'ch4_ilse' },
       ch5_truth: { same: 'ch4_ilse' },
       ch6: { same: 'ch4_ilse' },
-      ch6_after: { same: 'ch4_ilse' }
+      ch6_after: { same: 'ch4_ilse' },
+      ch7: { same: 'ch4_ilse' },
+      ch7_bell: { same: 'ch4_ilse' },
+      end_silence: { same: 'ch4_ilse' },
+      end_toll: { same: 'ch4_ilse' }
     }
   },
 
@@ -779,6 +919,26 @@ const ARPG_NPCS = {
       il6_fen: {
         text: ['The Choir brother who rang for me? He came to the yard at dawn and sat with me for an hour and didn\'t say a word.',
                'He cried a bit. I didn\'t know what to do, so I let him.']
+      },
+      ch7: {
+        text: ['*Ilse has her coat on and a pack at her feet. The charcoal on her arm is fresh: she\'s gone over it again.',
+                     'I\'m going ahead. The old maps call it the End, and I mean to be standing at the bell before you get there.',
+                     'Sabeline\'s taught me to fight again, from the first stance. Apparently I was already very good. That\'s irritating.'],
+        opts: [['Do you know Brother Fen?', 'il6_fen']]
+      },
+      ch7_bell: { same: 'ch7' },
+      end_silence: {
+        text: ['*Ilse is back on her crate in the Wake Yard, sharpening a knife. She looks up and smiles at you, and this time she knows exactly who you are.',
+                     'Fen told me. He sat down right here and told me, start to finish. I don\'t remember a word of it, and I believe every one.',
+                     'I called him Fen. He cried again. I\'m getting used to it.',
+                     '*She pushes up her sleeve. SILENCE THE BELL. ASK THE NINTH. She\'s left it there.',
+                     'I\'m keeping it. I did what it said.']
+      },
+      end_toll: {
+        text: ['I remember.',
+                     'The river in spring. How cold it was. A boy of twelve on the bank with a stick, trying to reach me, and not reaching.',
+                     '*Across the yard, Fen is standing very still in the door of the Choir tower. Ilse waves. He waves back like he\'s forgotten how.',
+                     'Ilse Fennick. Marrow will do for the crew. Fennick is for him.']
       }
     }
   },
@@ -823,6 +983,23 @@ const ARPG_NPCS = {
                '*On the slate: HARBINGER. BUILT TO FIND BELL-WALKERS. YOUR KIND.',
                '*Then, much smaller: SORRY.'],
         action: 'harbinger_spec'
+      },
+      ch7: {
+        text: ['*The Archivist has a new drawing pinned above her desk: a bell, huge and cracked, on a pale island in the dark.',
+                     '*Slate: THE FIRST BELL. WE RAN FROM IT. WE NEVER WENT BACK.',
+                     '*Underneath: SOMEONE STILL RINGS IT. THE ONE WITH WINGS.']
+      },
+      ch7_bell: { same: 'ch7' },
+      end_silence: {
+        text: ['*The Archivist is writing in the last ledger of the quiet city. She turns the book so you can read it.',
+                     '*IT IS QUIET EVERYWHERE NOW. NOT ONLY HERE.',
+                     '*She closes the book, then wipes her slate and writes, very small: THANK YOU. I THINK.']
+      },
+      end_toll: {
+        text: ['*The Archivist puts down her chalk. She stands, and takes a breath, and opens her mouth.',
+                     'Hello.',
+                     '*Her voice cracks on it, from a lifetime of not being used. Nothing in the dark outside comes to listen.',
+                     '*She sits down again, very fast, and writes on the slate: THAT WAS LOUD. DO IT AGAIN TOMORROW.']
       }
     }
   },
@@ -888,7 +1065,22 @@ const ARPG_NPCS = {
                'We are still here. Thank you for not standing on my pier.'],
         opts: [['Tell me again. Slowly.', 'e_again']]
       },
-      ch6_after: { same: 'ch6' }
+      ch6_after: { same: 'ch6' },
+      ch7: {
+        text: ['The Queen says you are going to the island of the first bell. Our lifeboat cast off from its shore, the day the old world drowned.',
+                     'If the one with wings is still circling it: she was a bellwright once. She would not stop ringing. Be kinder to her than we were.']
+      },
+      ch7_bell: { same: 'ch7' },
+      end_silence: {
+        text: ['The grey below the clouds has stopped rising. It doesn\'t fall, either. It simply stays.',
+                     'The lifeboat stays tied up, then. We will keep the dock, and the clouds will keep the grey.',
+                     'It is not home. It is not drowning. I will take it.']
+      },
+      end_toll: {
+        text: ['*Ysolde is at the end of the pier, looking down through the clouds. For once she has put her lance down.',
+                     'The grey is gone below us. There is green under it. Fields. A river.',
+                     'The Queen has ordered the lifeboat lowered. After a thousand years tied to this pier, we are going home.']
+      }
     }
   },
 
@@ -941,7 +1133,147 @@ const ARPG_NPCS = {
                'We saw the Storm turn west a few nights back. Toward your town. Your bell rang, didn\'t it.',
                'Lanternfall\'s still standing, I hear. Good for Lanternfall.'],
         opts: [['What happened here?', 'm_what'], ['What\'s that bell?', 'm_bell'], ['Can I help?', 'm_help']]
+      },
+      ch7: {
+        text: ['You\'re going to the end of everything. I can see it on you.',
+                     'Break whatever\'s out there. And then come back and tell me it\'s broken, because I won\'t believe it from anyone else.']
+      },
+      ch7_bell: { same: 'ch7' },
+      end_silence: {
+        text: ['The grey hasn\'t moved in nine days. It just sits on the horizon, like a dog that\'s been told to stay.',
+                     '*Behind her, the people of Last Light are unwinding the wool from the bell, slowly, all of them together.',
+                     'We\'re unwrapping it. Not to ring it. Just to look at it. Half the children here have never seen it.',
+                     'Sit down. You can have the good chair.']
+      },
+      end_toll: {
+        text: ['*Hallowmere\'s bell stands unwrapped in the middle of the fort, and a child is ringing it, badly, on purpose. Nobody stops her.',
+                     'They came out of the grey at dawn. The miller. The fair-keeper. My mother, in the apron she was wearing the day it came.',
+                     'Four hundred names on the first page of that register. I\'ve been crossing them out all morning, and I have never been so happy to ruin a book.',
+                     '*She pulls a chair out for you.',
+                     'The good chair. As promised.']
       }
+    }
+  },
+
+  // Ilse at the old bell in the End (chapter 7; the old_bell outpost, arpg_outposts.js). The ending is chosen
+  // with her (arpg_end.js).
+  ilse_end: {
+    name: 'Ilse Marrow', title: 'Captain', color: 'gray',
+    hand: 'minecraft:iron_sword',
+    nodes: {
+      ch7: {
+        text: ['*Ilse sits on the steps under the bell, her coat pale with the dust of the island. She looks up as if you\'re late.',
+                     'You came. I said I\'d find you. As it turns out, I found it first.',
+                     '*Above her the old world\'s bell hangs between two pillars, green with age, a crack running up its lip.'],
+        opts: [['What is this place?', 'e_bell'], ['The Dragon.', 'e_dragon'], ['What do we do?', 'e_do'], ['Brother Fen.', 'e_fen']]
+      },
+      e_bell: {
+        text: ['The first bell. Every other bell in the world is a copy of this one, cast from somebody\'s drawing of somebody\'s drawing. Lanternfall\'s too.',
+                     'The old world rang it to bring its dead home. It worked. Then it worked too well, and kept working, and the road it opened became the Storm.',
+                     'This is where the road starts. Where we all start, you and me.'],
+        opts: [['The Dragon.', 'e_dragon'], ['What do we do?', 'e_do']]
+      },
+      e_dragon: {
+        text: ['The last ringer. The old world\'s bellwright, or what\'s left of her. When everyone else ran, she stayed and kept ringing.',
+                     'She came back every time she died. She\'s Stormborn, Ninth. The first one. Look at the crystals on those pillars: those are her candles.',
+                     '*Ilse hands you a bundle of brittle pages tied with wire.',
+                     'Her log. I found it under the steps. She\'ll keep the bell ringing as long as she flies. Bring her down.'],
+        action: 'last_ringer',
+        opts: [['What do we do?', 'e_do']]
+      },
+      e_do: {
+        text: ['There are two ways to end it. I\'ve had a long time to think about both, and I don\'t remember thinking about either.',
+                     'Silence: crack it, properly. Every bell that learned from this one goes deaf with it. The road closes. The Storm stops where it stands, and nobody ever walks out of it again. Not you. Not anyone after you.',
+                     'Toll: ring it. All the way, the way nobody ever dared. Call every one of them home at once. Not a handful of pieces in borrowed faces: all of them, as themselves.',
+                     '*She tilts her head. Under the silence of the island there is a low hum, three voices, never quite in tune.',
+                     'Either way, the old Choir has to stop singing first.'],
+        opts: [['The Choir?', 'e_choir']]
+      },
+      e_choir: {
+        text: ['They sang over the bell, to drown it out. Three voices, day and night, for years. They sang until there was nothing left of them but the song.',
+                     'It has a body still, if you build one for it. Soul sand, and three of the skulls their bones left behind. Wake the Wither and end the hymn. Then come back.',
+                     '*She gives you a hymn sheet in a hand you half recognise.',
+                     'This was in Fen\'s book. I took it. I\'m sure he won\'t mind.'],
+        action: 'old_choir'
+      },
+      e_fen: {
+        text: ['The Choir brother? He gave me a hymnbook when I left and told me to read page ninety.',
+                     'Page ninety is blank. Except someone wrote my name at the top, and then crossed it out, very carefully.',
+                     '*She looks at you for a long moment.',
+                     'I\'ll ask him when this is over. Whichever way it goes.']
+      },
+      ch7_bell: {
+        text: ['*The hum is gone. The island is quieter than the city under the world was. Ilse is standing, her hand flat on the cold side of the bell.',
+                     'The Choir\'s finished. It\'s just us and the bell now.',
+                     'So. Silence, or Toll.'],
+        opts: [['Silence it.', 'e_silence_ask', 'can_choose'], ['Toll it.', 'e_toll_ask', 'can_choose'], ['Tell me again.', 'e_do'], ['What do you want?', 'e_want']]
+      },
+      e_want: {
+        text: ['A year ago I wanted it silent. I wrote it on my own arm, so I must have meant it.',
+                     'But I\'ve met the people I\'d be silencing since then. I\'ve met the ones it would bring home. I don\'t know any more.',
+                     'I\'m the one who forgot. You\'re the one who remembers. Choose, and I\'ll stand by it.'],
+        opts: [['Silence it.', 'e_silence_ask', 'can_choose'], ['Toll it.', 'e_toll_ask', 'can_choose']]
+      },
+      e_silence_ask: {
+        text: ['Then the road closes behind you. You\'re the last Stormborn. The last one ever.',
+                     'The Storm stops where it is. The Wastes stay grey. Nobody comes home: not Corin, not Hallowmere, not anyone Harrow ever lost.',
+                     'And what I forgot stays forgotten. There\'s nothing left to bring it back.',
+                     'This can\'t be undone. Are you sure?'],
+        need: 'can_choose',
+        opts: [['Silence it. I\'m sure.', 'e_silence', 'can_choose'], ['Not yet.', 'e_wait']]
+      },
+      e_silence: {
+        text: ['*Ilse puts her knife in your hand and her hand over yours. Together you set the point into the crack in the bell\'s lip, and lean.',
+                     '*The crack runs up through the bronze with a sound like ice on a river. The bell tries to ring, once, and the sound goes into it instead of out.',
+                     '*Somewhere very far west, a great bell swings on Bell Hill and nothing comes out.',
+                     'There. Quiet.',
+                     '*Ilse sits down on the steps.',
+                     'Go home, Ninth. I\'ll follow you down. I\'m good at that.'],
+        need: 'can_choose',
+        action: 'end_silence'
+      },
+      e_toll_ask: {
+        text: ['Then you ring for all of them. Every drowned soul in that Storm, home at once, as themselves.',
+                     'Nobody knows what that looks like. Lanternfall will have to make room for a whole world. Hallowmere will have to make room for itself.',
+                     'And it can never be silent again. Every bell will always answer this one.',
+                     'This can\'t be undone. Are you sure?'],
+        need: 'can_choose',
+        opts: [['Toll it. I\'m sure.', 'e_toll', 'can_choose'], ['Not yet.', 'e_wait']]
+      },
+      e_toll: {
+        text: ['*Ilse finds the old rope where it lies coiled at the foot of the pillar and puts it in your hands. You pull.',
+                     '*The first bell rings. The sound goes out across the void, and goes on, and does not stop, and somewhere in it there are voices answering.',
+                     '*On every horizon, the grey begins to walk.',
+                     '*Ilse grabs your arm hard enough to hurt.',
+                     'Fen. My brother\'s name is Fen.'],
+        need: 'can_choose',
+        action: 'end_toll'
+      },
+      e_wait: {
+        text: ['It\'s waited a thousand years. It can wait for you.']
+      },
+      end_silence: {
+        text: ['*Ilse sits beside the cracked bell with her back against it. The island is utterly still.',
+                     'I thought it would feel like winning.',
+                     'It feels like the end of a long shift. That\'s fine. That\'s better, maybe.',
+                     'Go home, Ninth. I\'ll be along.']
+      },
+      end_toll: {
+        text: ['*Ilse is laughing. She hasn\'t stopped since the bell.',
+                     'I remember everything. The river. My brother. Every one of the eight I took past the seals, and their mothers\' names.',
+                     'Go home, Ninth. Go and see who\'s waiting for you.']
+      },
+      arrive: { same: 'ch7' },
+      ch1: { same: 'ch7' },
+      ch2: { same: 'ch7' },
+      ch3: { same: 'ch7' },
+      ch3_end: { same: 'ch7' },
+      later: { same: 'ch7' },
+      ch4_ilse: { same: 'ch7' },
+      ch5: { same: 'ch7' },
+      ch5_truth: { same: 'ch7' },
+      ch6: { same: 'ch7' },
+      ch6_after: { same: 'ch7' }
     }
   },
 
@@ -1087,6 +1419,24 @@ const ARPG_LORE = {
       'A rubbing from the wall of a tomb in the fire swamp. Dozens of names, too worn to read, in an old script.',
       'Above every name, the same mark: a bell inside a circle.\n\nEvery name has been crossed out, then written again underneath in a newer hand, then crossed out again.',
       'At the bottom, freshly cut: the same mark, and no name yet.'
+    ]
+  },
+  old_choir: {
+    title: 'Hymn of the Old Choir', author: 'the old Choir',
+    pages: [
+      'A hymn sheet, very old, copied many times. Three parts, written one above another.\n\nA note in the margin, in Fen\'s hand: "This is not a hymn."',
+      'FIRST VOICE: Sing low, sing long, sing over the bell.\nSECOND VOICE: Never let it ring.\nTHIRD VOICE: Never let it ring.',
+      'Sing until the road forgets us. Sing until the drowned forget the way. Sing until there is nothing of us left but singing.',
+      'At the bottom, in a different, later hand: "We are still singing. We cannot remember why. Come and stop us. Please."'
+    ]
+  },
+  last_ringer: {
+    title: 'The Last Ringer\'s Log', author: 'the bellwright',
+    pages: [
+      'Day one. The others have gone up into the sky in the boats. I said someone has to stay and ring.\n\nThey said the bell has rung enough. They are wrong. My husband is not home yet.',
+      'Day forty. They come out of the grey every time I ring. Not him. Never him. Pieces of people, wearing faces.\n\nI keep ringing.',
+      'Day I do not know. I died today, at the rope. The bell rang, and I walked back out of the grey, and I took up the rope again.\n\nI have wings now. I do not remember growing them.',
+      'Whoever reads this: I cannot stop. I have tried. If you can, stop me. Then decide, better than I did, what the bell is for.'
     ]
   }
 }

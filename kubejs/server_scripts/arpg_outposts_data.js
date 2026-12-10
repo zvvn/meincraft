@@ -86,5 +86,30 @@ const ARPG_OUTPOST_DATA = {
     "face": "east"
    }
   }
+ },
+ "old_bell": {
+  "id": "arpg:outpost/old_bell",
+  "size": 25,
+  "height": 26,
+  "land": [
+   0,
+   0,
+   24,
+   24
+  ],
+  "marks": {
+   "ilse_end": {
+    "dx": 15,
+    "dy": 1,
+    "dz": 19,
+    "face": "south"
+   },
+   "waystone": {
+    "dx": 21,
+    "dy": 1,
+    "dz": 16,
+    "face": "west"
+   }
+  }
  }
 }

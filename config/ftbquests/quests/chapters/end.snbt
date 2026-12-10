@@ -57,9 +57,11 @@
 			id: "4396CAABE0963B78"
 			x: 2.0d
 			y: 0.0d
-			title: "The Ender Dragon"
+			title: "The Last Ringer"
 			description: [
+				"The old world's bellwright stayed when everyone else ran, and kept ringing. She is still ringing."
 				"Destroy the crystals on the obsidian pillars, then bring the dragon down."
+				"When she falls, the grey leaves Lanternfall's fields, and the town can finally rebuild."
 			]
 			dependencies: [
 				"545D434F1D7D8D61"
@@ -108,7 +110,7 @@
 			y: -1.0d
 			title: "The Ender Guardian"
 			description: [
-				"In the outer End islands, the Ender Guardian holds the Ruined Citadel."
+				"In the outer End islands, the Ender Guardian holds the Ruined Citadel, the old world's door."
 			]
 			dependencies: [
 				"4396CAABE0963B78"
@@ -156,10 +158,11 @@
 			id: "40A62B8B04C36538"
 			x: 6.0d
 			y: 0.0d
-			title: "The Last Storm"
+			title: "What the Choir Became"
 			description: [
-				"Summon the Wither with soul sand and three wither skeleton skulls, and end it."
-				"The whole server hears of it."
+				"The old Choir sang over the first bell to keep it from ringing, until nothing was left of them but the song."
+				"Build the song a body with soul sand and three wither skeleton skulls, and end the hymn."
+				"Then go back to Ilse at the bell."
 			]
 			dependencies: [
 				"5B9972EC0C1A5B06"
@@ -184,7 +187,7 @@
 				{
 					id: "667458B766E64D0A"
 					type: "command"
-					command: "/tellraw @a {\"text\":\"{p} has ended all things.\",\"color\":\"gold\",\"bold\":true}"
+					command: "/tellraw @a {\"text\":\"{p} has ended the old Choir's hymn. Only the bell is left.\",\"color\":\"gold\",\"bold\":true}"
 					permission_level: 2
 					silent: true
 					title: "Your name, announced to the server"
@@ -215,9 +218,220 @@
 			size: 2.0d
 		}
 		{
-			id: "3C55D6C453B95A16"
+			id: "5D22FD9D76941663"
+			x: 1.0d
+			y: 2.0d
+			title: "The First Bell"
+			description: [
+				"Out on the End's main island, beyond the obsidian pillars, the old world's bell hangs between two pillars."
+				"Ilse said she'd be there first. Find her."
+			]
+			dependencies: [
+				"545D434F1D7D8D61"
+			]
+			tasks: [
+				{
+					id: "0B36549E92007237"
+					type: "advancement"
+					advancement: "arpg:story/talk_ilse_end_ch7"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "1FD957EB2D9F7D96"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "5CDE261D3AC331E9"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "367A5E99128CBBAF"
 			x: 8.0d
 			y: -1.0d
+			title: "Silence"
+			description: [
+				"Crack the first bell. The road closes, the Storm stops where it stands, and nobody walks out of it again."
+				"Choose it with Ilse at the bell. Silence and Toll are exclusive: you only get one, and it can't be undone."
+			]
+			dependencies: [
+				"40A62B8B04C36538"
+			]
+			tasks: [
+				{
+					id: "3D9E91B650A49EC4"
+					type: "advancement"
+					advancement: "arpg:story/end_silence"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "5FEA640DF43A587D"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+				{
+					id: "2CF00D64B329E899"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 2"
+					permission_level: 2
+					silent: true
+					title: "+2 skill points"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "5756360870D8C96F"
+			x: 8.0d
+			y: 1.0d
+			title: "Toll"
+			description: [
+				"Ring the first bell all the way. Every drowned soul in the Storm comes home at once, as themselves."
+				"Choose it with Ilse at the bell. Silence and Toll are exclusive: you only get one, and it can't be undone."
+			]
+			dependencies: [
+				"40A62B8B04C36538"
+			]
+			tasks: [
+				{
+					id: "01D836933C2EF34A"
+					type: "advancement"
+					advancement: "arpg:story/end_toll"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "302240719F33406B"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+				{
+					id: "1980972AE7194F57"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 2"
+					permission_level: 2
+					silent: true
+					title: "+2 skill points"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "3C7E9EFA27EE15A7"
+			x: 10.0d
+			y: -1.0d
+			title: "A Quiet Town"
+			description: [
+				"Go home to Lanternfall. The bell on the hill swings, and nothing comes out."
+				"Talk to Brother Fen and to Ilse."
+			]
+			dependencies: [
+				"367A5E99128CBBAF"
+			]
+			tasks: [
+				{
+					id: "5F9640DDF0C62661"
+					type: "advancement"
+					advancement: "arpg:story/talk_fen_end_silence"
+					criterion: "done"
+				}
+				{
+					id: "5D3104CD6DC4A4AB"
+					type: "advancement"
+					advancement: "arpg:story/talk_ilse_end_silence"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "1065E97F846D5A0E"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "426A0538BF95AF96"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "1DEB9E9E423495B7"
+			x: 10.0d
+			y: 1.0d
+			title: "Homecoming"
+			description: [
+				"Go home to Lanternfall. The fields are full of people walking in, and they know their own names."
+				"Talk to Brother Fen and to Talsin."
+			]
+			dependencies: [
+				"5756360870D8C96F"
+			]
+			tasks: [
+				{
+					id: "6BD3618F454F594B"
+					type: "advancement"
+					advancement: "arpg:story/talk_fen_end_toll"
+					criterion: "done"
+				}
+				{
+					id: "44FD1A811A82D23D"
+					type: "advancement"
+					advancement: "arpg:story/talk_tamsin_end_toll"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "172FC1109E695E52"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "289BE0062EC4BD06"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "3C55D6C453B95A16"
+			x: 8.0d
+			y: -3.0d
 			title: "The Cursed Tombstone"
 			description: [
 				"After the story (level 88 and up). Maledictus sleeps in a Cursed Tombstone deep in the Frosted Prison,"
@@ -269,7 +483,7 @@
 		{
 			id: "64D4F07E07D3E0F1"
 			x: 8.0d
-			y: 1.0d
+			y: 3.0d
 			title: "Eye of the Storm"
 			description: [
 				"After the story (level 88 and up). Scylla sleeps in the Acropolis, a temple high above a warm ocean."
