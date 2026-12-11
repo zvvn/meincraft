@@ -6,6 +6,7 @@
 //   SpellOnCastEvent             Empower (+levels), mana cost (each support's mana %, then Efficiency)
 //   SpellCooldownAddedEvent.Pre  weapon skills use the full book cooldown (undoes Iron's swordsCooldownMultiplier), then Quickened
 //   SpellDamageEvent             stat bridge, Concentrated Power, Brutality, then Leech and Kindle on the final hit
+//                                (spell hits that skip this event get the same through arpgSkUnseenHit)
 //   SpellSummonEvent             Minion Might (attack damage modifier on the summoned creature)
 //   SpellPreCastEvent            Bow skills need a bow or crossbow in either hand; nothing casts from a scroll
 //   ModifySpellLevelEvent        +levels to themed gems from ascendancy capstones ('gem_level' in ARPG_ASC_FX)
@@ -21,6 +22,7 @@ const ArpgSkModifier = Java.loadClass('net.minecraft.world.entity.ai.attributes.
 const ArpgSkOperation = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation')
 const ArpgSkRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 const ArpgSkHand = Java.loadClass('net.minecraft.world.InteractionHand')
+const ArpgSkSpellSource = Java.loadClass('io.redspace.ironsspellbooks.damage.SpellDamageSource')
 const ARPG_SK_HOOKS = arpgShared('skill_hooks', {})
 const ARPG_SK_MIGHT_ID = ArpgRL.parse('arpg:support_minion_might')
 const ARPG_SK_VIGOR_ID = ArpgRL.parse('arpg:support_minion_vigor')
@@ -200,22 +202,20 @@ arpgSkHook('cooldown', 'SpellCooldownAddedEvent$Pre', e => {
   if (cd !== e.getEffectiveCooldown()) e.setEffectiveCooldown(cd)
 })
 
-arpgSkHook('damage', 'SpellDamageEvent', e => {
-  const src = e.getSpellDamageSource()
+// One skill hit: the stat bridge, then the damage supports and their on-hit effects. Returns the new damage.
+const arpgSkOnHit = (src, victim, amount) => {
   const p = arpgSkCaster(src)
-  if (!p) return
+  if (!p) return amount
   const spellId = String(src.spell().getSpellId())
   const g = arpgGmInfo(spellId)
   const active = arpgSkActive(p, spellId)
-  if (!g && !Object.keys(active).length) return
-  const victim = e.entity
+  if (!g && !Object.keys(active).length) return amount
   const weaponDmg = Number(ArpgSkUtils.getWeaponDamage(p))
   const low = !!victim && victim.health < victim.maxHealth * ARPG_SK.LOW_HP
-  var dmg = arpgSkHitDamage(e.getAmount(), spellId, active, weaponDmg, arpgSkArrowMult(p), low)
+  var dmg = arpgSkHitDamage(amount, spellId, active, weaponDmg, arpgSkArrowMult(p), low)
   if (victim && active.culling && arpgSkCulls(victim, dmg, active.culling)) dmg = victim.health + victim.maxHealth
-  if (dmg !== e.getAmount()) e.setAmount(dmg)
   if (active.leech && dmg > 0) p.heal(dmg * active.leech / 100)
-  if (!victim) return
+  if (!victim) return dmg
   if (active.kindle) { try { victim.igniteForSeconds(active.kindle) } catch (err) { /* fire-immune or not living */ } }
   const server = p.server
   if (active.chill) arpgRun(server, `effect give ${victim.uuid} minecraft:slowness ${active.chill} 1 true`)
@@ -224,7 +224,29 @@ arpgSkHook('damage', 'SpellDamageEvent', e => {
   if (active.detonate && dmg >= victim.health && !victim.isPlayer()) {
     arpgAreaDamage(server, p, victim, ARPG_SK.DETONATE_RADIUS, Math.min(ARPG_SK.DETONATE_CAP, victim.maxHealth * active.detonate / 100))
   }
+  return dmg
+}
+
+// The source of the last SpellDamageEvent: Iron's hurts the target with that same source right after the event.
+const ARPG_SK_SEEN = { src: null }
+
+arpgSkHook('damage', 'SpellDamageEvent', e => {
+  const src = e.getSpellDamageSource()
+  ARPG_SK_SEEN.src = src
+  const dmg = arpgSkOnHit(src, e.entity, e.getAmount())
+  if (dmg !== e.getAmount()) e.setAmount(dmg)
 })
+
+// Some Iron's spells hurt their targets without a SpellDamageEvent (Earthquake's and Raise Hell's ground
+// effects call hurt() directly, Iron's 3.16.4 EarthquakeAoe / FireEruptionAoe). Called by the damage hook in
+// arpg_ascendancy_fx.js for every hit: a skill hit whose source went through no SpellDamageEvent gets the stat
+// bridge and supports here instead. Returns the new damage.
+const arpgSkUnseenHit = (src, victim, amount) => {
+  if (!(src instanceof ArpgSkSpellSource)) return amount
+  const seen = ARPG_SK_SEEN.src
+  if (seen !== null && seen.equals(src)) { ARPG_SK_SEEN.src = null; return amount }
+  return arpgSkOnHit(src, victim, amount)
+}
 
 // Culling Strike: this hit leaves a normal monster (not a boss or elite) below `pct`% health.
 const arpgSkCulls = (victim, dmg, pct) => {

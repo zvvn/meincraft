@@ -172,7 +172,8 @@ EntityEvents.beforeHurt(event => {
   const typeId = String(src.typeHolder().getRegisteredName())
   const attacker = src.getActual()
   const spellId = arpgHitSpell(src)
-  let dmg = event.damage
+  // Stat bridge and supports for skill hits Iron's deals without a SpellDamageEvent (arpg_skills.js)
+  let dmg = arpgSkUnseenHit(src, victim, event.damage)
   const keystoneDamage = typeId === 'minecraft:thorns'
   const [player, viaSummon] = keystoneDamage ? [null, false] : arpgAttacker(attacker)
   const after = []   // effects that need the final damage
