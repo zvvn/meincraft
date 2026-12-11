@@ -1646,7 +1646,7 @@ hash = "75286e48b57b36b52b9c4c9a39544e162af59b88bc0cceefd1e423a681256284"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_ascendancy_fx.js"
-hash = "964e8f51afdb1ded6362457c3abbdd5164a6659955a6c7891d5bc75feb0f35c4"
+hash = "3f3f69cc628d472f35880df94622d5668551b47cd4de03cbd80930d32167eebc"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_bosses.js"
@@ -1770,7 +1770,7 @@ hash = "d043525d42882ef9113f01e64ba0f88eddef6fcf673a44a269eb2c05dfcb22fe"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "3d9371012b52bd1c0d38ed60c371682b5bd5181c0af30c5740a782fc591b560e"
+hash = "7834d960096a707368b43893f2327f67a493b8e79a1026af73e3440924bfcd86"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
@@ -1786,7 +1786,7 @@ hash = "707f543196ed300c0b0c5f7ae55ff61e9ca30a719b1680931b896da90cf7a2e5"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_skills.js"
-hash = "bb68a90c12e38b4b6d5316694d0a271c3376f5f5fe6cd8fc8013a9884fa8620c"
+hash = "7f5afa39827a6439b5245ec0c27101eccade1ff7a85989191bf1a6cd5a5c4b33"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_skyward.js"
