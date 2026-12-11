@@ -58,7 +58,7 @@ hash = "82169992bd0f25a4c13a8ce94a99769d29fa8273745fccf6d69508732cd2fc9f"
 
 [[files]]
 file = "kubejs/assets/arpg/lang/en_us.json"
-hash = "ea66ecd0e4106da01951dce680ce2fdcf4754ae1502ff5c8a17412f81ff9a76c"
+hash = "ad0d0855f2c3b862c456d9c40e776c7a53203e0825469edcaa2a5a0b6ce57a5e"
 
 [[files]]
 file = "kubejs/assets/arpg_curios/lang/en_us.json"
@@ -117,6 +117,10 @@ file = "kubejs/assets/kubejs/textures/item/trial_key_2.png"
 hash = "88bf43c29582250a74eed1b178674f2cd35780fcf4cca0eaa40a69ce6dc3542b"
 
 [[files]]
+file = "kubejs/client_scripts/arpg_charsheet.js"
+hash = "64f6dffe42f1b73d6703e5082725a3a2c01de13ffc5358583260f642e67d8233"
+
+[[files]]
 file = "kubejs/client_scripts/arpg_epicfight_attack.js"
 hash = "2669255e2574335b441365afb3355b16cc2983c789efa5db5529fa6cc428b15f"
 
@@ -130,7 +134,7 @@ hash = "2cff02f7577e810367aafe666c89c7cfbde356cb66459e9581a79968111c7503"
 
 [[files]]
 file = "kubejs/client_scripts/arpg_keybinds.js"
-hash = "9bdfa9f5dd0753f2c0db60018f3ed4771a18c46a57e38f222a4136a58fb0be6b"
+hash = "be2f67e5267a1a3cea82eb9d5ccedc6aadd460a8a0aa6b35794f9227d773243b"
 
 [[files]]
 file = "kubejs/data/apotheosis/rarities/common.json"
@@ -1665,6 +1669,10 @@ file = "kubejs/server_scripts/arpg_camp_data.js"
 hash = "225bbe9be49b4f408d75d26dc9ce4771b3b0cb9c3aab030ff4bbd7732708f544"
 
 [[files]]
+file = "kubejs/server_scripts/arpg_charsheet.js"
+hash = "ed29dbf0e713d4294e38f55831e42dccca5765ac887a9b6d5228709bf0124a6b"
+
+[[files]]
 file = "kubejs/server_scripts/arpg_classes.js"
 hash = "8199386da54fdd1c8de1a48056551351f1a25cd5046ad1677bc6657433b94d71"
 
@@ -1770,7 +1778,7 @@ hash = "d043525d42882ef9113f01e64ba0f88eddef6fcf673a44a269eb2c05dfcb22fe"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "7834d960096a707368b43893f2327f67a493b8e79a1026af73e3440924bfcd86"
+hash = "42654c845dd8e391db1ff81783bbceaf35af5e5680c955774fb4aa25a7fc76c3"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
@@ -1839,6 +1847,10 @@ hash = "c502ac7b4dbd35d905b8fff597f4231ee46ffd8ef380bbe9ef21971bf7fe76c9"
 [[files]]
 file = "kubejs/startup_scripts/arpg_blocks.js"
 hash = "60312f08dd3c2666fdfaef671b627ec25b45970e8e6f462230a668fd01dbbd3b"
+
+[[files]]
+file = "kubejs/startup_scripts/arpg_charsheet_client.js"
+hash = "894134d1912b413bd50a2cad95b8b3bb4efce9df7dfb958c3e3ebffc8847c514"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_items.js"
