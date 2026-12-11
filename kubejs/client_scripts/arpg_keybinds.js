@@ -37,3 +37,25 @@ ClientEvents.loggedIn(event => {
     Client.options.save()
   }
 })
+
+// Character sheet (arpg_charsheet.js) defaults to C, which vanilla's "Save Hotbar Activator" (creative hotbar
+// saving) and Twilight Forest's "Cycle Item Display's Stored Maps" also use by default. While the character
+// sheet key is still on C, unbind every other key that is still on its own default C, so C only opens the
+// sheet. Keys a player moved themselves are left alone, and so is the sheet key if they moved it.
+ClientEvents.loggedIn(event => {
+  let sheet = null
+  Client.options.keyMappings.forEach(key => { if (String(key.getName()) === 'key.kubejs.character_sheet') sheet = key })
+  if (!sheet || !sheet.isDefault() || sheet.isUnbound()) return
+  const freed = []
+  Client.options.keyMappings.forEach(key => {
+    if (key === sheet || !key.isDefault() || key.isUnbound()) return
+    if (!key.getKey().equals(sheet.getKey())) return
+    key.setKey($InputConstants.UNKNOWN)
+    freed.push(String(key.getName()))
+  })
+  if (freed.length) {
+    $KeyMapping.resetMapping()
+    Client.options.save()
+    console.info(`[arpg] Unbound ${freed.join(', ')} so C opens the character sheet`)
+  }
+})
