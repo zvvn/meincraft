@@ -1,4 +1,4 @@
-// /arpg selftest [all|data|fx|cross|scaling|fire|uniques|safety|hideout|jewels|npc|guards|cleanup]   (op level 2; also runs from the server console, which is how CI uses it)
+// /arpg selftest [all|data|fx|cross|scaling|fire|uniques|safety|hideout|jewels|sheet|npc|guards|cleanup]   (op level 2; also runs from the server console, which is how CI uses it)
 //
 //   data  Checks that every id the pack refers to exists in the running game: bosses, dimensions, items and
 //         spells in kits and quest rewards, keystone effect ids, and everything listed in arpg_selftest_ids.js
@@ -1013,6 +1013,7 @@ const arpgStRun = (st, what) => {
   if (what === 'all' || what === 'hideout') queue.push(['hideout.command_steps', (done) => arpgHideoutCommandTest(ctx, done)])
   if (what === 'all' || what === 'jewels') queue.push(['jewel.sockets', (done) => { var r = arpgStJewels(ctx); if (typeof r === 'function') r(done); else done(r) }])
   if (what === 'all' || what === 'jewels') queue.push(['tree.level_health', (done) => done(arpgLevelHealthSelftest(ctx.player))])
+  if (what === 'all' || what === 'sheet') queue.push(['sheet.page', (done) => done(arpgCharSheetSelftest(ctx.player))])
   if (what === 'all' || what === 'cross') {
     arpgStCrossCases().forEach(c => queue.push([`cross.${c[0].substring(8)}.${c[1][0]}.${c[2]}`, (done) => {
       var tag = c[0], e = c[1], kind = c[2]
@@ -1104,6 +1105,7 @@ ServerEvents.commandRegistry(event => {
         .then(Commands.literal('scaling').executes(run('scaling')))
         .then(Commands.literal('uniques').executes(run('uniques')))
         .then(Commands.literal('jewels').executes(run('jewels')))
+        .then(Commands.literal('sheet').executes(run('sheet')))
         .then(Commands.literal('cleanup').executes(cleanup))
         .then(Commands.literal('all').executes(run('all'))))
   )

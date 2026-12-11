@@ -585,6 +585,20 @@ Keystones cost 2 points and need 34 points spent in your tree. You can take **on
 
 Talents, ascendancies, Apotheosis affixes, gems and spellbook bonuses all add to the same stats (health, armor, crit, life steal, dodge, draw speed, spell power per school, mana and so on). Anything that says "+X% Fire Spell Power" stacks with everything else that does.
 
+### Your character sheet (press C)
+
+Press **C** to see every stat at once, like Path of Exile's character panel. The top shows your name, level, class and ascendancy, an XP bar (with unspent talent points) and your life and mana. Below are three tabs (click them, or press **1** to **3** or **Tab**):
+
+| Tab | What it lists |
+| --- | --- |
+| **Offence** | Melee: attack damage, attacks per second, crit chance and multiplier, average hit and a DPS estimate, life leech, added fire and cold damage, armor piercing, reach. Ranged: arrow and projectile damage, arrow speed, draw speed. Spells: spell damage and the total for each school, cast time, cooldowns, minion damage. Your always-on keystone and ascendancy damage bonus |
+| **Defence** | Life, absorption, healing received, mana and mana per second, armor and how much it cuts a 10, 30 and 60 damage hit, evasion (dodge chance), damage taken reductions, knockback resistance, Epic Fight stamina, and your resistance to each spell school |
+| **Misc** | Movement, casting, sneaking and mining speed, reach, luck, the World Tier you're in, boss gates, hardcore, gold, respec cost, and your active keystones and unique-item mechanics |
+
+**Blue** numbers are better than your base, **red** ones worse. Hover a line for what it means and how it's worked out. Scroll the list with the mouse wheel. **C** or **Esc** closes it. The numbers come from the server, so they include everything: gear, talents, ascendancy, gems, jewels, potions and the under-level weapon penalty. On a server they update twice a second while the sheet is open. In single player the game pauses, so the sheet shows the values from when you opened it.
+
+Spell resistances only cut damage from spells (Iron's Spells magic, which many bosses and casters use). They grow more slowly above 50% and never reach 100%. Apothic Attributes' attribute list (the sword button in your inventory) is still there if you want every raw attribute and where each bonus comes from.
+
 ## 7. Ascendancies
 
 An ascendancy is a specialization inside your class. Each class has three. Choosing one locks the other two.
@@ -1158,6 +1172,7 @@ Three layers, from cheapest to most thorough. The first two run on GitHub by the
 | `/arpg selftest cross` | Cross-class keystones and notables: every damage, fire, on-hit and leech mechanic is tried with a melee hit, an arrow, a fire spell, a holy spell, Iron's Magic Arrow and Firebolt projectiles, a Bow skill (Arrow Volley), an Attack skill (Stomp) and a pet hit, while the test player is a different class than the node's. It must fire for exactly the hits its text covers (e.g. a Sorcerer with Sniper gets the distance bonus on Firebolt but not on a fire spell cast at the target) |
 | `/arpg selftest scaling` | Skill-tree stats on real skill gem hits (through Iron's own damage path): Arrow Damage on every Bow skill, Attack Damage on Attack skills (their weapon share, Earthquake included), crit chance and crit damage on skill hits, and spell power and each school's power. Each stat is put on the test player as a modifier and the hit is compared with the same hit without it. School power checks are skipped until a player has joined (Iron's builds its spell config then) |
 | `/arpg selftest uniques` | Each unique item is put on a test armor stand; wearing or holding it must add its mechanic, taking it off must remove it |
+| `/arpg selftest sheet` | The character sheet: every attribute it reads exists, and the page builds for the test player with three filled tabs, the right level and no broken numbers |
 | `/arpg selftest jewels` | Jewels can go in Curios jewel slots; the Jewel Socket node's function adds a slot, right-click socketing fills it, and the refund removes it |
 | `/arpg selftest cleanup` | Not a test: removes every test entity (anything tagged `arpg_selftest`) in loaded chunks of every dimension. A full run ends with this sweep by itself and fails `cleanup.leftovers` if it found anything; test mobs in chunks that weren't loaded are removed when those chunks load |
 
@@ -1176,6 +1191,7 @@ Chat shows only failures, skips and a final `ARPG SELFTEST RESULT: passed=… fa
 - [ ] On the server: `/reload` (or restart for startup script changes), then `/arpg selftest`. It should end with `failed=0`.
 - [ ] Anything new that the self-test can't see, tried by hand once. The ones that need hands:
   - New class or kit: pick the class with K and check the kit arrives.
+  - Character sheet (C): it opens, the tabs switch by click and by 1 to 3, hovering a line shows its text, the wheel scrolls, C and Esc close it, and putting on gear changes a number within a second.
   - Trials: use the "test an ascension quickly" recipe above, enter the arena with a key, win, and step on the exit pad.
   - Bounties: open the Bounties chapter, complete one, and check the reward.
   - Undying keystones: with `/arpg fxdebug` on, take a lethal hit and check "You refuse to fall!".
@@ -1195,6 +1211,7 @@ These are the mods' defaults. If something doesn't work, check **Options > Contr
 | Key | Action | Who |
 | --- | --- | --- |
 | **K** | Skill tree (class, talents, ascendancy) | Everyone |
+| **C** | Character sheet: level, damage, speed, resistances, armor, evasion, life, mana | Everyone |
 | **R** (hold) | Spell wheel | Spellbook users |
 | **V** | Cast selected spell | Spellbook users |
 | **Left Alt + scroll** | Cycle spells | Spellbook users |
@@ -1258,6 +1275,7 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-11:** Character sheet: press **C** for your level, XP, life and mana plus Offence, Defence and Misc tabs with every damage, speed, resistance, armor and evasion number. See [Your character sheet](#your-character-sheet-press-c). C was vanilla's "Save Hotbar Activator" (creative only); that key is now unbound unless you had changed it.
 - **2026-12-10:** Bigger skill tree: every region has a **fourth cluster** (8 new notables per class, another pick-one mastery) before its keystones. Links between regions now exist only at the second cluster and are 3 nodes long (stat, Jewel Socket, stat), so there are 18 Jewel Sockets instead of 54. Keystones need 34 points spent (was 25). Talent points were refunded once.
 - **2026-12-10:** The stash screen has numbered tab buttons along its top: click one to switch tabs. Tabs are now named 1, 2, 3 (a name you gave a tab stays). Sneak + right-click a Stash still lists your tabs in chat.
 - **2026-12-10:** The story is finished. Chapter 6: Ilse leaves, Fen rings, the siege of Lanternfall, Last Light. Chapter 7: the first bell in the End, Lanternfall rebuilt when the Dragon falls, and a choice of two endings, *Silence* or *Toll*, with epilogues for everyone.

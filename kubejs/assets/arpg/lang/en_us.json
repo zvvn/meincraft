@@ -32,5 +32,7 @@
   "affix.arpg:armor/attribute/draw_speed": "Quickdraw",
   "affix.arpg:armor/attribute/draw_speed.suffix": "of the Archer",
   "affix.arpg:armor/attribute/melee_damage": "Brutal",
-  "affix.arpg:armor/attribute/melee_damage.suffix": "of Ruin"
+  "affix.arpg:armor/attribute/melee_damage.suffix": "of Ruin",
+  "key.categories.arpg": "Meincraft",
+  "key.kubejs.character_sheet": "Character sheet"
 }
