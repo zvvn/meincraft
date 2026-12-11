@@ -1,4 +1,4 @@
-// /arpg selftest [all|data|fx|cross|fire|uniques|safety|hideout|jewels|sheet|npc|guards|cleanup]   (op level 2; also runs from the server console, which is how CI uses it)
+// /arpg selftest [all|data|fx|cross|scaling|fire|uniques|safety|hideout|jewels|sheet|npc|guards|cleanup]   (op level 2; also runs from the server console, which is how CI uses it)
 //
 //   data  Checks that every id the pack refers to exists in the running game: bosses, dimensions, items and
 //         spells in kits and quest rewards, keystone effect ids, and everything listed in arpg_selftest_ids.js
@@ -12,6 +12,9 @@
 //         hit (melee, arrow, fire spell, holy spell, Iron's Magic Arrow and Firebolt projectiles, summon) while
 //         you belong to another class.
 //         It must fire exactly for the hits the node's text covers.
+//         Bow and Attack skill hits (Arrow Volley, Stomp) are among the kinds: arrow and melee nodes must scale them.
+//   scaling  Tree stats on real skill gem hits through Iron's damage path: Arrow Damage on Bow skills, Attack Damage
+//         on Attack skills (weapon share, Earthquake included), crit on skill hits, spell power and each school's power.
 //
 // Run it as a player (op, in survival for the damage-taken tests) for full coverage. Your own keystone and
 // ascendancy tags are taken off during the run and put back at the end (also on your next login if the
@@ -576,19 +579,21 @@ const arpgStFireArrow = (ctx, withTag, done) => {
 // separately from arpgDealCond, so a condition that fires on the wrong kind of hit fails here.
 // Kinds of hit: spell:fire and spell:holy are cast at the target (area), magic_arrow and firebolt are
 // Iron's spell projectiles (ender and fire school).
-const ARPG_ST_KINDS = ['melee', 'arrow', 'spell:fire', 'spell:holy', 'magic_arrow', 'firebolt', 'summon']
-const ARPG_ST_KIND_SCHOOL = { 'spell:fire': 'fire', 'spell:holy': 'holy', magic_arrow: 'ender', firebolt: 'fire' }
+// arrow_volley and stomp are skill gem hits (a Bow skill's arrow, an Attack skill): arrow and melee nodes must
+// scale them too.
+const ARPG_ST_KINDS = ['melee', 'arrow', 'spell:fire', 'spell:holy', 'magic_arrow', 'firebolt', 'arrow_volley', 'stomp', 'summon']
+const ARPG_ST_KIND_SCHOOL = { 'spell:fire': 'fire', 'spell:holy': 'holy', magic_arrow: 'ender', firebolt: 'fire', arrow_volley: 'evocation', stomp: 'nature' }
 // Parts that name the kind of hit; every other part is a state, checked as the test set it up.
 const arpgStIsTagPart = (c) => ['melee', 'arrow', 'projectile', 'spell', 'area', 'summon', 'direct'].indexOf(c) >= 0 || c.startsWith('spell:')
 const arpgStPromised = (cond, kind) => {
   if (cond.indexOf('+') >= 0) return cond.split('+').every(c => arpgStPromised(c, kind))
   var school = ARPG_ST_KIND_SCHOOL[kind]
   switch (cond) {
-    case 'melee': return kind === 'melee'
-    case 'arrow': return kind === 'arrow'          // Iron's spell arrows are spells, not arrows
-    case 'projectile': return kind === 'arrow' || kind === 'magic_arrow' || kind === 'firebolt'
+    case 'melee': return kind === 'melee' || kind === 'stomp'          // Attack skills count as melee
+    case 'arrow': return kind === 'arrow' || kind === 'arrow_volley'   // Bow skills count as arrows; other spell arrows don't
+    case 'projectile': return kind === 'arrow' || kind === 'magic_arrow' || kind === 'firebolt' || kind === 'arrow_volley'
     case 'spell': return !!school
-    case 'area': return kind === 'spell:fire' || kind === 'spell:holy'
+    case 'area': return kind === 'spell:fire' || kind === 'spell:holy' || kind === 'stomp'
     case 'summon': return kind === 'summon'
     case 'direct': case 'sprinting': case 'far': case 'near': case 'airborne': case 'two_handed': case 'dual_wield':
       return kind !== 'summon'
@@ -597,6 +602,18 @@ const arpgStPromised = (cond, kind) => {
   return true   // conditions on your or the target's state hold for any hit
 }
 const arpgStKindSource = (ctx, kind) => {
+  if (kind === 'arrow_volley') {
+    // Arrow Volley's arrows are Iron's small_magic_arrow projectiles
+    var sp = arpgGmSpell('arrow_volley'), arrow = null
+    try { arrow = ctx.level.createEntity('irons_spellbooks:small_magic_arrow') } catch (e) { arrow = null }
+    if (!sp || !arrow) return null
+    try { arrow.setOwner(ctx.player) } catch (e) { /* owner only matters for the causing entity below */ }
+    return ArpgStSpellDamageSource.source(arrow, ctx.player, sp)
+  }
+  if (kind === 'stomp') {
+    var st = arpgGmSpell('stomp')
+    return st ? ArpgStSpellDamageSource.source(ctx.player, st) : null
+  }
   if (kind === 'magic_arrow' || kind === 'firebolt') {
     var proj = null
     try { proj = ctx.level.createEntity(`irons_spellbooks:${kind}`) } catch (e) { proj = null }
@@ -692,6 +709,143 @@ const arpgStCross = (ctx, tag, e, kind) => {
     p.removeTag('arpg_class_' + other)
     classes.forEach(c => p.addTag('arpg_class_' + c))
   }
+}
+
+// ---------------------------------------------------------------- tree stats on skill gem damage
+// Real skill hits through Iron's own damage path (DamageSources.applyDamage, which fires SpellDamageEvent), with
+// the stat a skill-tree node gives put on the test player as a modifier, compared with the same hit without it.
+// Crits are switched off (crit chance 0) except in the crit check, so a random crit can't skew a ratio.
+const ArpgStIronsDamage = Java.loadClass('io.redspace.ironsspellbooks.damage.DamageSources')
+const ArpgStModifier = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier')
+const ArpgStOp = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation')
+const ARPG_ST_MOD_N = { n: 0 }
+const ARPG_ST_MOD_ID = (n) => ArpgRL.parse(`arpg:selftest_${n}`)
+// Adds modifiers ([attribute, amount, 'addition'|'multiply_base'], as in the tree's attribute rewards) and returns
+// a function that takes them off again.
+const arpgStMods = (p, mods) => {
+  var added = []
+  mods.forEach((m, i) => {
+    var h = ArpgStBuiltIn.ATTRIBUTE.getHolder(ArpgRL.parse(m[0])).orElse(null)
+    var inst = h ? p.getAttribute(h) : null
+    if (!inst) throw new Error(`no attribute ${m[0]} on the test player`)
+    ARPG_ST_MOD_N.n++
+    var id = ARPG_ST_MOD_ID(`${ARPG_ST_MOD_N.n}_${m[0].replace(/[^a-z_]/g, '_')}`)   // unique: calls can stack on one attribute
+    var op = m[2] === 'addition' ? ArpgStOp.ADD_VALUE : ArpgStOp.ADD_MULTIPLIED_BASE
+    inst.addOrUpdateTransientModifier(new ArpgStModifier(id, m[1], op))
+    added.push([inst, id, op])
+  })
+  // Rhino finds removeModifier's two overloads ambiguous, so name the overload; failing that, zero the modifier.
+  return () => added.forEach(a => {
+    try { a[0]['removeModifier(net.minecraft.resources.ResourceLocation)'](a[1]) }
+    catch (e) { a[0].addOrUpdateTransientModifier(new ArpgStModifier(a[1], 0, a[2])) }
+  })
+}
+const arpgStAttr = (p, id) => Number(p.getAttributeValue(ArpgStBuiltIn.ATTRIBUTE.getHolder(ArpgRL.parse(id)).orElseThrow()))
+const ARPG_ST_NO_CRIT = ['apothic_attributes:crit_chance', -10, 'addition']
+const ARPG_ST_WEAPON = ['minecraft:generic.attack_damage', 5, 'addition']    // stands in for an iron sword (+5)
+
+// Damage one Iron's hit does to a fresh test mob: hit(victim) makes the hit. The mob is removed afterwards.
+const arpgStSkillDamage = (ctx, hit) => {
+  var mob = arpgStSpawn(ctx, ARPG_ST_MOB, 0, 0, 1000)
+  try {
+    mob.invulnerableTime = 0
+    var before = mob.health
+    hit(mob)
+    return before - mob.health
+  } finally { mob.discard() }
+}
+// Iron's applyDamage with a skill's damage source from the test player (or its projectile).
+const arpgStApply = (ctx, gem, amount, projectileId) => (mob) => {
+  var sp = arpgGmSpell(gem), p = ctx.player
+  var src = ArpgStSpellDamageSource.source(p, sp)
+  if (projectileId) {
+    var proj = ctx.level.createEntity(projectileId)
+    proj.setOwner(p)
+    src = ArpgStSpellDamageSource.source(proj, p, sp)
+  }
+  ArpgStIronsDamage.applyDamage(mob, amount, src)
+}
+// Ratio of the damage with `mods` to the damage without, for the same hit; both with crits off and `base` mods.
+const arpgStRatio = (ctx, hit, mods, base) => {
+  var p = ctx.player
+  var off = arpgStMods(p, [ARPG_ST_NO_CRIT].concat(base || []))
+  try {
+    var without = arpgStSkillDamage(ctx, hit)
+    var withMods = 0
+    var undo = arpgStMods(p, mods)
+    try { withMods = arpgStSkillDamage(ctx, hit) } finally { undo() }
+    return [withMods, without]
+  } finally { off() }
+}
+const arpgStRatioResult = (got, want, what) => {
+  if (got[1] <= 0) return ['FAIL', `${what}: the hit did no damage`]
+  var r = got[0] / got[1]
+  return arpgStNear(r, want) ? ['PASS', `${what}: x${r.toFixed(3)} (${got[1].toFixed(2)} -> ${got[0].toFixed(2)})`]
+    : ['FAIL', `${what}: x${r.toFixed(3)} (${got[1].toFixed(2)} -> ${got[0].toFixed(2)}), expected x${want.toFixed(3)}`]
+}
+
+// [name, () => result] per check.
+const arpgStScalingCases = (ctx) => {
+  var p = ctx.player
+  var out = []
+  // Bow skills: Arrow Damage (ranger nodes, +2% to +10% each, multiply_base) multiplies every hit.
+  out.push(['scaling.bow.arrow_damage', () => arpgStRatioResult(
+    arpgStRatio(ctx, arpgStApply(ctx, 'arrow_volley', 10, 'irons_spellbooks:small_magic_arrow'), [['apothic_attributes:arrow_damage', 0.3, 'multiply_base']]),
+    1.3, 'Arrow Volley with +30% Arrow Damage')])
+  ;['magic_arrow', 'fire_arrow', 'poison_arrow', 'lightning_lance'].forEach(g => out.push([`scaling.bow.arrow_damage.${g}`, () => arpgStRatioResult(
+    arpgStRatio(ctx, arpgStApply(ctx, g, 10), [['apothic_attributes:arrow_damage', 0.3, 'multiply_base']]), 1.3, `${g} with +30% Arrow Damage`)]))
+  out.push(['scaling.spell.arrow_damage_ignored', () => arpgStRatioResult(
+    arpgStRatio(ctx, arpgStApply(ctx, 'fireball', 10), [['apothic_attributes:arrow_damage', 0.3, 'multiply_base']]), 1, 'Fireball (not a Bow skill) with +30% Arrow Damage')])
+  // Attack skills: 60% of weapon damage is added to each hit, so Attack Damage nodes (multiply_base) raise it.
+  var attack = (gem, hit) => () => {
+    var undoW = arpgStMods(p, [ARPG_ST_WEAPON])
+    var w0 = Number(ArpgSkUtils.getWeaponDamage(p))
+    undoW()
+    var share = ARPG_GEMS[gem].weapon || 0
+    var got = arpgStRatio(ctx, hit, [['minecraft:generic.attack_damage', 0.3, 'multiply_base']], [ARPG_ST_WEAPON])
+    // without: 10 + share*w0; with: 10 + share*w0*1.3
+    return arpgStRatioResult(got, (10 + share * w0 * 1.3) / (10 + share * w0), `${gem} with a +5 weapon and +30% Attack Damage (weapon ${w0.toFixed(1)}, share ${share})`)
+  }
+  out.push(['scaling.attack.attack_damage.stomp', attack('stomp', arpgStApply(ctx, 'stomp', 10))])
+  // Earthquake's ground effect hurts without a SpellDamageEvent (the hurt hook, arpgSkSkillHit, still covers it).
+  out.push(['scaling.attack.attack_damage.earthquake', attack('earthquake', (mob) => {
+    var aoe = ctx.level.createEntity('irons_spellbooks:earthquake_aoe')
+    aoe.setOwner(p)
+    aoe.setDamage(10)
+    aoe.applyEffect(mob)
+  })])
+  // Crit chance and crit damage (Apothic Attributes) apply to skill hits: a sure crit does x crit damage.
+  out.push(['scaling.crit.skill_hit', () => {
+    var undoCd = arpgStMods(p, [['apothic_attributes:crit_damage', 0.15, 'addition']])
+    try {
+      var cd = arpgStAttr(p, 'apothic_attributes:crit_damage')
+      var cc = arpgStAttr(p, 'apothic_attributes:crit_chance')
+      // crit_chance exactly 1: one sure crit, and the second roll (chance 0) never hits
+      var got = arpgStRatio(ctx, arpgStApply(ctx, 'arrow_volley', 10, 'irons_spellbooks:small_magic_arrow'), [['apothic_attributes:crit_chance', 10 + (1 - cc), 'addition']])
+      return arpgStRatioResult(got, cd, `Arrow Volley, sure crit with +15% Crit Damage (crit damage ${cd.toFixed(2)})`)
+    } finally { undoCd() }
+  }])
+  // Spell power: Iron's multiplies a spell's power by spell_power and its school's power when it is cast.
+  var power = (gem, attr) => () => {
+    var sp = arpgGmSpell(gem)
+    var school = arpgSkSchool(sp)
+    if (attr !== 'irons_spellbooks:spell_power') {
+      var live = ''
+      try { live = String(sp.getSchoolType().getId()).split(':').pop() } catch (e) { live = '' }
+      if (live !== school) return ['SKIP', `Iron's spell config is not built yet (${gem} reports school ${live}, not ${school}); it is once a player has joined`]
+    }
+    var p0 = Number(sp.getSpellPower(1, p))
+    var p1 = 0
+    var undo = arpgStMods(p, [[attr, 0.3, 'multiply_base']])
+    try { p1 = Number(sp.getSpellPower(1, p)) } finally { undo() }
+    return arpgStRatioResult([p1, p0], 1.3, `${gem} (${school}) power with +30% ${attr.split(':')[1]}`)
+  }
+  out.push(['scaling.power.spell_power', power('arrow_volley', 'irons_spellbooks:spell_power')])
+  ;['fire', 'ice', 'lightning', 'holy', 'nature', 'blood', 'eldritch'].forEach(school => {
+    var gem = Object.keys(ARPG_GEMS).filter(k => { var sp = arpgGmSpell(k); return sp && arpgSkSchool(sp) === school })[0]
+    out.push([`scaling.power.${school}`, gem ? power(gem, `irons_spellbooks:${school}_spell_power`) : () => ['FAIL', `no ${school} gem`]])
+  })
+  return out
 }
 
 // ---------------------------------------------------------------- unique items
@@ -869,6 +1023,7 @@ const arpgStRun = (st, what) => {
       done(r)
     }]))
   }
+  if (what === 'all' || what === 'scaling') arpgStScalingCases(ctx).forEach(c => queue.push([c[0], (done) => done(c[1]())]))
   if (what === 'all' || what === 'uniques') {
     Object.keys(ARPG_UNIQUES).forEach(id => queue.push([`unique.${id}`, (done) => done(arpgStUnique(ctx, id))]))
   }
@@ -947,6 +1102,7 @@ ServerEvents.commandRegistry(event => {
         .then(Commands.literal('story').executes(run('story')))
         .then(Commands.literal('fx').executes(run('fx')))
         .then(Commands.literal('cross').executes(run('cross')))
+        .then(Commands.literal('scaling').executes(run('scaling')))
         .then(Commands.literal('uniques').executes(run('uniques')))
         .then(Commands.literal('jewels').executes(run('jewels')))
         .then(Commands.literal('sheet').executes(run('sheet')))
