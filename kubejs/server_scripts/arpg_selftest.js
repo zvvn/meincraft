@@ -718,6 +718,7 @@ const arpgStCross = (ctx, tag, e, kind) => {
 const ArpgStIronsDamage = Java.loadClass('io.redspace.ironsspellbooks.damage.DamageSources')
 const ArpgStModifier = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier')
 const ArpgStOp = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation')
+const ARPG_ST_MOD_N = { n: 0 }
 const ARPG_ST_MOD_ID = (n) => ArpgRL.parse(`arpg:selftest_${n}`)
 // Adds modifiers ([attribute, amount, 'addition'|'multiply_base'], as in the tree's attribute rewards) and returns
 // a function that takes them off again.
@@ -727,7 +728,8 @@ const arpgStMods = (p, mods) => {
     var h = ArpgStBuiltIn.ATTRIBUTE.getHolder(ArpgRL.parse(m[0])).orElse(null)
     var inst = h ? p.getAttribute(h) : null
     if (!inst) throw new Error(`no attribute ${m[0]} on the test player`)
-    var id = ARPG_ST_MOD_ID(`${i}_${m[0].replace(/[^a-z_]/g, '_')}`)
+    ARPG_ST_MOD_N.n++
+    var id = ARPG_ST_MOD_ID(`${ARPG_ST_MOD_N.n}_${m[0].replace(/[^a-z_]/g, '_')}`)   // unique: calls can stack on one attribute
     var op = m[2] === 'addition' ? ArpgStOp.ADD_VALUE : ArpgStOp.ADD_MULTIPLIED_BASE
     inst.addOrUpdateTransientModifier(new ArpgStModifier(id, m[1], op))
     added.push([inst, id, op])
@@ -805,7 +807,7 @@ const arpgStScalingCases = (ctx) => {
     return arpgStRatioResult(got, (10 + share * w0 * 1.3) / (10 + share * w0), `${gem} with a +5 weapon and +30% Attack Damage (weapon ${w0.toFixed(1)}, share ${share})`)
   }
   out.push(['scaling.attack.attack_damage.stomp', attack('stomp', arpgStApply(ctx, 'stomp', 10))])
-  // Earthquake's ground effect hurts without a SpellDamageEvent (arpgSkUnseenHit covers it).
+  // Earthquake's ground effect hurts without a SpellDamageEvent (the hurt hook, arpgSkSkillHit, still covers it).
   out.push(['scaling.attack.attack_damage.earthquake', attack('earthquake', (mob) => {
     var aoe = ctx.level.createEntity('irons_spellbooks:earthquake_aoe')
     aoe.setOwner(p)

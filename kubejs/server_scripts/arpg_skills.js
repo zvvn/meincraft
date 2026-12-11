@@ -5,8 +5,8 @@
 // skill in the spellbook never gets them. A support whose `works` tag the skill lacks does nothing.
 //   SpellOnCastEvent             Empower (+levels), mana cost (each support's mana %, then Efficiency)
 //   SpellCooldownAddedEvent.Pre  weapon skills use the full book cooldown (undoes Iron's swordsCooldownMultiplier), then Quickened
-//   SpellDamageEvent             stat bridge, Concentrated Power, Brutality, then Leech and Kindle on the final hit
-//                                (spell hits that skip this event get the same through arpgSkUnseenHit)
+//   (hurt hook)                  stat bridge, Concentrated Power, Brutality, then Leech and Kindle on the final hit:
+//                                arpgSkSkillHit, called from the damage hook in arpg_ascendancy_fx.js
 //   SpellSummonEvent             Minion Might (attack damage modifier on the summoned creature)
 //   SpellPreCastEvent            Bow skills need a bow or crossbow in either hand; nothing casts from a scroll
 //   ModifySpellLevelEvent        +levels to themed gems from ascendancy capstones ('gem_level' in ARPG_ASC_FX)
@@ -227,29 +227,11 @@ const arpgSkOnHit = (src, victim, amount) => {
   return dmg
 }
 
-// The last SpellDamageEvent (victim, spell, game tick): Iron's hurts that target right after the event.
-const ARPG_SK_SEEN = { key: '' }
-const arpgSkSeenKey = (src, victim) => {
-  try { return `${victim.uuid}|${src.spell().getSpellId()}|${victim.level.getGameTime()}` } catch (e) { return '' }
-}
-
-arpgSkHook('damage', 'SpellDamageEvent', e => {
-  const src = e.getSpellDamageSource()
-  ARPG_SK_SEEN.key = arpgSkSeenKey(src, e.entity)
-  const dmg = arpgSkOnHit(src, e.entity, e.getAmount())
-  if (dmg !== e.getAmount()) e.setAmount(dmg)
-})
-
-// Some Iron's spells hurt their targets without a SpellDamageEvent (Earthquake's and Raise Hell's ground
-// effects call hurt() directly, Iron's 3.16.4 EarthquakeAoe / FireEruptionAoe). Called by the damage hook in
-// arpg_ascendancy_fx.js for every hit: a skill hit whose source went through no SpellDamageEvent gets the stat
-// bridge and supports here instead. Returns the new damage.
-const arpgSkUnseenHit = (src, victim, amount) => {
-  if (!(src instanceof ArpgSkSpellSource)) return amount
-  const key = arpgSkSeenKey(src, victim)
-  if (key && key === ARPG_SK_SEEN.key) { ARPG_SK_SEEN.key = ''; return amount }
-  return arpgSkOnHit(src, victim, amount)
-}
+// Every skill hit goes through here, from the damage hook in arpg_ascendancy_fx.js (EntityEvents.beforeHurt),
+// not from Iron's SpellDamageEvent: some spells hurt their targets without that event (Earthquake's and Raise
+// Hell's ground effects call hurt() directly, Iron's 3.16.4 EarthquakeAoe / FireEruptionAoe), and the hurt
+// hook sees every hit exactly once. Returns the new damage.
+const arpgSkSkillHit = (src, victim, amount) => src instanceof ArpgSkSpellSource ? arpgSkOnHit(src, victim, amount) : amount
 
 // Culling Strike: this hit leaves a normal monster (not a boss or elite) below `pct`% health.
 const arpgSkCulls = (victim, dmg, pct) => {
@@ -308,7 +290,7 @@ arpgSkHook('scroll', 'SpellPreCastEvent', e => {
 
 // ---------------------------------------------------------------- self-test (called from arpgStData)
 const arpgSkillsSelftest = (st, check) => {
-  ;['cast', 'cooldown', 'damage', 'summon', 'bow', 'scroll', 'gem_level'].forEach(h => check('skills', `Iron's event hook: ${h}`, !!ARPG_SK_HOOKS[h]))
+  ;['cast', 'cooldown', 'summon', 'bow', 'scroll', 'gem_level'].forEach(h => check('skills', `Iron's event hook: ${h}`, !!ARPG_SK_HOOKS[h]))
   const near = (a, b) => Math.abs(a - b) < 0.001
   const m = arpgSkCastMods({ empower: 1, concentrated: 30, efficiency: 30 })
   check('skills', `Empower + Concentrated + Efficiency: +1 level, mana x${m.mana.toFixed(3)}`, m.levels === 1 && near(m.mana, 1.2 * 1.3 * 0.7))
