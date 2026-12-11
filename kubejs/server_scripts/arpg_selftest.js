@@ -728,9 +728,10 @@ const arpgStMods = (p, mods) => {
     var inst = h ? p.getAttribute(h) : null
     if (!inst) throw new Error(`no attribute ${m[0]} on the test player`)
     var id = ARPG_ST_MOD_ID(`${i}_${m[0].replace(/[^a-z_]/g, '_')}`)
-    inst.removeModifier(id)
-    inst.addTransientModifier(new ArpgStModifier(id, m[1], m[2] === 'addition' ? ArpgStOp.ADD_VALUE : ArpgStOp.ADD_MULTIPLIED_BASE))
-    added.push([inst, id])
+    // removeModifier(ResourceLocation) is ambiguous to Rhino; the AttributeModifier overload is not
+    var mod = new ArpgStModifier(id, m[1], m[2] === 'addition' ? ArpgStOp.ADD_VALUE : ArpgStOp.ADD_MULTIPLIED_BASE)
+    inst.addOrUpdateTransientModifier(mod)
+    added.push([inst, mod])
   })
   return () => added.forEach(a => a[0].removeModifier(a[1]))
 }
