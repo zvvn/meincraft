@@ -728,12 +728,15 @@ const arpgStMods = (p, mods) => {
     var inst = h ? p.getAttribute(h) : null
     if (!inst) throw new Error(`no attribute ${m[0]} on the test player`)
     var id = ARPG_ST_MOD_ID(`${i}_${m[0].replace(/[^a-z_]/g, '_')}`)
-    // removeModifier(ResourceLocation) is ambiguous to Rhino; the AttributeModifier overload is not
-    var mod = new ArpgStModifier(id, m[1], m[2] === 'addition' ? ArpgStOp.ADD_VALUE : ArpgStOp.ADD_MULTIPLIED_BASE)
-    inst.addOrUpdateTransientModifier(mod)
-    added.push([inst, mod])
+    var op = m[2] === 'addition' ? ArpgStOp.ADD_VALUE : ArpgStOp.ADD_MULTIPLIED_BASE
+    inst.addOrUpdateTransientModifier(new ArpgStModifier(id, m[1], op))
+    added.push([inst, id, op])
   })
-  return () => added.forEach(a => a[0].removeModifier(a[1]))
+  // Rhino finds removeModifier's two overloads ambiguous, so name the overload; failing that, zero the modifier.
+  return () => added.forEach(a => {
+    try { a[0]['removeModifier(net.minecraft.resources.ResourceLocation)'](a[1]) }
+    catch (e) { a[0].addOrUpdateTransientModifier(new ArpgStModifier(a[1], 0, a[2])) }
+  })
 }
 const arpgStAttr = (p, id) => Number(p.getAttributeValue(ArpgStBuiltIn.ATTRIBUTE.getHolder(ArpgRL.parse(id)).orElseThrow()))
 const ARPG_ST_NO_CRIT = ['apothic_attributes:crit_chance', -10, 'addition']

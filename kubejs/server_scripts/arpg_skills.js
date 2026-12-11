@@ -227,12 +227,15 @@ const arpgSkOnHit = (src, victim, amount) => {
   return dmg
 }
 
-// The source of the last SpellDamageEvent: Iron's hurts the target with that same source right after the event.
-const ARPG_SK_SEEN = { src: null }
+// The last SpellDamageEvent (victim, spell, game tick): Iron's hurts that target right after the event.
+const ARPG_SK_SEEN = { key: '' }
+const arpgSkSeenKey = (src, victim) => {
+  try { return `${victim.uuid}|${src.spell().getSpellId()}|${victim.level.getGameTime()}` } catch (e) { return '' }
+}
 
 arpgSkHook('damage', 'SpellDamageEvent', e => {
   const src = e.getSpellDamageSource()
-  ARPG_SK_SEEN.src = src
+  ARPG_SK_SEEN.key = arpgSkSeenKey(src, e.entity)
   const dmg = arpgSkOnHit(src, e.entity, e.getAmount())
   if (dmg !== e.getAmount()) e.setAmount(dmg)
 })
@@ -243,8 +246,8 @@ arpgSkHook('damage', 'SpellDamageEvent', e => {
 // bridge and supports here instead. Returns the new damage.
 const arpgSkUnseenHit = (src, victim, amount) => {
   if (!(src instanceof ArpgSkSpellSource)) return amount
-  const seen = ARPG_SK_SEEN.src
-  if (seen !== null && seen.equals(src)) { ARPG_SK_SEEN.src = null; return amount }
+  const key = arpgSkSeenKey(src, victim)
+  if (key && key === ARPG_SK_SEEN.key) { ARPG_SK_SEEN.key = ''; return amount }
   return arpgSkOnHit(src, victim, amount)
 }
 
