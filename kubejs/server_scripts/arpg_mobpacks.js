@@ -475,9 +475,14 @@ EntityEvents.death(event => {
 // arpg_pk_rare) the monster joins. Side effect: monsters of one team don't target each other.
 // The outline is Minecraft's: its brightness and thickness can't be set from the server. It shows the whole
 // silhouette once any part of the check passes, so a monster half behind a wall shows its full outline.
+// Cost: a flags packet goes out only when what the player should see changes (outline on, off, or the monster's own
+// flags changed, which makes the server send them without the glowing bit). Every GLOW.REFRESH checks the outlines
+// in sight are sent again anyway, which mends one lost when a monster's flags changed and changed back between checks.
+// Distance is tested with plain numbers before any ray is cast, and the second ray only runs when the first is blocked.
 // Checked against NeoForge 1.21.1 source: ClientboundSetEntityDataPacket(int, List<DataValue>), SynchedEntityData
 // getNonDefaultValues() and DataValue(id, serializer, value) (entity flags: id 0, a Byte, glowing = bit 0x40),
-// Scoreboard.addPlayerTeam / addPlayerToTeam / removePlayerFromTeam, ClipContext(Vec3, Vec3, Block, Fluid, Entity).
+// Scoreboard.addPlayerTeam / addPlayerToTeam / removePlayerFromTeam / getPlayersTeam,
+// ClipContext(Vec3, Vec3, Block, Fluid, Entity).
 const ArpgPkChat = Java.loadClass('net.minecraft.ChatFormatting')
 const ArpgPkVec3 = Java.loadClass('net.minecraft.world.phys.Vec3')
 let ARPG_PK_GLOW_API = null   // the classes below, or false if any is missing (then no outlines)
@@ -499,7 +504,8 @@ const arpgPkGlowApi = () => {
   }
   return ARPG_PK_GLOW_API || null
 }
-const ARPG_PK_GLOWING = arpgShared('pk_glowing', {})   // player uuid -> { entity id: true } outlines sent to them
+// player uuid -> { entity id: flags byte last sent to them with the glowing bit }
+const ARPG_PK_GLOWING = arpgShared('pk_glowing', {})
 
 const arpgPkTeam = (server, rank) => {
   const sb = server.getScoreboard(), cfg = ARPG_PK.GLOW.TEAMS[rank]
@@ -508,17 +514,25 @@ const arpgPkTeam = (server, rank) => {
   if (String(t.getColor().name()) !== cfg[1]) t.setColor(ArpgPkChat.valueOf(cfg[1]))
   return t
 }
+// Joining a team the monster is already on would make Minecraft take it off and put it back, telling every player
+// twice; that happened for each pack monster whenever its chunk loaded.
 const arpgPkJoinTeam = (mob, rank) => {
-  try { mob.server.getScoreboard().addPlayerToTeam(mob.getScoreboardName(), arpgPkTeam(mob.server, rank)) }
-  catch (e) { console.warn(`[packs] team join failed: ${e}`) }
+  try {
+    var sb = mob.server.getScoreboard(), name = mob.getScoreboardName()
+    var cur = sb.getPlayersTeam(name)
+    if (cur && String(cur.getName()) === ARPG_PK.GLOW.TEAMS[rank][0]) return
+    sb.addPlayerToTeam(name, arpgPkTeam(mob.server, rank))
+  } catch (e) { console.warn(`[packs] team join failed: ${e}`) }
 }
 
-// The monster's entity flags (a byte), with or without the glowing bit, for one player.
-const arpgPkFlagsPacket = (api, mob, glow) => {
+// The monster's own entity flags (a byte, glowing bit as the server has it).
+const arpgPkBaseFlags = (mob) => {
   var flags = 0
   const vals = mob.getEntityData().getNonDefaultValues()
   if (vals) vals.forEach(v => { if (v.id() === 0) flags = Number(v.value()) })
-  flags = glow ? (flags | 0x40) : (flags & ~0x40)
+  return flags & 0xFF
+}
+const arpgPkFlagsPacket = (api, mob, flags) => {
   const list = new api.list()
   list.add(new api.value(0, api.ser.BYTE, api.byte.valueOf(((flags & 0xFF) << 24) >> 24)))
   return new api.packet(mob.getId(), list)
@@ -526,44 +540,48 @@ const arpgPkFlagsPacket = (api, mob, glow) => {
 
 const arpgPkSees = (api, p, mob) => {
   const eye = p.getEyePosition()
-  const pts = [mob.getEyePosition(), new ArpgPkVec3(mob.x, mob.y + mob.getBbHeight() / 2, mob.z)]
-  for (var i = 0; i < pts.length; i++) {
-    var hit = p.level.clip(new api.clip(eye, pts[i], api.block.VISUAL, api.fluid.NONE, p))
-    if (hit.type === api.miss) return true   // HitResult.getType()
-  }
-  return false
+  if (p.level.clip(new api.clip(eye, mob.getEyePosition(), api.block.VISUAL, api.fluid.NONE, p)).type === api.miss) return true
+  const mid = new ArpgPkVec3(mob.x, mob.y + mob.getBbHeight() / 2, mob.z)
+  return p.level.clip(new api.clip(eye, mid, api.block.VISUAL, api.fluid.NONE, p)).type === api.miss   // HitResult.getType()
 }
 
-const arpgPkGlowFor = (api, p) => {
+const arpgPkGlowFor = (api, p, refresh) => {
   const key = String(p.uuid)
   const before = ARPG_PK_GLOWING[key] || {}, now = {}
-  const r = ARPG_PK.GLOW.RANGE
+  const r = ARPG_PK.GLOW.RANGE, r2 = r * r
+  const lvl = p.level, px = p.x, py = p.y, pz = p.z
   ARPG_PK_LIVE.forEach(e => {
-    if (e.isRemoved() || !e.isAlive() || e.level !== p.level || !arpgPkRank(e)) return
-    if (Math.abs(e.x - p.x) > r || Math.abs(e.z - p.z) > r || e.distanceToEntity(p) > r) return
+    if (e.level !== lvl || e.isRemoved()) return
+    var dx = e.x - px, dz = e.z - pz, dy = e.y - py
+    if (dx * dx + dz * dz > r2 || dx * dx + dy * dy + dz * dz > r2) return
+    if (!e.isAlive() || !arpgPkRank(e)) return
     var id = e.getId()
     if (arpgPkSees(api, p, e)) {
-      now[id] = true
-      p.connection.send(arpgPkFlagsPacket(api, e, true))   // every time: the server's own flag updates clear it
-    } else if (before[id]) {
-      p.connection.send(arpgPkFlagsPacket(api, e, false))
+      var f = arpgPkBaseFlags(e) | 0x40
+      now[id] = f
+      if (refresh || before[id] !== f) p.connection.send(arpgPkFlagsPacket(api, e, f))
+    } else if (before[id] !== undefined) {
+      p.connection.send(arpgPkFlagsPacket(api, e, arpgPkBaseFlags(e)))
     }
   })
-  // Out of range now but still around: take the outline off.
+  // Out of range now (or gone from the list) but still around: take the outline off.
   Object.keys(before).forEach(id => {
-    if (now[id]) return
-    var e = p.level.getEntity(Number(id))
-    if (e && e.isAlive() && !(e.distanceToEntity(p) <= r)) p.connection.send(arpgPkFlagsPacket(api, e, false))
+    if (now[id] !== undefined) return
+    var e = lvl.getEntity(Number(id))
+    if (e && e.isAlive() && !(e.distanceToEntity(p) <= r)) p.connection.send(arpgPkFlagsPacket(api, e, arpgPkBaseFlags(e)))
   })
   ARPG_PK_GLOWING[key] = now
 }
 
 PlayerEvents.tick(event => {
-  const p = event.player
-  if (p.tickCount % ARPG_PK.GLOW.EVERY !== 5) return
+  const p = event.player, every = ARPG_PK.GLOW.EVERY
+  if (p.tickCount % every !== 5 || !ARPG_PK.GLOW.ENABLED) return
+  const key = String(p.uuid)
+  if (ARPG_PK_LIVE.length === 0 && !ARPG_PK_GLOWING[key]) return
   const api = arpgPkGlowApi()
   if (!api) return
-  try { arpgPkGlowFor(api, p) } catch (e) { console.error(`[packs] glow for ${p.username} failed: ${e}`) }
+  const refresh = Math.floor(p.tickCount / every) % ARPG_PK.GLOW.REFRESH === 0
+  try { arpgPkGlowFor(api, p, refresh) } catch (e) { console.error(`[packs] glow for ${p.username} failed: ${e}`) }
 })
 
 PlayerEvents.loggedOut(event => { delete ARPG_PK_GLOWING[String(event.player.uuid)] })

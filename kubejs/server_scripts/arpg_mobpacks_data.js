@@ -56,7 +56,9 @@ const ARPG_PK = {
 
   // ---- Outlines: blue for Magic, yellow for Rare, only while the player can see the monster ----
   GLOW: {
-    EVERY: 10,         // ticks between line-of-sight checks per player
+    ENABLED: true,     // false: no outlines and no checks at all (to compare lag with and without them)
+    EVERY: 20,         // ticks between line-of-sight checks per player
+    REFRESH: 5,        // every this many checks, outlines in sight are sent again even if nothing changed
     RANGE: 48,         // blocks
     TEAMS: { magic: ['arpg_pk_magic', 'BLUE'], rare: ['arpg_pk_rare', 'YELLOW'] }   // team name, ChatFormatting colour
   },
