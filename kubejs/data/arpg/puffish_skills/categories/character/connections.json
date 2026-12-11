@@ -254,15 +254,107 @@
         "warrior_defense_w3_0"
       ],
       [
+        "warrior_defense_w4_0",
+        "warrior_defense_w4_1"
+      ],
+      [
+        "warrior_defense_w4_1",
+        "warrior_defense_w4_2"
+      ],
+      [
+        "warrior_defense_w4_2",
+        "warrior_defense_w4_3"
+      ],
+      [
+        "warrior_defense_w4_3",
+        "warrior_defense_w4_4"
+      ],
+      [
+        "warrior_defense_w4_4",
+        "warrior_defense_w4_5"
+      ],
+      [
+        "warrior_defense_w4_5",
+        "warrior_defense_w4_6"
+      ],
+      [
+        "warrior_defense_w4_6",
+        "warrior_defense_w4_7"
+      ],
+      [
+        "warrior_defense_w4_7",
+        "warrior_defense_w4_8"
+      ],
+      [
+        "warrior_defense_w4_8",
+        "warrior_defense_w4_9"
+      ],
+      [
+        "warrior_defense_w4_9",
+        "warrior_defense_w4_10"
+      ],
+      [
+        "warrior_defense_w4_10",
+        "warrior_defense_w4_11"
+      ],
+      [
+        "warrior_defense_w4_11",
+        "warrior_defense_w4_0"
+      ],
+      [
+        "warrior_defense_w4_4",
+        "warrior_defense_w4_m1"
+      ],
+      [
+        "warrior_defense_w4_8",
+        "warrior_defense_w4_m1"
+      ],
+      [
+        "warrior_defense_w4_4",
+        "warrior_defense_w4_m2"
+      ],
+      [
+        "warrior_defense_w4_8",
+        "warrior_defense_w4_m2"
+      ],
+      [
+        "warrior_defense_w4_4",
+        "warrior_defense_w4_m3"
+      ],
+      [
+        "warrior_defense_w4_8",
+        "warrior_defense_w4_m3"
+      ],
+      [
+        "warrior_defense_w4_4",
+        "warrior_defense_w4_m4"
+      ],
+      [
+        "warrior_defense_w4_8",
+        "warrior_defense_w4_m4"
+      ],
+      [
         "warrior_defense_w3_6",
+        "warrior_defense_p4_1"
+      ],
+      [
+        "warrior_defense_p4_1",
+        "warrior_defense_p4_2"
+      ],
+      [
+        "warrior_defense_p4_2",
+        "warrior_defense_w4_0"
+      ],
+      [
+        "warrior_defense_w4_6",
         "warrior_defense_keystone"
       ],
       [
-        "warrior_defense_w3_6",
+        "warrior_defense_w4_6",
         "warrior_defense_keystone_2"
       ],
       [
-        "warrior_defense_w3_6",
+        "warrior_defense_w4_6",
         "warrior_defense_keystone_3"
       ],
       [
@@ -518,15 +610,107 @@
         "warrior_twohanded_w3_0"
       ],
       [
+        "warrior_twohanded_w4_0",
+        "warrior_twohanded_w4_1"
+      ],
+      [
+        "warrior_twohanded_w4_1",
+        "warrior_twohanded_w4_2"
+      ],
+      [
+        "warrior_twohanded_w4_2",
+        "warrior_twohanded_w4_3"
+      ],
+      [
+        "warrior_twohanded_w4_3",
+        "warrior_twohanded_w4_4"
+      ],
+      [
+        "warrior_twohanded_w4_4",
+        "warrior_twohanded_w4_5"
+      ],
+      [
+        "warrior_twohanded_w4_5",
+        "warrior_twohanded_w4_6"
+      ],
+      [
+        "warrior_twohanded_w4_6",
+        "warrior_twohanded_w4_7"
+      ],
+      [
+        "warrior_twohanded_w4_7",
+        "warrior_twohanded_w4_8"
+      ],
+      [
+        "warrior_twohanded_w4_8",
+        "warrior_twohanded_w4_9"
+      ],
+      [
+        "warrior_twohanded_w4_9",
+        "warrior_twohanded_w4_10"
+      ],
+      [
+        "warrior_twohanded_w4_10",
+        "warrior_twohanded_w4_11"
+      ],
+      [
+        "warrior_twohanded_w4_11",
+        "warrior_twohanded_w4_0"
+      ],
+      [
+        "warrior_twohanded_w4_4",
+        "warrior_twohanded_w4_m1"
+      ],
+      [
+        "warrior_twohanded_w4_8",
+        "warrior_twohanded_w4_m1"
+      ],
+      [
+        "warrior_twohanded_w4_4",
+        "warrior_twohanded_w4_m2"
+      ],
+      [
+        "warrior_twohanded_w4_8",
+        "warrior_twohanded_w4_m2"
+      ],
+      [
+        "warrior_twohanded_w4_4",
+        "warrior_twohanded_w4_m3"
+      ],
+      [
+        "warrior_twohanded_w4_8",
+        "warrior_twohanded_w4_m3"
+      ],
+      [
+        "warrior_twohanded_w4_4",
+        "warrior_twohanded_w4_m4"
+      ],
+      [
+        "warrior_twohanded_w4_8",
+        "warrior_twohanded_w4_m4"
+      ],
+      [
         "warrior_twohanded_w3_6",
+        "warrior_twohanded_p4_1"
+      ],
+      [
+        "warrior_twohanded_p4_1",
+        "warrior_twohanded_p4_2"
+      ],
+      [
+        "warrior_twohanded_p4_2",
+        "warrior_twohanded_w4_0"
+      ],
+      [
+        "warrior_twohanded_w4_6",
         "warrior_twohanded_keystone"
       ],
       [
-        "warrior_twohanded_w3_6",
+        "warrior_twohanded_w4_6",
         "warrior_twohanded_keystone_2"
       ],
       [
-        "warrior_twohanded_w3_6",
+        "warrior_twohanded_w4_6",
         "warrior_twohanded_keystone_3"
       ],
       [
@@ -782,15 +966,107 @@
         "warrior_command_w3_0"
       ],
       [
+        "warrior_command_w4_0",
+        "warrior_command_w4_1"
+      ],
+      [
+        "warrior_command_w4_1",
+        "warrior_command_w4_2"
+      ],
+      [
+        "warrior_command_w4_2",
+        "warrior_command_w4_3"
+      ],
+      [
+        "warrior_command_w4_3",
+        "warrior_command_w4_4"
+      ],
+      [
+        "warrior_command_w4_4",
+        "warrior_command_w4_5"
+      ],
+      [
+        "warrior_command_w4_5",
+        "warrior_command_w4_6"
+      ],
+      [
+        "warrior_command_w4_6",
+        "warrior_command_w4_7"
+      ],
+      [
+        "warrior_command_w4_7",
+        "warrior_command_w4_8"
+      ],
+      [
+        "warrior_command_w4_8",
+        "warrior_command_w4_9"
+      ],
+      [
+        "warrior_command_w4_9",
+        "warrior_command_w4_10"
+      ],
+      [
+        "warrior_command_w4_10",
+        "warrior_command_w4_11"
+      ],
+      [
+        "warrior_command_w4_11",
+        "warrior_command_w4_0"
+      ],
+      [
+        "warrior_command_w4_4",
+        "warrior_command_w4_m1"
+      ],
+      [
+        "warrior_command_w4_8",
+        "warrior_command_w4_m1"
+      ],
+      [
+        "warrior_command_w4_4",
+        "warrior_command_w4_m2"
+      ],
+      [
+        "warrior_command_w4_8",
+        "warrior_command_w4_m2"
+      ],
+      [
+        "warrior_command_w4_4",
+        "warrior_command_w4_m3"
+      ],
+      [
+        "warrior_command_w4_8",
+        "warrior_command_w4_m3"
+      ],
+      [
+        "warrior_command_w4_4",
+        "warrior_command_w4_m4"
+      ],
+      [
+        "warrior_command_w4_8",
+        "warrior_command_w4_m4"
+      ],
+      [
         "warrior_command_w3_6",
+        "warrior_command_p4_1"
+      ],
+      [
+        "warrior_command_p4_1",
+        "warrior_command_p4_2"
+      ],
+      [
+        "warrior_command_p4_2",
+        "warrior_command_w4_0"
+      ],
+      [
+        "warrior_command_w4_6",
         "warrior_command_keystone"
       ],
       [
-        "warrior_command_w3_6",
+        "warrior_command_w4_6",
         "warrior_command_keystone_2"
       ],
       [
-        "warrior_command_w3_6",
+        "warrior_command_w4_6",
         "warrior_command_keystone_3"
       ],
       [
@@ -1046,15 +1322,107 @@
         "paladin_holy_w3_0"
       ],
       [
+        "paladin_holy_w4_0",
+        "paladin_holy_w4_1"
+      ],
+      [
+        "paladin_holy_w4_1",
+        "paladin_holy_w4_2"
+      ],
+      [
+        "paladin_holy_w4_2",
+        "paladin_holy_w4_3"
+      ],
+      [
+        "paladin_holy_w4_3",
+        "paladin_holy_w4_4"
+      ],
+      [
+        "paladin_holy_w4_4",
+        "paladin_holy_w4_5"
+      ],
+      [
+        "paladin_holy_w4_5",
+        "paladin_holy_w4_6"
+      ],
+      [
+        "paladin_holy_w4_6",
+        "paladin_holy_w4_7"
+      ],
+      [
+        "paladin_holy_w4_7",
+        "paladin_holy_w4_8"
+      ],
+      [
+        "paladin_holy_w4_8",
+        "paladin_holy_w4_9"
+      ],
+      [
+        "paladin_holy_w4_9",
+        "paladin_holy_w4_10"
+      ],
+      [
+        "paladin_holy_w4_10",
+        "paladin_holy_w4_11"
+      ],
+      [
+        "paladin_holy_w4_11",
+        "paladin_holy_w4_0"
+      ],
+      [
+        "paladin_holy_w4_4",
+        "paladin_holy_w4_m1"
+      ],
+      [
+        "paladin_holy_w4_8",
+        "paladin_holy_w4_m1"
+      ],
+      [
+        "paladin_holy_w4_4",
+        "paladin_holy_w4_m2"
+      ],
+      [
+        "paladin_holy_w4_8",
+        "paladin_holy_w4_m2"
+      ],
+      [
+        "paladin_holy_w4_4",
+        "paladin_holy_w4_m3"
+      ],
+      [
+        "paladin_holy_w4_8",
+        "paladin_holy_w4_m3"
+      ],
+      [
+        "paladin_holy_w4_4",
+        "paladin_holy_w4_m4"
+      ],
+      [
+        "paladin_holy_w4_8",
+        "paladin_holy_w4_m4"
+      ],
+      [
         "paladin_holy_w3_6",
+        "paladin_holy_p4_1"
+      ],
+      [
+        "paladin_holy_p4_1",
+        "paladin_holy_p4_2"
+      ],
+      [
+        "paladin_holy_p4_2",
+        "paladin_holy_w4_0"
+      ],
+      [
+        "paladin_holy_w4_6",
         "paladin_holy_keystone"
       ],
       [
-        "paladin_holy_w3_6",
+        "paladin_holy_w4_6",
         "paladin_holy_keystone_2"
       ],
       [
-        "paladin_holy_w3_6",
+        "paladin_holy_w4_6",
         "paladin_holy_keystone_3"
       ],
       [
@@ -1310,15 +1678,107 @@
         "paladin_bulwark_w3_0"
       ],
       [
+        "paladin_bulwark_w4_0",
+        "paladin_bulwark_w4_1"
+      ],
+      [
+        "paladin_bulwark_w4_1",
+        "paladin_bulwark_w4_2"
+      ],
+      [
+        "paladin_bulwark_w4_2",
+        "paladin_bulwark_w4_3"
+      ],
+      [
+        "paladin_bulwark_w4_3",
+        "paladin_bulwark_w4_4"
+      ],
+      [
+        "paladin_bulwark_w4_4",
+        "paladin_bulwark_w4_5"
+      ],
+      [
+        "paladin_bulwark_w4_5",
+        "paladin_bulwark_w4_6"
+      ],
+      [
+        "paladin_bulwark_w4_6",
+        "paladin_bulwark_w4_7"
+      ],
+      [
+        "paladin_bulwark_w4_7",
+        "paladin_bulwark_w4_8"
+      ],
+      [
+        "paladin_bulwark_w4_8",
+        "paladin_bulwark_w4_9"
+      ],
+      [
+        "paladin_bulwark_w4_9",
+        "paladin_bulwark_w4_10"
+      ],
+      [
+        "paladin_bulwark_w4_10",
+        "paladin_bulwark_w4_11"
+      ],
+      [
+        "paladin_bulwark_w4_11",
+        "paladin_bulwark_w4_0"
+      ],
+      [
+        "paladin_bulwark_w4_4",
+        "paladin_bulwark_w4_m1"
+      ],
+      [
+        "paladin_bulwark_w4_8",
+        "paladin_bulwark_w4_m1"
+      ],
+      [
+        "paladin_bulwark_w4_4",
+        "paladin_bulwark_w4_m2"
+      ],
+      [
+        "paladin_bulwark_w4_8",
+        "paladin_bulwark_w4_m2"
+      ],
+      [
+        "paladin_bulwark_w4_4",
+        "paladin_bulwark_w4_m3"
+      ],
+      [
+        "paladin_bulwark_w4_8",
+        "paladin_bulwark_w4_m3"
+      ],
+      [
+        "paladin_bulwark_w4_4",
+        "paladin_bulwark_w4_m4"
+      ],
+      [
+        "paladin_bulwark_w4_8",
+        "paladin_bulwark_w4_m4"
+      ],
+      [
         "paladin_bulwark_w3_6",
+        "paladin_bulwark_p4_1"
+      ],
+      [
+        "paladin_bulwark_p4_1",
+        "paladin_bulwark_p4_2"
+      ],
+      [
+        "paladin_bulwark_p4_2",
+        "paladin_bulwark_w4_0"
+      ],
+      [
+        "paladin_bulwark_w4_6",
         "paladin_bulwark_keystone"
       ],
       [
-        "paladin_bulwark_w3_6",
+        "paladin_bulwark_w4_6",
         "paladin_bulwark_keystone_2"
       ],
       [
-        "paladin_bulwark_w3_6",
+        "paladin_bulwark_w4_6",
         "paladin_bulwark_keystone_3"
       ],
       [
@@ -1574,15 +2034,107 @@
         "paladin_zeal_w3_0"
       ],
       [
+        "paladin_zeal_w4_0",
+        "paladin_zeal_w4_1"
+      ],
+      [
+        "paladin_zeal_w4_1",
+        "paladin_zeal_w4_2"
+      ],
+      [
+        "paladin_zeal_w4_2",
+        "paladin_zeal_w4_3"
+      ],
+      [
+        "paladin_zeal_w4_3",
+        "paladin_zeal_w4_4"
+      ],
+      [
+        "paladin_zeal_w4_4",
+        "paladin_zeal_w4_5"
+      ],
+      [
+        "paladin_zeal_w4_5",
+        "paladin_zeal_w4_6"
+      ],
+      [
+        "paladin_zeal_w4_6",
+        "paladin_zeal_w4_7"
+      ],
+      [
+        "paladin_zeal_w4_7",
+        "paladin_zeal_w4_8"
+      ],
+      [
+        "paladin_zeal_w4_8",
+        "paladin_zeal_w4_9"
+      ],
+      [
+        "paladin_zeal_w4_9",
+        "paladin_zeal_w4_10"
+      ],
+      [
+        "paladin_zeal_w4_10",
+        "paladin_zeal_w4_11"
+      ],
+      [
+        "paladin_zeal_w4_11",
+        "paladin_zeal_w4_0"
+      ],
+      [
+        "paladin_zeal_w4_4",
+        "paladin_zeal_w4_m1"
+      ],
+      [
+        "paladin_zeal_w4_8",
+        "paladin_zeal_w4_m1"
+      ],
+      [
+        "paladin_zeal_w4_4",
+        "paladin_zeal_w4_m2"
+      ],
+      [
+        "paladin_zeal_w4_8",
+        "paladin_zeal_w4_m2"
+      ],
+      [
+        "paladin_zeal_w4_4",
+        "paladin_zeal_w4_m3"
+      ],
+      [
+        "paladin_zeal_w4_8",
+        "paladin_zeal_w4_m3"
+      ],
+      [
+        "paladin_zeal_w4_4",
+        "paladin_zeal_w4_m4"
+      ],
+      [
+        "paladin_zeal_w4_8",
+        "paladin_zeal_w4_m4"
+      ],
+      [
         "paladin_zeal_w3_6",
+        "paladin_zeal_p4_1"
+      ],
+      [
+        "paladin_zeal_p4_1",
+        "paladin_zeal_p4_2"
+      ],
+      [
+        "paladin_zeal_p4_2",
+        "paladin_zeal_w4_0"
+      ],
+      [
+        "paladin_zeal_w4_6",
         "paladin_zeal_keystone"
       ],
       [
-        "paladin_zeal_w3_6",
+        "paladin_zeal_w4_6",
         "paladin_zeal_keystone_2"
       ],
       [
-        "paladin_zeal_w3_6",
+        "paladin_zeal_w4_6",
         "paladin_zeal_keystone_3"
       ],
       [
@@ -1838,15 +2390,107 @@
         "rogue_shadow_w3_0"
       ],
       [
+        "rogue_shadow_w4_0",
+        "rogue_shadow_w4_1"
+      ],
+      [
+        "rogue_shadow_w4_1",
+        "rogue_shadow_w4_2"
+      ],
+      [
+        "rogue_shadow_w4_2",
+        "rogue_shadow_w4_3"
+      ],
+      [
+        "rogue_shadow_w4_3",
+        "rogue_shadow_w4_4"
+      ],
+      [
+        "rogue_shadow_w4_4",
+        "rogue_shadow_w4_5"
+      ],
+      [
+        "rogue_shadow_w4_5",
+        "rogue_shadow_w4_6"
+      ],
+      [
+        "rogue_shadow_w4_6",
+        "rogue_shadow_w4_7"
+      ],
+      [
+        "rogue_shadow_w4_7",
+        "rogue_shadow_w4_8"
+      ],
+      [
+        "rogue_shadow_w4_8",
+        "rogue_shadow_w4_9"
+      ],
+      [
+        "rogue_shadow_w4_9",
+        "rogue_shadow_w4_10"
+      ],
+      [
+        "rogue_shadow_w4_10",
+        "rogue_shadow_w4_11"
+      ],
+      [
+        "rogue_shadow_w4_11",
+        "rogue_shadow_w4_0"
+      ],
+      [
+        "rogue_shadow_w4_4",
+        "rogue_shadow_w4_m1"
+      ],
+      [
+        "rogue_shadow_w4_8",
+        "rogue_shadow_w4_m1"
+      ],
+      [
+        "rogue_shadow_w4_4",
+        "rogue_shadow_w4_m2"
+      ],
+      [
+        "rogue_shadow_w4_8",
+        "rogue_shadow_w4_m2"
+      ],
+      [
+        "rogue_shadow_w4_4",
+        "rogue_shadow_w4_m3"
+      ],
+      [
+        "rogue_shadow_w4_8",
+        "rogue_shadow_w4_m3"
+      ],
+      [
+        "rogue_shadow_w4_4",
+        "rogue_shadow_w4_m4"
+      ],
+      [
+        "rogue_shadow_w4_8",
+        "rogue_shadow_w4_m4"
+      ],
+      [
         "rogue_shadow_w3_6",
+        "rogue_shadow_p4_1"
+      ],
+      [
+        "rogue_shadow_p4_1",
+        "rogue_shadow_p4_2"
+      ],
+      [
+        "rogue_shadow_p4_2",
+        "rogue_shadow_w4_0"
+      ],
+      [
+        "rogue_shadow_w4_6",
         "rogue_shadow_keystone"
       ],
       [
-        "rogue_shadow_w3_6",
+        "rogue_shadow_w4_6",
         "rogue_shadow_keystone_2"
       ],
       [
-        "rogue_shadow_w3_6",
+        "rogue_shadow_w4_6",
         "rogue_shadow_keystone_3"
       ],
       [
@@ -2102,15 +2746,107 @@
         "rogue_blades_w3_0"
       ],
       [
+        "rogue_blades_w4_0",
+        "rogue_blades_w4_1"
+      ],
+      [
+        "rogue_blades_w4_1",
+        "rogue_blades_w4_2"
+      ],
+      [
+        "rogue_blades_w4_2",
+        "rogue_blades_w4_3"
+      ],
+      [
+        "rogue_blades_w4_3",
+        "rogue_blades_w4_4"
+      ],
+      [
+        "rogue_blades_w4_4",
+        "rogue_blades_w4_5"
+      ],
+      [
+        "rogue_blades_w4_5",
+        "rogue_blades_w4_6"
+      ],
+      [
+        "rogue_blades_w4_6",
+        "rogue_blades_w4_7"
+      ],
+      [
+        "rogue_blades_w4_7",
+        "rogue_blades_w4_8"
+      ],
+      [
+        "rogue_blades_w4_8",
+        "rogue_blades_w4_9"
+      ],
+      [
+        "rogue_blades_w4_9",
+        "rogue_blades_w4_10"
+      ],
+      [
+        "rogue_blades_w4_10",
+        "rogue_blades_w4_11"
+      ],
+      [
+        "rogue_blades_w4_11",
+        "rogue_blades_w4_0"
+      ],
+      [
+        "rogue_blades_w4_4",
+        "rogue_blades_w4_m1"
+      ],
+      [
+        "rogue_blades_w4_8",
+        "rogue_blades_w4_m1"
+      ],
+      [
+        "rogue_blades_w4_4",
+        "rogue_blades_w4_m2"
+      ],
+      [
+        "rogue_blades_w4_8",
+        "rogue_blades_w4_m2"
+      ],
+      [
+        "rogue_blades_w4_4",
+        "rogue_blades_w4_m3"
+      ],
+      [
+        "rogue_blades_w4_8",
+        "rogue_blades_w4_m3"
+      ],
+      [
+        "rogue_blades_w4_4",
+        "rogue_blades_w4_m4"
+      ],
+      [
+        "rogue_blades_w4_8",
+        "rogue_blades_w4_m4"
+      ],
+      [
         "rogue_blades_w3_6",
+        "rogue_blades_p4_1"
+      ],
+      [
+        "rogue_blades_p4_1",
+        "rogue_blades_p4_2"
+      ],
+      [
+        "rogue_blades_p4_2",
+        "rogue_blades_w4_0"
+      ],
+      [
+        "rogue_blades_w4_6",
         "rogue_blades_keystone"
       ],
       [
-        "rogue_blades_w3_6",
+        "rogue_blades_w4_6",
         "rogue_blades_keystone_2"
       ],
       [
-        "rogue_blades_w3_6",
+        "rogue_blades_w4_6",
         "rogue_blades_keystone_3"
       ],
       [
@@ -2366,15 +3102,107 @@
         "rogue_venom_w3_0"
       ],
       [
+        "rogue_venom_w4_0",
+        "rogue_venom_w4_1"
+      ],
+      [
+        "rogue_venom_w4_1",
+        "rogue_venom_w4_2"
+      ],
+      [
+        "rogue_venom_w4_2",
+        "rogue_venom_w4_3"
+      ],
+      [
+        "rogue_venom_w4_3",
+        "rogue_venom_w4_4"
+      ],
+      [
+        "rogue_venom_w4_4",
+        "rogue_venom_w4_5"
+      ],
+      [
+        "rogue_venom_w4_5",
+        "rogue_venom_w4_6"
+      ],
+      [
+        "rogue_venom_w4_6",
+        "rogue_venom_w4_7"
+      ],
+      [
+        "rogue_venom_w4_7",
+        "rogue_venom_w4_8"
+      ],
+      [
+        "rogue_venom_w4_8",
+        "rogue_venom_w4_9"
+      ],
+      [
+        "rogue_venom_w4_9",
+        "rogue_venom_w4_10"
+      ],
+      [
+        "rogue_venom_w4_10",
+        "rogue_venom_w4_11"
+      ],
+      [
+        "rogue_venom_w4_11",
+        "rogue_venom_w4_0"
+      ],
+      [
+        "rogue_venom_w4_4",
+        "rogue_venom_w4_m1"
+      ],
+      [
+        "rogue_venom_w4_8",
+        "rogue_venom_w4_m1"
+      ],
+      [
+        "rogue_venom_w4_4",
+        "rogue_venom_w4_m2"
+      ],
+      [
+        "rogue_venom_w4_8",
+        "rogue_venom_w4_m2"
+      ],
+      [
+        "rogue_venom_w4_4",
+        "rogue_venom_w4_m3"
+      ],
+      [
+        "rogue_venom_w4_8",
+        "rogue_venom_w4_m3"
+      ],
+      [
+        "rogue_venom_w4_4",
+        "rogue_venom_w4_m4"
+      ],
+      [
+        "rogue_venom_w4_8",
+        "rogue_venom_w4_m4"
+      ],
+      [
         "rogue_venom_w3_6",
+        "rogue_venom_p4_1"
+      ],
+      [
+        "rogue_venom_p4_1",
+        "rogue_venom_p4_2"
+      ],
+      [
+        "rogue_venom_p4_2",
+        "rogue_venom_w4_0"
+      ],
+      [
+        "rogue_venom_w4_6",
         "rogue_venom_keystone"
       ],
       [
-        "rogue_venom_w3_6",
+        "rogue_venom_w4_6",
         "rogue_venom_keystone_2"
       ],
       [
-        "rogue_venom_w3_6",
+        "rogue_venom_w4_6",
         "rogue_venom_keystone_3"
       ],
       [
@@ -2630,15 +3458,107 @@
         "ranger_marksman_w3_0"
       ],
       [
+        "ranger_marksman_w4_0",
+        "ranger_marksman_w4_1"
+      ],
+      [
+        "ranger_marksman_w4_1",
+        "ranger_marksman_w4_2"
+      ],
+      [
+        "ranger_marksman_w4_2",
+        "ranger_marksman_w4_3"
+      ],
+      [
+        "ranger_marksman_w4_3",
+        "ranger_marksman_w4_4"
+      ],
+      [
+        "ranger_marksman_w4_4",
+        "ranger_marksman_w4_5"
+      ],
+      [
+        "ranger_marksman_w4_5",
+        "ranger_marksman_w4_6"
+      ],
+      [
+        "ranger_marksman_w4_6",
+        "ranger_marksman_w4_7"
+      ],
+      [
+        "ranger_marksman_w4_7",
+        "ranger_marksman_w4_8"
+      ],
+      [
+        "ranger_marksman_w4_8",
+        "ranger_marksman_w4_9"
+      ],
+      [
+        "ranger_marksman_w4_9",
+        "ranger_marksman_w4_10"
+      ],
+      [
+        "ranger_marksman_w4_10",
+        "ranger_marksman_w4_11"
+      ],
+      [
+        "ranger_marksman_w4_11",
+        "ranger_marksman_w4_0"
+      ],
+      [
+        "ranger_marksman_w4_4",
+        "ranger_marksman_w4_m1"
+      ],
+      [
+        "ranger_marksman_w4_8",
+        "ranger_marksman_w4_m1"
+      ],
+      [
+        "ranger_marksman_w4_4",
+        "ranger_marksman_w4_m2"
+      ],
+      [
+        "ranger_marksman_w4_8",
+        "ranger_marksman_w4_m2"
+      ],
+      [
+        "ranger_marksman_w4_4",
+        "ranger_marksman_w4_m3"
+      ],
+      [
+        "ranger_marksman_w4_8",
+        "ranger_marksman_w4_m3"
+      ],
+      [
+        "ranger_marksman_w4_4",
+        "ranger_marksman_w4_m4"
+      ],
+      [
+        "ranger_marksman_w4_8",
+        "ranger_marksman_w4_m4"
+      ],
+      [
         "ranger_marksman_w3_6",
+        "ranger_marksman_p4_1"
+      ],
+      [
+        "ranger_marksman_p4_1",
+        "ranger_marksman_p4_2"
+      ],
+      [
+        "ranger_marksman_p4_2",
+        "ranger_marksman_w4_0"
+      ],
+      [
+        "ranger_marksman_w4_6",
         "ranger_marksman_keystone"
       ],
       [
-        "ranger_marksman_w3_6",
+        "ranger_marksman_w4_6",
         "ranger_marksman_keystone_2"
       ],
       [
-        "ranger_marksman_w3_6",
+        "ranger_marksman_w4_6",
         "ranger_marksman_keystone_3"
       ],
       [
@@ -2894,15 +3814,107 @@
         "ranger_hunter_w3_0"
       ],
       [
+        "ranger_hunter_w4_0",
+        "ranger_hunter_w4_1"
+      ],
+      [
+        "ranger_hunter_w4_1",
+        "ranger_hunter_w4_2"
+      ],
+      [
+        "ranger_hunter_w4_2",
+        "ranger_hunter_w4_3"
+      ],
+      [
+        "ranger_hunter_w4_3",
+        "ranger_hunter_w4_4"
+      ],
+      [
+        "ranger_hunter_w4_4",
+        "ranger_hunter_w4_5"
+      ],
+      [
+        "ranger_hunter_w4_5",
+        "ranger_hunter_w4_6"
+      ],
+      [
+        "ranger_hunter_w4_6",
+        "ranger_hunter_w4_7"
+      ],
+      [
+        "ranger_hunter_w4_7",
+        "ranger_hunter_w4_8"
+      ],
+      [
+        "ranger_hunter_w4_8",
+        "ranger_hunter_w4_9"
+      ],
+      [
+        "ranger_hunter_w4_9",
+        "ranger_hunter_w4_10"
+      ],
+      [
+        "ranger_hunter_w4_10",
+        "ranger_hunter_w4_11"
+      ],
+      [
+        "ranger_hunter_w4_11",
+        "ranger_hunter_w4_0"
+      ],
+      [
+        "ranger_hunter_w4_4",
+        "ranger_hunter_w4_m1"
+      ],
+      [
+        "ranger_hunter_w4_8",
+        "ranger_hunter_w4_m1"
+      ],
+      [
+        "ranger_hunter_w4_4",
+        "ranger_hunter_w4_m2"
+      ],
+      [
+        "ranger_hunter_w4_8",
+        "ranger_hunter_w4_m2"
+      ],
+      [
+        "ranger_hunter_w4_4",
+        "ranger_hunter_w4_m3"
+      ],
+      [
+        "ranger_hunter_w4_8",
+        "ranger_hunter_w4_m3"
+      ],
+      [
+        "ranger_hunter_w4_4",
+        "ranger_hunter_w4_m4"
+      ],
+      [
+        "ranger_hunter_w4_8",
+        "ranger_hunter_w4_m4"
+      ],
+      [
         "ranger_hunter_w3_6",
+        "ranger_hunter_p4_1"
+      ],
+      [
+        "ranger_hunter_p4_1",
+        "ranger_hunter_p4_2"
+      ],
+      [
+        "ranger_hunter_p4_2",
+        "ranger_hunter_w4_0"
+      ],
+      [
+        "ranger_hunter_w4_6",
         "ranger_hunter_keystone"
       ],
       [
-        "ranger_hunter_w3_6",
+        "ranger_hunter_w4_6",
         "ranger_hunter_keystone_2"
       ],
       [
-        "ranger_hunter_w3_6",
+        "ranger_hunter_w4_6",
         "ranger_hunter_keystone_3"
       ],
       [
@@ -3158,15 +4170,107 @@
         "ranger_survival_w3_0"
       ],
       [
+        "ranger_survival_w4_0",
+        "ranger_survival_w4_1"
+      ],
+      [
+        "ranger_survival_w4_1",
+        "ranger_survival_w4_2"
+      ],
+      [
+        "ranger_survival_w4_2",
+        "ranger_survival_w4_3"
+      ],
+      [
+        "ranger_survival_w4_3",
+        "ranger_survival_w4_4"
+      ],
+      [
+        "ranger_survival_w4_4",
+        "ranger_survival_w4_5"
+      ],
+      [
+        "ranger_survival_w4_5",
+        "ranger_survival_w4_6"
+      ],
+      [
+        "ranger_survival_w4_6",
+        "ranger_survival_w4_7"
+      ],
+      [
+        "ranger_survival_w4_7",
+        "ranger_survival_w4_8"
+      ],
+      [
+        "ranger_survival_w4_8",
+        "ranger_survival_w4_9"
+      ],
+      [
+        "ranger_survival_w4_9",
+        "ranger_survival_w4_10"
+      ],
+      [
+        "ranger_survival_w4_10",
+        "ranger_survival_w4_11"
+      ],
+      [
+        "ranger_survival_w4_11",
+        "ranger_survival_w4_0"
+      ],
+      [
+        "ranger_survival_w4_4",
+        "ranger_survival_w4_m1"
+      ],
+      [
+        "ranger_survival_w4_8",
+        "ranger_survival_w4_m1"
+      ],
+      [
+        "ranger_survival_w4_4",
+        "ranger_survival_w4_m2"
+      ],
+      [
+        "ranger_survival_w4_8",
+        "ranger_survival_w4_m2"
+      ],
+      [
+        "ranger_survival_w4_4",
+        "ranger_survival_w4_m3"
+      ],
+      [
+        "ranger_survival_w4_8",
+        "ranger_survival_w4_m3"
+      ],
+      [
+        "ranger_survival_w4_4",
+        "ranger_survival_w4_m4"
+      ],
+      [
+        "ranger_survival_w4_8",
+        "ranger_survival_w4_m4"
+      ],
+      [
         "ranger_survival_w3_6",
+        "ranger_survival_p4_1"
+      ],
+      [
+        "ranger_survival_p4_1",
+        "ranger_survival_p4_2"
+      ],
+      [
+        "ranger_survival_p4_2",
+        "ranger_survival_w4_0"
+      ],
+      [
+        "ranger_survival_w4_6",
         "ranger_survival_keystone"
       ],
       [
-        "ranger_survival_w3_6",
+        "ranger_survival_w4_6",
         "ranger_survival_keystone_2"
       ],
       [
-        "ranger_survival_w3_6",
+        "ranger_survival_w4_6",
         "ranger_survival_keystone_3"
       ],
       [
@@ -3422,15 +4526,107 @@
         "sorcerer_fire_w3_0"
       ],
       [
+        "sorcerer_fire_w4_0",
+        "sorcerer_fire_w4_1"
+      ],
+      [
+        "sorcerer_fire_w4_1",
+        "sorcerer_fire_w4_2"
+      ],
+      [
+        "sorcerer_fire_w4_2",
+        "sorcerer_fire_w4_3"
+      ],
+      [
+        "sorcerer_fire_w4_3",
+        "sorcerer_fire_w4_4"
+      ],
+      [
+        "sorcerer_fire_w4_4",
+        "sorcerer_fire_w4_5"
+      ],
+      [
+        "sorcerer_fire_w4_5",
+        "sorcerer_fire_w4_6"
+      ],
+      [
+        "sorcerer_fire_w4_6",
+        "sorcerer_fire_w4_7"
+      ],
+      [
+        "sorcerer_fire_w4_7",
+        "sorcerer_fire_w4_8"
+      ],
+      [
+        "sorcerer_fire_w4_8",
+        "sorcerer_fire_w4_9"
+      ],
+      [
+        "sorcerer_fire_w4_9",
+        "sorcerer_fire_w4_10"
+      ],
+      [
+        "sorcerer_fire_w4_10",
+        "sorcerer_fire_w4_11"
+      ],
+      [
+        "sorcerer_fire_w4_11",
+        "sorcerer_fire_w4_0"
+      ],
+      [
+        "sorcerer_fire_w4_4",
+        "sorcerer_fire_w4_m1"
+      ],
+      [
+        "sorcerer_fire_w4_8",
+        "sorcerer_fire_w4_m1"
+      ],
+      [
+        "sorcerer_fire_w4_4",
+        "sorcerer_fire_w4_m2"
+      ],
+      [
+        "sorcerer_fire_w4_8",
+        "sorcerer_fire_w4_m2"
+      ],
+      [
+        "sorcerer_fire_w4_4",
+        "sorcerer_fire_w4_m3"
+      ],
+      [
+        "sorcerer_fire_w4_8",
+        "sorcerer_fire_w4_m3"
+      ],
+      [
+        "sorcerer_fire_w4_4",
+        "sorcerer_fire_w4_m4"
+      ],
+      [
+        "sorcerer_fire_w4_8",
+        "sorcerer_fire_w4_m4"
+      ],
+      [
         "sorcerer_fire_w3_6",
+        "sorcerer_fire_p4_1"
+      ],
+      [
+        "sorcerer_fire_p4_1",
+        "sorcerer_fire_p4_2"
+      ],
+      [
+        "sorcerer_fire_p4_2",
+        "sorcerer_fire_w4_0"
+      ],
+      [
+        "sorcerer_fire_w4_6",
         "sorcerer_fire_keystone"
       ],
       [
-        "sorcerer_fire_w3_6",
+        "sorcerer_fire_w4_6",
         "sorcerer_fire_keystone_2"
       ],
       [
-        "sorcerer_fire_w3_6",
+        "sorcerer_fire_w4_6",
         "sorcerer_fire_keystone_3"
       ],
       [
@@ -3686,15 +4882,107 @@
         "sorcerer_ice_w3_0"
       ],
       [
+        "sorcerer_ice_w4_0",
+        "sorcerer_ice_w4_1"
+      ],
+      [
+        "sorcerer_ice_w4_1",
+        "sorcerer_ice_w4_2"
+      ],
+      [
+        "sorcerer_ice_w4_2",
+        "sorcerer_ice_w4_3"
+      ],
+      [
+        "sorcerer_ice_w4_3",
+        "sorcerer_ice_w4_4"
+      ],
+      [
+        "sorcerer_ice_w4_4",
+        "sorcerer_ice_w4_5"
+      ],
+      [
+        "sorcerer_ice_w4_5",
+        "sorcerer_ice_w4_6"
+      ],
+      [
+        "sorcerer_ice_w4_6",
+        "sorcerer_ice_w4_7"
+      ],
+      [
+        "sorcerer_ice_w4_7",
+        "sorcerer_ice_w4_8"
+      ],
+      [
+        "sorcerer_ice_w4_8",
+        "sorcerer_ice_w4_9"
+      ],
+      [
+        "sorcerer_ice_w4_9",
+        "sorcerer_ice_w4_10"
+      ],
+      [
+        "sorcerer_ice_w4_10",
+        "sorcerer_ice_w4_11"
+      ],
+      [
+        "sorcerer_ice_w4_11",
+        "sorcerer_ice_w4_0"
+      ],
+      [
+        "sorcerer_ice_w4_4",
+        "sorcerer_ice_w4_m1"
+      ],
+      [
+        "sorcerer_ice_w4_8",
+        "sorcerer_ice_w4_m1"
+      ],
+      [
+        "sorcerer_ice_w4_4",
+        "sorcerer_ice_w4_m2"
+      ],
+      [
+        "sorcerer_ice_w4_8",
+        "sorcerer_ice_w4_m2"
+      ],
+      [
+        "sorcerer_ice_w4_4",
+        "sorcerer_ice_w4_m3"
+      ],
+      [
+        "sorcerer_ice_w4_8",
+        "sorcerer_ice_w4_m3"
+      ],
+      [
+        "sorcerer_ice_w4_4",
+        "sorcerer_ice_w4_m4"
+      ],
+      [
+        "sorcerer_ice_w4_8",
+        "sorcerer_ice_w4_m4"
+      ],
+      [
         "sorcerer_ice_w3_6",
+        "sorcerer_ice_p4_1"
+      ],
+      [
+        "sorcerer_ice_p4_1",
+        "sorcerer_ice_p4_2"
+      ],
+      [
+        "sorcerer_ice_p4_2",
+        "sorcerer_ice_w4_0"
+      ],
+      [
+        "sorcerer_ice_w4_6",
         "sorcerer_ice_keystone"
       ],
       [
-        "sorcerer_ice_w3_6",
+        "sorcerer_ice_w4_6",
         "sorcerer_ice_keystone_2"
       ],
       [
-        "sorcerer_ice_w3_6",
+        "sorcerer_ice_w4_6",
         "sorcerer_ice_keystone_3"
       ],
       [
@@ -3950,15 +5238,107 @@
         "sorcerer_storm_w3_0"
       ],
       [
+        "sorcerer_storm_w4_0",
+        "sorcerer_storm_w4_1"
+      ],
+      [
+        "sorcerer_storm_w4_1",
+        "sorcerer_storm_w4_2"
+      ],
+      [
+        "sorcerer_storm_w4_2",
+        "sorcerer_storm_w4_3"
+      ],
+      [
+        "sorcerer_storm_w4_3",
+        "sorcerer_storm_w4_4"
+      ],
+      [
+        "sorcerer_storm_w4_4",
+        "sorcerer_storm_w4_5"
+      ],
+      [
+        "sorcerer_storm_w4_5",
+        "sorcerer_storm_w4_6"
+      ],
+      [
+        "sorcerer_storm_w4_6",
+        "sorcerer_storm_w4_7"
+      ],
+      [
+        "sorcerer_storm_w4_7",
+        "sorcerer_storm_w4_8"
+      ],
+      [
+        "sorcerer_storm_w4_8",
+        "sorcerer_storm_w4_9"
+      ],
+      [
+        "sorcerer_storm_w4_9",
+        "sorcerer_storm_w4_10"
+      ],
+      [
+        "sorcerer_storm_w4_10",
+        "sorcerer_storm_w4_11"
+      ],
+      [
+        "sorcerer_storm_w4_11",
+        "sorcerer_storm_w4_0"
+      ],
+      [
+        "sorcerer_storm_w4_4",
+        "sorcerer_storm_w4_m1"
+      ],
+      [
+        "sorcerer_storm_w4_8",
+        "sorcerer_storm_w4_m1"
+      ],
+      [
+        "sorcerer_storm_w4_4",
+        "sorcerer_storm_w4_m2"
+      ],
+      [
+        "sorcerer_storm_w4_8",
+        "sorcerer_storm_w4_m2"
+      ],
+      [
+        "sorcerer_storm_w4_4",
+        "sorcerer_storm_w4_m3"
+      ],
+      [
+        "sorcerer_storm_w4_8",
+        "sorcerer_storm_w4_m3"
+      ],
+      [
+        "sorcerer_storm_w4_4",
+        "sorcerer_storm_w4_m4"
+      ],
+      [
+        "sorcerer_storm_w4_8",
+        "sorcerer_storm_w4_m4"
+      ],
+      [
         "sorcerer_storm_w3_6",
+        "sorcerer_storm_p4_1"
+      ],
+      [
+        "sorcerer_storm_p4_1",
+        "sorcerer_storm_p4_2"
+      ],
+      [
+        "sorcerer_storm_p4_2",
+        "sorcerer_storm_w4_0"
+      ],
+      [
+        "sorcerer_storm_w4_6",
         "sorcerer_storm_keystone"
       ],
       [
-        "sorcerer_storm_w3_6",
+        "sorcerer_storm_w4_6",
         "sorcerer_storm_keystone_2"
       ],
       [
-        "sorcerer_storm_w3_6",
+        "sorcerer_storm_w4_6",
         "sorcerer_storm_keystone_3"
       ],
       [
@@ -4214,15 +5594,107 @@
         "necromancer_bone_w3_0"
       ],
       [
+        "necromancer_bone_w4_0",
+        "necromancer_bone_w4_1"
+      ],
+      [
+        "necromancer_bone_w4_1",
+        "necromancer_bone_w4_2"
+      ],
+      [
+        "necromancer_bone_w4_2",
+        "necromancer_bone_w4_3"
+      ],
+      [
+        "necromancer_bone_w4_3",
+        "necromancer_bone_w4_4"
+      ],
+      [
+        "necromancer_bone_w4_4",
+        "necromancer_bone_w4_5"
+      ],
+      [
+        "necromancer_bone_w4_5",
+        "necromancer_bone_w4_6"
+      ],
+      [
+        "necromancer_bone_w4_6",
+        "necromancer_bone_w4_7"
+      ],
+      [
+        "necromancer_bone_w4_7",
+        "necromancer_bone_w4_8"
+      ],
+      [
+        "necromancer_bone_w4_8",
+        "necromancer_bone_w4_9"
+      ],
+      [
+        "necromancer_bone_w4_9",
+        "necromancer_bone_w4_10"
+      ],
+      [
+        "necromancer_bone_w4_10",
+        "necromancer_bone_w4_11"
+      ],
+      [
+        "necromancer_bone_w4_11",
+        "necromancer_bone_w4_0"
+      ],
+      [
+        "necromancer_bone_w4_4",
+        "necromancer_bone_w4_m1"
+      ],
+      [
+        "necromancer_bone_w4_8",
+        "necromancer_bone_w4_m1"
+      ],
+      [
+        "necromancer_bone_w4_4",
+        "necromancer_bone_w4_m2"
+      ],
+      [
+        "necromancer_bone_w4_8",
+        "necromancer_bone_w4_m2"
+      ],
+      [
+        "necromancer_bone_w4_4",
+        "necromancer_bone_w4_m3"
+      ],
+      [
+        "necromancer_bone_w4_8",
+        "necromancer_bone_w4_m3"
+      ],
+      [
+        "necromancer_bone_w4_4",
+        "necromancer_bone_w4_m4"
+      ],
+      [
+        "necromancer_bone_w4_8",
+        "necromancer_bone_w4_m4"
+      ],
+      [
         "necromancer_bone_w3_6",
+        "necromancer_bone_p4_1"
+      ],
+      [
+        "necromancer_bone_p4_1",
+        "necromancer_bone_p4_2"
+      ],
+      [
+        "necromancer_bone_p4_2",
+        "necromancer_bone_w4_0"
+      ],
+      [
+        "necromancer_bone_w4_6",
         "necromancer_bone_keystone"
       ],
       [
-        "necromancer_bone_w3_6",
+        "necromancer_bone_w4_6",
         "necromancer_bone_keystone_2"
       ],
       [
-        "necromancer_bone_w3_6",
+        "necromancer_bone_w4_6",
         "necromancer_bone_keystone_3"
       ],
       [
@@ -4478,15 +5950,107 @@
         "necromancer_blood_w3_0"
       ],
       [
+        "necromancer_blood_w4_0",
+        "necromancer_blood_w4_1"
+      ],
+      [
+        "necromancer_blood_w4_1",
+        "necromancer_blood_w4_2"
+      ],
+      [
+        "necromancer_blood_w4_2",
+        "necromancer_blood_w4_3"
+      ],
+      [
+        "necromancer_blood_w4_3",
+        "necromancer_blood_w4_4"
+      ],
+      [
+        "necromancer_blood_w4_4",
+        "necromancer_blood_w4_5"
+      ],
+      [
+        "necromancer_blood_w4_5",
+        "necromancer_blood_w4_6"
+      ],
+      [
+        "necromancer_blood_w4_6",
+        "necromancer_blood_w4_7"
+      ],
+      [
+        "necromancer_blood_w4_7",
+        "necromancer_blood_w4_8"
+      ],
+      [
+        "necromancer_blood_w4_8",
+        "necromancer_blood_w4_9"
+      ],
+      [
+        "necromancer_blood_w4_9",
+        "necromancer_blood_w4_10"
+      ],
+      [
+        "necromancer_blood_w4_10",
+        "necromancer_blood_w4_11"
+      ],
+      [
+        "necromancer_blood_w4_11",
+        "necromancer_blood_w4_0"
+      ],
+      [
+        "necromancer_blood_w4_4",
+        "necromancer_blood_w4_m1"
+      ],
+      [
+        "necromancer_blood_w4_8",
+        "necromancer_blood_w4_m1"
+      ],
+      [
+        "necromancer_blood_w4_4",
+        "necromancer_blood_w4_m2"
+      ],
+      [
+        "necromancer_blood_w4_8",
+        "necromancer_blood_w4_m2"
+      ],
+      [
+        "necromancer_blood_w4_4",
+        "necromancer_blood_w4_m3"
+      ],
+      [
+        "necromancer_blood_w4_8",
+        "necromancer_blood_w4_m3"
+      ],
+      [
+        "necromancer_blood_w4_4",
+        "necromancer_blood_w4_m4"
+      ],
+      [
+        "necromancer_blood_w4_8",
+        "necromancer_blood_w4_m4"
+      ],
+      [
         "necromancer_blood_w3_6",
+        "necromancer_blood_p4_1"
+      ],
+      [
+        "necromancer_blood_p4_1",
+        "necromancer_blood_p4_2"
+      ],
+      [
+        "necromancer_blood_p4_2",
+        "necromancer_blood_w4_0"
+      ],
+      [
+        "necromancer_blood_w4_6",
         "necromancer_blood_keystone"
       ],
       [
-        "necromancer_blood_w3_6",
+        "necromancer_blood_w4_6",
         "necromancer_blood_keystone_2"
       ],
       [
-        "necromancer_blood_w3_6",
+        "necromancer_blood_w4_6",
         "necromancer_blood_keystone_3"
       ],
       [
@@ -4742,24 +6306,108 @@
         "necromancer_curse_w3_0"
       ],
       [
+        "necromancer_curse_w4_0",
+        "necromancer_curse_w4_1"
+      ],
+      [
+        "necromancer_curse_w4_1",
+        "necromancer_curse_w4_2"
+      ],
+      [
+        "necromancer_curse_w4_2",
+        "necromancer_curse_w4_3"
+      ],
+      [
+        "necromancer_curse_w4_3",
+        "necromancer_curse_w4_4"
+      ],
+      [
+        "necromancer_curse_w4_4",
+        "necromancer_curse_w4_5"
+      ],
+      [
+        "necromancer_curse_w4_5",
+        "necromancer_curse_w4_6"
+      ],
+      [
+        "necromancer_curse_w4_6",
+        "necromancer_curse_w4_7"
+      ],
+      [
+        "necromancer_curse_w4_7",
+        "necromancer_curse_w4_8"
+      ],
+      [
+        "necromancer_curse_w4_8",
+        "necromancer_curse_w4_9"
+      ],
+      [
+        "necromancer_curse_w4_9",
+        "necromancer_curse_w4_10"
+      ],
+      [
+        "necromancer_curse_w4_10",
+        "necromancer_curse_w4_11"
+      ],
+      [
+        "necromancer_curse_w4_11",
+        "necromancer_curse_w4_0"
+      ],
+      [
+        "necromancer_curse_w4_4",
+        "necromancer_curse_w4_m1"
+      ],
+      [
+        "necromancer_curse_w4_8",
+        "necromancer_curse_w4_m1"
+      ],
+      [
+        "necromancer_curse_w4_4",
+        "necromancer_curse_w4_m2"
+      ],
+      [
+        "necromancer_curse_w4_8",
+        "necromancer_curse_w4_m2"
+      ],
+      [
+        "necromancer_curse_w4_4",
+        "necromancer_curse_w4_m3"
+      ],
+      [
+        "necromancer_curse_w4_8",
+        "necromancer_curse_w4_m3"
+      ],
+      [
+        "necromancer_curse_w4_4",
+        "necromancer_curse_w4_m4"
+      ],
+      [
+        "necromancer_curse_w4_8",
+        "necromancer_curse_w4_m4"
+      ],
+      [
         "necromancer_curse_w3_6",
+        "necromancer_curse_p4_1"
+      ],
+      [
+        "necromancer_curse_p4_1",
+        "necromancer_curse_p4_2"
+      ],
+      [
+        "necromancer_curse_p4_2",
+        "necromancer_curse_w4_0"
+      ],
+      [
+        "necromancer_curse_w4_6",
         "necromancer_curse_keystone"
       ],
       [
-        "necromancer_curse_w3_6",
+        "necromancer_curse_w4_6",
         "necromancer_curse_keystone_2"
       ],
       [
-        "necromancer_curse_w3_6",
+        "necromancer_curse_w4_6",
         "necromancer_curse_keystone_3"
-      ],
-      [
-        "paladin_holy_w1_6",
-        "bridge_paladin_holy_1_1"
-      ],
-      [
-        "bridge_paladin_holy_1_1",
-        "paladin_bulwark_w1_2"
       ],
       [
         "paladin_holy_w2_7",
@@ -4771,31 +6419,11 @@
       ],
       [
         "bridge_paladin_holy_2_2",
+        "bridge_paladin_holy_2_3"
+      ],
+      [
+        "bridge_paladin_holy_2_3",
         "paladin_bulwark_w2_2"
-      ],
-      [
-        "paladin_holy_w3_9",
-        "bridge_paladin_holy_3_1"
-      ],
-      [
-        "bridge_paladin_holy_3_1",
-        "bridge_paladin_holy_3_2"
-      ],
-      [
-        "bridge_paladin_holy_3_2",
-        "bridge_paladin_holy_3_3"
-      ],
-      [
-        "bridge_paladin_holy_3_3",
-        "paladin_bulwark_w3_3"
-      ],
-      [
-        "paladin_bulwark_w1_6",
-        "bridge_paladin_bulwark_1_1"
-      ],
-      [
-        "bridge_paladin_bulwark_1_1",
-        "paladin_zeal_w1_2"
       ],
       [
         "paladin_bulwark_w2_7",
@@ -4807,31 +6435,11 @@
       ],
       [
         "bridge_paladin_bulwark_2_2",
+        "bridge_paladin_bulwark_2_3"
+      ],
+      [
+        "bridge_paladin_bulwark_2_3",
         "paladin_zeal_w2_2"
-      ],
-      [
-        "paladin_bulwark_w3_9",
-        "bridge_paladin_bulwark_3_1"
-      ],
-      [
-        "bridge_paladin_bulwark_3_1",
-        "bridge_paladin_bulwark_3_2"
-      ],
-      [
-        "bridge_paladin_bulwark_3_2",
-        "bridge_paladin_bulwark_3_3"
-      ],
-      [
-        "bridge_paladin_bulwark_3_3",
-        "paladin_zeal_w3_3"
-      ],
-      [
-        "paladin_zeal_w1_6",
-        "bridge_paladin_zeal_1_1"
-      ],
-      [
-        "bridge_paladin_zeal_1_1",
-        "warrior_defense_w1_2"
       ],
       [
         "paladin_zeal_w2_7",
@@ -4843,31 +6451,11 @@
       ],
       [
         "bridge_paladin_zeal_2_2",
+        "bridge_paladin_zeal_2_3"
+      ],
+      [
+        "bridge_paladin_zeal_2_3",
         "warrior_defense_w2_2"
-      ],
-      [
-        "paladin_zeal_w3_9",
-        "bridge_paladin_zeal_3_1"
-      ],
-      [
-        "bridge_paladin_zeal_3_1",
-        "bridge_paladin_zeal_3_2"
-      ],
-      [
-        "bridge_paladin_zeal_3_2",
-        "bridge_paladin_zeal_3_3"
-      ],
-      [
-        "bridge_paladin_zeal_3_3",
-        "warrior_defense_w3_3"
-      ],
-      [
-        "warrior_defense_w1_6",
-        "bridge_warrior_defense_1_1"
-      ],
-      [
-        "bridge_warrior_defense_1_1",
-        "warrior_twohanded_w1_2"
       ],
       [
         "warrior_defense_w2_7",
@@ -4879,31 +6467,11 @@
       ],
       [
         "bridge_warrior_defense_2_2",
+        "bridge_warrior_defense_2_3"
+      ],
+      [
+        "bridge_warrior_defense_2_3",
         "warrior_twohanded_w2_2"
-      ],
-      [
-        "warrior_defense_w3_9",
-        "bridge_warrior_defense_3_1"
-      ],
-      [
-        "bridge_warrior_defense_3_1",
-        "bridge_warrior_defense_3_2"
-      ],
-      [
-        "bridge_warrior_defense_3_2",
-        "bridge_warrior_defense_3_3"
-      ],
-      [
-        "bridge_warrior_defense_3_3",
-        "warrior_twohanded_w3_3"
-      ],
-      [
-        "warrior_twohanded_w1_6",
-        "bridge_warrior_twohanded_1_1"
-      ],
-      [
-        "bridge_warrior_twohanded_1_1",
-        "warrior_command_w1_2"
       ],
       [
         "warrior_twohanded_w2_7",
@@ -4915,31 +6483,11 @@
       ],
       [
         "bridge_warrior_twohanded_2_2",
+        "bridge_warrior_twohanded_2_3"
+      ],
+      [
+        "bridge_warrior_twohanded_2_3",
         "warrior_command_w2_2"
-      ],
-      [
-        "warrior_twohanded_w3_9",
-        "bridge_warrior_twohanded_3_1"
-      ],
-      [
-        "bridge_warrior_twohanded_3_1",
-        "bridge_warrior_twohanded_3_2"
-      ],
-      [
-        "bridge_warrior_twohanded_3_2",
-        "bridge_warrior_twohanded_3_3"
-      ],
-      [
-        "bridge_warrior_twohanded_3_3",
-        "warrior_command_w3_3"
-      ],
-      [
-        "warrior_command_w1_6",
-        "bridge_warrior_command_1_1"
-      ],
-      [
-        "bridge_warrior_command_1_1",
-        "necromancer_bone_w1_2"
       ],
       [
         "warrior_command_w2_7",
@@ -4951,31 +6499,11 @@
       ],
       [
         "bridge_warrior_command_2_2",
+        "bridge_warrior_command_2_3"
+      ],
+      [
+        "bridge_warrior_command_2_3",
         "necromancer_bone_w2_2"
-      ],
-      [
-        "warrior_command_w3_9",
-        "bridge_warrior_command_3_1"
-      ],
-      [
-        "bridge_warrior_command_3_1",
-        "bridge_warrior_command_3_2"
-      ],
-      [
-        "bridge_warrior_command_3_2",
-        "bridge_warrior_command_3_3"
-      ],
-      [
-        "bridge_warrior_command_3_3",
-        "necromancer_bone_w3_3"
-      ],
-      [
-        "necromancer_bone_w1_6",
-        "bridge_necromancer_bone_1_1"
-      ],
-      [
-        "bridge_necromancer_bone_1_1",
-        "necromancer_blood_w1_2"
       ],
       [
         "necromancer_bone_w2_7",
@@ -4987,31 +6515,11 @@
       ],
       [
         "bridge_necromancer_bone_2_2",
+        "bridge_necromancer_bone_2_3"
+      ],
+      [
+        "bridge_necromancer_bone_2_3",
         "necromancer_blood_w2_2"
-      ],
-      [
-        "necromancer_bone_w3_9",
-        "bridge_necromancer_bone_3_1"
-      ],
-      [
-        "bridge_necromancer_bone_3_1",
-        "bridge_necromancer_bone_3_2"
-      ],
-      [
-        "bridge_necromancer_bone_3_2",
-        "bridge_necromancer_bone_3_3"
-      ],
-      [
-        "bridge_necromancer_bone_3_3",
-        "necromancer_blood_w3_3"
-      ],
-      [
-        "necromancer_blood_w1_6",
-        "bridge_necromancer_blood_1_1"
-      ],
-      [
-        "bridge_necromancer_blood_1_1",
-        "necromancer_curse_w1_2"
       ],
       [
         "necromancer_blood_w2_7",
@@ -5023,31 +6531,11 @@
       ],
       [
         "bridge_necromancer_blood_2_2",
+        "bridge_necromancer_blood_2_3"
+      ],
+      [
+        "bridge_necromancer_blood_2_3",
         "necromancer_curse_w2_2"
-      ],
-      [
-        "necromancer_blood_w3_9",
-        "bridge_necromancer_blood_3_1"
-      ],
-      [
-        "bridge_necromancer_blood_3_1",
-        "bridge_necromancer_blood_3_2"
-      ],
-      [
-        "bridge_necromancer_blood_3_2",
-        "bridge_necromancer_blood_3_3"
-      ],
-      [
-        "bridge_necromancer_blood_3_3",
-        "necromancer_curse_w3_3"
-      ],
-      [
-        "necromancer_curse_w1_6",
-        "bridge_necromancer_curse_1_1"
-      ],
-      [
-        "bridge_necromancer_curse_1_1",
-        "sorcerer_fire_w1_2"
       ],
       [
         "necromancer_curse_w2_7",
@@ -5059,31 +6547,11 @@
       ],
       [
         "bridge_necromancer_curse_2_2",
+        "bridge_necromancer_curse_2_3"
+      ],
+      [
+        "bridge_necromancer_curse_2_3",
         "sorcerer_fire_w2_2"
-      ],
-      [
-        "necromancer_curse_w3_9",
-        "bridge_necromancer_curse_3_1"
-      ],
-      [
-        "bridge_necromancer_curse_3_1",
-        "bridge_necromancer_curse_3_2"
-      ],
-      [
-        "bridge_necromancer_curse_3_2",
-        "bridge_necromancer_curse_3_3"
-      ],
-      [
-        "bridge_necromancer_curse_3_3",
-        "sorcerer_fire_w3_3"
-      ],
-      [
-        "sorcerer_fire_w1_6",
-        "bridge_sorcerer_fire_1_1"
-      ],
-      [
-        "bridge_sorcerer_fire_1_1",
-        "sorcerer_ice_w1_2"
       ],
       [
         "sorcerer_fire_w2_7",
@@ -5095,31 +6563,11 @@
       ],
       [
         "bridge_sorcerer_fire_2_2",
+        "bridge_sorcerer_fire_2_3"
+      ],
+      [
+        "bridge_sorcerer_fire_2_3",
         "sorcerer_ice_w2_2"
-      ],
-      [
-        "sorcerer_fire_w3_9",
-        "bridge_sorcerer_fire_3_1"
-      ],
-      [
-        "bridge_sorcerer_fire_3_1",
-        "bridge_sorcerer_fire_3_2"
-      ],
-      [
-        "bridge_sorcerer_fire_3_2",
-        "bridge_sorcerer_fire_3_3"
-      ],
-      [
-        "bridge_sorcerer_fire_3_3",
-        "sorcerer_ice_w3_3"
-      ],
-      [
-        "sorcerer_ice_w1_6",
-        "bridge_sorcerer_ice_1_1"
-      ],
-      [
-        "bridge_sorcerer_ice_1_1",
-        "sorcerer_storm_w1_2"
       ],
       [
         "sorcerer_ice_w2_7",
@@ -5131,31 +6579,11 @@
       ],
       [
         "bridge_sorcerer_ice_2_2",
+        "bridge_sorcerer_ice_2_3"
+      ],
+      [
+        "bridge_sorcerer_ice_2_3",
         "sorcerer_storm_w2_2"
-      ],
-      [
-        "sorcerer_ice_w3_9",
-        "bridge_sorcerer_ice_3_1"
-      ],
-      [
-        "bridge_sorcerer_ice_3_1",
-        "bridge_sorcerer_ice_3_2"
-      ],
-      [
-        "bridge_sorcerer_ice_3_2",
-        "bridge_sorcerer_ice_3_3"
-      ],
-      [
-        "bridge_sorcerer_ice_3_3",
-        "sorcerer_storm_w3_3"
-      ],
-      [
-        "sorcerer_storm_w1_6",
-        "bridge_sorcerer_storm_1_1"
-      ],
-      [
-        "bridge_sorcerer_storm_1_1",
-        "ranger_marksman_w1_2"
       ],
       [
         "sorcerer_storm_w2_7",
@@ -5167,31 +6595,11 @@
       ],
       [
         "bridge_sorcerer_storm_2_2",
+        "bridge_sorcerer_storm_2_3"
+      ],
+      [
+        "bridge_sorcerer_storm_2_3",
         "ranger_marksman_w2_2"
-      ],
-      [
-        "sorcerer_storm_w3_9",
-        "bridge_sorcerer_storm_3_1"
-      ],
-      [
-        "bridge_sorcerer_storm_3_1",
-        "bridge_sorcerer_storm_3_2"
-      ],
-      [
-        "bridge_sorcerer_storm_3_2",
-        "bridge_sorcerer_storm_3_3"
-      ],
-      [
-        "bridge_sorcerer_storm_3_3",
-        "ranger_marksman_w3_3"
-      ],
-      [
-        "ranger_marksman_w1_6",
-        "bridge_ranger_marksman_1_1"
-      ],
-      [
-        "bridge_ranger_marksman_1_1",
-        "ranger_hunter_w1_2"
       ],
       [
         "ranger_marksman_w2_7",
@@ -5203,31 +6611,11 @@
       ],
       [
         "bridge_ranger_marksman_2_2",
+        "bridge_ranger_marksman_2_3"
+      ],
+      [
+        "bridge_ranger_marksman_2_3",
         "ranger_hunter_w2_2"
-      ],
-      [
-        "ranger_marksman_w3_9",
-        "bridge_ranger_marksman_3_1"
-      ],
-      [
-        "bridge_ranger_marksman_3_1",
-        "bridge_ranger_marksman_3_2"
-      ],
-      [
-        "bridge_ranger_marksman_3_2",
-        "bridge_ranger_marksman_3_3"
-      ],
-      [
-        "bridge_ranger_marksman_3_3",
-        "ranger_hunter_w3_3"
-      ],
-      [
-        "ranger_hunter_w1_6",
-        "bridge_ranger_hunter_1_1"
-      ],
-      [
-        "bridge_ranger_hunter_1_1",
-        "ranger_survival_w1_2"
       ],
       [
         "ranger_hunter_w2_7",
@@ -5239,31 +6627,11 @@
       ],
       [
         "bridge_ranger_hunter_2_2",
+        "bridge_ranger_hunter_2_3"
+      ],
+      [
+        "bridge_ranger_hunter_2_3",
         "ranger_survival_w2_2"
-      ],
-      [
-        "ranger_hunter_w3_9",
-        "bridge_ranger_hunter_3_1"
-      ],
-      [
-        "bridge_ranger_hunter_3_1",
-        "bridge_ranger_hunter_3_2"
-      ],
-      [
-        "bridge_ranger_hunter_3_2",
-        "bridge_ranger_hunter_3_3"
-      ],
-      [
-        "bridge_ranger_hunter_3_3",
-        "ranger_survival_w3_3"
-      ],
-      [
-        "ranger_survival_w1_6",
-        "bridge_ranger_survival_1_1"
-      ],
-      [
-        "bridge_ranger_survival_1_1",
-        "rogue_shadow_w1_2"
       ],
       [
         "ranger_survival_w2_7",
@@ -5275,31 +6643,11 @@
       ],
       [
         "bridge_ranger_survival_2_2",
+        "bridge_ranger_survival_2_3"
+      ],
+      [
+        "bridge_ranger_survival_2_3",
         "rogue_shadow_w2_2"
-      ],
-      [
-        "ranger_survival_w3_9",
-        "bridge_ranger_survival_3_1"
-      ],
-      [
-        "bridge_ranger_survival_3_1",
-        "bridge_ranger_survival_3_2"
-      ],
-      [
-        "bridge_ranger_survival_3_2",
-        "bridge_ranger_survival_3_3"
-      ],
-      [
-        "bridge_ranger_survival_3_3",
-        "rogue_shadow_w3_3"
-      ],
-      [
-        "rogue_shadow_w1_6",
-        "bridge_rogue_shadow_1_1"
-      ],
-      [
-        "bridge_rogue_shadow_1_1",
-        "rogue_blades_w1_2"
       ],
       [
         "rogue_shadow_w2_7",
@@ -5311,31 +6659,11 @@
       ],
       [
         "bridge_rogue_shadow_2_2",
+        "bridge_rogue_shadow_2_3"
+      ],
+      [
+        "bridge_rogue_shadow_2_3",
         "rogue_blades_w2_2"
-      ],
-      [
-        "rogue_shadow_w3_9",
-        "bridge_rogue_shadow_3_1"
-      ],
-      [
-        "bridge_rogue_shadow_3_1",
-        "bridge_rogue_shadow_3_2"
-      ],
-      [
-        "bridge_rogue_shadow_3_2",
-        "bridge_rogue_shadow_3_3"
-      ],
-      [
-        "bridge_rogue_shadow_3_3",
-        "rogue_blades_w3_3"
-      ],
-      [
-        "rogue_blades_w1_6",
-        "bridge_rogue_blades_1_1"
-      ],
-      [
-        "bridge_rogue_blades_1_1",
-        "rogue_venom_w1_2"
       ],
       [
         "rogue_blades_w2_7",
@@ -5347,31 +6675,11 @@
       ],
       [
         "bridge_rogue_blades_2_2",
+        "bridge_rogue_blades_2_3"
+      ],
+      [
+        "bridge_rogue_blades_2_3",
         "rogue_venom_w2_2"
-      ],
-      [
-        "rogue_blades_w3_9",
-        "bridge_rogue_blades_3_1"
-      ],
-      [
-        "bridge_rogue_blades_3_1",
-        "bridge_rogue_blades_3_2"
-      ],
-      [
-        "bridge_rogue_blades_3_2",
-        "bridge_rogue_blades_3_3"
-      ],
-      [
-        "bridge_rogue_blades_3_3",
-        "rogue_venom_w3_3"
-      ],
-      [
-        "rogue_venom_w1_6",
-        "bridge_rogue_venom_1_1"
-      ],
-      [
-        "bridge_rogue_venom_1_1",
-        "paladin_holy_w1_2"
       ],
       [
         "rogue_venom_w2_7",
@@ -5383,23 +6691,11 @@
       ],
       [
         "bridge_rogue_venom_2_2",
+        "bridge_rogue_venom_2_3"
+      ],
+      [
+        "bridge_rogue_venom_2_3",
         "paladin_holy_w2_2"
-      ],
-      [
-        "rogue_venom_w3_9",
-        "bridge_rogue_venom_3_1"
-      ],
-      [
-        "bridge_rogue_venom_3_1",
-        "bridge_rogue_venom_3_2"
-      ],
-      [
-        "bridge_rogue_venom_3_2",
-        "bridge_rogue_venom_3_3"
-      ],
-      [
-        "bridge_rogue_venom_3_3",
-        "paladin_holy_w3_3"
       ]
     ]
   },
@@ -5476,6 +6772,30 @@
       [
         "warrior_defense_w3_m3",
         "warrior_defense_w3_m4"
+      ],
+      [
+        "warrior_defense_w4_m1",
+        "warrior_defense_w4_m2"
+      ],
+      [
+        "warrior_defense_w4_m1",
+        "warrior_defense_w4_m3"
+      ],
+      [
+        "warrior_defense_w4_m1",
+        "warrior_defense_w4_m4"
+      ],
+      [
+        "warrior_defense_w4_m2",
+        "warrior_defense_w4_m3"
+      ],
+      [
+        "warrior_defense_w4_m2",
+        "warrior_defense_w4_m4"
+      ],
+      [
+        "warrior_defense_w4_m3",
+        "warrior_defense_w4_m4"
       ],
       [
         "warrior_defense_keystone",
@@ -5562,6 +6882,30 @@
         "warrior_twohanded_w3_m4"
       ],
       [
+        "warrior_twohanded_w4_m1",
+        "warrior_twohanded_w4_m2"
+      ],
+      [
+        "warrior_twohanded_w4_m1",
+        "warrior_twohanded_w4_m3"
+      ],
+      [
+        "warrior_twohanded_w4_m1",
+        "warrior_twohanded_w4_m4"
+      ],
+      [
+        "warrior_twohanded_w4_m2",
+        "warrior_twohanded_w4_m3"
+      ],
+      [
+        "warrior_twohanded_w4_m2",
+        "warrior_twohanded_w4_m4"
+      ],
+      [
+        "warrior_twohanded_w4_m3",
+        "warrior_twohanded_w4_m4"
+      ],
+      [
         "warrior_twohanded_keystone",
         "warrior_twohanded_keystone_2"
       ],
@@ -5644,6 +6988,30 @@
       [
         "warrior_command_w3_m3",
         "warrior_command_w3_m4"
+      ],
+      [
+        "warrior_command_w4_m1",
+        "warrior_command_w4_m2"
+      ],
+      [
+        "warrior_command_w4_m1",
+        "warrior_command_w4_m3"
+      ],
+      [
+        "warrior_command_w4_m1",
+        "warrior_command_w4_m4"
+      ],
+      [
+        "warrior_command_w4_m2",
+        "warrior_command_w4_m3"
+      ],
+      [
+        "warrior_command_w4_m2",
+        "warrior_command_w4_m4"
+      ],
+      [
+        "warrior_command_w4_m3",
+        "warrior_command_w4_m4"
       ],
       [
         "warrior_command_keystone",
@@ -5730,6 +7098,30 @@
         "paladin_holy_w3_m4"
       ],
       [
+        "paladin_holy_w4_m1",
+        "paladin_holy_w4_m2"
+      ],
+      [
+        "paladin_holy_w4_m1",
+        "paladin_holy_w4_m3"
+      ],
+      [
+        "paladin_holy_w4_m1",
+        "paladin_holy_w4_m4"
+      ],
+      [
+        "paladin_holy_w4_m2",
+        "paladin_holy_w4_m3"
+      ],
+      [
+        "paladin_holy_w4_m2",
+        "paladin_holy_w4_m4"
+      ],
+      [
+        "paladin_holy_w4_m3",
+        "paladin_holy_w4_m4"
+      ],
+      [
         "paladin_holy_keystone",
         "paladin_holy_keystone_2"
       ],
@@ -5812,6 +7204,30 @@
       [
         "paladin_bulwark_w3_m3",
         "paladin_bulwark_w3_m4"
+      ],
+      [
+        "paladin_bulwark_w4_m1",
+        "paladin_bulwark_w4_m2"
+      ],
+      [
+        "paladin_bulwark_w4_m1",
+        "paladin_bulwark_w4_m3"
+      ],
+      [
+        "paladin_bulwark_w4_m1",
+        "paladin_bulwark_w4_m4"
+      ],
+      [
+        "paladin_bulwark_w4_m2",
+        "paladin_bulwark_w4_m3"
+      ],
+      [
+        "paladin_bulwark_w4_m2",
+        "paladin_bulwark_w4_m4"
+      ],
+      [
+        "paladin_bulwark_w4_m3",
+        "paladin_bulwark_w4_m4"
       ],
       [
         "paladin_bulwark_keystone",
@@ -5898,6 +7314,30 @@
         "paladin_zeal_w3_m4"
       ],
       [
+        "paladin_zeal_w4_m1",
+        "paladin_zeal_w4_m2"
+      ],
+      [
+        "paladin_zeal_w4_m1",
+        "paladin_zeal_w4_m3"
+      ],
+      [
+        "paladin_zeal_w4_m1",
+        "paladin_zeal_w4_m4"
+      ],
+      [
+        "paladin_zeal_w4_m2",
+        "paladin_zeal_w4_m3"
+      ],
+      [
+        "paladin_zeal_w4_m2",
+        "paladin_zeal_w4_m4"
+      ],
+      [
+        "paladin_zeal_w4_m3",
+        "paladin_zeal_w4_m4"
+      ],
+      [
         "paladin_zeal_keystone",
         "paladin_zeal_keystone_2"
       ],
@@ -5980,6 +7420,30 @@
       [
         "rogue_shadow_w3_m3",
         "rogue_shadow_w3_m4"
+      ],
+      [
+        "rogue_shadow_w4_m1",
+        "rogue_shadow_w4_m2"
+      ],
+      [
+        "rogue_shadow_w4_m1",
+        "rogue_shadow_w4_m3"
+      ],
+      [
+        "rogue_shadow_w4_m1",
+        "rogue_shadow_w4_m4"
+      ],
+      [
+        "rogue_shadow_w4_m2",
+        "rogue_shadow_w4_m3"
+      ],
+      [
+        "rogue_shadow_w4_m2",
+        "rogue_shadow_w4_m4"
+      ],
+      [
+        "rogue_shadow_w4_m3",
+        "rogue_shadow_w4_m4"
       ],
       [
         "rogue_shadow_keystone",
@@ -6066,6 +7530,30 @@
         "rogue_blades_w3_m4"
       ],
       [
+        "rogue_blades_w4_m1",
+        "rogue_blades_w4_m2"
+      ],
+      [
+        "rogue_blades_w4_m1",
+        "rogue_blades_w4_m3"
+      ],
+      [
+        "rogue_blades_w4_m1",
+        "rogue_blades_w4_m4"
+      ],
+      [
+        "rogue_blades_w4_m2",
+        "rogue_blades_w4_m3"
+      ],
+      [
+        "rogue_blades_w4_m2",
+        "rogue_blades_w4_m4"
+      ],
+      [
+        "rogue_blades_w4_m3",
+        "rogue_blades_w4_m4"
+      ],
+      [
         "rogue_blades_keystone",
         "rogue_blades_keystone_2"
       ],
@@ -6148,6 +7636,30 @@
       [
         "rogue_venom_w3_m3",
         "rogue_venom_w3_m4"
+      ],
+      [
+        "rogue_venom_w4_m1",
+        "rogue_venom_w4_m2"
+      ],
+      [
+        "rogue_venom_w4_m1",
+        "rogue_venom_w4_m3"
+      ],
+      [
+        "rogue_venom_w4_m1",
+        "rogue_venom_w4_m4"
+      ],
+      [
+        "rogue_venom_w4_m2",
+        "rogue_venom_w4_m3"
+      ],
+      [
+        "rogue_venom_w4_m2",
+        "rogue_venom_w4_m4"
+      ],
+      [
+        "rogue_venom_w4_m3",
+        "rogue_venom_w4_m4"
       ],
       [
         "rogue_venom_keystone",
@@ -6234,6 +7746,30 @@
         "ranger_marksman_w3_m4"
       ],
       [
+        "ranger_marksman_w4_m1",
+        "ranger_marksman_w4_m2"
+      ],
+      [
+        "ranger_marksman_w4_m1",
+        "ranger_marksman_w4_m3"
+      ],
+      [
+        "ranger_marksman_w4_m1",
+        "ranger_marksman_w4_m4"
+      ],
+      [
+        "ranger_marksman_w4_m2",
+        "ranger_marksman_w4_m3"
+      ],
+      [
+        "ranger_marksman_w4_m2",
+        "ranger_marksman_w4_m4"
+      ],
+      [
+        "ranger_marksman_w4_m3",
+        "ranger_marksman_w4_m4"
+      ],
+      [
         "ranger_marksman_keystone",
         "ranger_marksman_keystone_2"
       ],
@@ -6316,6 +7852,30 @@
       [
         "ranger_hunter_w3_m3",
         "ranger_hunter_w3_m4"
+      ],
+      [
+        "ranger_hunter_w4_m1",
+        "ranger_hunter_w4_m2"
+      ],
+      [
+        "ranger_hunter_w4_m1",
+        "ranger_hunter_w4_m3"
+      ],
+      [
+        "ranger_hunter_w4_m1",
+        "ranger_hunter_w4_m4"
+      ],
+      [
+        "ranger_hunter_w4_m2",
+        "ranger_hunter_w4_m3"
+      ],
+      [
+        "ranger_hunter_w4_m2",
+        "ranger_hunter_w4_m4"
+      ],
+      [
+        "ranger_hunter_w4_m3",
+        "ranger_hunter_w4_m4"
       ],
       [
         "ranger_hunter_keystone",
@@ -6402,6 +7962,30 @@
         "ranger_survival_w3_m4"
       ],
       [
+        "ranger_survival_w4_m1",
+        "ranger_survival_w4_m2"
+      ],
+      [
+        "ranger_survival_w4_m1",
+        "ranger_survival_w4_m3"
+      ],
+      [
+        "ranger_survival_w4_m1",
+        "ranger_survival_w4_m4"
+      ],
+      [
+        "ranger_survival_w4_m2",
+        "ranger_survival_w4_m3"
+      ],
+      [
+        "ranger_survival_w4_m2",
+        "ranger_survival_w4_m4"
+      ],
+      [
+        "ranger_survival_w4_m3",
+        "ranger_survival_w4_m4"
+      ],
+      [
         "ranger_survival_keystone",
         "ranger_survival_keystone_2"
       ],
@@ -6484,6 +8068,30 @@
       [
         "sorcerer_fire_w3_m3",
         "sorcerer_fire_w3_m4"
+      ],
+      [
+        "sorcerer_fire_w4_m1",
+        "sorcerer_fire_w4_m2"
+      ],
+      [
+        "sorcerer_fire_w4_m1",
+        "sorcerer_fire_w4_m3"
+      ],
+      [
+        "sorcerer_fire_w4_m1",
+        "sorcerer_fire_w4_m4"
+      ],
+      [
+        "sorcerer_fire_w4_m2",
+        "sorcerer_fire_w4_m3"
+      ],
+      [
+        "sorcerer_fire_w4_m2",
+        "sorcerer_fire_w4_m4"
+      ],
+      [
+        "sorcerer_fire_w4_m3",
+        "sorcerer_fire_w4_m4"
       ],
       [
         "sorcerer_fire_keystone",
@@ -6570,6 +8178,30 @@
         "sorcerer_ice_w3_m4"
       ],
       [
+        "sorcerer_ice_w4_m1",
+        "sorcerer_ice_w4_m2"
+      ],
+      [
+        "sorcerer_ice_w4_m1",
+        "sorcerer_ice_w4_m3"
+      ],
+      [
+        "sorcerer_ice_w4_m1",
+        "sorcerer_ice_w4_m4"
+      ],
+      [
+        "sorcerer_ice_w4_m2",
+        "sorcerer_ice_w4_m3"
+      ],
+      [
+        "sorcerer_ice_w4_m2",
+        "sorcerer_ice_w4_m4"
+      ],
+      [
+        "sorcerer_ice_w4_m3",
+        "sorcerer_ice_w4_m4"
+      ],
+      [
         "sorcerer_ice_keystone",
         "sorcerer_ice_keystone_2"
       ],
@@ -6652,6 +8284,30 @@
       [
         "sorcerer_storm_w3_m3",
         "sorcerer_storm_w3_m4"
+      ],
+      [
+        "sorcerer_storm_w4_m1",
+        "sorcerer_storm_w4_m2"
+      ],
+      [
+        "sorcerer_storm_w4_m1",
+        "sorcerer_storm_w4_m3"
+      ],
+      [
+        "sorcerer_storm_w4_m1",
+        "sorcerer_storm_w4_m4"
+      ],
+      [
+        "sorcerer_storm_w4_m2",
+        "sorcerer_storm_w4_m3"
+      ],
+      [
+        "sorcerer_storm_w4_m2",
+        "sorcerer_storm_w4_m4"
+      ],
+      [
+        "sorcerer_storm_w4_m3",
+        "sorcerer_storm_w4_m4"
       ],
       [
         "sorcerer_storm_keystone",
@@ -6738,6 +8394,30 @@
         "necromancer_bone_w3_m4"
       ],
       [
+        "necromancer_bone_w4_m1",
+        "necromancer_bone_w4_m2"
+      ],
+      [
+        "necromancer_bone_w4_m1",
+        "necromancer_bone_w4_m3"
+      ],
+      [
+        "necromancer_bone_w4_m1",
+        "necromancer_bone_w4_m4"
+      ],
+      [
+        "necromancer_bone_w4_m2",
+        "necromancer_bone_w4_m3"
+      ],
+      [
+        "necromancer_bone_w4_m2",
+        "necromancer_bone_w4_m4"
+      ],
+      [
+        "necromancer_bone_w4_m3",
+        "necromancer_bone_w4_m4"
+      ],
+      [
         "necromancer_bone_keystone",
         "necromancer_bone_keystone_2"
       ],
@@ -6822,6 +8502,30 @@
         "necromancer_blood_w3_m4"
       ],
       [
+        "necromancer_blood_w4_m1",
+        "necromancer_blood_w4_m2"
+      ],
+      [
+        "necromancer_blood_w4_m1",
+        "necromancer_blood_w4_m3"
+      ],
+      [
+        "necromancer_blood_w4_m1",
+        "necromancer_blood_w4_m4"
+      ],
+      [
+        "necromancer_blood_w4_m2",
+        "necromancer_blood_w4_m3"
+      ],
+      [
+        "necromancer_blood_w4_m2",
+        "necromancer_blood_w4_m4"
+      ],
+      [
+        "necromancer_blood_w4_m3",
+        "necromancer_blood_w4_m4"
+      ],
+      [
         "necromancer_blood_keystone",
         "necromancer_blood_keystone_2"
       ],
@@ -6904,6 +8608,30 @@
       [
         "necromancer_curse_w3_m3",
         "necromancer_curse_w3_m4"
+      ],
+      [
+        "necromancer_curse_w4_m1",
+        "necromancer_curse_w4_m2"
+      ],
+      [
+        "necromancer_curse_w4_m1",
+        "necromancer_curse_w4_m3"
+      ],
+      [
+        "necromancer_curse_w4_m1",
+        "necromancer_curse_w4_m4"
+      ],
+      [
+        "necromancer_curse_w4_m2",
+        "necromancer_curse_w4_m3"
+      ],
+      [
+        "necromancer_curse_w4_m2",
+        "necromancer_curse_w4_m4"
+      ],
+      [
+        "necromancer_curse_w4_m3",
+        "necromancer_curse_w4_m4"
       ],
       [
         "necromancer_curse_keystone",

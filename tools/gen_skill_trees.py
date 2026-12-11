@@ -83,7 +83,7 @@ REGION_EXTRA = {
 }
 
 # =====================================================================================================
-# Tree v2 (PoE-inspired redesign). Each region has 6 notables: the first of each cluster's pair is a
+# Tree v2 (PoE-inspired redesign). Each region has 8 notables (2 per ring; the fourth ring's pair is added below): the first of each cluster's pair is a
 # small rule (an effect from the ASC_FX list, scoped by tags), the second a themed pair of stats.
 # Entry: (title, [rewards], [fx]). Descriptions are generated from fx and rewards.
 # Condition tags (combine with '+', e.g. "spell+burning"): melee, arrow, projectile (arrows and projectile
@@ -219,6 +219,47 @@ NOTABLES = {
    ("Void Gaze", [attr(IS+"spell_resist", 0.10, M), attr(IS+"cast_time_reduction", 0.05, M)], [])],
 }
 
+# Fourth-ring notables (notable_7 and notable_8 of each region): a small rule, then a themed pair of stats.
+for _key, _pair in {
+ ("warrior", "defense"): [("Warded Plate", [attr(MC+"armor", 3)], [("taken", 0.92, "magic")]),
+                          ("Living Wall", [attr(MC+"max_health", 0.06, M), attr(MC+"armor", 3)], [])],
+ ("warrior", "twohanded"): [("Crushing Weight", [attr(MC+"attack_damage", 0.03, M)], [("hit_effect", "minecraft:slowness", 2, 0, 0.3, "melee+two_handed")]),
+                            ("Warmonger", [attr(MC+"attack_damage", 0.06, M), attr(A+"crit_damage", 0.10)], [])],
+ ("warrior", "command"): [("Second Wind", [attr(MC+"max_health", 2)], [("kill_heal", 0.02)]),
+                          ("Field Marshal", [attr(MC+"max_health", 4), attr(MC+"attack_speed", 0.05, M)], [])],
+ ("paladin", "holy"): [("Sunburst", [attr(IS+"holy_spell_power", 0.05, M)], [("splash", 0.15, 2, "spell:holy")]),
+                       ("Hallowed Font", [attr(IS+"max_mana", 60), attr(IS+"holy_spell_power", 0.05, M)], [])],
+ ("paladin", "bulwark"): [("Reprisal", [attr(MC+"armor", 2)], [("retaliate", "minecraft:slowness", 2, 0)]),
+                          ("Aegis of Faith", [attr(IS+"spell_resist", 0.08, M), attr(MC+"max_health", 4)], [])],
+ ("paladin", "zeal"): [("Fervent Strikes", [attr(MC+"attack_speed", 0.03, M)], [("leech", 0.03, "melee")]),
+                       ("Crusader's Vigor", [attr(MC+"attack_damage", 0.06, M), attr(IS+"holy_spell_power", 0.05, M)], [])],
+ ("rogue", "shadow"): [("Exploit", [attr(A+"crit_chance", 0.02)], [("dmg", 1.15, "melee+target_low")]),
+                       ("Shadow Veil", [attr(A+"dodge_chance", 0.04), attr(MC+"movement_speed", 0.04, M)], [])],
+ ("rogue", "blades"): [("Riposte", [attr(MC+"attack_speed", 0.03, M)], [("hurt_effect", "minecraft:strength", 3, 0, 0.2)]),
+                       ("Twin Fangs", [attr(MC+"attack_damage", 0.06, M), attr(MC+"attack_speed", 0.05, M)], [])],
+ ("rogue", "venom"): [("Septic Wounds", [attr(IS+"nature_spell_power", 0.05, M)], [("kill_spread", "minecraft:poison", 3, 0, 3)]),
+                      ("Venom Glands", [attr(A+"crit_damage", 0.12), attr(A+"armor_pierce", 1.5)], [])],
+ ("ranger", "marksman"): [("Called Shot", [attr(A+"arrow_damage", 0.05, M)], [("hit_effect", "minecraft:weakness", 3, 0, 0.3, "projectile")]),
+                          ("Sharp Eyes", [attr(A+"crit_chance", 0.03), attr(A+"arrow_velocity", 0.08, M)], [])],
+ ("ranger", "hunter"): [("Hunter's Mark", [attr(A+"draw_speed", 0.05, M)], [("dmg", 1.15, "arrow+target_low")]),
+                        ("Stalker", [attr(A+"arrow_damage", 0.08, M), attr(MC+"movement_speed", 0.04, M)], [])],
+ ("ranger", "survival"): [("Second Skin", [attr(MC+"armor", 2)], [("hurt_effect", "minecraft:regeneration", 3, 0, 0.15)]),
+                          ("Ranger's Endurance", [attr(MC+"max_health", 6), attr(A+"dodge_chance", 0.02)], [])],
+ ("sorcerer", "fire"): [("Fire Nova", [attr(IS+"fire_spell_power", 0.05, M)], [("splash", 0.15, 2, "spell:fire")]),
+                        ("Searing Focus", [attr(IS+"fire_spell_power", 0.08, M), attr(IS+"cast_time_reduction", 0.05, M)], [])],
+ ("sorcerer", "ice"): [("Shatterpoint", [attr(IS+"ice_spell_power", 0.05, M)], [("dmg", 1.15, "spell:ice+target_low")]),
+                       ("Frozen Heart", [attr(IS+"ice_spell_power", 0.08, M), attr(IS+"mana_regen", 0.08, M)], [])],
+ ("sorcerer", "storm"): [("Siphoning Storm", [attr(IS+"lightning_spell_power", 0.05, M)], [("leech", 0.03, "spell:lightning")]),
+                         ("Storm Mind", [attr(IS+"spell_power", 0.05, M), attr(IS+"cooldown_reduction", 0.05, M)], [])],
+ ("necromancer", "bone"): [("Bone Spikes", [attr(IS+"summon_damage", 0.05, M)], [("splash", 0.15, 2, "summon")]),
+                           ("Marrow Lord", [attr(IS+"summon_damage", 0.10, M), attr(MC+"armor", 3)], [])],
+ ("necromancer", "blood"): [("Bloodbath", [attr(IS+"blood_spell_power", 0.05, M)], [("kill_heal", 0.02)]),
+                            ("Crimson Reserves", [attr(MC+"max_health", 8), attr(IS+"blood_spell_power", 0.05, M)], [])],
+ ("necromancer", "curse"): [("Creeping Dread", [attr(IS+"eldritch_spell_power", 0.05, M)], [("hit_effect", "minecraft:slowness", 2, 0, 0.3, "spell:eldritch")]),
+                            ("Abyssal Mind", [attr(IS+"spell_power", 0.05, M), attr(IS+"max_mana", 50)], [])],
+}.items():
+    NOTABLES[_key] = NOTABLES[_key] + _pair
+
 # Keystones: 3 per region, one pick per region (exclusive), KEYSTONE_COST points each. The drawback is
 # the price, at full strength. Entry: (title, [rewards], [fx]).
 KEYSTONES = {
@@ -345,17 +386,22 @@ ASC_GEM_LEVEL = {
 
 # ---------- web tree layout ----------
 # One shared web (Path of Exile style). Each class root sits on an inner ring; each of its 3 regions
-# runs outward through 3 circular clusters (rings of small passives with 2 notables each) and ends
-# in 3 keystones. Neighbouring regions are linked ring-to-ring, so builds can cross into other themes.
-KEYSTONE_SPENT = 25             # about the cheapest path, so the first keystone lands near level 25-30
+# runs outward through 4 circular clusters (rings of small passives with 2 notables each) and ends
+# in 3 keystones. Neighbouring regions are linked at the second ring, so builds can cross into other themes.
+KEYSTONE_SPENT = 34             # about the cheapest path (through all 4 rings), so the first keystone lands near level 30-35
 MINOR_COST, NOTABLE_COST, KEYSTONE_COST, MASTERY_COST = 1, 2, 2, 1
 MASTERY_R = 0.45                # mastery ring radius, as a share of its ring's radius
 ROOT_R = 150
 START_R = 236                      # first node of each region; one path node before the first ring
 REGION_SPREAD = 20                 # degrees between neighbouring regions (18 regions = 360)
-# Rings sit 60 further out than they used to so the first ring of neighbouring regions has room for its
-# bridge; the gaps along each region's path are unchanged, so point costs stay the same.
-WHEELS = [(330, 34, 8), (500, 44, 10), (690, 54, 12)]   # (centre radius, ring radius, nodes)
+# The second ring sits a little further out so its bridge has room for 3 nodes (stat, jewel, stat); the
+# gaps along each region's path are unchanged, so point costs stay the same. The fourth ring is the
+# late-game cluster, between the third ring and the keystones.
+WHEELS = [(330, 34, 8), (515, 44, 10), (705, 54, 12), (905, 54, 12)]   # (centre radius, ring radius, nodes)
+# Links between neighbouring regions only exist at these rings (0-based): ring 2. Each link is
+# BRIDGE_NODES nodes long with a Jewel Socket in the middle, so crossing into another region costs more.
+BRIDGE_WHEELS = (1,)
+BRIDGE_NODES = 3
 STEP = 32                          # target spacing for path and bridge nodes
 SCALE = 1.6                        # spreads the whole web out on screen
 KEYSTONE_GAP = 50                  # keystones sit this far past the last ring
@@ -403,10 +449,11 @@ def character_category():
         if root:
             skills[sid]["root"] = True
 
-    def line(a, b, ax, ay, bx, by, prefix, d, mid=None):
+    def line(a, b, ax, ay, bx, by, prefix, d, mid=None, count=None):
         """Connect a to b, inserting evenly spaced nodes of definition d if they are far apart.
-        mid: definition for the middle node instead (with an even count, the one farther from the centre)."""
-        n = max(1 if mid else 0, round(math.hypot(bx - ax, by - ay) / STEP) - 1)
+        mid: definition for the middle node instead (with an even count, the one farther from the centre).
+        count: exact number of nodes to insert instead of spacing them by STEP."""
+        n = count if count is not None else max(1 if mid else 0, round(math.hypot(bx - ax, by - ay) / STEP) - 1)
         pts = [(ax + (bx - ax) * i / (n + 1), ay + (by - ay) * i / (n + 1)) for i in range(1, n + 1)]
         mid_i = None
         if mid and n:
@@ -540,6 +587,8 @@ def character_category():
         a0, c0, b0, r0 = regions[i]
         a1, c1, b1, r1 = regions[(i + 1) % len(regions)]
         for wi, (_, _, n) in enumerate(WHEELS):
+            if wi not in BRIDGE_WHEELS:
+                continue
             s0, x0, y0 = r0[wi][(3 * n) // 4]   # side facing the higher angle
             s1, x1, y1 = r1[wi][n // 4]         # side facing the lower angle
             bd = f"bridge_{c0}_{b0}"
@@ -552,7 +601,7 @@ def character_category():
                 defs[bd] = {"title": f"Crossing: {describe(m0 + m1)}", "description": f"Links {n0} and {n1}: half of each region's small passive.",
                             "icon": {"type": "item", "data": {"item": minor_icon(m0 + m1, "minecraft:string")}},
                             "frame": frame("task"), "cost": MINOR_COST, "rewards": m0 + m1}
-            line(s0, s1, x0, y0, x1, y1, f"bridge_{c0}_{b0}_{wi + 1}", bd, mid="jewel_socket")
+            line(s0, s1, x0, y0, x1, y1, f"bridge_{c0}_{b0}_{wi + 1}", bd, mid="jewel_socket", count=BRIDGE_NODES)
     base = os.path.join(OUT, "categories", "character")
     write(os.path.join(base, "category.json"), {
         "title": "Character", "description": "Your level, class and talent tree.",

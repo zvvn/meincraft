@@ -1499,6 +1499,13 @@ const ARPG_ASC_FX = {
    "low_hp"
   ]
  ],
+ "arpg_nt_warrior_defense_notable_7": [
+  [
+   "taken",
+   0.92,
+   "magic"
+  ]
+ ],
  "arpg_nt_warrior_twohanded_notable_1": [
   [
    "dmg",
@@ -1518,6 +1525,16 @@ const ARPG_ASC_FX = {
    "hit_effect",
    "minecraft:weakness",
    3,
+   0,
+   0.3,
+   "melee+two_handed"
+  ]
+ ],
+ "arpg_nt_warrior_twohanded_notable_7": [
+  [
+   "hit_effect",
+   "minecraft:slowness",
+   2,
    0,
    0.3,
    "melee+two_handed"
@@ -1548,6 +1565,12 @@ const ARPG_ASC_FX = {
    0
   ]
  ],
+ "arpg_nt_warrior_command_notable_7": [
+  [
+   "kill_heal",
+   0.02
+  ]
+ ],
  "arpg_nt_paladin_holy_notable_1": [
   [
    "leech",
@@ -1573,6 +1596,14 @@ const ARPG_ASC_FX = {
    "spell:holy"
   ]
  ],
+ "arpg_nt_paladin_holy_notable_7": [
+  [
+   "splash",
+   0.15,
+   2,
+   "spell:holy"
+  ]
+ ],
  "arpg_nt_paladin_bulwark_notable_1": [
   [
    "taken",
@@ -1593,6 +1624,14 @@ const ARPG_ASC_FX = {
    "taken",
    0.85,
    "magic+shield"
+  ]
+ ],
+ "arpg_nt_paladin_bulwark_notable_7": [
+  [
+   "retaliate",
+   "minecraft:slowness",
+   2,
+   0
   ]
  ],
  "arpg_nt_paladin_zeal_notable_1": [
@@ -1620,6 +1659,13 @@ const ARPG_ASC_FX = {
    "melee"
   ]
  ],
+ "arpg_nt_paladin_zeal_notable_7": [
+  [
+   "leech",
+   0.03,
+   "melee"
+  ]
+ ],
  "arpg_nt_rogue_shadow_notable_1": [
   [
    "dmg",
@@ -1642,6 +1688,13 @@ const ARPG_ASC_FX = {
    "minecraft:invisibility",
    2,
    0
+  ]
+ ],
+ "arpg_nt_rogue_shadow_notable_7": [
+  [
+   "dmg",
+   1.15,
+   "melee+target_low"
   ]
  ],
  "arpg_nt_rogue_blades_notable_1": [
@@ -1667,6 +1720,15 @@ const ARPG_ASC_FX = {
    0.15,
    2,
    "melee+dual_wield"
+  ]
+ ],
+ "arpg_nt_rogue_blades_notable_7": [
+  [
+   "hurt_effect",
+   "minecraft:strength",
+   3,
+   0,
+   0.2
   ]
  ],
  "arpg_nt_rogue_venom_notable_1": [
@@ -1696,6 +1758,15 @@ const ARPG_ASC_FX = {
    "melee"
   ]
  ],
+ "arpg_nt_rogue_venom_notable_7": [
+  [
+   "kill_spread",
+   "minecraft:poison",
+   3,
+   0,
+   3
+  ]
+ ],
  "arpg_nt_ranger_marksman_notable_1": [
   [
    "dmg",
@@ -1717,6 +1788,16 @@ const ARPG_ASC_FX = {
    5,
    0,
    1.0,
+   "projectile"
+  ]
+ ],
+ "arpg_nt_ranger_marksman_notable_7": [
+  [
+   "hit_effect",
+   "minecraft:weakness",
+   3,
+   0,
+   0.3,
    "projectile"
   ]
  ],
@@ -1746,6 +1827,13 @@ const ARPG_ASC_FX = {
    0
   ]
  ],
+ "arpg_nt_ranger_hunter_notable_7": [
+  [
+   "dmg",
+   1.15,
+   "arrow+target_low"
+  ]
+ ],
  "arpg_nt_ranger_survival_notable_1": [
   [
    "hurt_effect",
@@ -1768,6 +1856,15 @@ const ARPG_ASC_FX = {
    0.02
   ]
  ],
+ "arpg_nt_ranger_survival_notable_7": [
+  [
+   "hurt_effect",
+   "minecraft:regeneration",
+   3,
+   0,
+   0.15
+  ]
+ ],
  "arpg_nt_sorcerer_fire_notable_1": [
   [
    "ignite",
@@ -1788,6 +1885,14 @@ const ARPG_ASC_FX = {
    "kill_ignite",
    3,
    3
+  ]
+ ],
+ "arpg_nt_sorcerer_fire_notable_7": [
+  [
+   "splash",
+   0.15,
+   2,
+   "spell:fire"
   ]
  ],
  "arpg_nt_sorcerer_ice_notable_1": [
@@ -1815,6 +1920,13 @@ const ARPG_ASC_FX = {
    0
   ]
  ],
+ "arpg_nt_sorcerer_ice_notable_7": [
+  [
+   "dmg",
+   1.15,
+   "spell:ice+target_low"
+  ]
+ ],
  "arpg_nt_sorcerer_storm_notable_1": [
   [
    "splash",
@@ -1837,6 +1949,13 @@ const ARPG_ASC_FX = {
    2,
    0,
    0.3,
+   "spell:lightning"
+  ]
+ ],
+ "arpg_nt_sorcerer_storm_notable_7": [
+  [
+   "leech",
+   0.03,
    "spell:lightning"
   ]
  ],
@@ -1865,6 +1984,14 @@ const ARPG_ASC_FX = {
    0
   ]
  ],
+ "arpg_nt_necromancer_bone_notable_7": [
+  [
+   "splash",
+   0.15,
+   2,
+   "summon"
+  ]
+ ],
  "arpg_nt_necromancer_blood_notable_1": [
   [
    "leech",
@@ -1883,6 +2010,12 @@ const ARPG_ASC_FX = {
   [
    "kill_heal",
    0.03
+  ]
+ ],
+ "arpg_nt_necromancer_blood_notable_7": [
+  [
+   "kill_heal",
+   0.02
   ]
  ],
  "arpg_nt_necromancer_curse_notable_1": [
@@ -1911,6 +2044,16 @@ const ARPG_ASC_FX = {
    3
   ]
  ],
+ "arpg_nt_necromancer_curse_notable_7": [
+  [
+   "hit_effect",
+   "minecraft:slowness",
+   2,
+   0,
+   0.3,
+   "spell:eldritch"
+  ]
+ ],
  "arpg_ms_warrior_defense_w1_mastery_skill": [
   [
    "dmg",
@@ -1926,6 +2069,13 @@ const ARPG_ASC_FX = {
   ]
  ],
  "arpg_ms_warrior_defense_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:area"
+  ]
+ ],
+ "arpg_ms_warrior_defense_w4_mastery_skill": [
   [
    "dmg",
    1.1,
@@ -1953,6 +2103,13 @@ const ARPG_ASC_FX = {
    "skill:attack"
   ]
  ],
+ "arpg_ms_warrior_twohanded_w4_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:attack"
+  ]
+ ],
  "arpg_ms_warrior_command_w1_mastery_skill": [
   [
    "dmg",
@@ -1968,6 +2125,13 @@ const ARPG_ASC_FX = {
   ]
  ],
  "arpg_ms_warrior_command_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:movement"
+  ]
+ ],
+ "arpg_ms_warrior_command_w4_mastery_skill": [
   [
    "dmg",
    1.1,
@@ -1995,6 +2159,13 @@ const ARPG_ASC_FX = {
    "skill:projectile"
   ]
  ],
+ "arpg_ms_paladin_holy_w4_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:projectile"
+  ]
+ ],
  "arpg_ms_paladin_bulwark_w1_mastery_skill": [
   [
    "dmg",
@@ -2010,6 +2181,13 @@ const ARPG_ASC_FX = {
   ]
  ],
  "arpg_ms_paladin_bulwark_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+shield"
+  ]
+ ],
+ "arpg_ms_paladin_bulwark_w4_mastery_skill": [
   [
    "dmg",
    1.1,
@@ -2037,6 +2215,13 @@ const ARPG_ASC_FX = {
    "skill:attack"
   ]
  ],
+ "arpg_ms_paladin_zeal_w4_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:attack"
+  ]
+ ],
  "arpg_ms_rogue_shadow_w1_mastery_skill": [
   [
    "dmg",
@@ -2052,6 +2237,13 @@ const ARPG_ASC_FX = {
   ]
  ],
  "arpg_ms_rogue_shadow_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+target_full"
+  ]
+ ],
+ "arpg_ms_rogue_shadow_w4_mastery_skill": [
   [
    "dmg",
    1.1,
@@ -2079,6 +2271,13 @@ const ARPG_ASC_FX = {
    "skill:attack"
   ]
  ],
+ "arpg_ms_rogue_blades_w4_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:attack"
+  ]
+ ],
  "arpg_ms_rogue_venom_w1_mastery_skill": [
   [
    "dmg",
@@ -2094,6 +2293,13 @@ const ARPG_ASC_FX = {
   ]
  ],
  "arpg_ms_rogue_venom_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+cursed"
+  ]
+ ],
+ "arpg_ms_rogue_venom_w4_mastery_skill": [
   [
    "dmg",
    1.1,
@@ -2121,6 +2327,13 @@ const ARPG_ASC_FX = {
    "skill:projectile"
   ]
  ],
+ "arpg_ms_ranger_marksman_w4_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:projectile"
+  ]
+ ],
  "arpg_ms_ranger_hunter_w1_mastery_skill": [
   [
    "dmg",
@@ -2136,6 +2349,13 @@ const ARPG_ASC_FX = {
   ]
  ],
  "arpg_ms_ranger_hunter_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:bow"
+  ]
+ ],
+ "arpg_ms_ranger_hunter_w4_mastery_skill": [
   [
    "dmg",
    1.1,
@@ -2163,6 +2383,13 @@ const ARPG_ASC_FX = {
    "skill+slowed"
   ]
  ],
+ "arpg_ms_ranger_survival_w4_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+slowed"
+  ]
+ ],
  "arpg_ms_sorcerer_fire_w1_mastery_skill": [
   [
    "dmg",
@@ -2178,6 +2405,13 @@ const ARPG_ASC_FX = {
   ]
  ],
  "arpg_ms_sorcerer_fire_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:projectile"
+  ]
+ ],
+ "arpg_ms_sorcerer_fire_w4_mastery_skill": [
   [
    "dmg",
    1.1,
@@ -2205,6 +2439,13 @@ const ARPG_ASC_FX = {
    "skill:area"
   ]
  ],
+ "arpg_ms_sorcerer_ice_w4_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:area"
+  ]
+ ],
  "arpg_ms_sorcerer_storm_w1_mastery_skill": [
   [
    "dmg",
@@ -2220,6 +2461,13 @@ const ARPG_ASC_FX = {
   ]
  ],
  "arpg_ms_sorcerer_storm_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:spell"
+  ]
+ ],
+ "arpg_ms_sorcerer_storm_w4_mastery_skill": [
   [
    "dmg",
    1.1,
@@ -2247,6 +2495,13 @@ const ARPG_ASC_FX = {
    "summon"
   ]
  ],
+ "arpg_ms_necromancer_bone_w4_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "summon"
+  ]
+ ],
  "arpg_ms_necromancer_blood_w1_mastery_skill": [
   [
    "dmg",
@@ -2268,6 +2523,13 @@ const ARPG_ASC_FX = {
    "skill:projectile"
   ]
  ],
+ "arpg_ms_necromancer_blood_w4_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill:projectile"
+  ]
+ ],
  "arpg_ms_necromancer_curse_w1_mastery_skill": [
   [
    "dmg",
@@ -2283,6 +2545,13 @@ const ARPG_ASC_FX = {
   ]
  ],
  "arpg_ms_necromancer_curse_w3_mastery_skill": [
+  [
+   "dmg",
+   1.1,
+   "skill+cursed"
+  ]
+ ],
+ "arpg_ms_necromancer_curse_w4_mastery_skill": [
   [
    "dmg",
    1.1,
