@@ -769,8 +769,9 @@ const arpgStRatio = (ctx, hit, mods, base) => {
   var off = arpgStMods(p, [ARPG_ST_NO_CRIT].concat(base || []))
   try {
     var without = arpgStSkillDamage(ctx, hit)
+    var withMods = 0
     var undo = arpgStMods(p, mods)
-    try { var withMods = arpgStSkillDamage(ctx, hit) } finally { undo() }
+    try { withMods = arpgStSkillDamage(ctx, hit) } finally { undo() }
     return [withMods, without]
   } finally { off() }
 }
@@ -832,8 +833,9 @@ const arpgStScalingCases = (ctx) => {
       if (live !== school) return ['SKIP', `Iron's spell config is not built yet (${gem} reports school ${live}, not ${school}); it is once a player has joined`]
     }
     var p0 = Number(sp.getSpellPower(1, p))
+    var p1 = 0
     var undo = arpgStMods(p, [[attr, 0.3, 'multiply_base']])
-    try { var p1 = Number(sp.getSpellPower(1, p)) } finally { undo() }
+    try { p1 = Number(sp.getSpellPower(1, p)) } finally { undo() }
     return arpgStRatioResult([p1, p0], 1.3, `${gem} (${school}) power with +30% ${attr.split(':')[1]}`)
   }
   out.push(['scaling.power.spell_power', power('arrow_volley', 'irons_spellbooks:spell_power')])
