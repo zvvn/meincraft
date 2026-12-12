@@ -190,7 +190,7 @@ KUBEJS_RENAMED = [
     (r"\.getType\(\)", "Entity.getType() is getEntityType() in KubeJS (entity.type is the id string)"),
     (r"\.hurt\(", "LivingEntity.hurt(source, amount) is hidden in KubeJS: use attack(source, amount)"),
     (r"\.setDeltaMovement\(", "Entity.setDeltaMovement is hidden in KubeJS: use setMotion(x, y, z)"),
-    (r"\.getGameTime\(", "Level.getGameTime() is hidden in KubeJS: use level.gameTime"),
+    (r"\.getGameTime\(", "Level.getGameTime() is hidden in KubeJS, and level.gameTime read as NaN in the maps boot test: keep a tick counter in persistent data (see arpgMpNow)"),
     (r"\.set[XY]Rot\(", "Entity.setYRot/setXRot are hidden in KubeJS: use a tp command with a rotation"),
 ]
 LOADCLASS_IN_FN = re.compile(r"^[ \t]+(?:const|let|var)\s+\w+\s*=\s*Java\.loadClass\(", re.M)
