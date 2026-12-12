@@ -65,7 +65,7 @@ const arpgMpLevel = (server) => {
   return found
 }
 const arpgMpIn = (entity) => String(entity.level.dimension) === ARPG_MAPS.DIM
-const arpgMpNow = (server) => Number(server.overworld().getGameTime())
+const arpgMpNow = (server) => Number(server.overworld().gameTime)
 
 // Every map that is open (or being built): plot -> compound, in the server's persistent data.
 const arpgMpAll = (server) => {
