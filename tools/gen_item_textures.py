@@ -150,7 +150,30 @@ SIGIL = [
 SIGIL_PAL = {"k": (40, 16, 60), "L": (240, 200, 255), "l": (190, 120, 240), "M": (220, 170, 255),
              "m": (160, 90, 220), "d": (100, 50, 150)}
 
+
+# Map (startup_scripts/arpg_items.js): a folded parchment map with a red route and an X.
+MAP = [
+    "................",
+    "................",
+    ".kkkkkkkkkkkkkk.",
+    ".kppPppppPpppPk.",
+    ".kpprrppPpppppk.",
+    ".kpPprpppppPppk.",
+    ".kppprrrpPppppk.",
+    ".kPpppprpppxpxk.",
+    ".kpppPprrpppxpk.",
+    ".kppppppprrxpxk.",
+    ".kpPpppPppppppk.",
+    ".kpppppppPpppPk.",
+    ".kkkkkkkkkkkkkk.",
+    "................",
+    "................",
+    "................",
+]
+MAP_PAL = {"k": (70, 48, 26), "p": (226, 204, 150), "P": (196, 170, 112), "r": (176, 40, 32), "x": (120, 20, 20)}
+
 ITEMS = {
+    "map": (MAP, MAP_PAL),
     "jewel": (GEM, GEM_PAL),
     "skill_gem": (SKILL_GEM, SKILL_GEM_PAL),
     "support_gem": (SKILL_GEM, SUPPORT_GEM_PAL),
@@ -260,7 +283,50 @@ BENCH_SIDE = [
 BENCH_PAL = {"k": (28, 22, 18), "s": (140, 140, 146), "S": (115, 115, 122), "w": (150, 104, 60), "d": (104, 70, 40),
              "i": (120, 124, 132), "T": (40, 190, 185), "t": (200, 255, 250)}
 
+
+# The Map Device (startup_scripts/arpg_blocks.js): a dark stone altar with a glowing purple portal ring on top.
+DEVICE_TOP = [
+    "kkkkkkkkkkkkkkkk",
+    "ksSsssssssssSssk",
+    "kssssvvvvvvssssk",
+    "ksssvVVVVVVvsssk",
+    "kssvVvppppvVvssk",
+    "ksvVvpPPPPpvVvsk",
+    "ksvVpPPwwPPpVvsk",
+    "ksvVpPwWWwPpVvsk",
+    "ksvVpPwWWwPpVvsk",
+    "ksvVpPPwwPPpVvsk",
+    "ksvVvpPPPPpvVvsk",
+    "kssvVvppppvVvssk",
+    "ksssvVVVVVVvsssk",
+    "kssssvvvvvvssssk",
+    "ksSssssssssssSsk",
+    "kkkkkkkkkkkkkkkk",
+]
+DEVICE_SIDE = [
+    "kkkkkkkkkkkkkkkk",
+    "kvVvVvVvVvVvVvVk",
+    "kkkkkkkkkkkkkkkk",
+    "ksssSsssssSssssk",
+    "kssssssssssssssk",
+    "kssvssssssssvssk",
+    "ksvVvsssssSvVvsk",
+    "kssvssssssssvssk",
+    "kssssSsssssssssk",
+    "kssssssssssssssk",
+    "ksSssssssSssssSk",
+    "kkkkkkkkkkkkkkkk",
+    "kssssssssssssssk",
+    "ksSsssssssssSssk",
+    "kssssssssssssssk",
+    "kkkkkkkkkkkkkkkk",
+]
+DEVICE_PAL = {"k": (22, 18, 26), "s": (70, 66, 78), "S": (56, 52, 64), "v": (90, 40, 140), "V": (150, 70, 220),
+              "p": (190, 110, 255), "P": (220, 160, 255), "w": (245, 220, 255), "W": (255, 255, 255)}
+
 BLOCKS = {
+    "map_device_top": (DEVICE_TOP, DEVICE_PAL),
+    "map_device_side": (DEVICE_SIDE, DEVICE_PAL),
     "gem_bench_top": (BENCH_TOP, BENCH_PAL),
     "gem_bench_side": (BENCH_SIDE, BENCH_PAL),
     "stash_side": (STASH_SIDE, STASH_PAL),

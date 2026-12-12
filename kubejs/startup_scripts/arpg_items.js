@@ -46,4 +46,11 @@ StartupEvents.registry('item', event => {
     .displayName('Linking Sigil')
     .maxStackSize(16)
     .rarity('epic')   // tooltip: client_scripts/arpg_gear_tooltip.js
+
+  // Map: a tier, rarity, theme and modifiers in its custom data, opened at a Map Device (server_scripts/arpg_maps.js).
+  // Its name and description are set when it is made; this display name only shows on a bare /give.
+  event.create('map')
+    .displayName('Map')
+    .maxStackSize(1)
+    .rarity('common')
 })

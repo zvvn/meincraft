@@ -147,6 +147,8 @@ const arpgHoEnsure = (server, uuid, name) => {
   try { arpgPsHideoutEnsure(server, level, slot) } catch (e) { console.error(`[hideout] plot ${slot} stash: ${e}`) }
   // and a Gemcutter's Bench beside the Stash (arpg_gems.js)
   try { arpgGmHideoutEnsure(server, level, slot) } catch (e) { console.error(`[hideout] plot ${slot} bench: ${e}`) }
+  // and a Map Device near it (arpg_maps.js)
+  try { arpgMpHideoutEnsure(server, level, slot) } catch (e) { console.error(`[hideout] plot ${slot} map device: ${e}`) }
   return slot
 }
 
@@ -212,6 +214,7 @@ const arpgHoSendBack = (player, msg) => {
 const arpgHoBlocked = (player) => {
   if (!player.isAlive()) return 'You are dead.'
   if (player.persistentData.contains('arpg_arena_slot')) return 'Finish your trial first.'
+  if (arpgMpIn(player)) return 'Leave the map first: step back onto its portal pad, or use /map leave.'
   if (!arpgHoInHideout(player) && player.getLastHurtByMob() != null) return 'You are in combat. Get clear of monsters for a few seconds first.'
   return null
 }
