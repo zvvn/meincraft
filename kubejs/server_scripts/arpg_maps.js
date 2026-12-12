@@ -19,6 +19,7 @@
 //   A map closes 60 minutes after it opened, 10 minutes after it was completed, or after 5 minutes empty with
 //   no portals left. Anyone still inside is sent back to where they entered from. Plot numbers only go up.
 //
+// Top-level code runs before arpg_maps_data.js loads, so handlers name the Device by its id, not ARPG_MAPS.DEVICE.
 // Rules inside (ops in creative and spectators are exempt): nobody breaks or places blocks, explosions break no
 // blocks, buckets, fire and spawn eggs do nothing, /hideout is blocked (leave by the pad or /map leave), and
 // falling into the void or going past the plot edge puts you back at the entrance.
@@ -275,7 +276,7 @@ const arpgMpUseDevice = (player) => {
   list.forEach(slot => player.tell(Text.green('[Enter] ').clickRunCommand(`/map enter ${slot}`).append(arpgMpDescribe(player.server, slot))))
 }
 
-BlockEvents.rightClicked(ARPG_MAPS.DEVICE, event => {
+BlockEvents.rightClicked('kubejs:map_device', event => {
   const p = event.player, b = event.block
   if (!p || p.level.isClientSide()) return
   if (String(event.hand) === 'MAIN_HAND') {
@@ -293,7 +294,7 @@ BlockEvents.rightClicked(ARPG_MAPS.DEVICE, event => {
 })
 
 // Players never place a Device (they never hold one); ops in creative can.
-BlockEvents.placed(ARPG_MAPS.DEVICE, event => {
+BlockEvents.placed('kubejs:map_device', event => {
   const p = event.player
   if (p && p.isPlayer() && !(p.hasPermissions(2) && p.isCreative())) event.cancel()
 })
