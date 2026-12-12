@@ -118,7 +118,7 @@ hash = "88bf43c29582250a74eed1b178674f2cd35780fcf4cca0eaa40a69ce6dc3542b"
 
 [[files]]
 file = "kubejs/client_scripts/arpg_charsheet.js"
-hash = "64f6dffe42f1b73d6703e5082725a3a2c01de13ffc5358583260f642e67d8233"
+hash = "ac529e0e58f2b46d25ab5b0c8804e5dd5a7bf0bd868bbc522262f857c833ec2a"
 
 [[files]]
 file = "kubejs/client_scripts/arpg_epicfight_attack.js"
@@ -1814,7 +1814,7 @@ hash = "997f5ff5ba550c27517b8b67c6507939f434fb1a53ab92cfae2bb2cd97635f20"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town.js"
-hash = "c73a1dced50d9c7a6d9846de43f88dbbd810d4dee5722d756ff6bd763376b97c"
+hash = "28941fb847bde1c38b20dda8ce9ba49caf107399167fdf9aa8766ef12614b1ad"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town_data.js"
@@ -1850,7 +1850,7 @@ hash = "60312f08dd3c2666fdfaef671b627ec25b45970e8e6f462230a668fd01dbbd3b"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_charsheet_client.js"
-hash = "894134d1912b413bd50a2cad95b8b3bb4efce9df7dfb958c3e3ebffc8847c514"
+hash = "b44ab3c96cd1e9e1da945956212b563e234dab063e2f9c2099bdc21c223d18ff"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_items.js"
