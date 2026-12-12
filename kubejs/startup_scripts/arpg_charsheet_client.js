@@ -52,8 +52,9 @@ const arpgCsIsOpen = () => {
 }
 // closedAt: the C that closes the page is still held on the next tick, when no screen is open, and KubeJS would
 // report it as a new press; client_scripts/arpg_charsheet.js ignores presses right after a close.
-const arpgCsClose = () => {
+const arpgCsClose = (why) => {
   var mc = $ArpgCsMc.getInstance()
+  console.info(`[arpg] character sheet closed (${why || '?'})`)
   global.arpgSheet.screen = null
   global.arpgSheet.closedAt = Date.now()
   mc.setScreen(null)
@@ -74,18 +75,27 @@ const arpgCsLayout = (screen) => {
   return { x: x, y: y, w: w, h: h, tabsY: tabsY, tabW: Math.floor((w - 2 * ARPG_CS_UI.PAD) / 3), listTop: listTop, listBottom: listBottom }
 }
 
-const arpgCsText = (g, font, s, x, y, color) => g.drawString(font, arpgCsLit(s), Math.round(x), Math.round(y), color, true)
-const arpgCsCentered = (g, font, s, cx, y, color) => {
-  var c = arpgCsLit(s)
-  g.drawString(font, c, Math.round(cx - font.width(c) / 2), Math.round(y), color, true)
+// Overloaded Java methods are called by their exact signature: KubeJS can turn almost any value into a
+// Component or an ItemStack, so Rhino may not be able to choose between, for example, renderTooltip(Font,
+// List, int, int) and renderTooltip(Font, Component, int, int), and throws. That error closed the page on its
+// first frame (the mouse starts in the middle of the screen, over a row, so a tooltip is drawn at once).
+const ARPG_CS_SIG = {
+  DRAW: 'drawString(net.minecraft.client.gui.Font,net.minecraft.network.chat.Component,int,int,int,boolean)',
+  TOOLTIP: 'renderTooltip(net.minecraft.client.gui.Font,java.util.List,int,int)',
+  WIDTH: 'width(net.minecraft.network.chat.FormattedText)',
+  SPLIT: 'split(net.minecraft.network.chat.FormattedText,int)',
+  SUBSTR: 'plainSubstrByWidth(java.lang.String,int)',
+  FILL: 'fill(int,int,int,int,int)'
 }
-const arpgCsWidth = (font, s) => font.width(arpgCsLit(s))
+const arpgCsText = (g, font, s, x, y, color) => g[ARPG_CS_SIG.DRAW](font, arpgCsLit(s), Math.round(x) | 0, Math.round(y) | 0, color | 0, true)
+const arpgCsWidth = (font, s) => Number(font[ARPG_CS_SIG.WIDTH](arpgCsLit(s)))
+const arpgCsCentered = (g, font, s, cx, y, color) => arpgCsText(g, font, s, cx - arpgCsWidth(font, s) / 2, y, color)
 
 // A filled bar with centred text, like PoE's globes laid flat.
 const arpgCsBar = (g, font, x, y, w, h, frac, fg, bg, label) => {
   frac = Math.max(0, Math.min(1, frac || 0))
-  g.fill(x - 1, y - 1, x + w + 1, y + h + 1, ARPG_CS_UI.BORDER_DARK)
-  g.fill(x, y, x + w, y + h, bg)
+  g[ARPG_CS_SIG.FILL](x - 1, y - 1, x + w + 1, y + h + 1, ARPG_CS_UI.BORDER_DARK)
+  g[ARPG_CS_SIG.FILL](x, y, x + w, y + h, bg)
   if (frac > 0) g.fillGradient(x, y, x + Math.round(w * frac), y + h, fg, bg)
   if (label) arpgCsCentered(g, font, label, x + w / 2, y + Math.floor((h - 8) / 2), ARPG_CS_UI.TEXT)
 }
@@ -97,7 +107,7 @@ const arpgCsDraw = (screen, g, mx, my) => {
   var mc = $ArpgCsMc.getInstance(), font = mc.font
   var U = ARPG_CS_UI, L = arpgCsLayout(screen)
   screen.renderTransparentBackground(g)
-  g.fill(L.x, L.y, L.x + L.w, L.y + L.h, U.BG)
+  g[ARPG_CS_SIG.FILL](L.x, L.y, L.x + L.w, L.y + L.h, U.BG)
   g.renderOutline(L.x, L.y, L.w, L.h, U.BORDER)
   g.renderOutline(L.x + 2, L.y + 2, L.w - 4, L.h - 4, U.BORDER_DARK)
   if (!d) { arpgCsCentered(g, font, 'Loading...', L.x + L.w / 2, L.y + L.h / 2, U.DIM); return }
@@ -124,7 +134,7 @@ const arpgCsDraw = (screen, g, mx, my) => {
     var tx = L.x + U.PAD + i * L.tabW
     var on = i === st.tab
     var hover = mx >= tx && mx < tx + L.tabW - 2 && my >= L.tabsY && my < L.tabsY + 14
-    g.fill(tx, L.tabsY, tx + L.tabW - 2, L.tabsY + 14, on ? U.TAB_ON : U.TAB)
+    g[ARPG_CS_SIG.FILL](tx, L.tabsY, tx + L.tabW - 2, L.tabsY + 14, on ? U.TAB_ON : U.TAB)
     g.renderOutline(tx, L.tabsY, L.tabW - 2, 14, on ? U.BORDER : U.BORDER_DARK)
     arpgCsCentered(g, font, `${i + 1}  ${t.name}`, tx + (L.tabW - 2) / 2, L.tabsY + 3, on ? U.TITLE : (hover ? U.TEXT : U.DIM))
   })
@@ -144,13 +154,13 @@ const arpgCsDraw = (screen, g, mx, my) => {
     if (r.h) {
       arpgCsText(g, font, r.h, left, ry + 2, U.HEAD)
       var hw = arpgCsWidth(font, r.h)
-      g.fill(left + hw + 4, ry + 6, right, ry + 7, U.BORDER_DARK)
+      g[ARPG_CS_SIG.FILL](left + hw + 4, ry + 6, right, ry + 7, U.BORDER_DARK)
       continue
     }
     var over = mx >= left - 2 && mx < right + 2 && my >= ry && my < ry + U.ROW && my >= L.listTop && my < L.listBottom
-    if (over) { g.fill(left - 2, ry, right + 2, ry + U.ROW, U.HOVER); hovered = r }
+    if (over) { g[ARPG_CS_SIG.FILL](left - 2, ry, right + 2, ry + U.ROW, U.HOVER); hovered = r }
     var vw = r.v ? arpgCsWidth(font, r.v) : 0
-    var lab = font.plainSubstrByWidth(String(r.l), Math.max(10, right - left - vw - 6))
+    var lab = String(font[ARPG_CS_SIG.SUBSTR](String(r.l), Math.max(10, right - left - vw - 6) | 0))
     arpgCsText(g, font, lab, left + 4, ry + 2, U.LABEL)
     if (r.v) arpgCsText(g, font, r.v, right - vw, ry + 2, r.s > 0 ? U.UP : (r.s < 0 ? U.DOWN : U.TEXT))
   }
@@ -158,16 +168,16 @@ const arpgCsDraw = (screen, g, mx, my) => {
   if (maxScroll > 0) {
     var trackH = viewH, thumbH = Math.max(12, Math.floor(viewH * viewH / (rows.length * U.ROW)))
     var thumbY = L.listTop + Math.floor((trackH - thumbH) * st.scroll / maxScroll)
-    g.fill(L.x + L.w - U.PAD - 3, L.listTop, L.x + L.w - U.PAD - 1, L.listBottom, U.BORDER_DARK)
-    g.fill(L.x + L.w - U.PAD - 3, thumbY, L.x + L.w - U.PAD - 1, thumbY + thumbH, U.BORDER)
+    g[ARPG_CS_SIG.FILL](L.x + L.w - U.PAD - 3, L.listTop, L.x + L.w - U.PAD - 1, L.listBottom, U.BORDER_DARK)
+    g[ARPG_CS_SIG.FILL](L.x + L.w - U.PAD - 3, thumbY, L.x + L.w - U.PAD - 1, thumbY + thumbH, U.BORDER)
   }
   arpgCsCentered(g, font, 'Hover: details · 1-3 or Tab: tabs · C or Esc: close', cx, L.y + L.h - 11, U.DIM)
 
   if (hovered && hovered.t) {
     var lines = new $ArpgCsList()
     lines.add(Text.gold(String(hovered.l + (hovered.v ? ': ' + hovered.v : ''))).getVisualOrderText())
-    font.split(arpgCsLit(hovered.t), 200).forEach(l => lines.add(l))
-    g.renderTooltip(font, lines, Math.round(mx), Math.round(my))
+    font[ARPG_CS_SIG.SPLIT](arpgCsLit(hovered.t), 200).forEach(l => lines.add(l))
+    g[ARPG_CS_SIG.TOOLTIP](font, lines, Math.round(mx) | 0, Math.round(my) | 0)
   }
 }
 
@@ -187,8 +197,11 @@ if (ARPG_CS_CLIENT) {
     if (!arpgCsIsOpen() || e.getScreen() != global.arpgSheet.screen) return
     try { arpgCsDraw(e.getScreen(), e.getGuiGraphics(), e.getMouseX(), e.getMouseY()) }
     catch (err) {
-      console.error(`[arpg] character sheet draw failed: ${err}`)
-      arpgCsClose()
+      // Keep the page open (closing it on an error looked like a page that never opens), say so on screen,
+      // and log the error once per page so it can be found in logs/kubejs/client.log.
+      var st = global.arpgSheet
+      if (!st.errLogged) { st.errLogged = true; console.error(`[arpg] character sheet draw failed: ${err}`) }
+      try { arpgCsText(e.getGuiGraphics(), $ArpgCsMc.getInstance().font, 'Character sheet error: see logs/kubejs/client.log', 8, 8, ARPG_CS_UI.DOWN) } catch (err2) { /* nothing more to do */ }
     }
   })
 
@@ -198,7 +211,11 @@ if (ARPG_CS_CLIENT) {
     var mc = $ArpgCsMc.getInstance()
     var key = arpgCsKey()
     var st = global.arpgSheet
-    if (code === 256 || (key && key.matches(code, scan)) || mc.options.keyInventory.matches(code, scan)) arpgCsClose()
+    if (code === 256) arpgCsClose('Esc')
+    else if ((key && key.matches(code, scan)) || mc.options.keyInventory.matches(code, scan)) {
+      // Holding C makes the keyboard repeat it; a repeat right after the page opened must not close it.
+      if (Date.now() - (st.openedAt || 0) > 300) arpgCsClose('key')
+    }
     else if (code === 258 || code === 262) arpgCsSetTab(st.data ? (st.tab + 1) % st.data.tabs.length : 0)   // Tab, right arrow
     else if (code === 263) arpgCsSetTab(st.data ? (st.tab + st.data.tabs.length - 1) % st.data.tabs.length : 0)   // left arrow
     else if (code >= 49 && code <= 51) arpgCsSetTab(code - 49)   // 1, 2, 3
@@ -227,7 +244,10 @@ if (ARPG_CS_CLIENT) {
 
   NativeEvents.onEvent('net.neoforged.neoforge.client.event.ScreenEvent$Closing', e => {
     var st = global.arpgSheet
-    if (st.screen && e.getScreen() == st.screen) st.screen = null
+    if (st.screen && e.getScreen() == st.screen) {
+      console.info('[arpg] character sheet closed by the game or another mod')
+      st.screen = null
+    }
   })
 
   // While the page is open, ask the server for fresh numbers twice a second.

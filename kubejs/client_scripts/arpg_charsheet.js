@@ -27,7 +27,10 @@ NetworkEvents.dataReceived('arpg_sheet', event => {
     st.want = 0
     st.scroll = 0
     st.ticks = 0
+    st.openedAt = Date.now()
+    st.errLogged = false
     st.screen = new $ArpgCsScreen($ArpgCsText.literal('Character'))
     Client.setScreen(st.screen)
+    console.info('[arpg] character sheet opened')
   }
 })
