@@ -6,6 +6,8 @@
 //  2. Generate the chunks there, fill any gap under the town with stone and dirt, place the 16 tiles,
 //     and blend a 14-block ring of terrain around the walls down (or up) to the natural ground.
 //  3. Move world spawn to the plaza below the bell tower and spawn the townsfolk (arpg_story.js).
+//  4. For the first 10 minutes of play, stray drops the build left to fall around the town (leaves decaying
+//     from cut trees, torches and flowers that lost their block) are cleared; see "stray drops" below.
 //
 // Inside the walls, blocks can't be broken or placed except by ops in creative, explosions do no
 // block damage, buckets and fire items don't work, lightning doesn't strike, monsters don't spawn,
@@ -26,7 +28,9 @@ const ARPG_TOWN_CFG = {
   BLEND: 14,            // width of the terrain ring blended into the town's ground level
   MIN_Y: 63,            // sea level + 1
   MAX_Y: 130,
-  PROTECT_PAD: 2        // protection reaches this far past the town square
+  PROTECT_PAD: 2,       // protection reaches this far past the town square
+  DEBRIS_MARGIN: 24,    // stray drops from the build are cleared this far past the blend ring
+  DEBRIS_TICKS: 12000   // ...for this long (10 minutes, counted only while a player is in the overworld)
 }
 
 const arpgTownState = (server) => {
@@ -99,6 +103,7 @@ const arpgTownBuild = (server, site) => {
   const ox = site.x, oz = site.z, groundY = site.y, oy = groundY - G
   const o = 'execute in minecraft:overworld run '
   const t0 = Date.now()
+  arpgTownDebrisStart(server, ox, oz)
 
   // 1. chunks: generate everything the town and its blend ring touch, and keep them loaded meanwhile
   const c0x = (ox - B) >> 4, c1x = (ox + S + B) >> 4, c0z = (oz - B) >> 4, c1z = (oz + S + B) >> 4
@@ -152,11 +157,14 @@ const arpgTownBuild = (server, site) => {
     }
   }
 
-  // 5. whatever was living or lying there: villagers, mobs, minecarts, armor stands, then any drops
+  // 5. whatever was living or lying there: villagers, mobs, minecarts, armor stands, then any drops,
+  //    which are swept from every chunk generated above and the debris margin, not just the town
   const sel = `x=${ox - B},y=${oy - 16},z=${oz - B},dx=${S + 2 * B},dy=${H + 32},dz=${S + 2 * B}`
   arpgRun(server, `${o}kill @e[type=!minecraft:player,${sel}]`)
-  arpgRun(server, `${o}kill @e[type=minecraft:item,${sel}]`)
-  arpgRun(server, `${o}kill @e[type=minecraft:experience_orb,${sel}]`)
+  const db = arpgTownDebrisBox(server)
+  const dsel = `x=${db.x0},y=${oy - 48},z=${db.z0},dx=${db.x1 - db.x0},dy=${H + 128},dz=${db.z1 - db.z0}`
+  arpgRun(server, `${o}kill @e[type=minecraft:item,${dsel}]`)
+  arpgRun(server, `${o}kill @e[type=minecraft:experience_orb,${dsel}]`)
 
   for (let cx = c0x; cx <= c1x; cx++) for (let cz = c0z; cz <= c1z; cz++) level.setChunkForced(cx, cz, false)
 
@@ -173,6 +181,72 @@ const arpgTownBuild = (server, site) => {
   console.info(`[town] Lanternfall placed at ${ox} ${oy} ${oz} (ground ${groundY}, site score ${site.score.toFixed(1)}) in ${Date.now() - t0} ms; bell ${ok ? 'found' : 'MISSING'}`)
   return ok
 }
+
+// ---------------------------------------------------------------- stray drops from the build
+// Clearing and blending the land leaves things to fall off after the build: torches, flowers and snow lose
+// the block they stood on, sand and gravel drop onto them, and tree canopies cut in half hang on outside
+// the blend ring with no trunk, so their leaves decay into saplings, sticks and apples over the next
+// minutes (once a player is near enough for the chunks to tick). For DEBRIS_TICKS after a build, an item
+// that appears in the area around the town (but outside the town itself, which has its own rules in
+// arpg_safety.js) is stopped from spawning, unless a player could have caused it: a player within
+// ARPG_TOWN_DEBRIS_NEAR blocks (a block they broke, an item they threw) or something dying that tick
+// (mob loot, a player's death drops).
+const ARPG_TOWN_DEBRIS_NEAR = 12
+const ARPG_TOWN_DEBRIS = arpgShared('town_debris', { deathTick: -1 })
+
+const arpgTownDebrisStart = (server, ox, oz) => {
+  const pd = server.persistentData
+  const M = ARPG_TOWN_CFG.BLEND + ARPG_TOWN_CFG.DEBRIS_MARGIN
+  pd.putInt('arpg_town_debris_x0', ox - M)
+  pd.putInt('arpg_town_debris_z0', oz - M)
+  pd.putInt('arpg_town_debris_x1', ox + ARPG_TOWN.size + M)
+  pd.putInt('arpg_town_debris_z1', oz + ARPG_TOWN.size + M)
+  pd.putInt('arpg_town_debris_ticks', ARPG_TOWN_CFG.DEBRIS_TICKS)
+}
+
+// The area swept for stray drops (x1/z1 exclusive), or null once the sweep is over.
+const arpgTownDebrisBox = (server) => {
+  const pd = server.persistentData
+  if (pd.getInt('arpg_town_debris_ticks') <= 0) return null
+  return { x0: pd.getInt('arpg_town_debris_x0'), z0: pd.getInt('arpg_town_debris_z0'),
+    x1: pd.getInt('arpg_town_debris_x1'), z1: pd.getInt('arpg_town_debris_z1') }
+}
+
+EntityEvents.spawned(event => {
+  const e = event.entity
+  if (arpgTypeId(e) !== 'minecraft:item') return
+  const server = event.server
+  const b = arpgTownDebrisBox(server)
+  if (!b || !arpgTownOverworld(e.level)) return
+  const x = e.x, z = e.z
+  if (x < b.x0 || x >= b.x1 || z < b.z0 || z >= b.z1) return
+  if (arpgInTown(server, x, z, ARPG_TOWN_CFG.PROTECT_PAD)) return
+  if (e.getAge() !== 0) return                                  // loaded from disk, not a fresh drop
+  if (ARPG_TOWN_DEBRIS.deathTick === server.tickCount) return   // loot or death drops
+  var near = false
+  server.players.forEach(p => {
+    if (!near && arpgTownOverworld(p.level) && p.distanceToEntity(e) <= ARPG_TOWN_DEBRIS_NEAR) near = true
+  })
+  if (near) return
+  event.cancel()
+})
+
+EntityEvents.death(event => {
+  if (event.server.persistentData.getInt('arpg_town_debris_ticks') > 0) ARPG_TOWN_DEBRIS.deathTick = event.server.tickCount
+})
+
+ServerEvents.tick(event => {
+  const server = event.server
+  if (server.tickCount % 20 !== 7) return
+  const pd = server.persistentData
+  const left = pd.getInt('arpg_town_debris_ticks')
+  if (left <= 0) return
+  var here = false
+  server.players.forEach(p => { if (arpgTownOverworld(p.level)) here = true })
+  if (!here) return
+  pd.putInt('arpg_town_debris_ticks', left - 20)
+  if (left - 20 <= 0) console.info('[town] stopped clearing stray drops around Lanternfall')
+})
 
 // True when the bell is where the templates put it (i.e. the tiles were placed).
 const arpgTownCheck = (server) => {
