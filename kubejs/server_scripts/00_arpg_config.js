@@ -141,6 +141,16 @@ const arpgRun = (server, cmd) => server.runCommandSilent(cmd)
 
 const arpgDim = (entity) => String(entity.level.dimension)
 
+// Game clock in ticks, for timers and cooldowns. Level.getGameTime() is hidden in KubeJS and level.gameTime
+// reads as undefined (NaN once you add to it, which putLong refuses), so the pack keeps its own: a counter in the
+// server's persistent data, advanced every tick below. Like game time it carries over restarts and only runs
+// while the server does. (The maps realm keeps its own clock, arpgMpNow, the same way.)
+const arpgNow = (server) => Number(server.persistentData.getLong('arpg_clock'))
+ServerEvents.tick(event => {
+  const pd = event.server.persistentData
+  pd.putLong('arpg_clock', Number(pd.getLong('arpg_clock')) + 1)
+})
+
 // World Tier (1-7) of the zone an entity is in.
 const arpgZoneTier = (entity) => {
   const dim = arpgDim(entity)
