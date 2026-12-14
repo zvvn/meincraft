@@ -64,9 +64,8 @@ const arpgMpLevel = (server) => {
   return found
 }
 const arpgMpIn = (entity) => String(entity.level.dimension) === ARPG_MAPS.DIM
-// Map clock in ticks: kept in the server's persistent data and advanced by the lifecycle tick below, so it
-// carries over restarts. (Level.getGameTime is hidden in KubeJS, and level.gameTime read as NaN here.)
-const arpgMpNow = (server) => Number(server.persistentData.getLong('arpg_maps_clock'))
+// Map clock in ticks: the pack's clock (arpgNow, 00_arpg_config.js), which carries over restarts.
+const arpgMpNow = (server) => arpgNow(server)
 
 // Every map that is open (or being built): plot -> compound, in the server's persistent data.
 const arpgMpAll = (server) => {
@@ -611,7 +610,6 @@ const arpgMpClose = (server, slot, why) => {
 ServerEvents.tick(event => {
   const server = event.server
   if (server.tickCount % 20 !== 7) return
-  server.persistentData.putLong('arpg_maps_clock', arpgMpNow(server) + 20)
   const now = arpgMpNow(server)
   arpgMpSlots(server).forEach(slot => {
     var rec = arpgMpGet(server, slot)

@@ -146,7 +146,7 @@ const arpgDim = (entity) => String(entity.level.dimension)
 // reads as undefined (NaN once you add to it, which putLong refuses), so the pack keeps its own: the server's
 // tick count since start, plus where the clock stood when the server last stopped (saved in the server's
 // persistent data once a second). Like game time it carries over restarts and only runs while the server does.
-// (The maps realm keeps its own clock, arpgMpNow.)
+// Maps use it too (arpgMpNow in arpg_maps.js).
 const arpgNow = (server) => Number(server.persistentData.getLong('arpg_clock_base')) + Number(server.tickCount)
 ServerEvents.loaded(event => {
   const pd = event.server.persistentData
