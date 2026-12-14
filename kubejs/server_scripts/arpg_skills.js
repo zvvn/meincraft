@@ -202,6 +202,7 @@ const arpgSkHook = (name, cls, fn) => {
 }
 
 arpgSkHook('cast', 'SpellOnCastEvent', e => {
+  arpgQuestSkillUsed(e.entity)
   if (String(e.getCastSource()) !== 'SWORD') return
   const p = e.entity
   const active = arpgSkActive(p, String(e.getSpellId()))
