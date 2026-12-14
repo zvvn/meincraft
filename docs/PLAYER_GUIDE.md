@@ -273,8 +273,8 @@ Spells come from **Iron's Spells 'n Spellbooks**. Sorcerers and Necromancers liv
 Every active skill is a gem, like in Path of Exile. A gem is one spell at one level (*Fireball Gem, level 3*). Socket it into a weapon or a spellbook and the skill shows up on your spell wheel.
 
 - **Where:** at a **Gemcutter's Bench**. One stands next to every Stash: in your hideout and in Lanternfall's Gate Square.
-- **Socket:** hold the weapon or spellbook in your main hand and the gem in your off hand (F swaps hands), then right-click the Bench.
-- **Take out:** hold the weapon or book with an empty off hand and right-click the Bench. Your gems are listed in chat; click **[Take out]** (or type `/gems take <n>` while at the Bench). You always get the gem back at its level.
+- **The Bench screen:** right-click the Bench (with nothing to socket in your off hand) to open it. The **top row** shows your weapons and spellbooks: click one to pick it. The **middle row** shows the picked item's skills and, on a weapon, its support links: click a skill to take it out, or a support to unlink it (you always get it back at its level and grade). The **bottom row** shows the skill gems, support gems and Linking Sigils in your bags: click one to put it on the picked item.
+- **Quick way:** hold the weapon or spellbook in your main hand and the gem (or support, or sigil) in your off hand (F swaps hands), then right-click the Bench. **Sneak** and right-click for the old chat list with **[Take out]** and **[Unlink]** buttons (or type `/gems take <n>` while at the Bench).
 - **Weapons** (swords, axes, Epic Fight weapons, bows, crossbows, tridents, shields, staves) hold **1 skill**, cast while you hold the weapon in either hand. A new gem pushes the old one back into your inventory.
 - **Spellbooks** hold one skill per slot (copper 5, gold 8, netherite 12). Equip the book in its slot to use them.
 - **Level requirement:** a gem needs your character to be at least the level on its tooltip: level 1 gems at 1, level 2 at 8, then 16, 24, 34, 45, 56, 68, 80 and 92.
@@ -1350,6 +1350,7 @@ Newest first. One line per pack update that changes how the game plays.
 
 - **2026-12-10:** Walkthrough covers the chapter 4 and 5 story (Ilse Marrow, the Warden escape, the Listening Post, the sky-dock raid). New section [15. Commands](#15-commands): every pack command for players and ops, plus useful vanilla and mod admin commands. Testing moved to [16. Admin and testing](#16-admin-and-testing).
 
+- **2026-12-14:** The Gemcutter's Bench has a screen: right-click it to pick a weapon or spellbook, click gems and supports from your bags to socket or link them, and click a socketed one to take it out. Sneak for the old chat version.
 - **2026-12-10:** Scrolls in loot now show up as skill gems already: on the ground (mob drops) and in chests and barrels as you open them.
 - **2026-12-10:** Gems level up from 10% of your kill XP. Linking Sigils add support links (up to 5 per weapon). Ten new supports: Chill, Arc, Venom, Culling Strike, Executioner, Detonate, Minion Vigor, Swift Minions, Lifetap and Rallying. See [Skill gems](#skill-gems).
 - **2026-12-10:** The skill tree scales skill gems: Attack skills count as melee and Bow skills as arrows for every tree node, each mastery ring has a new "10% more damage with <region> skills" option, and ascendancy capstones give +1 level to themed gems. See [Skill gems](#skill-gems).
