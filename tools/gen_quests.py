@@ -247,7 +247,8 @@ QUEST_BOSSES = [
 ]
 GATES = ["early", "mid", "late", "endgame"]
 # Must match ARPG_NPCS (with dialogue nodes) and ARPG_STORY_STAGES in kubejs/server_scripts/arpg_story*.js
-STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin", "wren", "ilse_city", "ilse", "archivist", "envoy", "marshal", "ilse_end"]
+STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin", "wren", "ilse_city", "ilse", "archivist", "envoy", "marshal", "ilse_end",
+              "brask", "wennet", "hesper", "gant", "sorrel"]
 STORY_STAGES = ["arrive", "ch1", "ch2", "ch3", "ch3_end", "later", "ch4_ilse", "ch5", "ch5_truth", "ch6", "ch6_after", "ch7", "ch7_bell", "end_silence", "end_toll"]
 # Story beats granted by arpg_story.js / arpg_hollow.js / arpg_otherside.js
 STORY_ADVS = ["surge", "roster", "names", "tower_run", "crew_home", "murals", "escape", "waited", "knife", "harbinger_spec", "dock", "ledger", "harrow_truth", "ilse_note", "fen_rang", "siege", "ilse_told", "wool", "end_silence", "end_toll"]

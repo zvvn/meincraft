@@ -5,7 +5,8 @@
 //   Every 10 s per player (staggered), if fewer than 3 packs are alive within 96 blocks, a 60% roll places one
 //   32-56 blocks away on standable ground near the player's height (so caves get cave packs), never within 24
 //   blocks of any player and at least 40 blocks from another pack. No packs in Lanternfall (+64), hideouts,
-//   trial arenas, Marrow's camp, outposts or FTB Chunks claims. 160 pack monsters at most on the whole server.
+//   trial arenas, Marrow's camp, outposts, realm towns (+64) or FTB Chunks claims. 160 pack monsters at most
+//   on the whole server.
 //   A Magic pack is 2-5 Magic monsters of one kind; a Rare pack is one Rare and 1-4 escorts (Normal or Magic).
 //   Pack monsters spawn as natural spawns (Apotheosis World Tier augments apply) and despawn like them.
 // Level-appropriate and harder further in
@@ -128,6 +129,7 @@ const arpgPkKeptOut = (level, x, z) => {
     var c = arpgCampState(server)
     if (c && Math.hypot(c.x - x, c.z - z) < d) return true
   }
+  if (arpgRtAt(level, x, z, ARPG_RT_CFG.KEEP_OUT)) return true
   var keys = Object.keys(ARPG_OUTPOSTS)
   for (var i = 0; i < keys.length; i++) {
     if (ARPG_OUTPOSTS[keys[i]].dim !== dim) continue

@@ -202,6 +202,25 @@ The story so far is told in the quest book, in what the townsfolk say, and in lo
 
 ![Lanternfall from the south-east](images/lanternfall_iso.png)
 
+### Cinderhold (the Nether)
+
+Cinderhold is the Ledger's foundry town in the Nether, the first of the realm towns. It is built once per world a few seconds after the server starts, a little north of the spot under Lanternfall (Lanternfall's position divided by 8), so a portal from Lanternfall comes out close to it: a basalt road runs 48 blocks south from its gate. The first time you enter the Nether, chat tells you which way it is and how far.
+
+It is about four times Lanternfall's size, walled, and busy: the Great Foundry and its lava race, the Exchange on Exchange Plaza, the Barter Yard where piglins trade under a truce, the Pit (a fighting ring), the crane basin on the lava, the strider pens, the slag spur, Hammer Lane's shops, the Cooled Slag tavern, and the haulers' houses. The same rules as Lanternfall apply inside the walls: no breaking or placing blocks, no explosions, buckets or fire, items are kept, and no monsters or monster packs (anything that wanders in is removed).
+
+**Gate Square**, just inside the south gate, has a waystone, a Stash and a Gemcutter's Bench.
+
+| Who | Where | What they do |
+| --- | --- | --- |
+| **Factor Brask** of the Ledger | The Exchange, top floor | Runs the town for Odile. Story, chapters 2 to 5 |
+| **Wennet**, Clerk of the Exchange | The Exchange, first floor | Keeps the books, and the town after chapter 5 |
+| **Hesper Coil**, Foundry Master | The Great Foundry | Gear and metal talk; taught Talsin |
+| **Teodor Gant**, the Broker | The Barter Yard | Speaks for the piglins |
+| **Ma Sorrel**, the Pit Boss | Booth above the Pit | Nether bounties |
+| Ledger guards, hired hands, Old Cutch at the tavern | About town | Local gossip |
+
+![Cinderhold from above](images/cinderhold_map.png)
+
 ## 3. Classes
 
 There are six classes. Your class is the first node you buy in the skill tree. It sets your starter kit, your talent branches, your ascendancy choices and your combat mode.
@@ -1039,6 +1058,8 @@ Every command the pack adds, then the vanilla and mod commands an op needs most.
 | `/arpg hollow tower` | Starts a Dark Tower wave run where you stand |
 | `/arpg ilse city` / `town` / `escape` | Summons Ilse next to you as in the Ancient City / places her in the Wake Yard / starts the Warden escape where you stand |
 | `/arpg outpost info` | Where each realm outpost is |
+| `/arpg realmtown info` | Where each realm town is (Cinderhold so far), and progress while one is being built |
+| `/arpg realmtown tp / build / npcs / export <town>` | Op: go to a town / build or rebuild it at its site (undoes edits inside) / respawn its townsfolk / save it back to its tiles for a build pass |
 | `/arpg outpost here <key>` / `npc <key>` | Builds an outpost on you (stand in its realm, only if the world has none) / respawns its NPC. Keys: `listening_post` (Otherside), `sky_dock` (Aether), `last_light` (overworld, 1,500+ blocks from Lanternfall), `old_bell` (the End) |
 | `/arpg dock start` / `stop` | Starts the Ledger's raid on the sky-dock now / ends it |
 | `/arpg siege start` / `stop` | Starts a siege of Lanternfall now (a drill: never adds damage) / ends it |
@@ -1302,6 +1323,7 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-14:** Cinderhold, the Ledger's foundry town in the Nether, is built in every world (existing ones too, on the next server start). It has a waystone, a Stash, a Gemcutter's Bench and new townsfolk with story dialogue. See [Cinderhold](#cinderhold-the-nether).
 - **2026-12-14:** Maps have monsters: Magic and Rare packs in every room, a boss with a boss bar, map modifiers on every monster, item quantity and rarity, map drops, and a reward for everyone inside when the boss dies. See [Maps](#maps-).
 - **2026-12-12:** Maps (early version): a Map Device in every hideout opens Tier 1 to 3 maps (Normal, Magic or Rare) into a random layout for you and your party, with 6 portals. Monsters and loot come in the next update. See [Maps](#maps-).
 - **2026-12-11:** Character sheet: press **C** for your level, XP, life and mana plus Offence, Defence and Misc tabs with every damage, speed, resistance, armor and evasion number. See [Your character sheet](#your-character-sheet-press-c). C was vanilla's "Save Hotbar Activator" (creative only); that key is now unbound unless you had changed it.

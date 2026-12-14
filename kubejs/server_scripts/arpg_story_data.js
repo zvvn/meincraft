@@ -1277,6 +1277,371 @@ const ARPG_NPCS = {
     }
   },
 
+  // ---------------------------------------------------------------- Cinderhold, the Ledger's town in the Nether
+  // (arpg_realm_towns.js). Brask runs it until he dies on the sky-dock in chapter 5; then his clerk Wennet does.
+  brask: {
+    name: 'Factor Brask', title: 'of the Ledger', color: 'gold',
+    hand: 'minecraft:diamond_axe',
+    nodes: {
+      arrive: {
+        text: ['*A big man in a factor\'s coat looks you over from boots to hairline, the way a buyer looks at a mule.',
+               'Stormborn. Fresh, by the smell of the fields on you. Welcome to Cinderhold, where the Ledger turns rock into walls.',
+               'You don\'t have a number in my book yet. Get one from Odile in Lanternfall and come back.'],
+        opts: [['What is this place?', 'b_town'], ['What do you do here?', 'b_trade']]
+      },
+      ch1: { same: 'arrive' },
+      b_town: {
+        text: ['Forty years ago it was a ledge over a lava lake and a man with a pick. Now it\'s four hundred hands, a foundry, a market and the only bed in the Nether worth the name.',
+               'Every bar of gold on Lanternfall\'s walls came through my gate. Remember that when the walls hold.']
+      },
+      b_trade: {
+        text: ['Quartz, gold, blackstone, and whatever the piglins will part with. Gant talks to them. I talk to Odile. Everybody gets paid.',
+               'Mostly in that order.']
+      },
+      ch2: {
+        text: ['Odile writes that you\'re worth watching. I\'ve watched. You\'re still alive, which puts you ahead of most of what comes through that gate.',
+               'Here is how the Ledger sees the seals. Behind every one is a realm nobody has sold anything from in a thousand years. Break one, and Cinderhold has a new road.'],
+        opts: [['And the forge in the deep Nether?', 'b_forge'], ['Why do you need Stormborn?', 'b_why']]
+      },
+      b_forge: {
+        text: ['The Soul Black Smith\'s. A forge older than this town, hot enough to work netherite like wax, and something in it that doesn\'t sell.',
+               'I\'ve made three offers. I got back two messengers.',
+               'Kill what keeps it and the Ledger will pay you more than the forge is worth. I mean that as a compliment to you, not the forge.']
+      },
+      b_why: {
+        text: ['Because you come back. A living hauler costs me a funeral. A Stormborn costs me a walk from Lanternfall.',
+               '*He smiles with his mouth.', 'I\'m not a cruel man. I\'m a precise one.']
+      },
+      ch3: {
+        text: ['A seal broke, and the price of timber in Lanternfall fell by a third overnight. That was you. Good work, expensively done.',
+               'Bring me anything from the forest that burns slow. The foundry eats wood faster than the piglins eat gold.']
+      },
+      ch3_end: { same: 'ch3' },
+      later: {
+        text: ['The Otherside, they say next. A city that doesn\'t talk. I like a buyer who doesn\'t talk; they can\'t haggle.',
+               'Odile is paying double for anything from down there. I\'m paying double on top of Odile, because I want it first.']
+      },
+      ch4_ilse: {
+        text: ['Ilse Marrow wants the bell quiet. I had a report.',
+               'A quiet bell is a bad quarter, Stormborn. No more of you means no more roads. No more roads means Cinderhold is a ledge over a lava lake again.',
+               'So: whatever she\'s told you, think about who feeds the town that keeps your bell ringing.']
+      },
+      ch5: {
+        text: ['*Brask is packing. Crossbows, climbing hooks, coils of chain, and a ledger with a gold lock.',
+               'The sky, Stormborn. Islands of gold above the clouds, and a woman with a lance who won\'t sell. Odile has made her an offer through me.',
+               'If she still won\'t sell, the Ledger will make the offer again at the end of a crossbow.'],
+        opts: [['Don\'t go.', 'b_dont']]
+      },
+      b_dont: {
+        text: ['*He fastens the ledger\'s lock and looks at you properly for the first time.',
+               'Then stop me. You know where I\'ll be: the dock at the end of the world, in a factor\'s coat, counting.',
+               'I hope you don\'t come. I\'d hate to write you off.']
+      },
+      ch5_truth: {
+        text: ['So the Valkyrie told you what you are. A piece of the Storm in a borrowed coat.',
+               '*Brask shrugs.', 'It doesn\'t change your price, Stormborn. It doesn\'t change mine.'],
+        opts: [['Don\'t go.', 'b_dont']]
+      },
+      // Only while nobody has held the sky-dock yet: he never went up.
+      b_late: {
+        text: ['*Brask\'s crossbows are back on the rack, the climbing hooks in a heap by the door.',
+               'Odile called it off when the grey turned toward Lanternfall. Walls first, she says. The sky will keep.',
+               'It always does. That\'s what I like about it.']
+      },
+      ch6: { same: 'b_late' },
+      ch6_after: { same: 'b_late' },
+      ch7: { same: 'b_late' },
+      ch7_bell: { same: 'b_late' },
+      end_silence: { same: 'b_late' },
+      end_toll: { same: 'b_late' }
+    }
+  },
+
+  wennet: {
+    name: 'Wennet', title: 'Clerk of the Exchange', color: 'yellow',
+    hand: 'minecraft:writable_book',
+    nodes: {
+      arrive: {
+        text: ['*A thin clerk with ink to the elbows doesn\'t look up.',
+               'Name? Stormborn, no number. Business? None yet. Thank you, next.'],
+        opts: [['Can I see the Factor?', 'w_up', 'brask_here'], ['Where is the Factor?', 'w_gone', 'brask_gone'], ['What do you keep here?', 'w_books']]
+      },
+      ch1: { same: 'arrive' },
+      w_up: {
+        text: ['Upstairs, over the door, where he can see the plaza. Knock. Don\'t lean on the gold leaf, it\'s real.']
+      },
+      w_books: {
+        text: ['Everything that comes through the gate, everything that goes out, and who owes what to whom. Cinderhold runs on three things: lava, gold and my handwriting.',
+               'The first two are easier to come by.']
+      },
+      w_gone: {
+        text: ['*Wennet stops writing. It is the first time you have seen the pen still.',
+               'Dead. On the sky-dock, at the end of a Stormborn\'s blade, with eleven of our hands. The report came down in Odile\'s writing.',
+               'I run the Exchange now. Nobody asked me. There wasn\'t anybody else who knew where he kept the keys.'],
+        opts: [['I was there.', 'w_there', 'brask_gone']]
+      },
+      w_there: {
+        text: ['*He looks at you for a long moment, then dips the pen and writes something.',
+               'Then that\'s in the book too. Everything is.',
+               'He told me once that you can\'t hate a ledger, only what\'s in it. I\'m trying very hard to believe him.']
+      },
+      ch2: { same: 'arrive' },
+      ch3: { same: 'arrive' },
+      ch3_end: { same: 'arrive' },
+      later: { same: 'arrive' },
+      ch4_ilse: { same: 'arrive' },
+      ch5: { same: 'arrive' },
+      ch5_truth: {
+        text: ['*The black cloth still hangs over the balcony. Wennet works under it.',
+               'Prices are up for you, Stormborn. Not by my order. The haulers decided that on their own.'],
+        opts: [['Where is the Factor?', 'w_gone', 'brask_gone'], ['Can I see the Factor?', 'w_up', 'brask_here']]
+      },
+      ch6: { same: 'ch5_truth' },
+      ch6_after: {
+        text: ['Lanternfall held. Good. Every wall up there has Cinderhold gold in its mortar; I\'d hate to think we paid for rubble.',
+               'Odile has asked for every bar we can spare for the rebuild. I\'m sending more than we can spare. Don\'t tell her.']
+      },
+      ch7: {
+        text: ['The end of all things. I have a column for that, believe it or not. Contingencies.',
+               'It\'s empty. Nobody ever wrote anything in it, because nobody thought we\'d get there.']
+      },
+      ch7_bell: { same: 'ch7' },
+      end_silence: {
+        text: ['No more Stormborn. No more realm roads. Half of Cinderhold\'s book closed in a day.',
+               '*He turns the page anyway.', 'We still have gold and the piglins still want it. A town can live on that. Smaller. Quieter. I find I don\'t mind.']
+      },
+      end_toll: {
+        text: ['Four thousand people walked in out of the grey up there, and every one of them needs a roof, a pot and a door hinge.',
+               '*He has three ledgers open and is writing in two of them at once.',
+               'The foundry is running three shifts. Hesper hasn\'t slept. I have never been so busy, and he would have loved every minute of it.']
+      }
+    }
+  },
+
+  hesper: {
+    name: 'Hesper Coil', title: 'Foundry Master', color: 'red',
+    hand: 'minecraft:netherite_ingot',
+    nodes: {
+      arrive: {
+        text: ['*A broad woman in a leather apron the colour of burnt toast doesn\'t stop hammering.',
+               'Hesper. I run the fire. Stand back from the race unless you like your boots with soles of glass.',
+               'If you\'re here for gear, bring metal. If you\'re here to watch, the Pit\'s that way.'],
+        opts: [['You know Talsin Kell?', 'h_talsin'], ['What do you make here?', 'h_make']]
+      },
+      ch1: { same: 'arrive' },
+      h_talsin: {
+        text: ['Know her? I taught her to pour. She left for Lanternfall because she wanted a forge with a window.',
+               '*She almost smiles.', 'Tell her I said her rivets are still too proud. She\'ll know what it means.']
+      },
+      h_make: {
+        text: ['Bar and plate for the Ledger, mostly: Lanternfall\'s walls, Lanternfall\'s gates, Lanternfall\'s everything.',
+               'Netherite, when we can get debris. It comes up out of the deep rock in lumps the size of a fist, and it\'s worth more than the man who found it. I\'ve seen that tested.']
+      },
+      ch2: {
+        text: ['The Sealkeepers. Iron things, some of them, older than any forge I know of.',
+               'If you break the iron one, the Wroughtnaut, bring me a piece of its plate. I want to know who could make a thing like that, and how they kept it from rusting for a thousand years.'],
+        opts: [['And the forge in the deep Nether?', 'h_forge']]
+      },
+      h_forge: {
+        text: ['The Soul Black Smith\'s. I\'ve seen it once, from a long way off, with a glass to my eye.',
+               'That fire isn\'t lava. It\'s blue at the heart, the colour souls go when they burn. Whatever works it isn\'t alive and isn\'t dead, and it doesn\'t need to sleep.',
+               'Brask wants it bought. I want it out.']
+      },
+      ch3: {
+        text: ['Twilight wood burns too cool for my fire and too long for my patience. Ironwood, now. Ironwood I could use.',
+               'Bring me something from past the seal that bends before it breaks.']
+      },
+      ch3_end: { same: 'ch3' },
+      later: {
+        text: ['There\'s a story going round the shifts that the machine under the hills, the one with the barrels for a crown, was cast in the deep forge. The Harbinger, they\'re calling it.',
+               '*She puts down the hammer.', 'If that\'s true, somebody built a thing to hunt your kind, and they built it here, in the Nether, at a fire I can see from my roof. I don\'t like that.']
+      },
+      ch4_ilse: { same: 'later' },
+      ch5: {
+        text: ['Brask had me cast him forty crossbow prods and a gold lock for his ledger. I did it. It\'s my job.',
+               'If you\'re going up after him, take a shield. I know exactly how hard those prods pull.']
+      },
+      ch5_truth: {
+        text: ['*Hesper is quenching a blade over and over, longer than any blade needs.',
+               'You\'re made of Storm, says the gossip. Some days the gossip is right.',
+               'The fire doesn\'t care what you\'re made of. Neither do I. Bring me metal.']
+      },
+      ch6: {
+        text: ['Every bar I have is on the road to Lanternfall. Nails, hinges, arrowheads, a new gate bar for the south arch.',
+               'Talsin wrote me. First letter in eleven years. Two words: "send iron". I sent it.']
+      },
+      ch6_after: { same: 'ch6' },
+      ch7: {
+        text: ['End stone doesn\'t melt. I tried. Three days in my best fire and it just sat there, glowing at me like it was owed rent.',
+               'Whatever is out there was made by somebody who expected it to last forever. Be careful of things like that.']
+      },
+      ch7_bell: { same: 'ch7' },
+      end_silence: {
+        text: ['Quiet. The shifts are shorter and the fire still burns. Half the haulers have gone home to Lanternfall.',
+               'I\'m staying. Somebody has to keep the race running, and Talsin\'s window has a draught.']
+      },
+      end_toll: {
+        text: ['Three shifts, every hand I have, and a hundred strangers from a thousand years ago asking for work.',
+               'One of them is a smith. Old style, odd tongs, rivets that sit flat.',
+               '*She lowers her voice.', 'He\'s better than me. I\'ve never been so happy to say a thing.']
+      }
+    }
+  },
+
+  gant: {
+    name: 'Teodor Gant', title: 'the Broker', color: 'gold',
+    hand: 'minecraft:gold_nugget',
+    nodes: {
+      arrive: {
+        text: ['*A wiry man with gold rings in both ears is grunting at a piglin. The piglin grunts back. He laughs, and turns to you.',
+               'Gant. I speak pig, as the haulers put it. I prefer "Bastion". The piglins prefer you don\'t speak at all.',
+               'The truce is simple. In the Yard, nobody draws steel. Outside, mind your gold: they love it more than they hate you, but only just.'],
+        opts: [['How do I trade with them?', 'g_trade'], ['What do they say about me?', 'g_you']]
+      },
+      ch1: { same: 'arrive' },
+      g_trade: {
+        text: ['Drop a gold ingot at a piglin\'s feet out in the wild and stand still. It looks, it thinks, it gives you whatever it feels you deserve.',
+               'Wear something gold while you do it, or it decides you deserve a crossbow bolt.']
+      },
+      g_you: {
+        text: ['They have a word for Stormborn. It means something like "the ones the gold won\'t stick to".',
+               'Whatever you hold, you\'ll lose it in the end, they think: the Storm takes it back. They find it very sad. Then they try to rob you, because if you\'re going to lose it anyway, why not to them?']
+      },
+      ch2: { same: 'arrive' },
+      ch3: {
+        text: ['The piglins are nervous. They say a seal broke, and they felt it in their teeth.',
+               'They\'re not wrong very often about things they feel in their teeth.']
+      },
+      ch3_end: { same: 'ch3' },
+      later: {
+        text: ['The old ones in the bastions have a song about the deep forge. Something about a smith who ate a choir.',
+               'I asked them to sing it again and they threw a hoglin at me. That\'s what passes for a "no".']
+      },
+      ch4_ilse: { same: 'later' },
+      ch5: { same: 'later' },
+      ch5_truth: {
+        text: ['The piglins have stopped calling you "the ones the gold won\'t stick to". They felt something change in you, they say.',
+               'Now it\'s a different word. Closer to "the ones who come back for it".',
+               'I think it\'s a compliment. I\'m nearly sure.']
+      },
+      ch6: { same: 'ch5_truth' },
+      ch6_after: { same: 'ch5_truth' },
+      ch7: { same: 'ch5_truth' },
+      ch7_bell: { same: 'ch5_truth' },
+      end_silence: {
+        text: ['The piglins say the world went quiet in their teeth. They don\'t like it. They\'re trading twice as hard to make up for it.']
+      },
+      end_toll: {
+        text: ['The piglins say something old walked home. They\'ve been leaving gold at the Yard gate for it, which they have never done for anyone.',
+               'I don\'t know who it\'s for. I don\'t think they do either.']
+      }
+    }
+  },
+
+  sorrel: {
+    name: 'Ma Sorrel', title: 'the Pit Boss', color: 'red',
+    hand: 'minecraft:iron_sword',
+    nodes: {
+      arrive: {
+        text: ['*An old woman with a scar through both eyebrows sits in the booth above the Pit with a slate of odds.',
+               'You want work or you want a fight? Same thing, here. The board\'s got the work. The Pit\'s got the fight.',
+               'The Ledger settles its quarrels down there, first blood, no killing. Mostly no killing.'],
+        opts: [['What kind of work?', 's_work'], ['Who fights in the Pit?', 's_pit']]
+      },
+      ch1: { same: 'arrive' },
+      s_work: {
+        text: ['Blazes by the dozen for the foundry\'s rods. Wither skeletons, because the haulers won\'t go near the fortress. Whatever is in the soul sand valley, because nobody who went to look came back to say.',
+               'You come back from everything, I hear. That makes you a very good investment.']
+      },
+      s_pit: {
+        text: ['Haulers with a grudge, clerks with a debt, piglins who think the truce has a loophole.',
+               'Stormborn, once. She won six in a row and then gave all the money to the infirmary. Captain Marrow. I still have her bet slips.']
+      },
+      ch2: { same: 'arrive' },
+      ch3: { same: 'arrive' },
+      ch3_end: { same: 'arrive' },
+      later: { same: 'arrive' },
+      ch4_ilse: {
+        text: ['Marrow\'s back, I hear. Doesn\'t talk much any more.',
+               'Tell her Sorrel still has her winnings. Six fights. I don\'t keep money that isn\'t mine; it\'s bad luck in a Pit.']
+      },
+      ch5: { same: 'arrive' },
+      ch5_truth: {
+        text: ['*Ma Sorrel looks at you a long time before she says anything.',
+               'Storm in a coat, they\'re saying. Well. I\'ve seen what\'s under most coats in this town. You\'re not the worst.'],
+        opts: [['What kind of work?', 's_work'], ['Is anyone after me?', 's_price', 'brask_gone']]
+      },
+      s_price: {
+        text: ['*She doesn\'t offer you a slate.',
+               'Somebody\'s put a price on you for the Factor. Not much. Brask wasn\'t well liked, but he paid on time, and haulers remember who paid them.',
+               'I wouldn\'t take it. But I\'m not the only one with a booth, and you\'re not the only one who comes back.']
+      },
+      ch6: { same: 'ch5_truth' },
+      ch6_after: {
+        text: ['You held Lanternfall. Half my haulers have brothers on those walls.',
+               '*She tears up a slip of paper and drops it in the brazier.', 'If anybody had a price on you, nobody\'s collecting now.']
+      },
+      ch7: { same: 'ch6_after' },
+      ch7_bell: { same: 'ch6_after' },
+      end_silence: {
+        text: ['No more Stormborn after you. The Pit\'s going to miss you lot. Best fights we ever had.']
+      },
+      end_toll: {
+        text: ['Ilse came down this morning for her winnings. Six fights. She didn\'t remember a single one of them.',
+               'I told her every punch. She laughed in all the right places.']
+      }
+    }
+  },
+
+  ledger_guard: {
+    name: 'Ledger Guard', title: '', color: 'gray',
+    hand: 'minecraft:crossbow',
+    armor: ['minecraft:golden_boots', 'minecraft:iron_leggings', 'minecraft:iron_chestplate', 'minecraft:golden_helmet'],
+    random: [
+      'Tithe\'s at the Exchange. Don\'t make me walk you there.',
+      'Gold on your head keeps the piglins sweet. Gold in your pocket keeps me sweet.',
+      'Ghast over the north wall last night. Cried for an hour, then wandered off. Gives me the shivers every time.',
+      'Mind the race in the foundry. We lost a hauler\'s boots in it last week. Just the boots.',
+      'The road south goes back to the portal. Stay on the basalt; the netherrack bites.',
+      'Saw a Stormborn walk out of a lava lake once. Burned to the bone, still walking. The bell got him, I suppose.'
+    ]
+  },
+
+  hauler: {
+    name: 'Hired Hand', title: '', color: 'gray',
+    random: [
+      'Twelve hours on the cranes and a bunk that smells like the last man. Best job I ever had.',
+      'You\'re the Ninth? My cousin says you\'re taller.',
+      'Don\'t drink at the Cooled Slag after the third bell. Cutch waters it, and then he un-waters it.',
+      'The Ledger pays on time. Nobody else down here does anything on time.',
+      'Ma Sorrel\'s got a fight tonight. Two clerks and one ledger. Should be bloody.',
+      'If you hear the Exchange bell, get off the street. It means the quartz carts are coming through, and they don\'t stop.',
+      'Gant says the piglins like you. I wouldn\'t trust that further than you can throw a hoglin.',
+      'Hesper burned her apron again. Third this month. She says the fire is in a mood.',
+      'There\'s a hymn the Choir sings up in Lanternfall about the Nether. It\'s all wrong. It\'s much hotter than that.'
+    ]
+  },
+
+  slag_keeper: {
+    name: 'Old Cutch', title: 'of the Cooled Slag', color: 'gold',
+    random: [
+      'What\'ll it be? We\'ve got ale, darker ale, and something Hesper distils out of the foundry that I don\'t serve to anyone I like.',
+      'Pay first. You lot come back from the dead, but your tabs don\'t.',
+      'Rooms upstairs. Clean sheets on the second floor. On the first floor, "clean" is a matter of opinion.',
+      'Captain Marrow used to drink here. Never paid either. I let her. She brought my boy home once.'
+    ]
+  },
+
+  piglin_trader: {
+    name: 'Piglin', title: '', color: 'gold',
+    random: [
+      'Hrrnk. (It sniffs your pockets, then looks at you with deep disappointment.)',
+      'Grrk-ahh. (It points at your gear, then at its own gold, and shakes its head.)',
+      'Snrrk. (It holds up one gold nugget, very slowly, like a test.)',
+      'Hrnn. (It pats the truce post twice and glares at you.)'
+    ]
+  },
+
   guard: {
     name: 'Gate Guard', title: '', color: 'gray',
     hand: 'minecraft:iron_sword',

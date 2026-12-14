@@ -1,5 +1,5 @@
 // Item safety: items are never lost because an inventory is full or because they were dropped inside a
-// protected region (Lanternfall now, outposts later).
+// protected region (Lanternfall and the realm towns).
 //
 // arpgGive(player, spec)  gives an item from a give-style spec ('8x minecraft:bread',
 //                         'minecraft:written_book[written_book_content={...}]'). What doesn't fit goes to
@@ -38,6 +38,12 @@ const ARPG_PROTECTED = [
       return { dim: 'minecraft:overworld', x0: t.x, z0: t.z, x1: t.x + ARPG_TOWN.size, z1: t.z + ARPG_TOWN.size,
         y0: t.y - 8, y1: t.y + ARPG_TOWN.height + 16 }
     }
+  },
+  // The realm towns (arpg_realm_towns.js). Their outlines aren't square: `inside` keeps the rules to the tiles.
+  {
+    id: 'cinderhold', name: 'Cinderhold',
+    box: (server) => arpgRtBox(server, 'cinderhold'),
+    inside: (server, x, z, pad) => { const c = arpgRtState(server, 'cinderhold'); return !!c && arpgRtOnTiles('cinderhold', c, x, z, pad) }
   }
 ]
 
@@ -48,7 +54,8 @@ const arpgProtectedAt = (level, x, z, pad) => {
   for (var i = 0; i < ARPG_PROTECTED.length; i++) {
     var r = ARPG_PROTECTED[i]
     var b = r.box(level.server)
-    if (b && b.dim === dim && x >= b.x0 - p && x < b.x1 + p && z >= b.z0 - p && z < b.z1 + p) return r
+    if (b && b.dim === dim && x >= b.x0 - p && x < b.x1 + p && z >= b.z0 - p && z < b.z1 + p &&
+      (!r.inside || r.inside(level.server, x, z, p))) return r
   }
   return null
 }

@@ -22,6 +22,9 @@ Story, towns, NPCs and the world itself. Story bible: [docs/STORY.md](docs/STORY
 | Chapters 3 to 6: text, outposts, set pieces (Dark Tower, Warden escape, sky-dock, siege) | Done |
 | Chapter 7: text, the old bell, town rebuild, endings | Planned |
 | Tier 6 zone for the Forsaken Wastes | Planned (Last Light uses a 1,500-block distance for now) |
+| Realm towns (design: the "Realm towns" doc): Cinderhold (Nether) | Done (generated; Player's build pass later) |
+| Realm towns: Hush (Otherside), Duskmere Court (Twilight Forest), Halcyon (Aether, 512 x 512), Vespers (End) | Planned |
+| Cinderhold quests and vendors (Ledger exchange, foundry smith) | Planned (dialogue only for now; there is no shop system yet) |
 
 ## In progress: maps (Path of Exile style)
 
