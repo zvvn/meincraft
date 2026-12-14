@@ -343,7 +343,13 @@ const ARPG_NPCS = {
         text: ['Marrow\'s map, Harrow tells me. Lovely. Here is my offer.',
                'Break one Sealkeeper. Any one. The Ledger pays you in gold and in good opinion, and the second lasts longer.',
                'Fen will tell you the world ends. Fen told us the world was ending when we put a second floor on the market.'],
-        opts: [['And if Fen is right?', 'fenright']]
+        opts: [['And if Fen is right?', 'fenright'], ['How do I reach the Nether?', 'o_road']]
+      },
+      o_road: {
+        text: ['The Ledger\'s road. We keep a gate on the south lane, just east of Gate Square: obsidian, gold on top, you can\'t miss it. It opens on Cinderhold, our town in the Nether.',
+               '*She writes a line in her book, tears it out and stamps it.',
+               'Your pass. Show it to nobody; the gate already knows. Factor Brask runs Cinderhold for me. Be polite to him. He counts.'],
+        action: 'ledger_pass'
       },
       fenright: {
         text: ['Then the world ends a little richer.',
