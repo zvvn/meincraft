@@ -457,6 +457,66 @@ file = "kubejs/data/arpg/advancement/story/talk_archivist_later.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
+file = "kubejs/data/arpg/advancement/story/talk_brask_arrive.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_brask_ch1.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_brask_ch2.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_brask_ch3.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_brask_ch3_end.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_brask_ch4_ilse.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_brask_ch5.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_brask_ch5_truth.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_brask_ch6.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_brask_ch6_after.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_brask_ch7.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_brask_ch7_bell.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_brask_end_silence.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_brask_end_toll.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_brask_later.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
 file = "kubejs/data/arpg/advancement/story/talk_cartographer_arrive.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
@@ -637,6 +697,66 @@ file = "kubejs/data/arpg/advancement/story/talk_fen_later.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
+file = "kubejs/data/arpg/advancement/story/talk_gant_arrive.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_gant_ch1.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_gant_ch2.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_gant_ch3.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_gant_ch3_end.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_gant_ch4_ilse.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_gant_ch5.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_gant_ch5_truth.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_gant_ch6.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_gant_ch6_after.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_gant_ch7.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_gant_ch7_bell.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_gant_end_silence.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_gant_end_toll.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_gant_later.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
 file = "kubejs/data/arpg/advancement/story/talk_harrow_arrive.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
@@ -694,6 +814,66 @@ hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/story/talk_harrow_later.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_hesper_arrive.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_hesper_ch1.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_hesper_ch2.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_hesper_ch3.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_hesper_ch3_end.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_hesper_ch4_ilse.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_hesper_ch5.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_hesper_ch5_truth.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_hesper_ch6.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_hesper_ch6_after.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_hesper_ch7.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_hesper_ch7_bell.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_hesper_end_silence.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_hesper_end_toll.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_hesper_later.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
@@ -1057,6 +1237,66 @@ file = "kubejs/data/arpg/advancement/story/talk_sabeline_later.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
+file = "kubejs/data/arpg/advancement/story/talk_sorrel_arrive.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_sorrel_ch1.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_sorrel_ch2.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_sorrel_ch3.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_sorrel_ch3_end.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_sorrel_ch4_ilse.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_sorrel_ch5.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_sorrel_ch5_truth.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_sorrel_ch6.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_sorrel_ch6_after.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_sorrel_ch7.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_sorrel_ch7_bell.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_sorrel_end_silence.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_sorrel_end_toll.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_sorrel_later.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
 file = "kubejs/data/arpg/advancement/story/talk_tamsin_arrive.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
@@ -1114,6 +1354,66 @@ hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/story/talk_tamsin_later.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_wennet_arrive.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_wennet_ch1.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_wennet_ch2.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_wennet_ch3.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_wennet_ch3_end.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_wennet_ch4_ilse.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_wennet_ch5.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_wennet_ch5_truth.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_wennet_ch6.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_wennet_ch6_after.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_wennet_ch7.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_wennet_ch7_bell.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_wennet_end_silence.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_wennet_end_toll.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_wennet_later.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
@@ -1613,6 +1913,286 @@ file = "kubejs/data/arpg/puffish_skills/config.json"
 hash = "7b9893fd873b8444f855ddbb865434e39f9f77feadc2005445573955448dca61"
 
 [[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_0_3.nbt"
+hash = "7f07db0b552ac8994b0aaf5651f914960f9b7a67be85675efdf83c4af3ab793e"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_0_4.nbt"
+hash = "1df2d7ca5cdf9c5d61f50e59bd683a3294a7b84fae15bfed38cd8f3c0fad7635"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_0_5.nbt"
+hash = "5a4fbff1ad5638041b48511a33e9dd59273e46ab7fa3ed03d6112988d6d73c02"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_1_2.nbt"
+hash = "ca251eab81f399b871c101340d7711e1f17bca9106724a35fcb1720b3ce91dee"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_1_3.nbt"
+hash = "0f0b79815f4070d2f8e79e2db87aec63928c11411c4d0453eac9707b60659c47"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_1_4.nbt"
+hash = "091257daa57fe2e12bf74da07bb0eb2ba0f1a00c725e286672fa5b052d4e5783"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_1_5.nbt"
+hash = "5c396fdd7236bd3d5adc0a82ff5da8d603942466f33df4015bc4ba66a77955de"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_1_6.nbt"
+hash = "0e6b7bb62b6ba79c7505e3fffdc8087471c3c9a3c86f56a3176111b4a21d7eba"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_1_7.nbt"
+hash = "e786796a563238c1771763a6c6fe07751caf1489f5da300a7d5bb5a1c0f3fc95"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_1_8.nbt"
+hash = "32e2fd8910977f6e315ef04fb10b8305516d14c9bd88ec95032bc1fda6618008"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_2_1.nbt"
+hash = "dc88b299f4907a188eb00fa7371063b44c6d26f8a6d19af767a30ef921f3eb75"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_2_2.nbt"
+hash = "9f26e6b974b0034568e2e1650994dcf829fb7d94bae3a5bc56adbfc7dc0c56f4"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_2_3.nbt"
+hash = "9cf05f2817da3a3056f3de15b3884848e151c4cfa8179273e8c5c63f9a662dff"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_2_4.nbt"
+hash = "769805178aaac4e278896b8c5d994fecdb6e1d04b1765e875c45d8e9d90091e2"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_2_5.nbt"
+hash = "edc96daab0264cc43cf1368c66b64a97dff372060a1852159bbc0c02f99e60d9"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_2_6.nbt"
+hash = "44c5341fe3cb3be5961cb00aadbaf78198596f8066e84bc6b09e8ef53e2487c4"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_2_7.nbt"
+hash = "562868d7500d1ae424d1ea16d9f3e2913e396d80cfa86d333de2258a8aadc0c1"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_2_8.nbt"
+hash = "ccccb0f4d10ea488fe7adb16484f1ecb2307fa9e14611973712fc8499dd5b504"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_3_1.nbt"
+hash = "82702493c77876ecd4f6fd0da4589cb7b19d54a3cf5aa7a4ada6a6d5d9379fe2"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_3_2.nbt"
+hash = "1307999aa6170d990c7c5e9532098963e1cc20097dab7e3880075670c1ae27b4"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_3_3.nbt"
+hash = "1282619d39a10bb5d1a097c791757884265729824d0b89387de4bd7847f920ac"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_3_4.nbt"
+hash = "0fa31b2c5f1fec43fbc0ffd81de7c96a6c608e01359a9fe49bc62e97869a8750"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_3_5.nbt"
+hash = "87ef690badd7d590540ac4d7f1174fdfc73106d7a4345299a8d4d59330df171a"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_3_6.nbt"
+hash = "2f3dc2119f70ff5a1545b18f290e9eee75bcd6e98fd85706d12b87dd5cccbb23"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_3_7.nbt"
+hash = "71d7ecee74c8a7766538d51edf3691ede5f59f8ec57418edf87e11c405a1e61d"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_3_8.nbt"
+hash = "4be630c51c3fd7e75271c5b634f84ae782a6dd3b0b67be775858b57450b7394a"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_4_0.nbt"
+hash = "3f3e978c7a7cc117f8d9d767e20e451c54600cb360822437f77e6cc0a09c7580"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_4_1.nbt"
+hash = "72f4af91a43bcc110620b9963bb8a59987b93b7f51149dba4f50d7ced65c6a1d"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_4_2.nbt"
+hash = "a75ebdbf82471caf7aef3998f712a4b19d8e9cf8f825ff776363e9582e620802"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_4_3.nbt"
+hash = "679bc421bb7686ccce940feefb587a636be0d097341acfa4e96bd35d5457264c"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_4_4.nbt"
+hash = "a78a120bedc8d81ecc662e554f278070af1aee3efd510bbf9348d548032c9e76"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_4_5.nbt"
+hash = "6ad186be3df1000e4672725bcbf0b45515519a2150efc7855b07b80efec74542"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_4_6.nbt"
+hash = "d1e2cb375740be2c5f7abd6ad9cf77889c12ef9c1ddf7a34510fb18aba362c1f"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_4_7.nbt"
+hash = "a2066ce44811bcd47ae9b079bc55744f1dc61f70512c45bcf7e26eb911238d5e"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_4_8.nbt"
+hash = "e771de8f52c9ddaf92ca6fdc9b863ba93a8523972109b380712f0b1dd90b3220"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_4_9.nbt"
+hash = "a20edce997f9e59dc443c107df62600af36e4f50e049d0414143dac3db5d98f2"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_5_0.nbt"
+hash = "dd8c26a04d4cb79f796933d2fc5a51c4ea3209dfd3bedc2554e4f992ae2354b3"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_5_1.nbt"
+hash = "c48c5aae4b75ca5a4749fb6cd8013b974dde7ded6b7bbdea0c3a8f3c6795f34a"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_5_2.nbt"
+hash = "89ae2b182d3165cd8648c41bcd77218eabce6762f14c52054f99630731441eb9"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_5_3.nbt"
+hash = "ca19f706be8dbda0dbca87e859d2ad9585e6d18dd00b1fd6d2dd1ecc127d8e3d"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_5_4.nbt"
+hash = "9c671ea69ed1e9d9fe56e15d6ee42f7a8616d421f09cea7eeba43f92fe4a9a9c"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_5_5.nbt"
+hash = "be0dd582a4310e56cfca18393f5b7bae706fecfa39e68ca923a42c927c2ca234"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_5_6.nbt"
+hash = "8878af70d2f11a565e39542f337a140763643afb2c37029a064a7694b3017271"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_5_7.nbt"
+hash = "2dffbade4d413ec15bab00be73b534c4c0af7e8ca9cae4f60cad4b42d10ad51f"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_5_8.nbt"
+hash = "ffef58e42416c6c0ab6bb96c20674699daa08b909657b73100a8ecaf48b1dd62"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_5_9.nbt"
+hash = "0ff60eaba2663ef684fecdde608e85e7a398202c5b5152fcdd84ae4928cc2881"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_6_1.nbt"
+hash = "7555eb13a01c0bdf7e422577c83bb5295a3709ee248e7617a81ecb9b30a8e93b"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_6_2.nbt"
+hash = "c4f75bac48c058b5017ceedd9b7883e62815a0c24dd007053f0a73f41cb27304"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_6_3.nbt"
+hash = "31c51cf81430383f7cb078c9f922637fbfda9fa5c5a06ded28d140669d99bcf2"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_6_4.nbt"
+hash = "fb80ab05c802180649e83a274891306da40eb168417134e61d3c6977ef71658d"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_6_5.nbt"
+hash = "b3ee0a7323e73de890f80f039850834d25e74611f26e4c615eaa907fe9f0773d"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_6_6.nbt"
+hash = "b87cc796328d8c914d3ca6cc810a962dede6f5186ed530721348841c6fa46d9a"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_6_7.nbt"
+hash = "9d88021602729080a08ffb1d84792f27983e8ca6c9ef5a1d747ca231a4c8096a"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_6_8.nbt"
+hash = "5c19270b628be7dd9b93cfbbf2f8f00a358de6125b1328bb7671927c602afe45"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_7_1.nbt"
+hash = "5c56d82f2f57d13e42b98b085fe33c4c284e6787975d9a99bebb3924b06a4569"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_7_2.nbt"
+hash = "68eb92b176777e555761af3e0e3c5d036175193e8b093d6d06144b262585d1cf"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_7_3.nbt"
+hash = "14d49ae38473ac8c92752fcc6e75e166623b964da2fd355980697ccad84fe591"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_7_4.nbt"
+hash = "3a100c870927429652dcced73f164eab64dcda2b2e65bf66929662335ea45acf"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_7_5.nbt"
+hash = "9f446f541b5ba8669cee4e39c0841e5ef127987d71ea2e06ec8d3c7689ed1445"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_7_6.nbt"
+hash = "682ff132df96b61a7f4703f5870ff5f972233661d6ed8303586a01ba15a6f558"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_7_7.nbt"
+hash = "65b641aefc9387dec1a03fc2294f6c56e42b342d8eef32c679ef38c8bb442004"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_7_8.nbt"
+hash = "8746048111089fef69c1adacc2b4562a3de0cd9a332bde93973972637dd1fdc5"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_8_2.nbt"
+hash = "b2fa58fd8a4b76464da939a72fedb2d6533a6fe2db0170a5dc7ddd7539cf4d4f"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_8_3.nbt"
+hash = "a83fa7c2f7a58a4ac27776b5619e00d47a95604cc19fbf520188758b832e242f"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_8_4.nbt"
+hash = "405d91dc140ec21e84f7504fa4bac113996cd09741aee6e061ca3051a90fc318"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_8_5.nbt"
+hash = "774a72bbda556b647b18f683bfd8e9b8e6c0060606e722c44a2861db4415661b"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_8_6.nbt"
+hash = "1346a5071bda4e09ea9c27fb978f4729962a7b654af0beecb007399c9d11aeda"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_8_7.nbt"
+hash = "0abce13c26403dba6d8c10c44f46a3eda5d3f489b3ae9803acf7e045579a9003"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_9_5.nbt"
+hash = "7db93a1da212adaad8d25f5597b356277ae9db7e14b217025ab67264dd8e97d3"
+
+[[files]]
+file = "kubejs/data/arpg/structure/cinderhold/t_9_6.nbt"
+hash = "5aac110ebfe62a7b155e3cd3d99681d148c06fdb2b523175228526755717b8e0"
+
+[[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_0_0.nbt"
 hash = "f97710e12b47bc40d3b5e3a994d756a1ce5c1314f2c046a16c17498f0b98af3c"
 
@@ -2058,7 +2638,7 @@ hash = "f0a9f23ae8127309c3d02239b85901e9709f98794559e8877b9363659f26a115"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_mobpacks.js"
-hash = "2dcb7720189b3a207b598cab34d81536fc5d201a138edfe2577b61e71649528f"
+hash = "b3e20ad526a7c810d8ec350b0bfb14d9a9c2248a8a86e22fcc33ace8dfdb8d5a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_mobpacks_data.js"
@@ -2085,12 +2665,20 @@ file = "kubejs/server_scripts/arpg_quests.js"
 hash = "0d5f1b9e128058ddaf07557530dac9c2e969a5ddce6fbeef27fe9127a60563e0"
 
 [[files]]
+file = "kubejs/server_scripts/arpg_realm_town_data_cinderhold.js"
+hash = "b92f3e37d7b240c0330055355b90030b3c696020e97b30ec66d36b18cd7a81df"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_realm_towns.js"
+hash = "fb79b0e170d6c5a230e7486b455f989e666de148de7b64a986e5f88428ef195d"
+
+[[files]]
 file = "kubejs/server_scripts/arpg_safety.js"
-hash = "d043525d42882ef9113f01e64ba0f88eddef6fcf673a44a269eb2c05dfcb22fe"
+hash = "caef176c7967e4cbbb6680e178933d0217bfb12a98bf7eba280dcbef2162914a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "6a5e2f8d84f2d9e8cd7fe28ce94eb0dbb816a43e8bdb9bc5786fc563bc26c1a3"
+hash = "f0b08d290b97d43392520bd218a1ac2c74fea1e8ddeb14a51510d5409c263bc9"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
@@ -2118,11 +2706,11 @@ hash = "2bfcbbbc53f206b4ce7673073015637c6bd23e86f6b747e057ca53e2cd9efcee"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story.js"
-hash = "a7ef5b92bf217724f0638703fe9f3472fe4c6296a36bab3af068d9260e4d370c"
+hash = "3bd49e1538e6a5bf45a51f2f8529f598878584927248850370b993626b7ba4e1"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story_data.js"
-hash = "298ec8084f92b3e003bcfc286d10b1b5c2746fb329297953bfce262ec9497e73"
+hash = "a100219611b60ef8c4121198dc8afd5fb5e203666588e6fc720611220c65c105"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town.js"
