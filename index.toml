@@ -1774,7 +1774,7 @@ hash = "8dc4e8138b011cd47ada6b3a9651732a97e1b031694f6a11d9e6f373c42c29f6"
 
 [[files]]
 file = "kubejs/server_scripts/00_arpg_config.js"
-hash = "e1282b70a22e0fa1447c46cf338fe31f307cefd0277320ba6c95f173fbcb26aa"
+hash = "147f05965fba104b10db1b16a88381c7470ed2cdfa17a03af93b962f23d13165"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_ascendancy_data.js"
@@ -1830,7 +1830,7 @@ hash = "ef890d62a6cd1adcc6f521f324d6badf34660532e785ac483867ca6fa7997ca9"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_end.js"
-hash = "e6fca5353058da80153a0041f38c907874df24f701fc9096ccb8e4b4bd1f88ea"
+hash = "2f5cd7b3b6055b5c2d794e2c1a584386e0ad43f67d5c5b3bd30aee888b76b33a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gear_lock.js"
@@ -1866,7 +1866,7 @@ hash = "b32525ede168a5927308df90f4ae9ee8eb0a077126c1cf7736e7dee27299e351"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_hollow.js"
-hash = "d8581227cf6485b7252bfb29c4e36be3878893e6cf443d17d3095dc9af2ce5cb"
+hash = "75a323838d6318f512cf2d65d7d165c8a22892f378a831cd530526f57fdd8772"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_kits.js"
@@ -1898,7 +1898,7 @@ hash = "e75fa17dab09ba529ceb43c62e155c4c623799a96dbf31eb5bb5b0926efc99bc"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_otherside.js"
-hash = "2342174e258aa87efa5d35f0d148af91dc0fd77bf2fc50b86addd19c41a7c2ef"
+hash = "50b9d4b6d85d6ded06d0026ba61324dfad07274b527fc7b12aeb3f5eea175b8e"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_outposts.js"
@@ -1926,7 +1926,7 @@ hash = "66ccb498504925d81275e3314142cacc15523fa4a9e642a91ba8ac0f0c9fb1c3"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_siege.js"
-hash = "95875bcb13c28d9acc471a014bff24bc6f6cef7a153a8aa13e115fe12b054399"
+hash = "b1239d4ee7df2c526f662e37d6a6040ed1bb8a5b28c2cfcc9cc62ace6f74d91f"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_siege_data.js"
