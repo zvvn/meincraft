@@ -46,7 +46,7 @@ hash = "6c33946f1331682752a07523dbe82249ad046f3b440c0a105386e631499974b9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/wilds.snbt"
-hash = "914561f909fe8e8c2e303d7e7ec9c61441606d344b0d4bd8dbfef32f37917ce5"
+hash = "fc9e73992c00584d212e567231b1afc8ed673d550b13e7d194cd9b9da5edf77c"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -329,6 +329,10 @@ file = "kubejs/data/arpg/advancement/maps/open.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
+file = "kubejs/data/arpg/advancement/story/cinderhold.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
 file = "kubejs/data/arpg/advancement/story/crew_home.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
@@ -374,6 +378,10 @@ hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/story/ledger.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/ledger_pass.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
@@ -1914,283 +1922,283 @@ hash = "7b9893fd873b8444f855ddbb865434e39f9f77feadc2005445573955448dca61"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_0_3.nbt"
-hash = "7f07db0b552ac8994b0aaf5651f914960f9b7a67be85675efdf83c4af3ab793e"
+hash = "d9818185598417f4f6dfa79efe0e8fa8ae8c25704e1fcb4c0a119d2b47ce36b4"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_0_4.nbt"
-hash = "1df2d7ca5cdf9c5d61f50e59bd683a3294a7b84fae15bfed38cd8f3c0fad7635"
+hash = "ab6bb712c6cd12149e203c943f2c292353ed3f399b8f323fd768b0c89c7084fd"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_0_5.nbt"
-hash = "5a4fbff1ad5638041b48511a33e9dd59273e46ab7fa3ed03d6112988d6d73c02"
+hash = "c88f4f12562021cb5e5114744df3dd3d6bf85bd9281599558c81b230f7b1d08b"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_1_2.nbt"
-hash = "ca251eab81f399b871c101340d7711e1f17bca9106724a35fcb1720b3ce91dee"
+hash = "a560cf40ed65a6e0f0aa15dc7ff991852a74380859e5b4de839f68b96bf838bf"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_1_3.nbt"
-hash = "0f0b79815f4070d2f8e79e2db87aec63928c11411c4d0453eac9707b60659c47"
+hash = "9fb940d323608487db7ae16e3bb2caf30577435ad601cff1be2ba6b3f445e849"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_1_4.nbt"
-hash = "091257daa57fe2e12bf74da07bb0eb2ba0f1a00c725e286672fa5b052d4e5783"
+hash = "2ad7186963aeabd0ffd391073f67242ef1fb7f9c1f0eec016bbc6550e35e2777"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_1_5.nbt"
-hash = "5c396fdd7236bd3d5adc0a82ff5da8d603942466f33df4015bc4ba66a77955de"
+hash = "671e55aacd6eab2f74a4d0bb0d1041966b02c7007b34f554e18786db844c77dd"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_1_6.nbt"
-hash = "0e6b7bb62b6ba79c7505e3fffdc8087471c3c9a3c86f56a3176111b4a21d7eba"
+hash = "3267d7f402d0fcf1cef7183808807338f157ab2a9c4f93a05b4313fecfa899c6"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_1_7.nbt"
-hash = "e786796a563238c1771763a6c6fe07751caf1489f5da300a7d5bb5a1c0f3fc95"
+hash = "98fecc549680b0b25e7a79b4df3d923701b160e13b7646101ba239672ed1cf94"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_1_8.nbt"
-hash = "32e2fd8910977f6e315ef04fb10b8305516d14c9bd88ec95032bc1fda6618008"
+hash = "85ea141c305079ecaa3600a3f0ecf7ac67bff3e111a5699bced4c088610f512d"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_2_1.nbt"
-hash = "dc88b299f4907a188eb00fa7371063b44c6d26f8a6d19af767a30ef921f3eb75"
+hash = "6d5eecfde91818fd62a481e4c0927264e33220e375faaa39fac3b8d7780901fc"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_2_2.nbt"
-hash = "9f26e6b974b0034568e2e1650994dcf829fb7d94bae3a5bc56adbfc7dc0c56f4"
+hash = "29571f3374a302b5787c6a99b218696195c3ac08ca17a3e3cb79bf1ee2a3d386"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_2_3.nbt"
-hash = "9cf05f2817da3a3056f3de15b3884848e151c4cfa8179273e8c5c63f9a662dff"
+hash = "2c1e9c0d73c4bfaba40059495be1d20beb9be057ff85cb4b4941975ae5bc5985"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_2_4.nbt"
-hash = "769805178aaac4e278896b8c5d994fecdb6e1d04b1765e875c45d8e9d90091e2"
+hash = "ad7cfc0f78d6e4528c4ea1a9c0bb574d3847a84eef2d6cfbf259e01e238808c3"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_2_5.nbt"
-hash = "edc96daab0264cc43cf1368c66b64a97dff372060a1852159bbc0c02f99e60d9"
+hash = "4b8e4659a18624b848cf34f6a79f91cfc54a405de0c4a82b7df29e5105124e7c"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_2_6.nbt"
-hash = "44c5341fe3cb3be5961cb00aadbaf78198596f8066e84bc6b09e8ef53e2487c4"
+hash = "e6bedd6b3710aaf14083505f2da2c64b911f83ad7f930ebc2288fecff66ad82f"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_2_7.nbt"
-hash = "562868d7500d1ae424d1ea16d9f3e2913e396d80cfa86d333de2258a8aadc0c1"
+hash = "4fcf772d48900f15f37092d45b6171605d052309da407902f814e8d26f177f9c"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_2_8.nbt"
-hash = "ccccb0f4d10ea488fe7adb16484f1ecb2307fa9e14611973712fc8499dd5b504"
+hash = "bfb50f1542cc9533cf135086d89d889d3d8ab021d486c3e3f554353d1770af21"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_3_1.nbt"
-hash = "82702493c77876ecd4f6fd0da4589cb7b19d54a3cf5aa7a4ada6a6d5d9379fe2"
+hash = "cd82636a07818db223c2bb337959911b7240b24fa51676f8f69afcd670f2c864"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_3_2.nbt"
-hash = "1307999aa6170d990c7c5e9532098963e1cc20097dab7e3880075670c1ae27b4"
+hash = "d889631597ae6f1f03d78ee7d4f62ad9cf3a6e33be05d0566a603db1460686bc"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_3_3.nbt"
-hash = "1282619d39a10bb5d1a097c791757884265729824d0b89387de4bd7847f920ac"
+hash = "b3c1f371ca4a89e53e599dec5bd04885b6b27f8b6f19a5d839bd2fbb4457d87c"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_3_4.nbt"
-hash = "0fa31b2c5f1fec43fbc0ffd81de7c96a6c608e01359a9fe49bc62e97869a8750"
+hash = "00d792aae2ecfbabaa4fd3cbaf9f8185bb393995564ade15dc77952373fd8972"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_3_5.nbt"
-hash = "87ef690badd7d590540ac4d7f1174fdfc73106d7a4345299a8d4d59330df171a"
+hash = "44890fdeb154bebf84b863e3e9f384ef6511d1d3147d364519898886da31fcd2"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_3_6.nbt"
-hash = "2f3dc2119f70ff5a1545b18f290e9eee75bcd6e98fd85706d12b87dd5cccbb23"
+hash = "af67aeab5b81f232f5a3eeaa99a48e9c0951ba7280c2b61aef49a1d794b5f343"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_3_7.nbt"
-hash = "71d7ecee74c8a7766538d51edf3691ede5f59f8ec57418edf87e11c405a1e61d"
+hash = "ec32e97b7445632841946304a94302050b9f16809b55496f35f489d14e73d81b"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_3_8.nbt"
-hash = "4be630c51c3fd7e75271c5b634f84ae782a6dd3b0b67be775858b57450b7394a"
+hash = "0e028720e860563a1b8ed9f2ebdfa5698137b17b444aec005956de7cb2a884ec"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_4_0.nbt"
-hash = "3f3e978c7a7cc117f8d9d767e20e451c54600cb360822437f77e6cc0a09c7580"
+hash = "0d47e6784fe4abb4922e551ebaba40cad0541da6ff11cb6206d338f526be1095"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_4_1.nbt"
-hash = "72f4af91a43bcc110620b9963bb8a59987b93b7f51149dba4f50d7ced65c6a1d"
+hash = "55a593b803583449acf3813f44834b60abbcac56167fe6dd22a641ea34598d52"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_4_2.nbt"
-hash = "a75ebdbf82471caf7aef3998f712a4b19d8e9cf8f825ff776363e9582e620802"
+hash = "ec41f947673ee680e7b8d29133a742f34883fb23e666f120da7b6b3edfefb0a7"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_4_3.nbt"
-hash = "679bc421bb7686ccce940feefb587a636be0d097341acfa4e96bd35d5457264c"
+hash = "6b52dcb8a8f85ab528c151ed37460d8c29d55e1f8c79796d0674f1648e0af668"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_4_4.nbt"
-hash = "a78a120bedc8d81ecc662e554f278070af1aee3efd510bbf9348d548032c9e76"
+hash = "a80083df9c735f3ec8424dad117f30fd070af9c969cba69dc33ba84019c86247"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_4_5.nbt"
-hash = "6ad186be3df1000e4672725bcbf0b45515519a2150efc7855b07b80efec74542"
+hash = "48ba22fd5a3bc786875a0ed67e70cc408777e2bac817f564e7d80ac7737dbb38"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_4_6.nbt"
-hash = "d1e2cb375740be2c5f7abd6ad9cf77889c12ef9c1ddf7a34510fb18aba362c1f"
+hash = "1a0ce77178a506f549a9a968df96776f27eaf77ed13e8517e1fc7e8fa295f0b1"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_4_7.nbt"
-hash = "a2066ce44811bcd47ae9b079bc55744f1dc61f70512c45bcf7e26eb911238d5e"
+hash = "73d2102842ee6ba0a418c6935faf9e28d01391b7750b009601c075b90ef03612"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_4_8.nbt"
-hash = "e771de8f52c9ddaf92ca6fdc9b863ba93a8523972109b380712f0b1dd90b3220"
+hash = "04321bea9c4232f731b152aadf666ed627c393ef845c4b9334d375a74098b774"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_4_9.nbt"
-hash = "a20edce997f9e59dc443c107df62600af36e4f50e049d0414143dac3db5d98f2"
+hash = "d6c5c11256cb4ecd4c4b3f71a5ee2a6254ea3a8e66230a50296d2db0024959e8"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_5_0.nbt"
-hash = "dd8c26a04d4cb79f796933d2fc5a51c4ea3209dfd3bedc2554e4f992ae2354b3"
+hash = "abb379b3c3dadd1a256c2cd05ac60cae496e724c3ad318cb127bf844fd2ea299"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_5_1.nbt"
-hash = "c48c5aae4b75ca5a4749fb6cd8013b974dde7ded6b7bbdea0c3a8f3c6795f34a"
+hash = "a7c3ebb3ed836cf8276d9a49b88fa70e3e2d2a0fc3d82f9283e7f8e47a125775"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_5_2.nbt"
-hash = "89ae2b182d3165cd8648c41bcd77218eabce6762f14c52054f99630731441eb9"
+hash = "48e93b48ed36512821180ae632be7477a7bacee7eba10440ce9ac117d37a598b"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_5_3.nbt"
-hash = "ca19f706be8dbda0dbca87e859d2ad9585e6d18dd00b1fd6d2dd1ecc127d8e3d"
+hash = "a641d4d86383892e38c0434a0e0c61228ee8a38b281ba13073d8019668867ba0"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_5_4.nbt"
-hash = "9c671ea69ed1e9d9fe56e15d6ee42f7a8616d421f09cea7eeba43f92fe4a9a9c"
+hash = "6751ebf04888588b03f962fd43418919a41ba9c8147c0978c5ac949ff1316e06"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_5_5.nbt"
-hash = "be0dd582a4310e56cfca18393f5b7bae706fecfa39e68ca923a42c927c2ca234"
+hash = "939a5159769e7b44c5ef025c2a3bae2866ffde9bcf495139b080989daf5372fa"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_5_6.nbt"
-hash = "8878af70d2f11a565e39542f337a140763643afb2c37029a064a7694b3017271"
+hash = "8116fe91b005b148df4436687cac316e8b8232b9600cad499dd7d3361a806f37"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_5_7.nbt"
-hash = "2dffbade4d413ec15bab00be73b534c4c0af7e8ca9cae4f60cad4b42d10ad51f"
+hash = "2ce54d602f5c0aad5af02f88cc730f97c035a43deb6ce5299946c4c38855842c"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_5_8.nbt"
-hash = "ffef58e42416c6c0ab6bb96c20674699daa08b909657b73100a8ecaf48b1dd62"
+hash = "37e7237189dcb4fb6a2ba486175feee48c2ef0a3160a4c75833db1f1fbd0fa89"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_5_9.nbt"
-hash = "0ff60eaba2663ef684fecdde608e85e7a398202c5b5152fcdd84ae4928cc2881"
+hash = "4c147c90ba576ddb53080f9da0326ee6d466947902a3713043ac1870d7ce7137"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_6_1.nbt"
-hash = "7555eb13a01c0bdf7e422577c83bb5295a3709ee248e7617a81ecb9b30a8e93b"
+hash = "be6e37b6d408a9463720628c566b15d4a96fd5ab04ec617277e40a01481ab8d4"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_6_2.nbt"
-hash = "c4f75bac48c058b5017ceedd9b7883e62815a0c24dd007053f0a73f41cb27304"
+hash = "82bc3713082e864d72d6d2a5463fce49bbae72d44e1320529cdf5cd06fb76b5b"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_6_3.nbt"
-hash = "31c51cf81430383f7cb078c9f922637fbfda9fa5c5a06ded28d140669d99bcf2"
+hash = "1b31eabafc09b8565065e2d265d6702b0eebb7bcac9a8b413066ec661502bfde"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_6_4.nbt"
-hash = "fb80ab05c802180649e83a274891306da40eb168417134e61d3c6977ef71658d"
+hash = "da18108a860a15470a077bce94518eec84ef0b4573a882c5aef3e66a7b930a8b"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_6_5.nbt"
-hash = "b3ee0a7323e73de890f80f039850834d25e74611f26e4c615eaa907fe9f0773d"
+hash = "85264c444f90405c741e49ca1f05820939bd76b525d85a10993eba3455de732a"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_6_6.nbt"
-hash = "b87cc796328d8c914d3ca6cc810a962dede6f5186ed530721348841c6fa46d9a"
+hash = "998531bf8f8c33907e4ee37d7f41c8c10814703aa7b2659b9d62a5106b05ad0e"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_6_7.nbt"
-hash = "9d88021602729080a08ffb1d84792f27983e8ca6c9ef5a1d747ca231a4c8096a"
+hash = "97a166598113bdc1706f6fc135255d3e92d455ed0d0d70265695dd35650ee05e"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_6_8.nbt"
-hash = "5c19270b628be7dd9b93cfbbf2f8f00a358de6125b1328bb7671927c602afe45"
+hash = "b619523b98342b2386e7331c52ff9ed1eda1d4a8960c0f0ab461f8f23e697271"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_7_1.nbt"
-hash = "5c56d82f2f57d13e42b98b085fe33c4c284e6787975d9a99bebb3924b06a4569"
+hash = "405a701c7d03e981f5df350921d1930757c2637a723001cb481a497ac4610a6d"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_7_2.nbt"
-hash = "68eb92b176777e555761af3e0e3c5d036175193e8b093d6d06144b262585d1cf"
+hash = "babd8f138784f0b8cc604f290a462a4dfa7e5bcc0f118eafac2a1df97360b1b2"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_7_3.nbt"
-hash = "14d49ae38473ac8c92752fcc6e75e166623b964da2fd355980697ccad84fe591"
+hash = "382ced00be9bd377901240fb1dba99baef1e3188b8a70ce1ba82efc7e8b5b39d"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_7_4.nbt"
-hash = "3a100c870927429652dcced73f164eab64dcda2b2e65bf66929662335ea45acf"
+hash = "aa76a79d1ac608b993bcf2b43f397b839d577378cd3452c6dcf8ccb948a512e7"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_7_5.nbt"
-hash = "9f446f541b5ba8669cee4e39c0841e5ef127987d71ea2e06ec8d3c7689ed1445"
+hash = "fad6fd6146b141993e4caa5b8f920374264ff42a4ec19cdd24a9980149d970fd"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_7_6.nbt"
-hash = "682ff132df96b61a7f4703f5870ff5f972233661d6ed8303586a01ba15a6f558"
+hash = "cd219ae9779f943898e329aff00c73e494ba0e1c53582f4010b27afd5f9f4434"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_7_7.nbt"
-hash = "65b641aefc9387dec1a03fc2294f6c56e42b342d8eef32c679ef38c8bb442004"
+hash = "302f5e1ac38cd13e0aae74905e221c4a94a9f2420de6a73ec073f0bf9f32aa1f"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_7_8.nbt"
-hash = "8746048111089fef69c1adacc2b4562a3de0cd9a332bde93973972637dd1fdc5"
+hash = "3403a3ff7cd094f67a29e6371818fa555eab7193dd4bf0ef03e2971913a4ee6d"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_8_2.nbt"
-hash = "b2fa58fd8a4b76464da939a72fedb2d6533a6fe2db0170a5dc7ddd7539cf4d4f"
+hash = "a11f55dac9a770a384fe3e40a559b79faf6e414373cefdc4317129fd2c1fd460"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_8_3.nbt"
-hash = "a83fa7c2f7a58a4ac27776b5619e00d47a95604cc19fbf520188758b832e242f"
+hash = "91aa2b92452fb8100b8e0c16b57570eb7b084792c30e9a3086337d2dc11dffe3"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_8_4.nbt"
-hash = "405d91dc140ec21e84f7504fa4bac113996cd09741aee6e061ca3051a90fc318"
+hash = "6536f67d60b5c4aeab566965ca408330e33914c0731ef7e818ca9bf5582ce5ca"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_8_5.nbt"
-hash = "774a72bbda556b647b18f683bfd8e9b8e6c0060606e722c44a2861db4415661b"
+hash = "ab86b3d7b6704ec2f5a8c9c653ea44447d1e1b133f8547e946f155a6863596c1"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_8_6.nbt"
-hash = "1346a5071bda4e09ea9c27fb978f4729962a7b654af0beecb007399c9d11aeda"
+hash = "949d94b355b920beac26d6b2933270cd749e38353d986315603323f7a34a5385"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_8_7.nbt"
-hash = "0abce13c26403dba6d8c10c44f46a3eda5d3f489b3ae9803acf7e045579a9003"
+hash = "46fc0466daae95b57cd576a6b7cd88a945ed562548714e4e4ed8aba5b53849d3"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_9_5.nbt"
-hash = "7db93a1da212adaad8d25f5597b356277ae9db7e14b217025ab67264dd8e97d3"
+hash = "ee90ae3b1d0122980fdb701fd230daaed7523ac50578ab2d4e9519c4f8c80f2d"
 
 [[files]]
 file = "kubejs/data/arpg/structure/cinderhold/t_9_6.nbt"
-hash = "5aac110ebfe62a7b155e3cd3d99681d148c06fdb2b523175228526755717b8e0"
+hash = "032ab7544f47e5fb71834e75fe25deebc00f6e6d5f30d3c20294e4060d7ee765"
 
 [[files]]
 file = "kubejs/data/arpg/structure/lanternfall/t_0_0.nbt"
@@ -2609,6 +2617,10 @@ file = "kubejs/server_scripts/arpg_kits.js"
 hash = "9a09a5bf85c03dbb25e6ffefe5883edee9475af826bcb2a989f95a3a06674369"
 
 [[files]]
+file = "kubejs/server_scripts/arpg_ledger_gate.js"
+hash = "11e1c63f703ff49d6490dfbdf844417972c77a7d03c24807873cf3df68cf0ee0"
+
+[[files]]
 file = "kubejs/server_scripts/arpg_level_health.js"
 hash = "cbd4884dfe41dd8055b43ba8f5d89602e38432405b11f204b0de79bcf45a14d7"
 
@@ -2666,11 +2678,11 @@ hash = "0d5f1b9e128058ddaf07557530dac9c2e969a5ddce6fbeef27fe9127a60563e0"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_realm_town_data_cinderhold.js"
-hash = "b92f3e37d7b240c0330055355b90030b3c696020e97b30ec66d36b18cd7a81df"
+hash = "bc2320b0c9fd1a1cdf92ad39269e33530353234eba53b927ee5e092795f3a7a5"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_realm_towns.js"
-hash = "fb79b0e170d6c5a230e7486b455f989e666de148de7b64a986e5f88428ef195d"
+hash = "d6a4246af84037d95a93eb46834630380e3ce0a98ae5f560888532b3af6c8075"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_safety.js"
@@ -2678,11 +2690,11 @@ hash = "caef176c7967e4cbbb6680e178933d0217bfb12a98bf7eba280dcbef2162914a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "f0b08d290b97d43392520bd218a1ac2c74fea1e8ddeb14a51510d5409c263bc9"
+hash = "726d47f778584e9ea2260c9bb67f2406de08d9c9e588b6ce7dda4b56332dc908"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
-hash = "edf21584bacd4c1eb00fdc66e8b4356bf72359f242daa636ebb598bc2a82b45c"
+hash = "ff426b562d80a97e7e813924584e8a60da60b1975f7b01bfcdb7c7c7ccd38749"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_siege.js"
@@ -2706,11 +2718,11 @@ hash = "2bfcbbbc53f206b4ce7673073015637c6bd23e86f6b747e057ca53e2cd9efcee"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story.js"
-hash = "3bd49e1538e6a5bf45a51f2f8529f598878584927248850370b993626b7ba4e1"
+hash = "9334de895755d98bd82483224707875dd756e339e45b92b63ef9b9c842db2b7a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story_data.js"
-hash = "a100219611b60ef8c4121198dc8afd5fb5e203666588e6fc720611220c65c105"
+hash = "5008d8160c2bfc0098cab0eaad5e0b2b831df9f9df219d33175d4d7076d2bc7c"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town.js"
@@ -2735,6 +2747,10 @@ hash = "8ad93d6c9b7fbdfb6cc207ac01519482ec4708fdd2494f72f2ef979676ccfa19"
 [[files]]
 file = "kubejs/server_scripts/arpg_uniques_data.js"
 hash = "446310be29efa8b562f6e8842b9a70ffde02b53e34e87cd41eaf1c79dafeff66"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_waystone_names.js"
+hash = "0101d118bc138037376290fc7370f81f969a0806c6c4100b36ea89c99ee871e0"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_xp.js"

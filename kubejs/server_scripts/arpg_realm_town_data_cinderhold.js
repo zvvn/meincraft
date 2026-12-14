@@ -365,6 +365,294 @@ const ARPG_RT_CINDERHOLD = {
    "z": 120,
    "face": "south"
   },
+  "crowd_1": {
+   "x": 173,
+   "y": 7,
+   "z": 169,
+   "face": "west"
+  },
+  "crowd_10": {
+   "x": 153,
+   "y": 7,
+   "z": 252,
+   "face": "east"
+  },
+  "crowd_11": {
+   "x": 153,
+   "y": 7,
+   "z": 260,
+   "face": "east"
+  },
+  "crowd_12": {
+   "x": 92,
+   "y": 7,
+   "z": 165,
+   "face": "north"
+  },
+  "crowd_13": {
+   "x": 108,
+   "y": 7,
+   "z": 153,
+   "face": "south"
+  },
+  "crowd_14": {
+   "x": 116,
+   "y": 7,
+   "z": 153,
+   "face": "south"
+  },
+  "crowd_15": {
+   "x": 124,
+   "y": 7,
+   "z": 153,
+   "face": "south"
+  },
+  "crowd_16": {
+   "x": 197,
+   "y": 7,
+   "z": 153,
+   "face": "south"
+  },
+  "crowd_17": {
+   "x": 213,
+   "y": 7,
+   "z": 153,
+   "face": "south"
+  },
+  "crowd_18": {
+   "x": 237,
+   "y": 7,
+   "z": 153,
+   "face": "south"
+  },
+  "crowd_19": {
+   "x": 253,
+   "y": 7,
+   "z": 153,
+   "face": "south"
+  },
+  "crowd_2": {
+   "x": 151,
+   "y": 7,
+   "z": 173,
+   "face": "north"
+  },
+  "crowd_20": {
+   "x": 269,
+   "y": 7,
+   "z": 153,
+   "face": "south"
+  },
+  "crowd_21": {
+   "x": 277,
+   "y": 7,
+   "z": 165,
+   "face": "north"
+  },
+  "crowd_22": {
+   "x": 84,
+   "y": 7,
+   "z": 63,
+   "face": "south"
+  },
+  "crowd_23": {
+   "x": 92,
+   "y": 7,
+   "z": 72,
+   "face": "north"
+  },
+  "crowd_24": {
+   "x": 108,
+   "y": 7,
+   "z": 63,
+   "face": "south"
+  },
+  "crowd_25": {
+   "x": 124,
+   "y": 7,
+   "z": 63,
+   "face": "south"
+  },
+  "crowd_26": {
+   "x": 140,
+   "y": 7,
+   "z": 63,
+   "face": "south"
+  },
+  "crowd_27": {
+   "x": 148,
+   "y": 7,
+   "z": 72,
+   "face": "north"
+  },
+  "crowd_28": {
+   "x": 172,
+   "y": 7,
+   "z": 72,
+   "face": "north"
+  },
+  "crowd_29": {
+   "x": 188,
+   "y": 7,
+   "z": 63,
+   "face": "south"
+  },
+  "crowd_3": {
+   "x": 147,
+   "y": 7,
+   "z": 151,
+   "face": "east"
+  },
+  "crowd_30": {
+   "x": 204,
+   "y": 7,
+   "z": 63,
+   "face": "south"
+  },
+  "crowd_31": {
+   "x": 220,
+   "y": 7,
+   "z": 63,
+   "face": "south"
+  },
+  "crowd_32": {
+   "x": 236,
+   "y": 7,
+   "z": 63,
+   "face": "south"
+  },
+  "crowd_33": {
+   "x": 276,
+   "y": 7,
+   "z": 72,
+   "face": "north"
+  },
+  "crowd_34": {
+   "x": 182,
+   "y": 7,
+   "z": 257,
+   "face": "south"
+  },
+  "crowd_35": {
+   "x": 190,
+   "y": 7,
+   "z": 265,
+   "face": "north"
+  },
+  "crowd_36": {
+   "x": 44,
+   "y": 7,
+   "z": 231,
+   "face": "north"
+  },
+  "crowd_37": {
+   "x": 52,
+   "y": 7,
+   "z": 231,
+   "face": "north"
+  },
+  "crowd_38": {
+   "x": 60,
+   "y": 7,
+   "z": 231,
+   "face": "north"
+  },
+  "crowd_39": {
+   "x": 76,
+   "y": 7,
+   "z": 223,
+   "face": "south"
+  },
+  "crowd_4": {
+   "x": 169,
+   "y": 7,
+   "z": 147,
+   "face": "south"
+  },
+  "crowd_40": {
+   "x": 84,
+   "y": 7,
+   "z": 223,
+   "face": "south"
+  },
+  "crowd_41": {
+   "x": 92,
+   "y": 7,
+   "z": 223,
+   "face": "south"
+  },
+  "crowd_42": {
+   "x": 100,
+   "y": 7,
+   "z": 231,
+   "face": "north"
+  },
+  "crowd_43": {
+   "x": 116,
+   "y": 7,
+   "z": 223,
+   "face": "south"
+  },
+  "crowd_44": {
+   "x": 124,
+   "y": 7,
+   "z": 231,
+   "face": "north"
+  },
+  "crowd_45": {
+   "x": 132,
+   "y": 7,
+   "z": 231,
+   "face": "north"
+  },
+  "crowd_46": {
+   "x": 140,
+   "y": 7,
+   "z": 231,
+   "face": "north"
+  },
+  "crowd_47": {
+   "x": 86,
+   "y": 7,
+   "z": 86,
+   "face": "east"
+  },
+  "crowd_48": {
+   "x": 203,
+   "y": 7,
+   "z": 151,
+   "face": "south"
+  },
+  "crowd_5": {
+   "x": 153,
+   "y": 7,
+   "z": 196,
+   "face": "east"
+  },
+  "crowd_6": {
+   "x": 153,
+   "y": 7,
+   "z": 220,
+   "face": "east"
+  },
+  "crowd_7": {
+   "x": 153,
+   "y": 7,
+   "z": 228,
+   "face": "east"
+  },
+  "crowd_8": {
+   "x": 153,
+   "y": 7,
+   "z": 236,
+   "face": "east"
+  },
+  "crowd_9": {
+   "x": 153,
+   "y": 7,
+   "z": 244,
+   "face": "east"
+  },
   "exchange_clerk": {
    "x": 168,
    "y": 7,
@@ -503,5 +791,55 @@ const ARPG_RT_CINDERHOLD = {
    "z": 119,
    "face": "south"
   }
+ },
+ "crowd": {
+  "crowd_1": "hauler",
+  "crowd_2": "hauler",
+  "crowd_3": "hauler",
+  "crowd_4": "hauler",
+  "crowd_5": "hauler",
+  "crowd_6": "hauler",
+  "crowd_7": "piglin_trader",
+  "crowd_8": "hauler",
+  "crowd_9": "hauler",
+  "crowd_10": "piglin_trader",
+  "crowd_11": "hauler",
+  "crowd_12": "hauler",
+  "crowd_13": "piglin_trader",
+  "crowd_14": "hauler",
+  "crowd_15": "hauler",
+  "crowd_16": "piglin_trader",
+  "crowd_17": "hauler",
+  "crowd_18": "hauler",
+  "crowd_19": "piglin_trader",
+  "crowd_20": "hauler",
+  "crowd_21": "hauler",
+  "crowd_22": "piglin_trader",
+  "crowd_23": "hauler",
+  "crowd_24": "hauler",
+  "crowd_25": "piglin_trader",
+  "crowd_26": "hauler",
+  "crowd_27": "hauler",
+  "crowd_28": "piglin_trader",
+  "crowd_29": "hauler",
+  "crowd_30": "hauler",
+  "crowd_31": "piglin_trader",
+  "crowd_32": "hauler",
+  "crowd_33": "hauler",
+  "crowd_34": "piglin_trader",
+  "crowd_35": "hauler",
+  "crowd_36": "hauler",
+  "crowd_37": "piglin_trader",
+  "crowd_38": "hauler",
+  "crowd_39": "hauler",
+  "crowd_40": "piglin_trader",
+  "crowd_41": "hauler",
+  "crowd_42": "hauler",
+  "crowd_43": "piglin_trader",
+  "crowd_44": "hauler",
+  "crowd_45": "hauler",
+  "crowd_46": "piglin_trader",
+  "crowd_47": "hauler",
+  "crowd_48": "hauler"
  }
 }

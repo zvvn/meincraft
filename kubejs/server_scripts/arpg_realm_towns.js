@@ -53,6 +53,13 @@ const ARPG_REALM_TOWNS = {
   }
 }
 
+// The crowd: stallholders and hands the generator scattered through the town (its `crowd` spots, each with
+// the NPC that stands there).
+Object.keys(ARPG_REALM_TOWNS).forEach(key => {
+  const crowd = ARPG_REALM_TOWNS[key].data().crowd || {}
+  Object.keys(crowd).forEach(spot => { ARPG_REALM_TOWNS[key].npcs[spot] = crowd[spot] })
+})
+
 const ARPG_RT_CFG = {
   START_TICK: 200,     // first try after the server starts (Lanternfall is built on load)
   BUDGET_MS: 20,       // building work per tick
@@ -315,6 +322,17 @@ ServerEvents.tick(event => {
     if (arpgDim(p) === ARPG_REALM_TOWNS.cinderhold.dim) p.tell(Text.gray('Word comes down to Cinderhold from the sky: Factor Brask is dead. The Exchange hangs a black cloth over his balcony.').italic())
   })
   console.info('[realm town] Brask is dead; Wennet runs the Exchange')
+})
+
+// Standing in a town counts for its quest (arpg:story/<town>, e.g. "Cinderhold" in chapter 2).
+PlayerEvents.tick(event => {
+  const p = event.player
+  if (p.tickCount % 40 !== 23 || p.isSpectator()) return
+  const key = arpgRtAt(p.level, p.x, p.z, 0)
+  if (key && !p.tags.contains('arpg_rt_in_' + key)) {
+    p.tags.add('arpg_rt_in_' + key)
+    arpgRun(p.server, `advancement grant ${p.username} only arpg:story/${key}`)
+  }
 })
 
 // First time in the Nether with Cinderhold built: where it is.

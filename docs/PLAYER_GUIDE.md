@@ -2,7 +2,7 @@
 
 How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge). Read it top to bottom on your first day, then use the [Quick reference](#quick-reference) as a cheat sheet.
 
-> **Pack version:** 0.4.9 · **Guide last updated:** 2026-12-10
+> **Pack version:** 0.4.10 · **Guide last updated:** 2026-12-14
 >
 > **Status markers:** ✅ in the pack now · 🚧 being built, not playable yet · 💭 idea under discussion, may change
 
@@ -72,6 +72,9 @@ Ascendancy trials (level 30 and 60) and bounties run alongside the chapters.
 
 1. ***The Ledger's Offer:*** talk to **Odile Venn** at the counting house on Ledger Row (east). The Ledger wants a Sealkeeper broken.
 2. ***The Choir's Warning:*** talk to Brother Fen, who would rather you didn't.
+   - ***The Ledger's Road:*** ask Odile how to reach the Nether. She gives you a Ledger pass.
+   - ***Cinderhold:*** step into the **Ledger Gate**, the obsidian arch with gold on top on the south lane just east of Gate Square. It carries you straight to Cinderhold's Gate Square in the Nether, and back the same way. Touch the waystone there.
+   - ***Ledger Business:*** talk to Wennet in Cinderhold's Exchange, then to Factor Brask upstairs.
 3. ***Storm-Touched:*** kill 3 elites (Apotheosis elites, not the blue and yellow pack monsters). Kills by anyone within 100 blocks count.
 4. ***Gem Cutter:*** find an Apotheosis gem and socket it in a smithing table. See [Gear, loot and gems](#8-gear-loot-and-gems).
 5. ***The Old Roads:*** activate 3 waystones.
@@ -101,7 +104,7 @@ The main path:
 1. ***Go Quietly:*** find an **Ancient City** in the Deep Dark. Move quietly, because sculk shriekers call the Warden.
 2. ***The Last Rule:*** kill the **Warden**. Its Heart of the Deep lights the portal in the city's reinforced deepslate frame.
 3. ***Beyond the Veil:*** step into the **Otherside**. Everything there hunts by sound; crouch and they lose you. Class reward: a gold spellbook with your spells (Paladin, Sorcerer, Necromancer), a Fiery chestplate (Warrior, Rogue) or an Inscription Table (Ranger).
-4. ***Into the Fire:*** enter the Nether.
+4. ***Into the Fire:*** enter the Nether. The first time, chat points you to **Cinderhold**, the Ledger's foundry town near the spot under Lanternfall. It has a waystone, a Stash and a Gemcutter's Bench (see [Cinderhold](#cinderhold-the-nether)).
 5. ***Forged in Ruin:*** kill the **Netherite Monstrosity** (Nether, Soul Black Smith) or **The Harbinger** (overworld, Ancient Factory). This is the **late gate**. It opens the Aether and the Third Ascension. Reward: a Tome of Rebirth, if you want to change class.
 
 The story (*Ilse Marrow*), alongside it:
@@ -171,6 +174,7 @@ The story (*the first bell*), alongside it:
 
 - **Two more bosses** (level 88 and up), both optional quests in chapter 7: **Maledictus** in the Frosted Prison (snowy plains; Aptrgangr there drop the Strange Key to its door) and **Scylla** in the Acropolis, high above a warm ocean. Their drops make the Pinnacle (T8) gear: Cursium armor, Soul Render, The Annihilator, the Cursed Bow, Ceraunus and Astrape.
 
+- **Maps** (level 75 and up, after the Leviathan): buy a Tier 1 map from **Maren Quill** in Lanternfall's market hall, open it at the Map Device in your hideout, and work up to Tier 3. The **Atlas** chapter of the quest book tracks it. See [Maps](#maps-).
 - **Bounties** keep giving XP, gems, sigils, scrolls and Scrolls of Unlearning (see [The quest book](#9-the-quest-book)).
 - **World Tier 7** (the End) drops the best rarities and the biggest jewels and gives the most gold. Farm it for Legendary gear.
 - Fill out your tree: about 150 points by level 100. Every node, keystones included, costs 1 point.
@@ -181,7 +185,7 @@ Lanternfall is the starter town and your respawn point. It is built at world spa
 
 **Marrow's Compass.** Every class starter kit includes it (older characters get one at their next login; `/arpg compass` replaces a lost one). Right-click it to find your next story objective: it searches for the nearest place that holds it (a Sealkeeper's lair, the next Twilight Forest boss, an Ancient City, an Aether dungeon, and so on) and points there like a lodestone compass. If the objective is in another realm, it tells you which. Searching can take a second.
 
-**The town waystone.** A waystone stands just inside the south gate. Activate it once, and you can warp home from any waystone you've found.
+**The town waystone.** A waystone named *Lanternfall* stands just inside the south gate. Activate it once, and you can warp home from any waystone you've found.
 
 **The town Stash.** A Stash (an iron-banded strongbox) stands in the Gate Square, across the fountain from the waystone. It opens your own stash tabs, the same ones as the Stash in your hideout. See [Your Stash](#your-stash-).
 
@@ -205,9 +209,13 @@ The story so far is told in the quest book, in what the townsfolk say, and in lo
 
 ### Cinderhold (the Nether)
 
-Cinderhold is the Ledger's foundry town in the Nether, the first of the realm towns. It is built once per world a few seconds after the server starts, a little north of the spot under Lanternfall (Lanternfall's position divided by 8), so a portal from Lanternfall comes out close to it: a basalt road runs 48 blocks south from its gate. The first time you enter the Nether, chat tells you which way it is and how far.
+Cinderhold is the Ledger's foundry town in the Nether, the first of the realm towns. It is built once per world a few seconds after the server starts, a little north of the spot under Lanternfall (Lanternfall's position divided by 8).
+
+**Getting there: the Ledger Gate.** An obsidian arch with gold on top stands on Lanternfall's south lane, just east of Gate Square. Step into it and you come out in Cinderhold's Gate Square; its twin there brings you back. It lets you through once you're past chapter 1 (Odile's ***The Ledger's Road*** quest hands you the pass). A Nether portal you build near Lanternfall also comes out close to the town: a basalt road runs 48 blocks south from its gate, and the first time you enter the Nether, chat tells you which way it is and how far.
 
 It is about four times Lanternfall's size, walled, and busy: the Great Foundry and its lava race, the Exchange on Exchange Plaza, the Barter Yard where piglins trade under a truce, the Pit (a fighting ring), the crane basin on the lava, the strider pens, the slag spur, Hammer Lane's shops, the Cooled Slag tavern, and the haulers' houses. The same rules as Lanternfall apply inside the walls: no breaking or placing blocks, no explosions, buckets or fire, items are kept, and no monsters or monster packs (anything that wanders in is removed).
+
+**The streets.** Market stalls ring Exchange Plaza and line the main streets, with stallholders (townsfolk and piglin traders) behind the counters. Between the big buildings are small houses, sheds, open-air forges, loading cranes, ore carts and stacked cargo, with hands working the yards. In a world where Cinderhold was built before this update, an op can run `/arpg realmtown build cinderhold` to rebuild it with the new streets (this undoes any edits inside the town).
 
 **Gate Square**, just inside the south gate, has a waystone, a Stash and a Gemcutter's Bench.
 
@@ -928,7 +936,7 @@ Two different rules decide who shares what:
 
 - **Map:** FTB Chunks gives you a minimap. Press **M** for the full map. Right-click on the full map to add a waypoint.
 - **Claims:** claim chunks on the full map to protect your base. Your party shares them.
-- **Waystones:** right-click a waystone to activate it. From any waystone you can travel to any one you have activated. Villages often have one. *Warp scrolls* (chapter 2 reward) take you to a waystone from anywhere.
+- **Waystones:** right-click a waystone to activate it. From any waystone you can travel to any one you have activated. Villages often have one. The pack's own waystones (Lanternfall, Cinderhold, the outposts and Marrow's camp) are named after their place; if you rename one, your name stays. *Warp scrolls* (chapter 2 reward) take you to a waystone from anywhere.
 - **Dungeons:** YUNG's Better Dungeons, mineshafts and trial chambers are good early targets. When Dungeons Arise structures are bigger and harder, so save them for chapter 2 and up.
 
 ### Hideouts ✅
@@ -1015,26 +1023,45 @@ These are planned or undecided. They are **not** in the game yet.
 | Lanternfall's look | 🚧 | The first hand-built pass is in. NPCs still use the default Easy NPC skin |
 | Custom party mod | 💭 | Would replace FTB Teams parties and the 100-block sharing |
 | Class, level and ascendancy HUD | 💭 | Today: skill screen (K) and `/arpg info` |
+| Gemcutter's Bench screen | 🚧 | A screen for socketing gems ([PR 69](https://github.com/zvvn/meincraft/pull/69), not merged yet). Today: hold the items and right-click the Bench, or use `/gems` |
 | Maps: hand-built rooms | 🚧 | Maps work with placeholder rooms; hand-built Crypt and Fortress rooms come next (see [Maps](#maps-)) |
 | Hunger and food | 💭 | Vanilla hunger for now. After playtesting: keep it, turn it off, or turn food into timed buffs |
 
 ## 15. Commands
 
-Every command the pack adds, then the vanilla and mod commands an op needs most. **Anyone** means any player can run it. **Op** needs operator permission (level 2): `/op <name>` from the server console. Replace `<player>` with a name, or `@s` for yourself.
+Every command the pack adds, grouped by what it's for, then the vanilla and mod commands a server admin needs most. **Anyone** commands work for every player. **Op** commands need operator permission (level 2). Replace `<player>` with a name, or `@s` for yourself.
 
-### Player commands (anyone)
+### Server admin: getting started
+
+Running the server itself (memory, JVM flags, `server.properties`, pre-generation, backups, crashes) is in [docs/SERVER.md](SERVER.md). The commands you need on day one:
+
+1. From the server console: `op <your name>` (no slash in the console).
+2. `/whitelist add <player>` for each friend, then `/whitelist on`.
+3. Pre-generate before anyone joins: `chunky world minecraft:overworld`, `chunky radius 5000`, `chunky start` (see SERVER.md for the other dimensions).
+4. Check the pack is healthy: `/arpg selftest`. It should end with `failed=0`.
+5. Before every backup: `save-off`, `save-all flush`, copy the `world/` folder, then `save-on`.
+
+### Anyone: your character
 
 | Command | What it does |
 | --- | --- |
-| `/arpg packs info` | How many Magic, Rare and Normal pack monsters are within 96 blocks, your World Tier and chapter |
 | `/arpg info` | Your level, class, hardcore status, opened gates, active keystone and ascendancy mechanics, attributes, World Tier, gold and respec cost |
 | `/arpg attributes` | Your Strength, Dexterity and Intelligence, with buttons to move one travel node's 5 points to another attribute for 25 gold (`/arpg attributes move <str|dex|int> <str|dex|int>`) |
-| `/arpg hardcore accept` | Turns on hardcore. Only up to level 5, once per character |
 | `/arpg respec` | Shows the gold price of a talent reset (50 gold × your level) |
 | `/arpg respec confirm` | Pays it and refunds all your talent points. Class and level stay |
+| `/arpg hardcore accept` | Turns on hardcore. Only up to level 5, once per character |
+| `/arpg fxdebug` | Toggles a readout above the hotbar on every hit: damage type, what hit, and which keystone or ascendancy mechanics fired. Run again to turn off |
+| `/arpg packs info` | How many Magic, Rare and Normal pack monsters are within 96 blocks, your World Tier and chapter |
+
+The character sheet is a key, not a command: press **C**.
+
+### Anyone: items, travel and towns
+
+| Command | What it does |
+| --- | --- |
 | `/arpg lostfound` | Your Lost & Found: lists items that didn't fit in your inventory and claims what fits now. `/arpg stash` is the old name and still works |
 | `/arpg compass` | A new Marrow's Compass, if you lost yours |
-| `/arpg fxdebug` | Toggles a readout above the hotbar on every hit: damage type, what hit, and which keystone or ascendancy mechanics fired. Run again to turn off |
+| `/arpg realmtown info` | Where each realm town is (Cinderhold so far) and whether it's built |
 | `/arpg talk <npc> <topic>` | What clicking a reply in an NPC's chat runs. Works only within 8 blocks of that NPC |
 | `/hideout` | Go to your private hideout. The first time, it makes the island |
 | `/hideout leave` | Back to exactly where you were when you went in |
@@ -1044,54 +1071,53 @@ Every command the pack adds, then the vanilla and mod commands an op needs most.
 | `/hideout setspawn` | Set where you and guests arrive. Stand on the spot in your own hideout |
 | `/hideout movestash` | Move your hideout's Stash to the block in front of you (also replaces a missing one) |
 | `/stash` | Lists your stash tabs and how full each is |
-| `/map`, `/map open`, `/map enter`, `/map leave`, `/map close` | Maps: see [Maps](#maps-) |
 | `/stash <number>` | Opens that tab. Stand at a Stash block |
 | `/stash buy` / `/stash buy confirm` | Shows the price of your next tab / pays it |
 | `/stash rename <number> <name>` | Names a tab. Use quotes for spaces: `/stash rename 2 "Boss loot"` |
+
+### Anyone: skill gems
+
+| Command | What it does |
+| --- | --- |
 | `/gems` | How skill gems and the Gemcutter's Bench work |
 | `/gems take <socket>` | Takes gem number `<socket>` out of the weapon or spellbook in your main hand |
 | `/gems unlink <link>` | Takes support gem number `<link>` off the weapon in your main hand |
 | `/gems shop` | Lists the gem shop with prices. Stand at a Gemcutter's Bench (next to each Stash). Click an entry to buy |
 | `/gems buy skill <spell>` / `support <id>` / `sigil` | Buys a level 1 skill gem, a lesser support gem or a Linking Sigil with gold. Same as clicking in `/gems shop` |
-| `/ftbteams party create <name>` | Make a party (shares kill XP, gold and boss jewels within 100 blocks) |
-| `/ftbteams party invite <player>` | Invite someone to your party |
 
-### Op: pack commands
+### Anyone: maps
+
+Stand at the Map Device in your hideout for `open` and `enter`. See [Maps](#maps-).
 
 | Command | What it does |
 | --- | --- |
-| `/arpg ascend <player> <1\|2>` | Grants ascendancy trial 1 or 2 with no challenge or arena. Still checks class, level (30 / 60) and gate (mid / late). Granting 2 directly also gives trial 1's points |
-| `/arpg packs spawn magic` / `rare` | Places a Magic or Rare pack 32 to 56 blocks from you now (ignores the caps and chance) |
-| `/arpg packs clear` | Removes every loaded Magic, Rare and escort pack monster |
-| `/arpg gold <player> <amount>` | Adds gold. A negative amount takes it away |
+| `/map` | Your open map (and your party's): portals left and time left |
+| `/map open` | Opens the map in your main hand. The map item is used up |
+| `/map enter` / `/map enter <plot>` | Goes into your map or your party's (uses one of its 6 portals) |
+| `/map leave` | Back to where you went in from |
+| `/map close` then `/map close confirm` | Ends your map early; anyone inside goes home |
+
+### Anyone: parties
+
+| Command | What it does |
+| --- | --- |
+| `/ftbteams party create <name>` | Make a party. Kill XP, gold and boss jewels are shared within 100 blocks, and party members can enter each other's maps |
+| `/ftbteams party invite <player>` | Invite someone to your party |
+
+### Op: progression and testing a character
+
+| Command | What it does |
+| --- | --- |
+| `/arpg ascend <player> <1-4>` | Grants ascendancy trial 1 to 4 with no challenge or arena. Still checks class, level (30 / 45 / 60 / 75) and gate (mid / mid / late / endgame). Granting a later trial directly also gives the earlier trials' points |
+| `/arpg story <player> <flag>` | Sets a story flag (adds the tag `arpg_story_<flag>`), for example `ch1` |
+| `/arpg end silence` / `toll` | Gives you that ending now (no bell or Wither needed) |
+| `/arpg end reset` | Forgets your ending so you can choose again |
 | `/arpg questxp <player> <percent>` | XP worth that percent of the player's current level |
 | `/arpg questreward <player> <reward>` | A class reward: `learn` (ch. 1), `book` (ch. 4), `sky1`, `sky2`, `sky3` (ch. 5 bosses), `bounty_boss` (boss bounties), `final` (ch. 7). Needs a class |
-| `/arpg story <player> <flag>` | Sets a story flag (adds the tag `arpg_story_<flag>`), for example `ch1` |
-| `/arpg town info` | Where Lanternfall is and whether its bell is in place |
-| `/arpg town tp` | Teleports you to the plaza |
-| `/arpg town npcs` | Respawns the townsfolk at their spots |
-| `/arpg maps reward <player> <tier> <rarity>` | Gives a player a random map (used by Atlas quest rewards) |
-| `/arpg town build` | Builds Lanternfall centred on you. Only in a world that has none yet |
-| `/arpg town rebuild` | Places the town's tiles again at the same spot. Undoes every change inside the town |
-| `/arpg town export` | Saves the town as it stands into `<world>/generated/arpg/structures/lanternfall/` |
-| `/arpg camp info` / `here` / `wren` | Where Marrow's camp is / build it on you (Twilight Forest, only if the world has none) / respawn Wren |
-| `/arpg hollow spawn <id>` | Summons a Hollow Crew member 4 blocks ahead: `ash`, `brannagh`, `quell`, `tobiah`, `maren`, `sefa` |
-| `/arpg hollow tower` | Starts a Dark Tower wave run where you stand |
-| `/arpg ilse city` / `town` / `escape` | Summons Ilse next to you as in the Ancient City / places her in the Wake Yard / starts the Warden escape where you stand |
-| `/arpg outpost info` | Where each realm outpost is |
-| `/arpg realmtown info` | Where each realm town is (Cinderhold so far), and progress while one is being built |
-| `/arpg realmtown tp / build / npcs / export <town>` | Op: go to a town / build or rebuild it at its site (undoes edits inside) / respawn its townsfolk / save it back to its tiles for a build pass |
-| `/arpg outpost here <key>` / `npc <key>` | Builds an outpost on you (stand in its realm, only if the world has none) / respawns its NPC. Keys: `listening_post` (Otherside), `sky_dock` (Aether), `last_light` (overworld, 1,500+ blocks from Lanternfall), `old_bell` (the End) |
-| `/arpg dock start` / `stop` | Starts the Ledger's raid on the sky-dock now / ends it |
-| `/arpg siege start` / `stop` | Starts a siege of Lanternfall now (a drill: never adds damage) / ends it |
-| `/arpg siege damage` / `repair` | Places the siege damage on the east wall and Ledger Row / puts the original blocks back |
-| `/arpg end silence` / `toll` / `reset` | Gives you that ending now (no Wither needed) / forgets your ending so you can choose again |
-| `/arpg end rebuild` | Rebuilds Lanternfall after the siege now, with the message (as when the Dragon dies) |
-| `/arpg selftest [part]` | Runs the in-game self-test. Parts: `all`, `data`, `story`, `hideout`, `safety`, `guards`, `npc`, `compass`, `fire`, `fx`, `cross`, `scaling`, `uniques`, `jewels`, `cleanup`. See [Admin and testing](#16-admin-and-testing) |
 
-The FTB Quests rewards run `/arpg questxp`, `/arpg questreward`, `/arpg lore`, `/arpg story` and `/puffish_skills points add` for you. You only need them by hand to fix or test something.
+The quest book runs `/arpg questxp`, `/arpg questreward`, `/arpg lore`, `/arpg story`, `/arpg maps reward` and `/puffish_skills points add` for you. You only need them by hand to fix or test something.
 
-### Op: levels, XP and skill points (Pufferfish's Skills)
+### Op: levels, XP and skill points
 
 The character category is `arpg:character`. Each class's ascendancy is `arpg:asc_<class>`, for example `arpg:asc_warrior`.
 
@@ -1135,24 +1161,82 @@ Other tags the pack uses:
 
 **Can't be changed by command:** trial progress (completed trials, class challenge counters, arena state) and elite kill counts are stored in KubeJS player data, which vanilla `/data` can't edit. A Tome of Rebirth resets the ascendancy tree but keeps completed trials.
 
-### Op: giving pack items
+### Op: gold and items
 
 | Command | Gives |
 | --- | --- |
-| `/give <player> kubejs:trial_key_1` | Trial Key: First Ascension. Works only once the player is level 30 with the mid gate and hasn't done trial 1 |
+| `/arpg gold <player> <amount>` | Adds gold. A negative amount takes it away |
+| `/arpg jewel <player> <tier>` | A random jewel rolled at that World Tier |
+| `/arpg unique <player> <id>` | A unique: `lich_crown`, `naga_girdle`, `ghastflame_crown`, `heartforge_plate`, `ignis_penance`, `harbinger_overclock`, `crew_oath`, `leviathan_maw` |
+| `/arpg lore <player> <id>` | A lore book: `marrow_map`, `sealkeeper`, `roster`, `corin_map`, `last_library`, `ilse_twilight`, `quiet_murals`, `ilse_deep`, `harbinger_spec`, `lifeboat_log`, `queen_words`, `ilse_note`, `hallowmere`, `tomb_marks`, `old_choir`, `last_ringer` |
+| `/arpg maps give <tier> <rarity> [theme]` | A new map to yourself. Tier `1` to `3`; rarity `normal`, `magic` or `rare`; theme `crypt` or `fortress` (random if left out) |
+| `/arpg maps reward <player> <tier> <rarity>` | A random-theme map to another player |
+| `/gems give <player> skill <spell> <level>` | A skill gem for that Iron's spell (level clamped to the spell's max) |
+| `/gems give <player> support <id> <grade>` | A support gem, grade 1 to 3. A wrong id lists the known ones |
+| `/arpg hollow tags` | All six Hollow Crew dog tags, to yourself |
+| `/give <player> kubejs:trial_key_1` | Trial Key: First Ascension. Works only at level 30 with the mid gate, before trial 1 is done |
 | `/give <player> kubejs:trial_key_2` | Trial Key: Second Ascension. Needs level 45, the mid gate and trial 1 done |
 | `/give <player> kubejs:trial_key_3` | Trial Key: Third Ascension. Needs level 60, the late gate and trial 2 done |
 | `/give <player> kubejs:trial_key_4` | Trial Key: Fourth Ascension. Needs level 75, the endgame gate and trial 3 done |
 | `/give <player> kubejs:respec_scroll` | Scroll of Unlearning |
 | `/give <player> kubejs:tome_of_rebirth` | Tome of Rebirth |
 | `/give <player> irons_spellbooks:inscription_table` | Inscription Table |
-| `/gems give <player> skill <spell> <level>` | A skill gem for that Iron's spell (level clamped to the spell's max) |
-| `/gems give <player> support <id> <grade>` | A support gem, grade 1 to 3. A wrong id lists the known ones |
-| `/arpg jewel <player> <tier>` | A random jewel rolled at that World Tier |
-| `/arpg unique <player> <id>` | A unique: `lich_crown`, `naga_girdle`, `ghastflame_crown`, `heartforge_plate`, `ignis_penance`, `harbinger_overclock`, `leviathan_maw` |
-| `/arpg lore <player> <id>` | A lore book: `marrow_map`, `sealkeeper`, `roster`, `corin_map`, `last_library`, `ilse_twilight`, `quiet_murals`, `ilse_deep`, `harbinger_spec`, `lifeboat_log`, `queen_words`, `tomb_marks` |
-| `/arpg hollow tags` | All six Hollow Crew dog tags, to yourself |
-| `/execute as <player> run createScroll irons_spellbooks:<spell> <level>` | A spell scroll, for example `irons_spellbooks:fireball 3` (Iron's Spells command, used by the quest rewards) |
+| `/execute as <player> run createScroll irons_spellbooks:<spell> <level>` | A spell scroll, for example `irons_spellbooks:fireball 3` (Iron's Spells command) |
+
+### Op: towns, outposts and camps
+
+| Command | What it does |
+| --- | --- |
+| `/arpg town info` | Where Lanternfall is and whether its bell is in place |
+| `/arpg town tp` | Teleports you to Lanternfall's plaza |
+| `/arpg town npcs` | Respawns Lanternfall's townsfolk at their spots |
+| `/arpg town build` | Builds Lanternfall centred on you. Only in a world that has none yet |
+| `/arpg town rebuild` | Places Lanternfall's tiles again at the same spot. Undoes every change inside the town |
+| `/arpg town export` | Saves Lanternfall as it stands into `<world>/generated/arpg/structures/lanternfall/` (for a build pass) |
+| `/arpg realmtown tp <town>` | Teleports you to a realm town's spawn. Town: `cinderhold` |
+| `/arpg realmtown build <town>` | Builds or rebuilds the town at its site. Undoes edits inside it |
+| `/arpg realmtown npcs <town>` | Respawns the town's townsfolk |
+| `/arpg realmtown export <town>` | Saves the town as it stands back into its tiles (for a build pass) |
+| `/arpg ledgergate info` | Where the two Ledger Gate arches are, and whether each is built |
+| `/arpg ledgergate build` | Tries again to build a missing arch (only on open ground; never over your edits) |
+| `/arpg outpost info` | Where each realm outpost is |
+| `/arpg outpost here <key>` | Builds an outpost on you (stand in its realm; only if the world has none). Keys: `listening_post` (Otherside), `sky_dock` (Aether), `last_light` (overworld, 1,500+ blocks from Lanternfall), `old_bell` (the End) |
+| `/arpg outpost npc <key>` | Respawns that outpost's NPC |
+| `/arpg camp info` / `here` / `wren` | Where Marrow's camp is / builds it on you (Twilight Forest, only if the world has none) / respawns Wren |
+
+### Op: story events and fights
+
+| Command | What it does |
+| --- | --- |
+| `/arpg ilse city` | Summons Ilse next to you, as in the Ancient City |
+| `/arpg ilse town` | Places Ilse in Lanternfall's Wake Yard |
+| `/arpg ilse escape` | Starts the Warden escape where you stand |
+| `/arpg hollow spawn <id>` | Summons a Hollow Crew member 4 blocks ahead: `ash`, `brannagh`, `quell`, `tobiah`, `maren`, `sefa` |
+| `/arpg hollow tower` | Starts a Dark Tower wave run where you stand |
+| `/arpg dock start` / `stop` | Starts the Ledger's raid on the sky-dock now / ends it |
+| `/arpg siege start` / `stop` | Starts a siege of Lanternfall now (a drill: never adds damage) / ends it |
+| `/arpg siege damage` / `repair` | Places the siege damage on the east wall and Ledger Row / puts the original blocks back |
+| `/arpg end rebuild` | Rebuilds Lanternfall after the siege now, with the message (as when the Dragon dies) |
+
+### Op: maps and monster packs
+
+| Command | What it does |
+| --- | --- |
+| `/arpg maps list` | Lists open maps by plot number, with what each is and how many players are inside |
+| `/arpg maps close <plot>` / `close all` | Closes one map, or every map, now. Anyone inside goes home |
+| `/arpg maps complete <plot>` | Marks a map complete (exit pad and the 10-minute timer) without killing the boss |
+| `/arpg packs spawn magic` / `rare` | Places a Magic or Rare pack 32 to 56 blocks from you now (ignores the caps and chance) |
+| `/arpg packs clear` | Removes every loaded Magic, Rare and escort pack monster |
+
+### Op: self-test
+
+| Command | What it does |
+| --- | --- |
+| `/arpg selftest` or `/arpg selftest all` | Runs every check. Stand in a flat, open spot in survival |
+| `/arpg selftest <part>` | One part: `data`, `story`, `hideout`, `maps`, `safety`, `guards`, `npc`, `compass`, `fire`, `fx`, `cross`, `scaling`, `uniques`, `jewels`, `sheet` |
+| `/arpg selftest cleanup` | Removes leftover test mobs in loaded chunks |
+
+What each part checks is in [Admin and testing](#16-admin-and-testing).
 
 ### Op: useful vanilla commands
 
@@ -1301,14 +1385,15 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 
 | Command | What it does |
 | --- | --- |
-| `/arpg info` | Shows your level, class, hardcore status, opened gates, active keystone and ascendancy mechanics, World Tier, gold and respec cost |
+| `/arpg info` | Shows your level, class, hardcore status, opened gates, active keystone and ascendancy mechanics, attributes, World Tier, gold and respec cost |
+| `/arpg attributes` | Your Strength, Dexterity and Intelligence; move a travel node's points to another attribute for 25 gold |
 | `/arpg lostfound` | Lost & Found: shows and claims items that didn't fit in your inventory |
 | `/stash` | Your stash tabs. Open them at a Stash in your hideout or in Lanternfall (see [Your Stash](#your-stash-)) |
 | `/gems` | How skill gems work. `/gems take <n>` takes gem n out of the held weapon or spellbook, `/gems unlink <n>` takes support n off the held weapon, `/gems shop` buys gems and Linking Sigils with gold (stand at a Gemcutter's Bench; see [Skill gems](#skill-gems)) |
 | `/arpg respec` | Shows the gold price of a talent reset; `/arpg respec confirm` pays it |
 | `/arpg fxdebug` | Toggles a per-hit readout of which keystone and ascendancy mechanics fired. Handy if one seems not to work |
 | `/arpg hardcore accept` | Become hardcore (up to level 5 only) |
-| `/arpg ascend <player> <1\|2>` | Admin only. Grants an ascendancy trial without the challenge and arena, if the player meets the level and gate. All admin commands: [Admin and testing](#16-admin-and-testing) |
+| `/arpg ascend <player> <1-4>` | Admin only. Grants an ascendancy trial without the challenge and arena, if the player meets the level and gate. All admin commands: [Admin and testing](#16-admin-and-testing) |
 | `/hideout` | Go to your private hideout. Also `leave`, `invite <player>`, `accept`, `decline`, `kick`, `setspawn`, `movestash` (see [Hideouts](#hideouts-)) |
 | `/ftbteams party create <name>` | Make a party |
 | `/ftbteams party invite <player>` | Invite someone to your party |
@@ -1348,6 +1433,10 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 Newest first. One line per pack update that changes how the game plays.
 
 - **2026-12-14:** The skill tree is rebuilt on Path of Exile 2's structure. **Strength, Dexterity and Intelligence** sections with hybrids between them, class starts on a **central circle** that joins them all, **travel nodes** (+5 to an attribute, shown on the character sheet and `/arpg attributes`; no stat effects yet), links at the second and fourth clusters, 30 jewel sockets. **Masteries are gone**: their 10% region skill damage moved onto notables, and the Bone summon route now uses 15% notables and +2% Cooldown Reduction small passives (Raise Dead still gets under 20 s). **24 keystones** (one per region plus 6 hybrid ones), no points-spent rule or one-per-region limit. Every node costs 1 point. **Ascendancies** now come from **four trials** (levels 30, 45, 60, 75) of 2 points each, and each ascendancy has a fourth major node. Everyone's talent and ascendancy points are refunded once; if you had done the old level 60 trial, it counts as trials 2 and 3.
+- **2026-12-14:** The **Ledger Gate**: a portal arch on Lanternfall's south lane carries you to Cinderhold and back. New chapter 2 quests lead there: *The Ledger's Road* (Odile's pass), *Cinderhold* and *Ledger Business*.
+- **2026-12-14:** Cinderhold is busier: market stalls round the plaza and along the main streets, small houses, sheds, forges, cranes and carts between the big buildings, paved yards and 48 more townsfolk. Existing worlds keep the old layout until an op runs `/arpg realmtown build cinderhold`.
+- **2026-12-14:** Town waystones are named after their town (Lanternfall, Cinderhold), and the outpost and camp waystones after their place, in existing worlds too. Before, they showed as unnamed.
+- **2026-12-14:** [Commands](#15-commands) reorganized by topic, with a server admin quick start. Adds the missing map, realm town, maps admin and self-test commands, the `crew_oath` unique and the newer lore books. Walkthrough points to maps after the story. Ledger Gate and Gemcutter's Bench screen listed under Coming soon.
 - **2026-12-14:** Cinderhold, the Ledger's foundry town in the Nether, is built in every world (existing ones too, on the next server start). It has a waystone, a Stash, a Gemcutter's Bench and new townsfolk with story dialogue. See [Cinderhold](#cinderhold-the-nether).
 - **2026-12-14:** Maps have loot chests: one or two per map, filled from every mod's loot by map tier, item quantity and item rarity.
 - **2026-12-14:** The Map Device has a screen: click a map to open it or enter it, and close your map early with its Close button (or `/map close`). A used-up or finished map no longer blocks opening a new one.

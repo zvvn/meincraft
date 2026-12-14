@@ -252,7 +252,7 @@ STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin", "wren", "ilse_city
               "brask", "wennet", "hesper", "gant", "sorrel"]
 STORY_STAGES = ["arrive", "ch1", "ch2", "ch3", "ch3_end", "later", "ch4_ilse", "ch5", "ch5_truth", "ch6", "ch6_after", "ch7", "ch7_bell", "end_silence", "end_toll"]
 # Story beats granted by arpg_story.js / arpg_hollow.js / arpg_otherside.js
-STORY_ADVS = ["surge", "roster", "names", "tower_run", "crew_home", "murals", "escape", "waited", "knife", "harbinger_spec", "dock", "ledger", "harrow_truth", "ilse_note", "fen_rang", "siege", "ilse_told", "wool", "end_silence", "end_toll"]
+STORY_ADVS = ["surge", "roster", "names", "tower_run", "crew_home", "murals", "escape", "waited", "knife", "harbinger_spec", "dock", "ledger", "harrow_truth", "ilse_note", "fen_rang", "siege", "ilse_told", "wool", "end_silence", "end_toll", "ledger_pass", "cinderhold"]
 # Map milestones granted by arpg_maps*.js
 MAP_ADVS = ["open", "bought", "done_t1", "done_t2", "done_t3", "done_rare", "done_six"]
 ADV_DIR = os.path.join(HERE, "..", "kubejs", "data", "arpg", "advancement")
@@ -317,6 +317,31 @@ def chapter_wilds():
               [item_reward(f"{k}/fen/lapis", "minecraft:lapis_lazuli", 16),
                quest_xp(f"{k}/fen", XP)],
               deps=[prev]),
+        quest(f"{k}/road", 0, -3, "The Ledger's Road",
+              ["The seals aren't the only thing the Ledger trades past. Odile keeps a road to the Nether, and a town at the end of it.",
+               "",
+               "Ask Odile how to reach the Nether. She gives you a Ledger pass."],
+              [adv_done(f"{k}/road/t", "arpg:story/ledger_pass")],
+              [item_reward(f"{k}/road/gold", "minecraft:gold_ingot", 8),
+               quest_xp(f"{k}/road", XP)],
+              deps=[f"{k}/odile"]),
+        quest(f"{k}/cinderhold", 2, -3, "Cinderhold",
+              ["The Ledger Gate stands on Lanternfall's south lane, just east of Gate Square: an obsidian arch with gold on top. Step into it.",
+               "It opens on Cinderhold, the Ledger's foundry town in the Nether. Touch the waystone in its Gate Square, and you can warp there from anywhere.",
+               "The gate works both ways."],
+              [adv_done(f"{k}/cinderhold/t", "arpg:story/cinderhold")],
+              [command_reward(f"{k}/cinderhold/fire", '/give {p} minecraft:potion[potion_contents={potion:"minecraft:long_fire_resistance"}] 2',
+                              "2 Potions of Fire Resistance"),
+               quest_xp(f"{k}/cinderhold", XP)],
+              deps=[f"{k}/road"]),
+        quest(f"{k}/exchange", 4, -3, "Ledger Business",
+              ["Cinderhold is Factor Brask's town. Report at the Exchange, the gold-trimmed hall on the plaza.",
+               "",
+               "Talk to Wennet, the clerk on the first floor. Then climb to Brask's office and hear what the Ledger wants with the seals."],
+              [talk_task(f"{k}/exchange/t", "wennet", "ch2")],
+              [item_reward(f"{k}/exchange/quartz", "minecraft:quartz", 32),
+               quest_xp(f"{k}/exchange", XP)],
+              deps=[f"{k}/cinderhold"]),
         quest(f"{k}/elites", 0, 0, "Storm-Touched",
               ["Out in the wilds, the Storm's touch makes some monsters stronger than the rest: Apotheosis elites and named bosses. They drop affixed gear.",
                "Kill 3 of either. Kills by anyone within 100 blocks of you count."],
