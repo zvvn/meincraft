@@ -1,6 +1,6 @@
 // Character sheet (press C): the server half. The client asks on channel 'arpg_sheet'; the server answers on
 // the same channel with one JSON string (key 'json') that holds the whole page, already worded and formatted:
-// header (name, level, class, ascendancy, XP, life, mana) and three tabs (Offence, Defence, Misc) of rows.
+// header (name, level, class, ascendancy, XP, life, mana, Strength/Dexterity/Intelligence) and three tabs (Offence, Defence, Misc) of rows.
 // The client (startup_scripts/arpg_charsheet_client.js, client_scripts/arpg_charsheet.js) only draws it, so
 // every number here is the server's own value, including attributes the client is never sent.
 //
@@ -282,6 +282,12 @@ const arpgCsMisc = (player, mech) => {
   arpgCsAttrRow(rows, player, 'minecraft:generic.luck', 'Luck', 'flat', 'Better loot from chests and fishing.', 1)
   arpgCsAttrRow(rows, player, 'apothic_attributes:experience_gained', 'Experience orbs gained', 'mult', 'Vanilla experience (enchanting levels), not character XP.', 0)
 
+  rows.push(arpgCsHead('Attributes'))
+  try {
+    var at = arpgAttributes(player)
+    ;[['s', 'Strength'], ['d', 'Dexterity'], ['i', 'Intelligence']].forEach(a => rows.push(arpgCsRow(a[1], String(at[a[0]]),
+      `From travel nodes in your talent tree, +5 each (${at.nodes[a[0]]} node${at.nodes[a[0]] === 1 ? '' : 's'}). /arpg attributes moves points between attributes. Attributes don't change your other stats yet.`, 0)))
+  } catch (e) { /* attributes script missing */ }
   rows.push(arpgCsHead('Character'))
   var zt = arpgZoneTier(player)
   rows.push(arpgCsRow('World Tier here', `${zt.tier} (${zt.name})`, 'The zone you are in. Monsters, loot and XP scale with it.', 0))
@@ -309,6 +315,11 @@ const arpgCsPoints = (player) => {
     }
   } catch (e) { /* API without points */ }
   return null
+}
+
+// [Strength, Dexterity, Intelligence] for the header (arpg_attributes.js), or null.
+const arpgCsAttrs = (player) => {
+  try { var at = arpgAttributes(player); return [at.s, at.d, at.i] } catch (e) { return null }
 }
 
 // The whole page for one player, as a plain object.
@@ -340,6 +351,7 @@ const arpgCharSheet = (player) => {
     hardcore: player.tags.contains('arpg_hardcore'),
     life: [Number(player.health), arpgCsVal(player, 'minecraft:generic.max_health', 20)],
     mana: [mana === null ? 0 : mana, arpgCsVal(player, 'irons_spellbooks:max_mana', 100)],
+    attrs: arpgCsAttrs(player),
     tabs: [
       { name: 'Offence', rows: arpgCsOffence(player, mech) },
       { name: 'Defence', rows: arpgCsDefence(player, mech) },

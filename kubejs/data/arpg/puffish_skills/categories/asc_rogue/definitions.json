@@ -29,7 +29,7 @@
   "assassin_m1": {
     "title": "Ambush",
     "description": "30% more damage against enemies at full health. Also +3% Crit Chance, +8% Crit Damage.",
-    "extra_description": "Assassin, trial 1. Pick 2 of 3.",
+    "extra_description": "Assassin major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -73,7 +73,7 @@
   "assassin_m2": {
     "title": "Exploit Weakness",
     "description": "20% more damage against enemies below 35% health. Also +3% Crit Chance, +8% Crit Damage.",
-    "extra_description": "Assassin, trial 1. Pick 2 of 3.",
+    "extra_description": "Assassin major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -117,7 +117,7 @@
   "assassin_m3": {
     "title": "Fade",
     "description": "On kill: Speed 2 for 3 s. Also +3% Crit Chance, +8% Crit Damage.",
-    "extra_description": "Assassin, trial 1. Pick 2 of 3.",
+    "extra_description": "Assassin major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -158,10 +158,54 @@
       }
     ]
   },
+  "assassin_m4": {
+    "title": "Exposed Throat",
+    "description": "20% more damage with melee attacks and Attack skills against poisoned, withered, slowed or weakened enemies. Also +3% Crit Chance, +8% Crit Damage.",
+    "extra_description": "Assassin major node, 2 points.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_chance",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:crit_damage",
+          "value": 0.08,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_assassin_m4",
+          "lock_command": "tag @s remove arpg_ax_assassin_m4"
+        }
+      }
+    ]
+  },
   "assassin_c1": {
     "title": "Assassinate",
     "description": "50% more damage against enemies below 35% health. +1 level to Shadow region gems. Also +25% Crit Damage.",
-    "extra_description": "Assassin, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Assassin capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -175,7 +219,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -198,7 +242,7 @@
   "assassin_c2": {
     "title": "Shadow Strike",
     "description": "40% more damage against enemies at full health. On kill: Invisibility 1 for 3 s. +1 level to Shadow region gems. Also +25% Crit Damage.",
-    "extra_description": "Assassin, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Assassin capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -212,7 +256,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -262,7 +306,7 @@
   "shadowdancer_m1": {
     "title": "Evasion",
     "description": "15% less damage taken. Also +3% Dodge Chance, +3% Movement Speed.",
-    "extra_description": "Shadowdancer, trial 1. Pick 2 of 3.",
+    "extra_description": "Shadowdancer major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -306,7 +350,7 @@
   "shadowdancer_m2": {
     "title": "Quickstep",
     "description": "On kill: Speed 2 for 3 s. Also +3% Dodge Chance, +3% Movement Speed.",
-    "extra_description": "Shadowdancer, trial 1. Pick 2 of 3.",
+    "extra_description": "Shadowdancer major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -350,7 +394,7 @@
   "shadowdancer_m3": {
     "title": "Deflect",
     "description": "25% less damage taken from arrows. Also +3% Dodge Chance, +3% Movement Speed.",
-    "extra_description": "Shadowdancer, trial 1. Pick 2 of 3.",
+    "extra_description": "Shadowdancer major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -391,10 +435,54 @@
       }
     ]
   },
+  "shadowdancer_m4": {
+    "title": "Dance of Blades",
+    "description": "30% chance on hit with melee attacks and Attack skills to gain Speed 1 for 2 s. Also +3% Dodge Chance, +3% Movement Speed.",
+    "extra_description": "Shadowdancer major node, 2 points.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:dodge_chance",
+          "value": 0.03,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.03,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_shadowdancer_m4",
+          "lock_command": "tag @s remove arpg_ax_shadowdancer_m4"
+        }
+      }
+    ]
+  },
   "shadowdancer_c1": {
     "title": "Vanish",
     "description": "On kill: Invisibility 1 for 3 s. On kill: Speed 3 for 3 s. +1 level to Movement gems. Also +6% Dodge Chance.",
-    "extra_description": "Shadowdancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Shadowdancer capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -408,7 +496,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -431,7 +519,7 @@
   "shadowdancer_c2": {
     "title": "Blur",
     "description": "Permanent Speed 1. 15% less damage taken. +1 level to Movement gems. Also +6% Dodge Chance.",
-    "extra_description": "Shadowdancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Shadowdancer capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -445,7 +533,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -495,7 +583,7 @@
   "venomblade_m1": {
     "title": "Serrated Edge",
     "description": "30% chance on hit to apply Poison 1 for 4 s. Also +1.5 Armor Pierce, +3% Attack Speed.",
-    "extra_description": "Venomblade, trial 1. Pick 2 of 3.",
+    "extra_description": "Venomblade major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -539,7 +627,7 @@
   "venomblade_m2": {
     "title": "Crippling Toxin",
     "description": "30% chance on hit to apply Slowness 2 for 3 s. Also +1.5 Armor Pierce, +3% Attack Speed.",
-    "extra_description": "Venomblade, trial 1. Pick 2 of 3.",
+    "extra_description": "Venomblade major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -583,7 +671,7 @@
   "venomblade_m3": {
     "title": "Toxic Strike",
     "description": "15% more damage with melee attacks and Attack skills. Also +1.5 Armor Pierce, +3% Attack Speed.",
-    "extra_description": "Venomblade, trial 1. Pick 2 of 3.",
+    "extra_description": "Venomblade major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -624,10 +712,54 @@
       }
     ]
   },
+  "venomblade_m4": {
+    "title": "Venom Burst",
+    "description": "Kills spread Poison 1 (3 s) to enemies within 3 blocks. Also +1.5 Armor Pierce, +3% Attack Speed.",
+    "extra_description": "Venomblade major node, 2 points.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:armor_pierce",
+          "value": 1.5,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.03,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_venomblade_m4",
+          "lock_command": "tag @s remove arpg_ax_venomblade_m4"
+        }
+      }
+    ]
+  },
   "venomblade_c1": {
     "title": "Virulence",
     "description": "35% chance on hit to apply Wither 2 for 4 s. +1 level to Nature gems. Also +3 Armor Pierce, +8% Melee Damage.",
-    "extra_description": "Venomblade, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Venomblade capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -641,7 +773,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -672,7 +804,7 @@
   "venomblade_c2": {
     "title": "Toxic Bloom",
     "description": "60% chance on hit to apply Poison 2 for 5 s. Heal 3% of max health on kill. +1 level to Nature gems. Also +3 Armor Pierce, +8% Melee Damage.",
-    "extra_description": "Venomblade, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Venomblade capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -686,7 +818,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {

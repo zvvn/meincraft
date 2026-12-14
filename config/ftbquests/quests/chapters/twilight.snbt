@@ -332,7 +332,7 @@
 			description: [
 				"The Dark Tower stands in the Dark Forest. At its peak the Ur-Ghast weeps over an empty throne."
 				"Ilse came this way. Look for her mark."
-				"Its fall opens the Otherside and your First Ascension trial (level 30)."
+				"Its fall opens the Otherside and your First and Second Ascension trials (levels 30 and 45)."
 			]
 			dependencies: [
 				"079B65A2CAEEA558"

@@ -1,32 +1,37 @@
 {
   "bonelord_root": {
-    "x": -200,
+    "x": -220,
     "y": 0,
     "definition": "bonelord_root",
     "root": true
   },
   "bonelord_m1": {
-    "x": -255,
+    "x": -295,
     "y": 70,
     "definition": "bonelord_m1"
   },
   "bonelord_m2": {
-    "x": -200,
+    "x": -245,
     "y": 70,
     "definition": "bonelord_m2"
   },
   "bonelord_m3": {
-    "x": -145,
+    "x": -195,
     "y": 70,
     "definition": "bonelord_m3"
   },
+  "bonelord_m4": {
+    "x": -145,
+    "y": 70,
+    "definition": "bonelord_m4"
+  },
   "bonelord_c1": {
-    "x": -235,
+    "x": -260,
     "y": 150,
     "definition": "bonelord_c1"
   },
   "bonelord_c2": {
-    "x": -165,
+    "x": -180,
     "y": 150,
     "definition": "bonelord_c2"
   },
@@ -37,32 +42,37 @@
     "root": true
   },
   "lich_m1": {
-    "x": -55,
+    "x": -75,
     "y": 70,
     "definition": "lich_m1"
   },
   "lich_m2": {
-    "x": 0,
+    "x": -25,
     "y": 70,
     "definition": "lich_m2"
   },
   "lich_m3": {
-    "x": 55,
+    "x": 25,
     "y": 70,
     "definition": "lich_m3"
   },
+  "lich_m4": {
+    "x": 75,
+    "y": 70,
+    "definition": "lich_m4"
+  },
   "lich_c1": {
-    "x": -35,
+    "x": -40,
     "y": 150,
     "definition": "lich_c1"
   },
   "lich_c2": {
-    "x": 35,
+    "x": 40,
     "y": 150,
     "definition": "lich_c2"
   },
   "bloodwitch_root": {
-    "x": 200,
+    "x": 220,
     "y": 0,
     "definition": "bloodwitch_root",
     "root": true
@@ -73,22 +83,27 @@
     "definition": "bloodwitch_m1"
   },
   "bloodwitch_m2": {
-    "x": 200,
+    "x": 195,
     "y": 70,
     "definition": "bloodwitch_m2"
   },
   "bloodwitch_m3": {
-    "x": 255,
+    "x": 245,
     "y": 70,
     "definition": "bloodwitch_m3"
   },
+  "bloodwitch_m4": {
+    "x": 295,
+    "y": 70,
+    "definition": "bloodwitch_m4"
+  },
   "bloodwitch_c1": {
-    "x": 165,
+    "x": 180,
     "y": 150,
     "definition": "bloodwitch_c1"
   },
   "bloodwitch_c2": {
-    "x": 235,
+    "x": 260,
     "y": 150,
     "definition": "bloodwitch_c2"
   }

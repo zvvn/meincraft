@@ -29,7 +29,7 @@
   "pyromancer_m1": {
     "title": "Kindle",
     "description": "20% more damage with fire spells. Also +8% Fire Spell Power.",
-    "extra_description": "Pyromancer, trial 1. Pick 2 of 3.",
+    "extra_description": "Pyromancer major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -65,7 +65,7 @@
   "pyromancer_m2": {
     "title": "Fireproof",
     "description": "Permanent Fire Resistance 1. Also +8% Fire Spell Power.",
-    "extra_description": "Pyromancer, trial 1. Pick 2 of 3.",
+    "extra_description": "Pyromancer major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -101,7 +101,7 @@
   "pyromancer_m3": {
     "title": "Searing Touch",
     "description": "50% chance on hit to set the target on fire for 4 s. Also +8% Fire Spell Power.",
-    "extra_description": "Pyromancer, trial 1. Pick 2 of 3.",
+    "extra_description": "Pyromancer major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -134,10 +134,46 @@
       }
     ]
   },
+  "pyromancer_m4": {
+    "title": "Fire Nova",
+    "description": "Hits with fire spells also deal 20% of their damage to other enemies within 3 blocks. Also +8% Fire Spell Power.",
+    "extra_description": "Pyromancer major node, 2 points.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:fire_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_pyromancer_m4",
+          "lock_command": "tag @s remove arpg_ax_pyromancer_m4"
+        }
+      }
+    ]
+  },
   "pyromancer_c1": {
     "title": "Inferno",
     "description": "35% more damage with fire spells. +1 level to Fire gems. Also +15% Fire Spell Power.",
-    "extra_description": "Pyromancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Pyromancer capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -151,7 +187,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -174,7 +210,7 @@
   "pyromancer_c2": {
     "title": "Phoenix Heart",
     "description": "Heal 5% of max health on kill. 15% less damage taken. +1 level to Fire gems. Also +15% Fire Spell Power.",
-    "extra_description": "Pyromancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Pyromancer capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -188,7 +224,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -238,7 +274,7 @@
   "cryomancer_m1": {
     "title": "Chill",
     "description": "20% more damage with ice spells. Also +8% Ice Spell Power.",
-    "extra_description": "Cryomancer, trial 1. Pick 2 of 3.",
+    "extra_description": "Cryomancer major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -274,7 +310,7 @@
   "cryomancer_m2": {
     "title": "Frostbound",
     "description": "50% chance on hit to apply Slowness 2 for 3 s. Also +8% Ice Spell Power.",
-    "extra_description": "Cryomancer, trial 1. Pick 2 of 3.",
+    "extra_description": "Cryomancer major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -310,7 +346,7 @@
   "cryomancer_m3": {
     "title": "Ice Skin",
     "description": "15% less damage taken. Also +8% Ice Spell Power.",
-    "extra_description": "Cryomancer, trial 1. Pick 2 of 3.",
+    "extra_description": "Cryomancer major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -343,10 +379,46 @@
       }
     ]
   },
+  "cryomancer_m4": {
+    "title": "Shatter",
+    "description": "25% more damage with spells against slowed enemies. Also +8% Ice Spell Power.",
+    "extra_description": "Cryomancer major node, 2 points.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:ice_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_cryomancer_m4",
+          "lock_command": "tag @s remove arpg_ax_cryomancer_m4"
+        }
+      }
+    ]
+  },
   "cryomancer_c1": {
     "title": "Glacial Prison",
     "description": "50% chance on hit to apply Slowness 4 for 3 s. 20% more damage with ice spells. +1 level to Ice gems. Also +10% Ice Spell Power, +6% Spell Resistance.",
-    "extra_description": "Cryomancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Cryomancer capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -360,7 +432,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -391,7 +463,7 @@
   "cryomancer_c2": {
     "title": "Winter Shell",
     "description": "30% less damage taken while below 50% health. +1 level to Ice gems. Also +10% Ice Spell Power, +6% Spell Resistance.",
-    "extra_description": "Cryomancer, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Cryomancer capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -405,7 +477,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -463,7 +535,7 @@
   "stormcaller_m1": {
     "title": "Static",
     "description": "20% more damage with lightning spells. Also +8% Lightning Spell Power.",
-    "extra_description": "Stormcaller, trial 1. Pick 2 of 3.",
+    "extra_description": "Stormcaller major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -499,7 +571,7 @@
   "stormcaller_m2": {
     "title": "Tailwind",
     "description": "On kill: Speed 2 for 3 s. Also +8% Lightning Spell Power.",
-    "extra_description": "Stormcaller, trial 1. Pick 2 of 3.",
+    "extra_description": "Stormcaller major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -535,7 +607,7 @@
   "stormcaller_m3": {
     "title": "Shock",
     "description": "30% chance on hit to apply Weakness 1 for 3 s. Also +8% Lightning Spell Power.",
-    "extra_description": "Stormcaller, trial 1. Pick 2 of 3.",
+    "extra_description": "Stormcaller major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -568,10 +640,46 @@
       }
     ]
   },
+  "stormcaller_m4": {
+    "title": "Chain Lightning",
+    "description": "Hits with lightning spells also deal 20% of their damage to other enemies within 3 blocks. Also +8% Lightning Spell Power.",
+    "extra_description": "Stormcaller major node, 2 points.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:lightning_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_stormcaller_m4",
+          "lock_command": "tag @s remove arpg_ax_stormcaller_m4"
+        }
+      }
+    ]
+  },
   "stormcaller_c1": {
     "title": "Thunderlord",
     "description": "35% more damage with lightning spells. +1 level to Lightning gems. Also +10% Cooldown Reduction, +15% Mana Regen.",
-    "extra_description": "Stormcaller, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Stormcaller capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -585,7 +693,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -616,7 +724,7 @@
   "stormcaller_c2": {
     "title": "Storm Step",
     "description": "Permanent Speed 1. On kill: Haste 2 for 4 s. +1 level to Lightning gems. Also +10% Cooldown Reduction, +15% Mana Regen.",
-    "extra_description": "Stormcaller, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Stormcaller capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -630,7 +738,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {

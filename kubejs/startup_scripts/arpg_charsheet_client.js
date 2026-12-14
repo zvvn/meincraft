@@ -35,12 +35,13 @@ const $ArpgCsComponent = Java.loadClass('net.minecraft.network.chat.Component')
 const $ArpgCsList = ARPG_CS_CLIENT ? Java.loadClass('java.util.ArrayList') : null
 
 const ARPG_CS_UI = {
-  W: 340, H: 252, ROW: 11, PAD: 10,
+  W: 340, H: 264, ROW: 11, PAD: 10,
   BG: 0xF0120E0A | 0, PANEL: 0xC0201A12 | 0, BORDER: 0xFF8B6B3A | 0, BORDER_DARK: 0xFF3A2C18 | 0,
   GOLD: 0xFFC8A86B | 0, TITLE: 0xFFE8D2A0 | 0, TEXT: 0xFFD8D8D8 | 0, DIM: 0xFF8A8A8A | 0, LABEL: 0xFFB8B0A0 | 0,
   UP: 0xFF8888FF | 0, DOWN: 0xFFD25050 | 0, HEAD: 0xFFC8A86B | 0, HOVER: 0x30FFFFFF | 0,
   LIFE: 0xFFB02020 | 0, LIFE_DARK: 0xFF3A0A0A | 0, MANA: 0xFF2848C0 | 0, MANA_DARK: 0xFF0A1238 | 0,
-  XP: 0xFF9A6AD8 | 0, XP_DARK: 0xFF1E1430 | 0, TAB: 0xFF2A2218 | 0, TAB_ON: 0xFF5A4628 | 0
+  XP: 0xFF9A6AD8 | 0, XP_DARK: 0xFF1E1430 | 0, TAB: 0xFF2A2218 | 0, TAB_ON: 0xFF5A4628 | 0,
+  STR: 0xFFE06060 | 0, DEX: 0xFF70D070 | 0, INT: 0xFF7098F0 | 0
 }
 
 const arpgCsLit = (s) => $ArpgCsComponent.literal(String(s))
@@ -70,7 +71,7 @@ const arpgCsKey = () => {
 const arpgCsLayout = (screen) => {
   var w = Math.min(ARPG_CS_UI.W, screen.width - 8), h = Math.min(ARPG_CS_UI.H, screen.height - 8)
   var x = Math.floor((screen.width - w) / 2), y = Math.floor((screen.height - h) / 2)
-  var tabsY = y + 64
+  var tabsY = y + 76
   var listTop = tabsY + 18, listBottom = y + h - 14
   return { x: x, y: y, w: w, h: h, tabsY: tabsY, tabW: Math.floor((w - 2 * ARPG_CS_UI.PAD) / 3), listTop: listTop, listBottom: listBottom }
 }
@@ -127,6 +128,14 @@ const arpgCsDraw = (screen, g, mx, my) => {
     `Life ${Math.ceil(d.life[0])} / ${Math.round(d.life[1])}`)
   arpgCsBar(g, font, bx + bw - half, L.y + 46, half, 11, d.mana[0] / Math.max(1, d.mana[1]), U.MANA, U.MANA_DARK,
     `Mana ${Math.floor(d.mana[0])} / ${Math.round(d.mana[1])}`)
+
+  // Attributes: Strength, Dexterity, Intelligence (PoE colours), one line under the bars.
+  if (d.attrs) {
+    var parts = [[`Strength ${d.attrs[0]}`, U.STR], [`Dexterity ${d.attrs[1]}`, U.DEX], [`Intelligence ${d.attrs[2]}`, U.INT]]
+    var gap = 14, total = parts.reduce((t, p) => t + arpgCsWidth(font, p[0]), 0) + gap * 2
+    var ax = cx - total / 2
+    parts.forEach(p => { arpgCsText(g, font, p[0], ax, L.y + 62, p[1]); ax += arpgCsWidth(font, p[0]) + gap })
+  }
 
   // Tabs.
   if (st.tab >= d.tabs.length) st.tab = 0

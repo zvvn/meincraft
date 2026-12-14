@@ -14,6 +14,10 @@
         "crusader_m3"
       ],
       [
+        "crusader_root",
+        "crusader_m4"
+      ],
+      [
         "crusader_m1",
         "crusader_c1"
       ],
@@ -22,11 +26,19 @@
         "crusader_c1"
       ],
       [
+        "crusader_m3",
+        "crusader_c1"
+      ],
+      [
         "crusader_m2",
         "crusader_c2"
       ],
       [
         "crusader_m3",
+        "crusader_c2"
+      ],
+      [
+        "crusader_m4",
         "crusader_c2"
       ],
       [
@@ -42,6 +54,10 @@
         "guardian_m3"
       ],
       [
+        "guardian_root",
+        "guardian_m4"
+      ],
+      [
         "guardian_m1",
         "guardian_c1"
       ],
@@ -50,11 +66,19 @@
         "guardian_c1"
       ],
       [
+        "guardian_m3",
+        "guardian_c1"
+      ],
+      [
         "guardian_m2",
         "guardian_c2"
       ],
       [
         "guardian_m3",
+        "guardian_c2"
+      ],
+      [
+        "guardian_m4",
         "guardian_c2"
       ],
       [
@@ -70,6 +94,10 @@
         "inquisitor_m3"
       ],
       [
+        "inquisitor_root",
+        "inquisitor_m4"
+      ],
+      [
         "inquisitor_m1",
         "inquisitor_c1"
       ],
@@ -78,11 +106,19 @@
         "inquisitor_c1"
       ],
       [
+        "inquisitor_m3",
+        "inquisitor_c1"
+      ],
+      [
         "inquisitor_m2",
         "inquisitor_c2"
       ],
       [
         "inquisitor_m3",
+        "inquisitor_c2"
+      ],
+      [
+        "inquisitor_m4",
         "inquisitor_c2"
       ]
     ]

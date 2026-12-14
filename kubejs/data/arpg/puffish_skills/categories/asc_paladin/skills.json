@@ -1,32 +1,37 @@
 {
   "crusader_root": {
-    "x": -200,
+    "x": -220,
     "y": 0,
     "definition": "crusader_root",
     "root": true
   },
   "crusader_m1": {
-    "x": -255,
+    "x": -295,
     "y": 70,
     "definition": "crusader_m1"
   },
   "crusader_m2": {
-    "x": -200,
+    "x": -245,
     "y": 70,
     "definition": "crusader_m2"
   },
   "crusader_m3": {
-    "x": -145,
+    "x": -195,
     "y": 70,
     "definition": "crusader_m3"
   },
+  "crusader_m4": {
+    "x": -145,
+    "y": 70,
+    "definition": "crusader_m4"
+  },
   "crusader_c1": {
-    "x": -235,
+    "x": -260,
     "y": 150,
     "definition": "crusader_c1"
   },
   "crusader_c2": {
-    "x": -165,
+    "x": -180,
     "y": 150,
     "definition": "crusader_c2"
   },
@@ -37,32 +42,37 @@
     "root": true
   },
   "guardian_m1": {
-    "x": -55,
+    "x": -75,
     "y": 70,
     "definition": "guardian_m1"
   },
   "guardian_m2": {
-    "x": 0,
+    "x": -25,
     "y": 70,
     "definition": "guardian_m2"
   },
   "guardian_m3": {
-    "x": 55,
+    "x": 25,
     "y": 70,
     "definition": "guardian_m3"
   },
+  "guardian_m4": {
+    "x": 75,
+    "y": 70,
+    "definition": "guardian_m4"
+  },
   "guardian_c1": {
-    "x": -35,
+    "x": -40,
     "y": 150,
     "definition": "guardian_c1"
   },
   "guardian_c2": {
-    "x": 35,
+    "x": 40,
     "y": 150,
     "definition": "guardian_c2"
   },
   "inquisitor_root": {
-    "x": 200,
+    "x": 220,
     "y": 0,
     "definition": "inquisitor_root",
     "root": true
@@ -73,22 +83,27 @@
     "definition": "inquisitor_m1"
   },
   "inquisitor_m2": {
-    "x": 200,
+    "x": 195,
     "y": 70,
     "definition": "inquisitor_m2"
   },
   "inquisitor_m3": {
-    "x": 255,
+    "x": 245,
     "y": 70,
     "definition": "inquisitor_m3"
   },
+  "inquisitor_m4": {
+    "x": 295,
+    "y": 70,
+    "definition": "inquisitor_m4"
+  },
   "inquisitor_c1": {
-    "x": 165,
+    "x": 180,
     "y": 150,
     "definition": "inquisitor_c1"
   },
   "inquisitor_c2": {
-    "x": 235,
+    "x": 260,
     "y": 150,
     "definition": "inquisitor_c2"
   }

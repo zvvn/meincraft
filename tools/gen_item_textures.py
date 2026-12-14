@@ -101,6 +101,8 @@ KEY = [
 ]
 KEY1_PAL = {"k": (40, 40, 50), "m": (150, 160, 175), "M": (215, 225, 235)}
 KEY2_PAL = {"k": (50, 20, 50), "m": (190, 140, 40), "M": (250, 215, 90)}
+KEY3_PAL = {"k": (20, 30, 60), "m": (60, 150, 200), "M": (150, 225, 250)}
+KEY4_PAL = {"k": (60, 15, 20), "m": (180, 40, 50), "M": (250, 120, 110)}
 
 # Skill Gem (server_scripts/arpg_gems.js): a round-cut gem, teal, so it never looks like a jewel.
 SKILL_GEM = [
@@ -182,6 +184,8 @@ ITEMS = {
     "tome_of_rebirth": (TOME, TOME_PAL),
     "trial_key_1": (KEY, KEY1_PAL),
     "trial_key_2": (KEY, KEY2_PAL),
+    "trial_key_3": (KEY, KEY3_PAL),
+    "trial_key_4": (KEY, KEY4_PAL),
 }
 
 

@@ -143,16 +143,151 @@
 			size: 1.5d
 		}
 		{
-			id: "1EDDD6A7B2F0E838"
+			id: "0E29B852990FD65B"
 			x: 0.0d
 			y: 3.0d
 			title: "Second Ascension"
+			description: [
+				"Reach level 45. Your class challenge starts counting once you are level 45 and this tier's boss is down."
+				"Progress shows above your hotbar."
+			]
+			dependencies: [
+				"493C01348F1C1D75"
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "4B0DAB0BAC7B7C48"
+					type: "advancement"
+					advancement: "arpg:gate/mid"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "1194F4644D09564E"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "2E5D10B7CEAA73FA"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "44E0555E860B4A38"
+			x: 2.0d
+			y: 3.0d
+			title: "Class Challenge"
+			description: [
+				"Complete your class's challenge to earn a Trial Key:"
+				""
+				"Warrior: kill 5 elites while wearing no armor."
+				"Paladin: kill 30 monsters with holy spells."
+				"Rogue: kill 8 elites without being hit by a mob in the 20 seconds before each kill."
+				"Ranger: kill 23 monsters with arrows from 30 or more blocks away."
+				"Sorcerer: kill 15 monsters each with fire, ice and lightning spells."
+				"Necromancer: get 38 kills with your summons."
+			]
+			dependencies: [
+				"0E29B852990FD65B"
+			]
+			tasks: [
+				{
+					id: "4D89714CEB75F2AF"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_2"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "21B032946751BF28"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "0C8FD3CF82CFBA3E"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "122A39B6A0C4F80D"
+			x: 4.0d
+			y: 3.0d
+			title: "The Arena"
+			description: [
+				"Right-click the Trial Key in the overworld. You are taken to a sealed arena in the sky."
+				"Defeat a stronger Trial Champion and four guards to ascend. If you die or log out first, the key comes back and you can try again."
+				"After the fight, loot the two chests, then step onto the crying obsidian pad to return to where you used the key."
+				"Press K: your Ascendancy tree has new points."
+			]
+			dependencies: [
+				"44E0555E860B4A38"
+			]
+			tasks: [
+				{
+					id: "39C41C5AADEDD8E2"
+					type: "advancement"
+					advancement: "arpg:trial/ascended_2"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "7A811F1A95291D38"
+					type: "item"
+					item: "minecraft:enchanted_golden_apple"
+					count: 2
+				}
+				{
+					id: "69C06E3F47797D38"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+				{
+					id: "0A8ACDAC3C95435B"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 2"
+					permission_level: 2
+					silent: true
+					title: "+2 skill points"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "1EDDD6A7B2F0E838"
+			x: 0.0d
+			y: 6.0d
+			title: "Third Ascension"
 			description: [
 				"Reach level 60. Your class challenge starts counting once you are level 60 and this tier's boss is down."
 				"Progress shows above your hotbar."
 			]
 			dependencies: [
 				"3B2E43ED047E4CAB"
+				"122A39B6A0C4F80D"
 			]
 			tasks: [
 				{
@@ -184,7 +319,7 @@
 		{
 			id: "3B038C2850031646"
 			x: 2.0d
-			y: 3.0d
+			y: 6.0d
 			title: "Class Challenge"
 			description: [
 				"Complete your class's challenge to earn a Trial Key:"
@@ -203,7 +338,7 @@
 				{
 					id: "2F7E5B0CF50DB0DB"
 					type: "advancement"
-					advancement: "arpg:trial/challenge_2"
+					advancement: "arpg:trial/challenge_3"
 					criterion: "done"
 				}
 			]
@@ -229,7 +364,7 @@
 		{
 			id: "5274BA92FEA54B6D"
 			x: 4.0d
-			y: 3.0d
+			y: 6.0d
 			title: "The Arena"
 			description: [
 				"Right-click the Trial Key in the overworld. You are taken to a sealed arena in the sky."
@@ -244,7 +379,7 @@
 				{
 					id: "0993E29DD48BFF55"
 					type: "advancement"
-					advancement: "arpg:trial/ascended_2"
+					advancement: "arpg:trial/ascended_3"
 					criterion: "done"
 				}
 			]
@@ -253,7 +388,7 @@
 					id: "723ED21966E4B64D"
 					type: "item"
 					item: "minecraft:enchanted_golden_apple"
-					count: 2
+					count: 3
 				}
 				{
 					id: "3FB61156B5D06C9E"
@@ -265,6 +400,140 @@
 				}
 				{
 					id: "0803D471BFA4274F"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 2"
+					permission_level: 2
+					silent: true
+					title: "+2 skill points"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "00E52DCEFCF61BF5"
+			x: 0.0d
+			y: 9.0d
+			title: "Fourth Ascension"
+			description: [
+				"Reach level 75. Your class challenge starts counting once you are level 75 and this tier's boss is down."
+				"Progress shows above your hotbar."
+			]
+			dependencies: [
+				"5AC9FEE3ADD75756"
+				"5274BA92FEA54B6D"
+			]
+			tasks: [
+				{
+					id: "246B43063A5C7246"
+					type: "advancement"
+					advancement: "arpg:gate/endgame"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "0445DE5843CE21F2"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "78A28A0591F2B4D9"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "0D37F70AF7B8585B"
+			x: 2.0d
+			y: 9.0d
+			title: "Class Challenge"
+			description: [
+				"Complete your class's challenge to earn a Trial Key:"
+				""
+				"Warrior: kill 9 elites while wearing no armor."
+				"Paladin: kill 60 monsters with holy spells."
+				"Rogue: kill 15 elites without being hit by a mob in the 20 seconds before each kill."
+				"Ranger: kill 45 monsters with arrows from 30 or more blocks away."
+				"Sorcerer: kill 30 monsters each with fire, ice and lightning spells."
+				"Necromancer: get 75 kills with your summons."
+			]
+			dependencies: [
+				"00E52DCEFCF61BF5"
+			]
+			tasks: [
+				{
+					id: "628AA26D318801C4"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_4"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "20F96308EC667C84"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "72533F9ED0C59243"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "4D94B31A453B05AA"
+			x: 4.0d
+			y: 9.0d
+			title: "The Arena"
+			description: [
+				"Right-click the Trial Key in the overworld. You are taken to a sealed arena in the sky."
+				"Defeat Ignis and two Trial Champions to ascend. If you die or log out first, the key comes back and you can try again."
+				"After the fight, loot the two chests, then step onto the crying obsidian pad to return to where you used the key."
+				"Press K: your Ascendancy tree has new points."
+			]
+			dependencies: [
+				"0D37F70AF7B8585B"
+			]
+			tasks: [
+				{
+					id: "463E08B70C749B61"
+					type: "advancement"
+					advancement: "arpg:trial/ascended_4"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "618A9F6357F5AA3D"
+					type: "item"
+					item: "minecraft:enchanted_golden_apple"
+					count: 4
+				}
+				{
+					id: "65D62A4F90289DC8"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+				{
+					id: "557A9CAAEAE21895"
 					type: "command"
 					command: "/puffish_skills points add {p} arpg:character 2"
 					permission_level: 2

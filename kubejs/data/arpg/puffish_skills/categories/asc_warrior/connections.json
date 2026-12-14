@@ -14,6 +14,10 @@
         "juggernaut_m3"
       ],
       [
+        "juggernaut_root",
+        "juggernaut_m4"
+      ],
+      [
         "juggernaut_m1",
         "juggernaut_c1"
       ],
@@ -22,11 +26,19 @@
         "juggernaut_c1"
       ],
       [
+        "juggernaut_m3",
+        "juggernaut_c1"
+      ],
+      [
         "juggernaut_m2",
         "juggernaut_c2"
       ],
       [
         "juggernaut_m3",
+        "juggernaut_c2"
+      ],
+      [
+        "juggernaut_m4",
         "juggernaut_c2"
       ],
       [
@@ -42,6 +54,10 @@
         "berserker_m3"
       ],
       [
+        "berserker_root",
+        "berserker_m4"
+      ],
+      [
         "berserker_m1",
         "berserker_c1"
       ],
@@ -50,11 +66,19 @@
         "berserker_c1"
       ],
       [
+        "berserker_m3",
+        "berserker_c1"
+      ],
+      [
         "berserker_m2",
         "berserker_c2"
       ],
       [
         "berserker_m3",
+        "berserker_c2"
+      ],
+      [
+        "berserker_m4",
         "berserker_c2"
       ],
       [
@@ -70,6 +94,10 @@
         "warlord_m3"
       ],
       [
+        "warlord_root",
+        "warlord_m4"
+      ],
+      [
         "warlord_m1",
         "warlord_c1"
       ],
@@ -78,11 +106,19 @@
         "warlord_c1"
       ],
       [
+        "warlord_m3",
+        "warlord_c1"
+      ],
+      [
         "warlord_m2",
         "warlord_c2"
       ],
       [
         "warlord_m3",
+        "warlord_c2"
+      ],
+      [
+        "warlord_m4",
         "warlord_c2"
       ]
     ]

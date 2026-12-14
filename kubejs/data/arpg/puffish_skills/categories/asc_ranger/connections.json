@@ -14,6 +14,10 @@
         "sharpshooter_m3"
       ],
       [
+        "sharpshooter_root",
+        "sharpshooter_m4"
+      ],
+      [
         "sharpshooter_m1",
         "sharpshooter_c1"
       ],
@@ -22,11 +26,19 @@
         "sharpshooter_c1"
       ],
       [
+        "sharpshooter_m3",
+        "sharpshooter_c1"
+      ],
+      [
         "sharpshooter_m2",
         "sharpshooter_c2"
       ],
       [
         "sharpshooter_m3",
+        "sharpshooter_c2"
+      ],
+      [
+        "sharpshooter_m4",
         "sharpshooter_c2"
       ],
       [
@@ -42,6 +54,10 @@
         "beastmaster_m3"
       ],
       [
+        "beastmaster_root",
+        "beastmaster_m4"
+      ],
+      [
         "beastmaster_m1",
         "beastmaster_c1"
       ],
@@ -50,11 +66,19 @@
         "beastmaster_c1"
       ],
       [
+        "beastmaster_m3",
+        "beastmaster_c1"
+      ],
+      [
         "beastmaster_m2",
         "beastmaster_c2"
       ],
       [
         "beastmaster_m3",
+        "beastmaster_c2"
+      ],
+      [
+        "beastmaster_m4",
         "beastmaster_c2"
       ],
       [
@@ -70,6 +94,10 @@
         "warden_m3"
       ],
       [
+        "warden_root",
+        "warden_m4"
+      ],
+      [
         "warden_m1",
         "warden_c1"
       ],
@@ -78,11 +106,19 @@
         "warden_c1"
       ],
       [
+        "warden_m3",
+        "warden_c1"
+      ],
+      [
         "warden_m2",
         "warden_c2"
       ],
       [
         "warden_m3",
+        "warden_c2"
+      ],
+      [
+        "warden_m4",
         "warden_c2"
       ]
     ]

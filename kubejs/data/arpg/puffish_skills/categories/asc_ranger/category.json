@@ -1,6 +1,6 @@
 {
   "title": "Ranger Ascendancy",
-  "description": "Unlocked by the ascendancy trials (level 30 and level 60).",
+  "description": "Unlocked by the ascendancy trials (levels 30, 45, 60 and 75).",
   "icon": {
     "type": "item",
     "data": {

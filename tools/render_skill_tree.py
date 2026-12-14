@@ -3,8 +3,9 @@
 
     python3 -I tools/render_skill_tree.py [out.png]
 
-Grey: small passives and paths. Purple: notables. Blue: masteries. Green: jewel sockets.
-Tan: crossing nodes between regions. Orange: keystones. White: class roots. Needs Pillow.
+Grey: small passives. Small red, green and blue: travel nodes (Strength, Dexterity, Intelligence). Purple:
+notables. Green: jewel sockets. Tan: crossing nodes between regions. Orange: keystones. White: class roots.
+Needs Pillow.
 """
 import json, os, sys
 from PIL import Image, ImageDraw
@@ -15,6 +16,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "docs", "im
 
 skills = json.load(open(os.path.join(BASE, "skills.json")))
 conns = json.load(open(os.path.join(BASE, "connections.json")))
+defs = json.load(open(os.path.join(BASE, "definitions.json")))
 
 def kind(sid, d):
     if skills[sid].get("root"):
@@ -27,12 +29,12 @@ def kind(sid, d):
         return "keystone"
     if "_notable_" in d:
         return "notable"
-    if "mastery" in d:
-        return "mastery"
+    if d.startswith("travel_"):
+        return "travel_" + defs[d]["title"].split()[-1][0].lower()
     return "minor"
 
 STYLE = {  # colour, radius
-    "minor": ((200, 200, 200), 7), "notable": ((200, 100, 255), 10), "mastery": ((90, 150, 255), 6),
+    "minor": ((200, 200, 200), 7), "notable": ((200, 100, 255), 10), "travel_s": ((220, 70, 70), 5), "travel_d": ((80, 200, 80), 5), "travel_i": ((80, 140, 255), 5),
     "jewel": ((60, 200, 90), 11), "bridge": ((215, 180, 120), 8), "keystone": ((255, 170, 0), 13),
     "root": ((240, 240, 240), 16),
 }
@@ -48,7 +50,7 @@ img = Image.new("RGB", (3000, 3000), (17, 17, 17))
 dr = ImageDraw.Draw(img)
 for a, b in conns["normal"]["bidirectional"]:
     dr.line([P(a), P(b)], fill=(110, 110, 110), width=2)
-for a, b in conns["exclusive"]["bidirectional"]:
+for a, b in conns.get("exclusive", {}).get("bidirectional", []):
     dr.line([P(a), P(b)], fill=(60, 80, 140), width=1)
 for sid, s in skills.items():
     col, r = STYLE[kind(sid, s["definition"])]

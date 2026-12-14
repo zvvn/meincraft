@@ -29,7 +29,7 @@
   "bonelord_m1": {
     "title": "Raise the Fallen",
     "description": "25% more damage from your summons. Also +8% Summon Damage.",
-    "extra_description": "Bonelord, trial 1. Pick 2 of 3.",
+    "extra_description": "Bonelord major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -65,7 +65,7 @@
   "bonelord_m2": {
     "title": "Bone Plating",
     "description": "10% less damage taken. Also +8% Summon Damage.",
-    "extra_description": "Bonelord, trial 1. Pick 2 of 3.",
+    "extra_description": "Bonelord major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -101,7 +101,7 @@
   "bonelord_m3": {
     "title": "Bone Barrier",
     "description": "On kill: Absorption 1 for 6 s. Also +8% Summon Damage.",
-    "extra_description": "Bonelord, trial 1. Pick 2 of 3.",
+    "extra_description": "Bonelord major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -134,10 +134,46 @@
       }
     ]
   },
+  "bonelord_m4": {
+    "title": "Death's Embrace",
+    "description": "Heal 3% of max health on kill. Also +8% Summon Damage.",
+    "extra_description": "Bonelord major node, 2 points.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_bonelord_m4",
+          "lock_command": "tag @s remove arpg_ax_bonelord_m4"
+        }
+      }
+    ]
+  },
   "bonelord_c1": {
     "title": "Lord of the Dead",
     "description": "45% more damage from your summons. +1 level to Minion gems. Also +18% Summon Damage.",
-    "extra_description": "Bonelord, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Bonelord capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -151,7 +187,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -174,7 +210,7 @@
   "bonelord_c2": {
     "title": "Bone Fortress",
     "description": "20% less damage taken. On kill: Absorption 2 for 6 s. +1 level to Minion gems. Also +18% Summon Damage.",
-    "extra_description": "Bonelord, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Bonelord capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -188,7 +224,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -238,7 +274,7 @@
   "lich_m1": {
     "title": "Soul Pool",
     "description": "20% more damage with eldritch spells. Also +8% Eldritch Spell Power, +40 Max Mana.",
-    "extra_description": "Lich, trial 1. Pick 2 of 3.",
+    "extra_description": "Lich major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -282,7 +318,7 @@
   "lich_m2": {
     "title": "Dark Power",
     "description": "10% more damage with spells. Also +8% Eldritch Spell Power, +40 Max Mana.",
-    "extra_description": "Lich, trial 1. Pick 2 of 3.",
+    "extra_description": "Lich major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -326,7 +362,7 @@
   "lich_m3": {
     "title": "Withering Touch",
     "description": "30% chance on hit to apply Wither 1 for 4 s. Also +8% Eldritch Spell Power, +40 Max Mana.",
-    "extra_description": "Lich, trial 1. Pick 2 of 3.",
+    "extra_description": "Lich major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -367,10 +403,54 @@
       }
     ]
   },
+  "lich_m4": {
+    "title": "Curse of Ages",
+    "description": "20% more damage with spells against poisoned, withered, slowed or weakened enemies. Also +8% Eldritch Spell Power, +40 Max Mana.",
+    "extra_description": "Lich major node, 2 points.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:eldritch_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 40,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_lich_m4",
+          "lock_command": "tag @s remove arpg_ax_lich_m4"
+        }
+      }
+    ]
+  },
   "lich_c1": {
     "title": "Phylactery",
     "description": "Survive a killing blow at 1 health and regenerate (once every 5 min). +1 level to Eldritch gems. Also +10% Spell Power, +4 Max Health.",
-    "extra_description": "Lich, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Lich capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -384,7 +464,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -415,7 +495,7 @@
   "lich_c2": {
     "title": "Soul Siphon",
     "description": "Heal 6% of max health on kill. 15% more damage with spells. +1 level to Eldritch gems. Also +10% Spell Power, +4 Max Health.",
-    "extra_description": "Lich, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Lich capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -429,7 +509,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -487,7 +567,7 @@
   "bloodwitch_m1": {
     "title": "Blood Rite",
     "description": "20% more damage with blood spells. Also +8% Blood Spell Power, +2% Life Steal.",
-    "extra_description": "Blood Witch, trial 1. Pick 2 of 3.",
+    "extra_description": "Blood Witch major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -531,7 +611,7 @@
   "bloodwitch_m2": {
     "title": "Sanguine Feast",
     "description": "Heal 4% of max health on kill. Also +8% Blood Spell Power, +2% Life Steal.",
-    "extra_description": "Blood Witch, trial 1. Pick 2 of 3.",
+    "extra_description": "Blood Witch major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -575,7 +655,7 @@
   "bloodwitch_m3": {
     "title": "Hemorrhage",
     "description": "25% chance on hit to apply Wither 1 for 4 s. Also +8% Blood Spell Power, +2% Life Steal.",
-    "extra_description": "Blood Witch, trial 1. Pick 2 of 3.",
+    "extra_description": "Blood Witch major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -616,10 +696,54 @@
       }
     ]
   },
+  "bloodwitch_m4": {
+    "title": "Blood Boil",
+    "description": "Heal 5% of damage dealt with blood spells. Also +8% Blood Spell Power, +2% Life Steal.",
+    "extra_description": "Blood Witch major node, 2 points.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:blood_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:life_steal",
+          "value": 0.02,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_bloodwitch_m4",
+          "lock_command": "tag @s remove arpg_ax_bloodwitch_m4"
+        }
+      }
+    ]
+  },
   "bloodwitch_c1": {
     "title": "Blood Moon",
     "description": "35% more damage with blood spells. +1 level to Blood gems. Also +12% Blood Spell Power, +3% Life Steal.",
-    "extra_description": "Blood Witch, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Blood Witch capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -633,7 +757,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -664,7 +788,7 @@
   "bloodwitch_c2": {
     "title": "Crimson Feast",
     "description": "Heal 8% of max health on kill. +1 level to Blood gems. Also +12% Blood Spell Power, +3% Life Steal.",
-    "extra_description": "Blood Witch, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Blood Witch capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -678,7 +802,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {

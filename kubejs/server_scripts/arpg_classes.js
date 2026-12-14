@@ -63,17 +63,34 @@ PlayerEvents.tick(event => {
 
 // One-time refund when the Character tree layout changes (skill ids change, so old picks no longer fit).
 // Bump ARPG_TREE_VERSION whenever tools/gen_skill_trees.py moves or renames character skills.
-const ARPG_TREE_VERSION = 6   // 2: web tree, 3: ascendancy mechanics, 4: jewel sockets, 5: notable rules, 2-point keystones, masteries, 6: fourth ring, links only at ring 2
+// 7 (PoE 2 rebuild) also: drops tags of nodes that no longer exist (masteries, old keystones), resets jewel
+// slots (the old Jewel Socket nodes are gone, so their refund can't take the slots back; socketed jewels come
+// back to the inventory), and moves finished trials to the four-trial numbering (old trial 2 at level 60 is now
+// trial 3; trial 2 at level 45 counts as done for them).
+const ARPG_TREE_VERSION = 7   // 2: web tree, 3: ascendancy mechanics, 4: jewel sockets, 5: notable rules, 2-point keystones, masteries, 6: fourth ring, links only at ring 2, 7: PoE 2 structure
+const ARPG_TREE_TAGS = ['arpg_ks_', 'arpg_nt_', 'arpg_ms_', 'arpg_tv_', 'arpg_ax_']
 PlayerEvents.loggedIn(event => {
   const player = event.player
   const pd = player.persistentData
-  if (pd.getInt('arpg_tree_version') >= ARPG_TREE_VERSION) return
+  const was = pd.getInt('arpg_tree_version')
+  if (was >= ARPG_TREE_VERSION) return
   pd.putInt('arpg_tree_version', ARPG_TREE_VERSION)
+  const s = player.server, n = player.username, cat = ARPG.CATEGORY
+  if (was < 7 && pd.getInt('arpg_asc_layers') >= 2) {
+    pd.putInt('arpg_asc_layers', 3)
+    pd.remove('arpg_asc_class')
+    ;['challenge_3', 'ascended_3'].forEach(a => arpgRun(s, `advancement grant ${n} only arpg:trial/${a}`))
+  }
   const cls = arpgClassOf(player)
   if (!cls) return
-  const s = player.server, n = player.username, cat = ARPG.CATEGORY
   arpgRun(s, `${ARPG_SKILLS} skills reset ${n} ${cat}`)
   arpgRun(s, `${ARPG_SKILLS} skills unlock ${n} ${cat} ${cls}_root`)
   arpgRun(s, `${ARPG_SKILLS} skills reset ${n} arpg:asc_${cls}`)
+  if (was < 7) {
+    var stale = []
+    player.tags.forEach(t => { const x = String(t); if (ARPG_TREE_TAGS.some(p => x.startsWith(p))) stale.push(x) })
+    stale.forEach(t => player.tags.remove(t))
+    arpgRun(s, `curios set jewel ${n} 0`)
+  }
   player.tell(Text.gold('The talent and ascendancy trees have been rebuilt: all your points are refunded. Press K to spend them.'))
 })

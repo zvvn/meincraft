@@ -103,10 +103,17 @@ const ARPG = {
   RESPEC_NORMAL_CHANCE: 0.001,   // Scroll of Unlearning per normal monster kill, World Tier 2 and up
 
   // ---- Ascendancy trials ----
+  // Four trials, PoE 2 style: 2 ascendancy points each (the first also pays the root's point). challenge: how
+  // many times the class challenge count (ARPG_TRIAL_CHALLENGES in arpg_trials.js) the trial needs.
   ASCENDANCY: {
-    1: { level: 30, gate: 'mid', points: 5 },
-    2: { level: 60, gate: 'late', points: 3 }
+    1: { level: 30, gate: 'mid', points: 3, challenge: 1 },
+    2: { level: 45, gate: 'mid', points: 2, challenge: 1.5 },
+    3: { level: 60, gate: 'late', points: 2, challenge: 2 },
+    4: { level: 75, gate: 'endgame', points: 2, challenge: 3 }
   },
+
+  // Attributes (arpg_attributes.js): gold to move one travel node's 5 points to another attribute
+  ATTR_MOVE_GOLD: 25,
 
   // ---- Gear level locks (tiers and items: arpg_gear_tiers_data.js, from tools/gen_progression.py) ----
   // Armor, shields and spellbooks above your level can't be worn. Holding a weapon or staff above your level

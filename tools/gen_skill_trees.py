@@ -29,30 +29,30 @@ def xp_curve():
 # ---------- class trees ----------
 # each branch: (branch_id, branch_name, minor_title, [minor rewards]); notables and keystones are in NOTABLES / KEYSTONES
 CLASSES = {
- "warrior": {"name": "Warrior", "icon": "minecraft:iron_sword", "angle": 90, "branches": [
+ "warrior": {"name": "Warrior", "icon": "minecraft:iron_sword", "angle": 210, "branches": [
+   ("command", "Command", "Vitality: +1 Health, +2% Knockback Resistance", [attr(MC+"max_health", 1), attr(MC+"knockback_resistance", 0.02)]),
    ("defense", "Defense", "Vitality: +2 Health, +1 Armor", [attr(MC+"max_health", 2), attr(MC+"armor", 1)]),
-   ("twohanded", "Two-Handed", "Strength: +2% Melee Damage", [attr(MC+"attack_damage", 0.02, "multiply_base")]),
-   ("command", "Command", "Vitality: +1 Health, +2% Knockback Resistance", [attr(MC+"max_health", 1), attr(MC+"knockback_resistance", 0.02)])]},
- "paladin": {"name": "Paladin", "icon": "minecraft:golden_sword", "angle": 30, "branches": [
+   ("twohanded", "Two-Handed", "Might: +2% Melee Damage", [attr(MC+"attack_damage", 0.02, "multiply_base")])]},
+ "paladin": {"name": "Paladin", "icon": "minecraft:golden_sword", "angle": 150, "branches": [
    ("holy", "Holy", "Faith: +3% Holy Spell Power", [attr(IS+"holy_spell_power", 0.03, "multiply_base")]),
-   ("bulwark", "Bulwark", "Vitality: +2 Health, +1 Armor", [attr(MC+"max_health", 2), attr(MC+"armor", 1)]),
-   ("zeal", "Zeal", "Strength: +2% Melee Damage", [attr(MC+"attack_damage", 0.02, "multiply_base")])]},
- "rogue": {"name": "Rogue", "icon": "minecraft:shears", "angle": -30, "branches": [
-   ("shadow", "Shadow", "Dexterity: +1% Crit Chance", [attr(AA+"crit_chance", 0.01)]),
-   ("blades", "Blades", "Dexterity: +2% Attack Speed", [attr(MC+"attack_speed", 0.02, "multiply_base")]),
-   ("venom", "Venom", "Dexterity: +3% Crit Damage", [attr(AA+"crit_damage", 0.03)])]},
- "ranger": {"name": "Ranger", "icon": "minecraft:bow", "angle": -90, "branches": [
-   ("marksman", "Marksman", "Dexterity: +2% Arrow Damage", [attr(AA+"arrow_damage", 0.02, "multiply_base")]),
-   ("hunter", "Hunter", "Dexterity: +2% Draw Speed", [attr(AA+"draw_speed", 0.02, "multiply_base")]),
+   ("zeal", "Zeal", "Might: +2% Melee Damage", [attr(MC+"attack_damage", 0.02, "multiply_base")]),
+   ("bulwark", "Bulwark", "Vitality: +2 Health, +1 Armor", [attr(MC+"max_health", 2), attr(MC+"armor", 1)])]},
+ "rogue": {"name": "Rogue", "icon": "minecraft:shears", "angle": 270, "branches": [
+   ("blades", "Blades", "Finesse: +2% Attack Speed", [attr(MC+"attack_speed", 0.02, "multiply_base")]),
+   ("shadow", "Shadow", "Finesse: +1% Crit Chance", [attr(AA+"crit_chance", 0.01)]),
+   ("venom", "Venom", "Finesse: +3% Crit Damage", [attr(AA+"crit_damage", 0.03)])]},
+ "ranger": {"name": "Ranger", "icon": "minecraft:bow", "angle": 330, "branches": [
+   ("hunter", "Hunter", "Finesse: +2% Draw Speed", [attr(AA+"draw_speed", 0.02, "multiply_base")]),
+   ("marksman", "Marksman", "Finesse: +2% Arrow Damage", [attr(AA+"arrow_damage", 0.02, "multiply_base")]),
    ("survival", "Survival", "Vitality: +2 Health", [attr(MC+"max_health", 2)])]},
- "sorcerer": {"name": "Sorcerer", "icon": "minecraft:blaze_rod", "angle": -150, "branches": [
-   ("fire", "Fire", "Intelligence: +3% Fire Spell Power", [attr(IS+"fire_spell_power", 0.03, "multiply_base")]),
-   ("ice", "Ice", "Intelligence: +3% Ice Spell Power", [attr(IS+"ice_spell_power", 0.03, "multiply_base")]),
-   ("storm", "Storm", "Intelligence: +3% Lightning Spell Power", [attr(IS+"lightning_spell_power", 0.03, "multiply_base")])]},
- "necromancer": {"name": "Necromancer", "icon": "minecraft:wither_skeleton_skull", "angle": 150, "branches": [
-   ("bone", "Bone", "Intelligence: +3% Summon Damage", [attr(IS+"summon_damage", 0.03, "multiply_base")]),
-   ("blood", "Blood", "Intelligence: +3% Blood Spell Power", [attr(IS+"blood_spell_power", 0.03, "multiply_base")]),
-   ("curse", "Curse", "Intelligence: +3% Eldritch Spell Power", [attr(IS+"eldritch_spell_power", 0.03, "multiply_base")])]},
+ "sorcerer": {"name": "Sorcerer", "icon": "minecraft:blaze_rod", "angle": 90, "branches": [
+   ("storm", "Storm", "Arcana: +3% Lightning Spell Power", [attr(IS+"lightning_spell_power", 0.03, "multiply_base")]),
+   ("ice", "Ice", "Arcana: +3% Ice Spell Power", [attr(IS+"ice_spell_power", 0.03, "multiply_base")]),
+   ("fire", "Fire", "Arcana: +3% Fire Spell Power", [attr(IS+"fire_spell_power", 0.03, "multiply_base")])]},
+ "necromancer": {"name": "Necromancer", "icon": "minecraft:wither_skeleton_skull", "angle": 30, "branches": [
+   ("curse", "Curse", "Arcana: +3% Eldritch Spell Power", [attr(IS+"eldritch_spell_power", 0.03, "multiply_base")]),
+   ("blood", "Blood", "Arcana: +3% Blood Spell Power", [attr(IS+"blood_spell_power", 0.03, "multiply_base")]),
+   ("bone", "Bone", "Arcana: +3% Summon Damage", [attr(IS+"summon_damage", 0.03, "multiply_base")])]},
 }
 
 A, M = AA, "multiply_base"
@@ -77,7 +77,7 @@ REGION_EXTRA = {
  ("sorcerer", "fire"): {"minors": [("Tinder: +2% Cast Time Reduction", [attr(IS+"cast_time_reduction", 0.02, M)]), ("Ember: +10 Max Mana", [attr(IS+"max_mana", 10)])]},
  ("sorcerer", "ice"): {"minors": [("Frost: +2% Spell Resistance", [attr(IS+"spell_resist", 0.02, M)]), ("Clarity: +3% Mana Regen", [attr(IS+"mana_regen", 0.03, M)])]},
  ("sorcerer", "storm"): {"minors": [("Spark: +2% Cooldown Reduction", [attr(IS+"cooldown_reduction", 0.02, M)]), ("Charge: +1% Movement Speed", [attr(MC+"movement_speed", 0.01, M)])]},
- ("necromancer", "bone"): {"minors": [("Ossify: +1 Armor", [attr(MC+"armor", 1)]), ("Command: +10 Max Mana", [attr(IS+"max_mana", 10)])]},
+ ("necromancer", "bone"): {"minors": [("Ossify: +1 Armor", [attr(MC+"armor", 1)]), ("Command: +2% Cooldown Reduction", [attr(IS+"cooldown_reduction", 0.02, M)])]},
  ("necromancer", "blood"): {"minors": [("Vein: +2 Health", [attr(MC+"max_health", 2)]), ("Thirst: +0.5% Life Steal", [attr(A+"life_steal", 0.005)])]},
  ("necromancer", "curse"): {"minors": [("Jinx: +2% Cooldown Reduction", [attr(IS+"cooldown_reduction", 0.02, M)]), ("Dread: +2% Spell Power", [attr(IS+"spell_power", 0.02, M)])]},
 }
@@ -196,16 +196,17 @@ NOTABLES = {
    ("Arc Mastery", [attr(IS+"spell_power", 0.05, M), attr(IS+"cast_time_reduction", 0.03, M)], []),
    ("Overload", [attr(IS+"lightning_spell_power", 0.08, M)], [("hit_buff", "minecraft:speed", 2, 0, 0.3, "spell:lightning")]),
    ("Stormrider", [attr(MC+"movement_speed", 0.08, M), attr(IS+"cooldown_reduction", 0.05, M)], [])],
- # Summon route: each stat-pair notable also has 10% shorter Minion skill cooldowns, and the region's mastery
- # offers +8% Cooldown Reduction. Raise Dead (60 s base) with all four notables, Lord of Bones and Grave Legion
- # and the cooldown mastery in all four rings: 60 x (1 - 0.45) x (1 - 0.40) = 19.8 s.
+ # Summon route: each stat-pair notable also has 15% shorter Minion skill cooldowns (60% with all four, the cap in
+ # arpg_skills.js), and the region's third small passive is +2% Cooldown Reduction. Raise Dead (60 s base) with
+ # all four notables, Lord of Bones and Grave Legion (13%) and three Command passives (6%):
+ # 60 x (1 - 0.60) x (1 - 0.19) = 19.4 s.
  ("necromancer", "bone"): [
    ("Grave Call", [], [("dmg", 1.15, "summon")]),
-   ("Bone Armor", [attr(MC+"armor", 3), attr(IS+"summon_damage", 0.03, M)], [("summon_cd", 0.10)]),
+   ("Bone Armor", [attr(MC+"armor", 3), attr(IS+"summon_damage", 0.03, M)], [("summon_cd", 0.15)]),
    ("Legion", [], [("hit_effect", "minecraft:slowness", 2, 0, 0.25, "summon")]),
-   ("Lord of Bones", [attr(IS+"cooldown_reduction", 0.08, M), attr(IS+"summon_damage", 0.05, M)], [("summon_cd", 0.10)]),
+   ("Lord of Bones", [attr(IS+"cooldown_reduction", 0.08, M), attr(IS+"summon_damage", 0.05, M)], [("summon_cd", 0.15)]),
    ("Bone Shield", [attr(MC+"armor", 3)], [("kill_effect", "minecraft:absorption", 4, 0)]),
-   ("Grave Legion", [attr(IS+"summon_damage", 0.15, M), attr(IS+"cooldown_reduction", 0.05, M)], [("summon_cd", 0.10)])],
+   ("Grave Legion", [attr(IS+"summon_damage", 0.15, M), attr(IS+"cooldown_reduction", 0.05, M)], [("summon_cd", 0.15)])],
  ("necromancer", "blood"): [
    ("Sanguine", [], [("leech", 0.04, "spell:blood")]),
    ("Vitae", [attr(MC+"max_health", 6), attr(IS+"blood_spell_power", 0.03, M)], []),
@@ -255,7 +256,7 @@ for _key, _pair in {
  ("sorcerer", "storm"): [("Siphoning Storm", [attr(IS+"lightning_spell_power", 0.05, M)], [("leech", 0.03, "spell:lightning")]),
                          ("Storm Mind", [attr(IS+"spell_power", 0.05, M), attr(IS+"cooldown_reduction", 0.05, M)], [])],
  ("necromancer", "bone"): [("Bone Spikes", [attr(IS+"summon_damage", 0.05, M)], [("splash", 0.15, 2, "summon")]),
-                           ("Marrow Lord", [attr(IS+"summon_damage", 0.10, M), attr(MC+"armor", 3)], [("summon_cd", 0.10)])],
+                           ("Marrow Lord", [attr(IS+"summon_damage", 0.10, M), attr(MC+"armor", 3)], [("summon_cd", 0.15)])],
  ("necromancer", "blood"): [("Bloodbath", [attr(IS+"blood_spell_power", 0.05, M)], [("kill_heal", 0.02)]),
                             ("Crimson Reserves", [attr(MC+"max_health", 8), attr(IS+"blood_spell_power", 0.05, M)], [])],
  ("necromancer", "curse"): [("Creeping Dread", [attr(IS+"eldritch_spell_power", 0.05, M)], [("hit_effect", "minecraft:slowness", 2, 0, 0.3, "spell:eldritch")]),
@@ -263,8 +264,9 @@ for _key, _pair in {
 }.items():
     NOTABLES[_key] = NOTABLES[_key] + _pair
 
-# Keystones: 3 per region, one pick per region (exclusive), KEYSTONE_COST points each. The drawback is
-# the price, at full strength. Entry: (title, [rewards], [fx]).
+# Keystones: one per region (the first entry of each list), at the end of the region past the fourth ring, plus
+# the six HYBRID_KEYSTONES below, which take some of the other entries. KEYSTONE_COST points each, no other
+# rule: the drawback is the price, at full strength. Entry: (title, [rewards], [fx]).
 KEYSTONES = {
  ("warrior", "defense"): [
    ("Unbreakable", [attr(MC+"movement_speed", -0.20, M)], [("taken", 0.75, "always")]),
@@ -340,31 +342,9 @@ KEYSTONES = {
    ("Hex Master", [attr(IS+"spell_resist", -0.15, M)], [("dmg", 1.35, "spell+cursed")])],
 }
 
-# Masteries: inside each cluster's ring, pick one of the region's three options (exclusive within the ring).
-MASTERIES = {
- ("warrior", "defense"): [attr(MC+"knockback_resistance", 0.15), attr(IS+"spell_resist", 0.05, M), attr(MC+"armor_toughness", 2)],
- ("warrior", "twohanded"): [attr(A+"crit_damage", 0.10), attr(A+"armor_pierce", 1), attr(A+"life_steal", 0.02)],
- ("warrior", "command"): [attr(MC+"max_health", 4), attr(MC+"movement_speed", 0.04, M), attr(MC+"attack_speed", 0.04, M)],
- ("paladin", "holy"): [attr(IS+"max_mana", 40), attr(IS+"cooldown_reduction", 0.05, M), attr(IS+"cast_time_reduction", 0.05, M)],
- ("paladin", "bulwark"): [attr(MC+"armor", 3), attr(IS+"spell_resist", 0.06, M), attr(MC+"knockback_resistance", 0.15)],
- ("paladin", "zeal"): [attr(A+"crit_chance", 0.03), attr(A+"life_steal", 0.02), attr(IS+"holy_spell_power", 0.06, M)],
- ("rogue", "shadow"): [attr(A+"dodge_chance", 0.03), attr(A+"crit_chance", 0.03), attr(MC+"movement_speed", 0.04, M)],
- ("rogue", "blades"): [attr(MC+"attack_speed", 0.05, M), attr(A+"life_steal", 0.02), attr(A+"dodge_chance", 0.02)],
- ("rogue", "venom"): [attr(A+"armor_pierce", 1.5), attr(IS+"nature_spell_power", 0.06, M), attr(A+"crit_damage", 0.10)],
- ("ranger", "marksman"): [attr(A+"crit_chance", 0.03), attr(A+"arrow_velocity", 0.10, M), attr(A+"armor_pierce", 1)],
- ("ranger", "hunter"): [attr(A+"draw_speed", 0.06, M), attr(MC+"movement_speed", 0.04, M), attr(A+"life_steal", 0.02)],
- ("ranger", "survival"): [attr(A+"dodge_chance", 0.03), attr(MC+"max_health", 4), attr(IS+"nature_spell_power", 0.06, M)],
- ("sorcerer", "fire"): [attr(IS+"max_mana", 40), attr(IS+"cast_time_reduction", 0.05, M), attr(IS+"spell_resist", 0.05, M)],
- ("sorcerer", "ice"): [attr(IS+"mana_regen", 0.08, M), attr(MC+"armor", 3), attr(IS+"cooldown_reduction", 0.05, M)],
- ("sorcerer", "storm"): [attr(IS+"cooldown_reduction", 0.05, M), attr(MC+"movement_speed", 0.04, M), attr(IS+"spell_power", 0.03, M)],
- ("necromancer", "bone"): [attr(IS+"cooldown_reduction", 0.08, M), attr(MC+"armor", 3), attr(IS+"max_mana", 40)],
- ("necromancer", "blood"): [attr(A+"life_steal", 0.02), attr(MC+"max_health", 4), attr(IS+"mana_regen", 0.08, M)],
- ("necromancer", "curse"): [attr(IS+"spell_power", 0.03, M), attr(IS+"cast_time_reduction", 0.05, M), attr(IS+"spell_resist", 0.05, M)],
-}
-
-# Skill masteries: a fourth option in every cluster's mastery ring, 10% more damage with the region's skill
-# gems (fx cond, see arpg_ascendancy_fx.js: skill = any skill gem, skill:<x> = gems with tag or talent region x).
-# Each cluster has its own node, so taking it in all three clusters of a region stacks.
+# Region skill bonus (formerly a mastery option): 10% more damage with the region's skill gems (fx cond, see
+# arpg_ascendancy_fx.js: skill = any skill gem, skill:<x> = gems with tag or talent region x). It sits on the
+# stat-pair notable of the second and fourth ring of each region (notable_4 and notable_8), so it stacks to 21%.
 SKILL_MASTERY = {
  ("warrior", "defense"): "skill:area", ("warrior", "twohanded"): "skill:attack", ("warrior", "command"): "skill:movement",
  ("paladin", "holy"): "skill:projectile", ("paladin", "bulwark"): "skill+shield", ("paladin", "zeal"): "skill:attack",
@@ -374,8 +354,26 @@ SKILL_MASTERY = {
  ("necromancer", "bone"): "summon", ("necromancer", "blood"): "skill:projectile", ("necromancer", "curse"): "skill+cursed",
 }
 SKILL_MASTERY_MULT = 1.10
+SKILL_NOTABLES = (3, 7)   # 0-based: notable_4 and notable_8
+for _key, _cond in SKILL_MASTERY.items():
+    for _i in SKILL_NOTABLES:
+        _t, _rew, _fx = NOTABLES[_key][_i]
+        NOTABLES[_key][_i] = (_t, _rew, _fx + [("dmg", SKILL_MASTERY_MULT, _cond)])
 
-# Ascendancy gem levels: both trial-2 capstones give +1 level to the ascendancy's themed gems (arpg_skills.js,
+# Hybrid keystones: one where two classes' sections meet, hanging off the Jewel Socket on the fourth-ring link
+# between them. Keyed by the two classes in order of increasing angle. They were region keystones before the
+# PoE 2 rebuild (one region keystone was kept per region, the first of each list above).
+HYBRID_KEYSTONES = {
+ ("necromancer", "sorcerer"): KEYSTONES[("sorcerer", "storm")][1],      # Supercell
+ ("sorcerer", "paladin"): KEYSTONES[("paladin", "holy")][1],            # Sanctified
+ ("paladin", "warrior"): KEYSTONES[("warrior", "command")][2],          # Iron Banner
+ ("warrior", "rogue"): KEYSTONES[("warrior", "twohanded")][1],          # Executioner's Oath
+ ("rogue", "ranger"): KEYSTONES[("rogue", "shadow")][1],                # Phantom
+ ("ranger", "necromancer"): KEYSTONES[("rogue", "venom")][2],           # Plaguebearer
+}
+KEYSTONES = {k: v[:1] for k, v in KEYSTONES.items()}
+
+# Ascendancy gem levels: both capstones give +1 level to the ascendancy's themed gems (arpg_skills.js,
 # Iron's ModifySpellLevelEvent). Scope: a gem tag, a school (fire, holy, ...) or a talent region (rogue.shadow);
 # '|' = any of, '&' = all of, '!' = not. Shown text after "+1 level to".
 ASC_GEM_LEVEL = {
@@ -387,28 +385,37 @@ ASC_GEM_LEVEL = {
  "bonelord": ("minion", "Minion gems"), "lich": ("eldritch", "Eldritch gems"), "bloodwitch": ("blood", "Blood gems"),
 }
 
-# ---------- web tree layout ----------
-# One shared web (Path of Exile style). Each class root sits on an inner ring; each of its 3 regions
-# runs outward through 4 circular clusters (rings of small passives with 2 notables each) and ends
-# in 3 keystones. Neighbouring regions are linked at the second ring, so builds can cross into other themes.
-KEYSTONE_SPENT = 34             # about the cheapest path (through all 4 rings), so the first keystone lands near level 30-35
-MINOR_COST, NOTABLE_COST, KEYSTONE_COST, MASTERY_COST = 1, 2, 2, 1
-MASTERY_R = 0.45                # mastery ring radius, as a share of its ring's radius
+# ---------- web tree layout (Path of Exile 2 structure) ----------
+# One shared web. The six class starts sit around a central circle, placed by attribute like PoE 2:
+# Strength southwest (Warrior), Dexterity southeast (Ranger), Intelligence north (Sorcerer), and the hybrids
+# between them: Str/Dex south (Rogue), Dex/Int northeast (Necromancer), Int/Str northwest (Paladin).
+# The central circle joins all six starts. Each class's 3 regions fan out from its start through 4 rings of
+# small passives with 2 notables each, and end in a keystone. Neighbouring regions are linked at the second
+# and fourth ring; the fourth-ring link between two classes carries a hybrid keystone.
+# Travel nodes give +5 to an attribute (Strength, Dexterity or Intelligence): the one whose section the node
+# sits in by default, changeable with /arpg attributes (arpg_attributes.js). Each travel node has its own
+# definition so it can add its own tag, arpg_tv_<s|d|i>_<n>; the server counts the tags.
+ATTR_ANGLE = {"s": 210, "d": 330, "i": 90}
+ATTR_NAME = {"s": "Strength", "d": "Dexterity", "i": "Intelligence"}
+ATTR_ICON = {"s": "minecraft:red_dye", "d": "minecraft:lime_dye", "i": "minecraft:light_blue_dye"}
+ATTR_PER_NODE = 5
+MINOR_COST = NOTABLE_COST = KEYSTONE_COST = 1
 ROOT_R = 150
-START_R = 236                      # first node of each region; one path node before the first ring
+CIRCLE_R = 200                     # central circle
+CIRCLE_STEP = 10                   # degrees between central circle nodes (5 between two class starts)
+START_R = 250                      # first node of each region
 REGION_SPREAD = 20                 # degrees between neighbouring regions (18 regions = 360)
-# The second ring sits a little further out so its bridge has room for 3 nodes (stat, jewel, stat); the
-# gaps along each region's path are unchanged, so point costs stay the same. The fourth ring is the
-# late-game cluster, between the third ring and the keystones.
-WHEELS = [(330, 34, 8), (515, 44, 10), (705, 54, 12), (905, 54, 12)]   # (centre radius, ring radius, nodes)
-# Links between neighbouring regions only exist at these rings (0-based): ring 2. Each link is
-# BRIDGE_NODES nodes long with a Jewel Socket in the middle, so crossing into another region costs more.
-BRIDGE_WHEELS = (1,)
+WHEELS = [(340, 34, 8), (515, 44, 10), (705, 54, 12), (905, 54, 12)]   # (centre radius, ring radius, nodes)
+# Links between neighbouring regions exist at these rings (0-based). Each link is BRIDGE_NODES long:
+# travel node, middle node, travel node. The middle is a Jewel Socket on ring 2 links and on fourth-ring
+# links between two classes, and a Crossing node (half of each region's small passive) on the others.
+BRIDGE_WHEELS = (1, 3)
 BRIDGE_NODES = 3
-STEP = 32                          # target spacing for path and bridge nodes
+STEP = 32                          # target spacing for path nodes
 SCALE = 1.6                        # spreads the whole web out on screen
 KEYSTONE_GAP = 50                  # keystones sit this far past the last ring
-KEYSTONE_FAN = 6                   # degrees between the 3 keystones
+# Central circle: between two class starts, travel / small / Jewel Socket / small / travel.
+CENTER_SMALLS = [("Vigor: +2 Health", [attr(MC+"max_health", 2)]), ("Insight: +10 Max Mana", [attr(IS+"max_mana", 10)])]
 # Small-node icons by stat: the first reward whose stat is listed here picks the icon.
 # Notables (amethyst shard), keystones (nether star), class roots and jewel sockets keep their own icons.
 # Pufferfish's Skills 0.19.2 rejects item components in icon ids (the whole data pack fails to load),
@@ -440,8 +447,22 @@ def write(path, obj):
         json.dump(obj, f, indent=2)
         f.write("\n")
 
+def tag_reward(tag):
+    return [{"type": "puffish_skills:command", "data": {"unlock_command": f"tag @s add {tag}", "lock_command": f"tag @s remove {tag}"}}]
+
+def attr_of_angle(deg, tie_key):
+    """The attribute section a node at this angle belongs to; exactly between two sections, alternate."""
+    dist = {a: abs((deg - c + 180) % 360 - 180) for a, c in ATTR_ANGLE.items()}
+    best = sorted(dist, key=lambda a: (dist[a], a))
+    if abs(dist[best[0]] - dist[best[1]]) < 1.0:
+        return best[tie_key % 2]
+    return best[0]
+
+TRAVEL = {"count": {"s": 0, "d": 0, "i": 0}}
+
 def character_category():
-    defs, skills, conns, exclusive = {}, {}, [], []
+    defs, skills, conns = {}, {}, []
+    travel_n = [0]
 
     def pt(r, deg):
         t = math.radians(deg)
@@ -452,30 +473,66 @@ def character_category():
         if root:
             skills[sid]["root"] = True
 
-    def line(a, b, ax, ay, bx, by, prefix, d, mid=None, count=None):
-        """Connect a to b, inserting evenly spaced nodes of definition d if they are far apart.
-        mid: definition for the middle node instead (with an even count, the one farther from the centre).
-        count: exact number of nodes to insert instead of spacing them by STEP."""
-        n = count if count is not None else max(1 if mid else 0, round(math.hypot(bx - ax, by - ay) / STEP) - 1)
-        pts = [(ax + (bx - ax) * i / (n + 1), ay + (by - ay) * i / (n + 1)) for i in range(1, n + 1)]
-        mid_i = None
-        if mid and n:
-            cands = [n // 2] if n % 2 else [n // 2 - 1, n // 2]
-            mid_i = max(cands, key=lambda i: math.hypot(*pts[i]))
+    def travel_def(x, y):
+        """A new travel node definition for a node at (x, y): +5 to the attribute of its section."""
+        travel_n[0] += 1
+        n = travel_n[0]
+        a = attr_of_angle(math.degrees(math.atan2(y, x)) % 360, n)
+        TRAVEL["count"][a] += 1
+        d = f"travel_{n}"
+        defs[d] = {"title": f"+{ATTR_PER_NODE} {ATTR_NAME[a]}",
+                   "description": f"Travel node: +{ATTR_PER_NODE} to an attribute, {ATTR_NAME[a]} unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+                   "icon": {"type": "item", "data": {"item": ATTR_ICON[a]}},
+                   "frame": frame("task"), "size": 0.75, "cost": MINOR_COST, "rewards": tag_reward(f"arpg_tv_{a}_{n}")}
+        return d
+
+    def line(a, b, ax, ay, bx, by, prefix, defn, count=None):
+        """Connect a to b through evenly spaced nodes. defn(i, n, x, y) gives each node's definition.
+        count: exact number of nodes instead of spacing them by STEP."""
+        n = count if count is not None else max(0, round(math.hypot(bx - ax, by - ay) / STEP) - 1)
         prev = a
-        for i, (x, y) in enumerate(pts):
-            sid = f"{prefix}_{i + 1}"
-            add(sid, x, y, mid if i == mid_i else d)
+        sids = []
+        for i in range(1, n + 1):
+            x, y = ax + (bx - ax) * i / (n + 1), ay + (by - ay) * i / (n + 1)
+            sid = f"{prefix}_{i}"
+            add(sid, x, y, defn(i - 1, n, x, y))
             conns.append([prev, sid]); prev = sid
+            sids.append(sid)
         conns.append([prev, b])
-        return n
+        return sids
 
     defs["jewel_socket"] = {"title": "Jewel Socket", "description": "Opens a jewel slot. Right-click a jewel to socket it; press G to see your jewel slots.",
                             "icon": {"type": "item", "data": {"item": "minecraft:emerald"}},
                             "frame": frame("goal"), "size": 1.25, "cost": MINOR_COST,
                             "rewards": [{"type": "puffish_skills:command", "data": {
                                 "unlock_command": "function arpg:jewel_socket_open", "lock_command": "function arpg:jewel_socket_close"}}]}
-    regions = []   # (angle, cid, bid, rings) for bridges
+    for k, (t, r) in enumerate(CENTER_SMALLS):
+        defs[f"center_minor_{k + 1}"] = {"title": t, "description": "Central circle",
+                                         "icon": {"type": "item", "data": {"item": ("minecraft:glistering_melon_slice", "minecraft:lapis_lazuli")[k]}},
+                                         "frame": frame("task"), "cost": MINOR_COST, "rewards": r}
+
+    # ---- central circle: one node every CIRCLE_STEP degrees; class starts connect to the node at their angle
+    circle = {}
+    starts = sorted(c["angle"] for c in CLASSES.values())
+    for deg in range(0, 360, CIRCLE_STEP):
+        x, y = pt(CIRCLE_R, deg)
+        sid = f"center_{deg}"
+        rel = min((deg - a) % 360 for a in starts)          # degrees past the last class start
+        if rel == 0:
+            d = "center_minor_1"
+        elif rel in (10, 50):
+            d = travel_def(x, y)
+        elif rel == 30:
+            d = "jewel_socket"
+        else:
+            d = "center_minor_1" if rel == 20 else "center_minor_2"
+        add(sid, x, y, d)
+        circle[deg] = sid
+    degs = sorted(circle)
+    for i, deg in enumerate(degs):
+        conns.append([circle[deg], circle[degs[(i + 1) % len(degs)]]])
+
+    regions = []   # (angle, cid, bid, rings, outer node)
     path_cost = 0
     for cid, c in CLASSES.items():
         rx, ry = pt(ROOT_R, c["angle"])
@@ -489,6 +546,8 @@ def character_category():
                 "unlock_command": f"tag @s add arpg_class_{cid}",
                 "lock_command": f"tag @s remove arpg_class_{cid}"}}]}
         add(root, rx, ry, root, root=True)
+        gate = circle[c["angle"] % 360]
+        conns.append([root, gate])
         for bi, (bid, bname, mtitle, mrew) in enumerate(c["branches"]):
             ang = c["angle"] + (bi - 1) * REGION_SPREAD
             ex = REGION_EXTRA[(cid, bid)]
@@ -500,15 +559,14 @@ def character_category():
                             "frame": frame("task"), "cost": MINOR_COST, "rewards": mr}
                 minor_defs.append(md)
             all_notables = NOTABLES[(cid, bid)]
-            # notable order per cluster: 2 from CLASSES, 2 from CLASSES, then the 2 extra
-            # first node of the region fans out from the class root
-            fx, fy = pt(START_R, ang)
+            # first node of the region: the region's small passive, joined to the central circle
+            fx_, fy_ = pt(START_R, ang)
             first = f"{cid}_{bid}_start"
-            add(first, fx, fy, minor_defs[0])
-            conns.append([root, first])
-            prev, px, py = first, fx, fy
+            add(first, fx_, fy_, minor_defs[0])
+            conns.append([circle[ang % 360], first])
+            prev, px, py = first, fx_, fy_
             rings = []
-            cost = 2
+            cost = 3   # class start, its circle node, the region's first node
             for wi, (wr, rr, n) in enumerate(WHEELS):
                 cx, cy = pt(wr, ang)
                 inward = ang + 180
@@ -522,69 +580,31 @@ def character_category():
                         title, rew, nfx = notable_idx[k]
                         nd = f"{cid}_{bid}_notable_{2 * wi + (1 if k == round(3 * n / 8) else 2)}"
                         desc = " ".join(x for x in (fx_text(nfx) if nfx else "", (describe(rew) + ".") if rew else "") if x)
-                        tagr = [{"type": "puffish_skills:command", "data": {
-                            "unlock_command": f"tag @s add arpg_nt_{nd}", "lock_command": f"tag @s remove arpg_nt_{nd}"}}] if nfx else []
                         defs[nd] = {"title": title, "description": desc,
                                     "icon": {"type": "item", "data": {"item": "minecraft:amethyst_shard"}},
-                                    "frame": frame("goal"), "size": 1.25, "cost": NOTABLE_COST, "rewards": rew + tagr}
+                                    "frame": frame("goal"), "size": 1.25, "cost": NOTABLE_COST,
+                                    "rewards": rew + (tag_reward(f"arpg_nt_{nd}") if nfx else [])}
                         add(sid, x, y, nd)
                     else:
                         add(sid, x, y, minor_defs[k % 3])
                 for k in range(n):
                     conns.append([ring[k][0], ring[(k + 1) % n][0]])
-                # mastery: a small triangle inside the ring, reached from either notable, pick one
-                notable_sids = [ring[i][0] for i in notable_idx]
-                hub = []
-                options = MASTERIES[(cid, bid)] + [None]
-                for m, mrew in enumerate(options):
-                    md = f"{cid}_{bid}_mastery_{m + 1}"
-                    if mrew is None:
-                        md = f"{cid}_{bid}_w{wi + 1}_mastery_skill"
-                        mfx = [("dmg", SKILL_MASTERY_MULT, SKILL_MASTERY[(cid, bid)])]
-                        defs[md] = {"title": "Mastery: " + fx_text(mfx).rstrip("."), "description": f"{c['name']} - {bname} mastery. Pick one per cluster.",
-                                    "icon": {"type": "item", "data": {"item": "minecraft:amethyst_cluster"}},
-                                    "frame": frame("task"), "cost": MASTERY_COST, "rewards": [{"type": "puffish_skills:command", "data": {
-                                        "unlock_command": f"tag @s add arpg_ms_{md}", "lock_command": f"tag @s remove arpg_ms_{md}"}}]}
-                    elif md not in defs:
-                        defs[md] = {"title": f"Mastery: {describe([mrew])}", "description": f"{c['name']} - {bname} mastery. Pick one per cluster.",
-                                    "icon": {"type": "item", "data": {"item": "minecraft:enchanted_book"}},
-                                    "frame": frame("task"), "cost": MASTERY_COST, "rewards": [mrew]}
-                    ox, oy = pt(rr * MASTERY_R, inward + 180 + 360 / len(options) * (m - (len(options) - 1) / 2))
-                    msid = f"{cid}_{bid}_w{wi + 1}_m{m + 1}"
-                    add(msid, cx + ox, cy + oy, md)
-                    for nsid in notable_sids:
-                        conns.append([nsid, msid])
-                    hub.append(msid)
-                for a_ in range(len(hub)):
-                    for b_ in range(a_ + 1, len(hub)):
-                        exclusive.append([hub[a_], hub[b_]])
-                # path from the previous node to this ring's inner node
+                # path of travel nodes from the previous node to this ring's inner node
                 e_sid, e_x, e_y = ring[0]
-                cost += line(prev, e_sid, px, py, e_x, e_y, f"{cid}_{bid}_p{wi + 1}", minor_defs[0]) + 1 + n // 2
+                cost += len(line(prev, e_sid, px, py, e_x, e_y, f"{cid}_{bid}_p{wi + 1}", lambda i, n_, x, y: travel_def(x, y))) + 1 + n // 2
                 prev, px, py = ring[n // 2]
                 rings.append(ring)
-            # 3 keystones fanned out past the last ring
+            # the region's keystone past the last ring
             kr = WHEELS[-1][0] + WHEELS[-1][1] + KEYSTONE_GAP
-            kids = []
-            for k, (ktitle, krew, kfx) in enumerate(KEYSTONES[(cid, bid)]):
-                kdef = f"{cid}_{bid}_keystone" if k == 0 else f"{cid}_{bid}_keystone_{k + 1}"
-                defs[kdef] = {"title": f"Keystone: {ktitle}", "description": " ".join(x for x in (fx_text(kfx), (describe(krew) + ".") if krew else "") if x),
-                              "extra_description": f"Costs {KEYSTONE_COST} points. Needs {KEYSTONE_SPENT} points spent in your tree. Only one keystone per region.",
-                              "icon": {"type": "item", "data": {"item": "minecraft:nether_star"}},
-                              "frame": frame("challenge"), "size": 1.5, "cost": KEYSTONE_COST,
-                              "required_spent_points": KEYSTONE_SPENT,
-                              "rewards": krew + [{"type": "puffish_skills:command", "data": {
-                                  "unlock_command": f"tag @s add arpg_ks_{kdef}", "lock_command": f"tag @s remove arpg_ks_{kdef}"}}]}
-                kx, ky = pt(kr, ang + (0, KEYSTONE_FAN, -KEYSTONE_FAN)[k])
-                add(kdef, kx, ky, kdef)
-                conns.append([prev, kdef])
-                kids.append(kdef)
-            for a_ in range(3):
-                for b_ in range(a_ + 1, 3):
-                    exclusive.append([kids[a_], kids[b_]])
+            ktitle, krew, kfx = KEYSTONES[(cid, bid)][0]
+            kdef = f"{cid}_{bid}_keystone"
+            defs[kdef] = keystone_def(kdef, ktitle, krew, kfx)
+            kx, ky = pt(kr, ang)
+            add(kdef, kx, ky, kdef)
+            conns.append([prev, kdef])
             path_cost = max(path_cost, cost)
             regions.append((ang % 360, cid, bid, rings))
-    # bridges between neighbouring regions, one per cluster
+    # links between neighbouring regions
     regions.sort()
     for i in range(len(regions)):
         a0, c0, b0, r0 = regions[i]
@@ -594,17 +614,30 @@ def character_category():
                 continue
             s0, x0, y0 = r0[wi][(3 * n) // 4]   # side facing the higher angle
             s1, x1, y1 = r1[wi][n // 4]         # side facing the lower angle
-            bd = f"bridge_{c0}_{b0}"
-            if bd not in defs:
+            between = c0 != c1
+            if wi == 1 or between:
+                mid = "jewel_socket"
+            else:
+                mid = f"bridge_{c0}_{b0}"
                 half = lambda rs: [attr(r["data"]["attribute"], r["data"]["value"] / 2, r["data"]["operation"]) for r in rs]
                 m0 = half(CLASSES[c0]["branches"][[b[0] for b in CLASSES[c0]["branches"]].index(b0)][3])
                 m1 = half(CLASSES[c1]["branches"][[b[0] for b in CLASSES[c1]["branches"]].index(b1)][3])
                 n0 = CLASSES[c0]["name"] + " " + dict((b[0], b[1]) for b in CLASSES[c0]["branches"])[b0]
                 n1 = CLASSES[c1]["name"] + " " + dict((b[0], b[1]) for b in CLASSES[c1]["branches"])[b1]
-                defs[bd] = {"title": f"Crossing: {describe(m0 + m1)}", "description": f"Links {n0} and {n1}: half of each region's small passive.",
-                            "icon": {"type": "item", "data": {"item": minor_icon(m0 + m1, "minecraft:string")}},
-                            "frame": frame("task"), "cost": MINOR_COST, "rewards": m0 + m1}
-            line(s0, s1, x0, y0, x1, y1, f"bridge_{c0}_{b0}_{wi + 1}", bd, mid="jewel_socket", count=BRIDGE_NODES)
+                defs[mid] = {"title": f"Crossing: {describe(m0 + m1)}", "description": f"Links {n0} and {n1}: half of each region's small passive.",
+                             "icon": {"type": "item", "data": {"item": minor_icon(m0 + m1, "minecraft:string")}},
+                             "frame": frame("task"), "cost": MINOR_COST, "rewards": m0 + m1}
+            sids = line(s0, s1, x0, y0, x1, y1, f"bridge_{c0}_{b0}_{wi + 1}",
+                        lambda i, n_, x, y: mid if i == n_ // 2 else travel_def(x, y), count=BRIDGE_NODES)
+            if between and wi == len(WHEELS) - 1:
+                # hybrid keystone outward from the link's Jewel Socket
+                ktitle, krew, kfx = HYBRID_KEYSTONES[(c0, c1)]
+                kdef = f"hybrid_{c0}_{c1}_keystone"
+                defs[kdef] = keystone_def(kdef, ktitle, krew, kfx, f"{CLASSES[c0]['name']} and {CLASSES[c1]['name']}")
+                kang = a0 + REGION_SPREAD / 2
+                kx, ky = pt(WHEELS[-1][0] + WHEELS[-1][1] + KEYSTONE_GAP, kang)
+                add(kdef, kx, ky, kdef)
+                conns.append([sids[BRIDGE_NODES // 2], kdef])
     base = os.path.join(OUT, "categories", "character")
     write(os.path.join(base, "category.json"), {
         "title": "Character", "description": "Your level, class and talent tree.",
@@ -613,16 +646,25 @@ def character_category():
         "unlocked_by_default": True, "exclusive_root": True, "starting_points": 1})
     write(os.path.join(base, "definitions.json"), defs)
     write(os.path.join(base, "skills.json"), skills)
-    write(os.path.join(base, "connections.json"), {"normal": {"bidirectional": conns}, "exclusive": {"bidirectional": exclusive}})
+    write(os.path.join(base, "connections.json"), {"normal": {"bidirectional": conns}})
     write(os.path.join(base, "experience.json"), {
         "level_limit": 100,
         "experience_per_level": {"type": "values", "data": {"values": xp_curve()}},
         # all XP is granted by kubejs/server_scripts/arpg_xp.js so party sharing, tiers and hardcore bonuses live in one place
         "sources": []})
-    print(f"cheapest path to a keystone: {path_cost} points (+{KEYSTONE_COST} for the keystone)")
+    print(f"cheapest path to a region keystone: {path_cost} points (+{KEYSTONE_COST} for the keystone)")
+    print(f"travel nodes: {travel_n[0]} ({TRAVEL['count']})")
     return len(skills)
 
-# ---------- ascendancies: 3 per class, exclusive roots, layer 1 = 5 points (level 30 trial), layer 2 = +3 points (level 60) ----------
+
+def keystone_def(kdef, ktitle, krew, kfx, where=None):
+    return {"title": f"Keystone: {ktitle}", "description": " ".join(x for x in (fx_text(kfx), (describe(krew) + ".") if krew else "") if x),
+            "extra_description": f"Costs {KEYSTONE_COST} point." + (f" Hybrid keystone between the {where} sections." if where else ""),
+            "icon": {"type": "item", "data": {"item": "minecraft:nether_star"}},
+            "frame": frame("challenge"), "size": 1.5, "cost": KEYSTONE_COST,
+            "rewards": krew + tag_reward(f"arpg_ks_{kdef}")}
+
+# ---------- ascendancies: 3 per class, exclusive roots, 4 trials (levels 30, 45, 60, 75): 3 + 2 + 2 + 2 points ----------
 ASC = {
  "warrior": [("juggernaut", "Juggernaut", [attr(MC+"armor", 0.08, "multiply_base"), attr(MC+"max_health", 0.05, "multiply_base")], [attr(MC+"knockback_resistance", 0.3), attr(MC+"armor_toughness", 4)]),
              ("berserker", "Berserker", [attr(MC+"attack_speed", 0.05, "multiply_base"), attr(AA+"life_steal", 0.02)], [attr(MC+"attack_damage", 0.12, "multiply_base"), attr(AA+"life_steal", 0.03)]),
@@ -675,8 +717,8 @@ def describe(rewards):
     return ", ".join(parts)
 
 # ---------- ascendancy mechanics ----------
-# Each ascendancy: root (1 point), 3 major nodes (2 points each, pick 2 with the 5 points from trial 1),
-# then 2 capstones (3 points, pick 1 with the 3 points from trial 2; they are mutually exclusive).
+# Each ascendancy: root (1 point), 4 major nodes (2 points each) and 2 capstones (2 points, need 5 points spent,
+# mutually exclusive). The 4 trials give 3 + 2 + 2 + 2 = 9 points: root, 3 majors and a capstone (asc_category).
 # Effects run in kubejs/server_scripts/arpg_ascendancy_fx.js, which reads the generated table in
 # arpg_ascendancy_data.js. Effect types:
 #   ("dmg", mult, cond)         more damage dealt. cond: always, low_hp (you < 50%), target_full, target_low (< 35%),
@@ -743,6 +785,30 @@ ASC_FX = {
  "bloodwitch": [("Blood Rite", [("dmg", 1.2, "spell:blood")]), ("Sanguine Feast", [("kill_heal", 0.04)]), ("Hemorrhage", [("hit_effect", "minecraft:wither", 4, 0, 0.25)]),
                 ("Blood Moon", [("dmg", 1.35, "spell:blood")]), ("Crimson Feast", [("kill_heal", 0.08)])],
 }
+
+# Fourth major node per ascendancy (ASC_FX index 5, node m4), added with the four-trial PoE 2 pacing.
+ASC_MAJOR4 = {
+ "juggernaut": ("Iron Bulwark", [("taken", 0.85, "melee")]),
+ "berserker": ("Blood Frenzy", [("leech", 0.03, "melee")]),
+ "warlord": ("Rallying Cry", [("aura", "minecraft:haste", 0, 10)]),
+ "crusader": ("Consecrated Blade", [("ignite", 3, 0.3, "melee")]),
+ "guardian": ("Retribution", [("retaliate", "minecraft:weakness", 4, 0)]),
+ "inquisitor": ("Sentence", [("dmg", 1.15, "cursed")]),
+ "assassin": ("Exposed Throat", [("dmg", 1.2, "melee+cursed")]),
+ "shadowdancer": ("Dance of Blades", [("hit_buff", "minecraft:speed", 2, 0, 0.3, "melee")]),
+ "venomblade": ("Venom Burst", [("kill_spread", "minecraft:poison", 3, 0, 3)]),
+ "sharpshooter": ("Far Shot", [("dmg", 1.2, "projectile+far")]),
+ "beastmaster": ("Feral Bond", [("leech", 0.04, "summon")]),
+ "warden": ("Thornwall", [("retaliate", "minecraft:poison", 3, 0)]),
+ "pyromancer": ("Fire Nova", [("splash", 0.2, 3, "spell:fire")]),
+ "cryomancer": ("Shatter", [("dmg", 1.25, "spell+slowed")]),
+ "stormcaller": ("Chain Lightning", [("splash", 0.2, 3, "spell:lightning")]),
+ "bonelord": ("Death's Embrace", [("kill_heal", 0.03)]),
+ "lich": ("Curse of Ages", [("dmg", 1.2, "spell+cursed")]),
+ "bloodwitch": ("Blood Boil", [("leech", 0.05, "spell:blood")]),
+}
+for _aid, _m4 in ASC_MAJOR4.items():
+    ASC_FX[_aid].append(_m4)
 
 for _aid, (_scope, _label) in ASC_GEM_LEVEL.items():
     for _k in (3, 4):
@@ -869,44 +935,48 @@ def fx_text(fx):
     return ". ".join(out) + "."
 
 
+def asc_node_id(aid, k):
+    """ASC_FX index -> node id: 0-2 and 5 are the majors m1-m4, 3-4 the capstones c1-c2."""
+    return f"{aid}_m{k + 1}" if k < 3 else (f"{aid}_c{k - 2}" if k < 5 else f"{aid}_m4")
+
+
 def asc_category(cid):
+    """Ascendancy tree, PoE 2 pacing: 4 trials of 2 points each (the first trial also pays the root's point).
+    Root (1 point), 4 major nodes (2 points each) and 2 capstones (2 points, need 5 points spent, pick 1).
+    9 points in all: the root, 3 of the 4 majors and a capstone, or all 4 majors and no capstone."""
     defs, skills, normal, exclusive = {}, {}, [], []
     for ai, (aid, aname, l1, l2) in enumerate(ASC[cid]):
-        ax = (ai - 1) * 200
+        ax = (ai - 1) * 220
         root = f"{aid}_root"
         defs[root] = {"title": f"Ascendancy: {aname}", "description": "Pick one ascendancy. The others lock.",
                       "icon": {"type": "item", "data": {"item": "minecraft:totem_of_undying"}},
                       "frame": frame("challenge"), "size": 1.5, "cost": 1,
-                      "rewards": [{"type": "puffish_skills:command", "data": {
-                          "unlock_command": f"tag @s add arpg_asc_{aid}",
-                          "lock_command": f"tag @s remove arpg_asc_{aid}"}}]}
+                      "rewards": tag_reward(f"arpg_asc_{aid}")}
         skills[root] = {"x": ax, "y": 0, "definition": root, "root": True}
         fx = ASC_FX[aid]
         majors = []
-        for k in range(3):
+        for j, k in enumerate((0, 1, 2, 5)):
             title, eff = fx[k]
-            d = f"{aid}_m{k + 1}"
+            d = asc_node_id(aid, k)
             defs[d] = {"title": title, "description": fx_text(eff) + " Also " + describe(l1) + ".",
-                       "extra_description": f"{aname}, trial 1. Pick 2 of 3.",
+                       "extra_description": f"{aname} major node, 2 points.",
                        "icon": {"type": "item", "data": {"item": "minecraft:echo_shard"}},
                        "frame": frame("goal"), "size": 1.25, "cost": 2,
-                       "rewards": l1 + [{"type": "puffish_skills:command", "data": {
-                           "unlock_command": f"tag @s add arpg_ax_{d}", "lock_command": f"tag @s remove arpg_ax_{d}"}}]}
-            skills[d] = {"x": ax + (k - 1) * 55, "y": 70, "definition": d}
+                       "rewards": l1 + tag_reward(f"arpg_ax_{d}")}
+            skills[d] = {"x": ax + round((j - 1.5) * 50), "y": 70, "definition": d}
             normal.append([root, d]); majors.append(d)
         caps = []
         for k in range(2):
             title, eff = fx[3 + k]
             d = f"{aid}_c{k + 1}"
             defs[d] = {"title": title, "description": fx_text(eff) + " Also " + describe(l2) + ".",
-                       "extra_description": f"{aname}, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+                       "extra_description": f"{aname} capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
                        "icon": {"type": "item", "data": {"item": "minecraft:heart_of_the_sea"}},
-                       "frame": frame("challenge"), "size": 1.5, "cost": 3, "required_spent_points": 5,
-                       "rewards": l2 + [{"type": "puffish_skills:command", "data": {
-                           "unlock_command": f"tag @s add arpg_ax_{d}", "lock_command": f"tag @s remove arpg_ax_{d}"}}]}
-            skills[d] = {"x": ax + (-35 if k == 0 else 35), "y": 150, "definition": d}
+                       "frame": frame("challenge"), "size": 1.5, "cost": 2, "required_spent_points": 5,
+                       "rewards": l2 + tag_reward(f"arpg_ax_{d}")}
+            skills[d] = {"x": ax + (-40 if k == 0 else 40), "y": 150, "definition": d}
             caps.append(d)
-        for m in majors[:2]:
+        for m in majors[:3]:
             normal.append([m, caps[0]])
         for m in majors[1:]:
             normal.append([m, caps[1]])
@@ -914,7 +984,7 @@ def asc_category(cid):
     base = os.path.join(OUT, "categories", f"asc_{cid}")
     write(os.path.join(base, "category.json"), {
         "title": f"{CLASSES[cid]['name']} Ascendancy",
-        "description": "Unlocked by the ascendancy trials (level 30 and level 60).",
+        "description": "Unlocked by the ascendancy trials (levels 30, 45, 60 and 75).",
         "icon": {"type": "item", "data": {"item": "minecraft:totem_of_undying"}},
         "background": "textures/gui/advancements/backgrounds/end.png",
         "unlocked_by_default": False, "exclusive_root": True, "starting_points": 0})
@@ -929,19 +999,15 @@ def write_fx_table():
     table = {}
     for aid, nodes in ASC_FX.items():
         for k, (title, eff) in enumerate(nodes):
-            node = f"{aid}_m{k + 1}" if k < 3 else f"{aid}_c{k - 2}"
-            table[f"arpg_ax_{node}"] = [list(e) for e in eff]
+            table[f"arpg_ax_{asc_node_id(aid, k)}"] = [list(e) for e in eff]
     for (cid, bid), nodes in KEYSTONES.items():
-        for k, (_, _, eff) in enumerate(nodes):
-            kdef = f"{cid}_{bid}_keystone" if k == 0 else f"{cid}_{bid}_keystone_{k + 1}"
-            table[f"arpg_ks_{kdef}"] = [list(e) for e in eff]
+        table[f"arpg_ks_{cid}_{bid}_keystone"] = [list(e) for e in nodes[0][2]]
+    for (c0, c1), (_, _, eff) in HYBRID_KEYSTONES.items():
+        table[f"arpg_ks_hybrid_{c0}_{c1}_keystone"] = [list(e) for e in eff]
     for (cid, bid), nodes in NOTABLES.items():
         for i, (_, _, eff) in enumerate(nodes):
             if eff:
                 table[f"arpg_nt_{cid}_{bid}_notable_{i + 1}"] = [list(e) for e in eff]
-    for (cid, bid), cond in SKILL_MASTERY.items():
-        for wi in range(len(WHEELS)):
-            table[f"arpg_ms_{cid}_{bid}_w{wi + 1}_mastery_skill"] = [["dmg", SKILL_MASTERY_MULT, cond]]
     import importlib.util
     spec = importlib.util.spec_from_file_location("gen_uniques", os.path.join(HERE, "gen_uniques.py"))
     gu = importlib.util.module_from_spec(spec); spec.loader.exec_module(gu)
@@ -962,14 +1028,15 @@ def write_guide_tables():
     start, end = "### Regions, notables and keystones per class", "### One stat sheet"
     if start not in text or end not in text:
         return
-    out = [start, "", "Hover a node in game for its exact numbers. Notables in **bold** have a mechanic; the others are two stats.", "",
-           "| Class | Region | Notables | Keystones (pick one) | Mastery options |", "| --- | --- | --- | --- | --- |"]
+    out = [start, "", "Hover a node in game for its exact numbers. Notables in **bold** have a mechanic; the others are two stats. "
+           f"The second notable of the second and fourth ring of each region also gives {round((SKILL_MASTERY_MULT - 1) * 100)}% more damage with the region's skills (last column).", "",
+           "| Class | Region | Notables | Keystone | Region skills |", "| --- | --- | --- | --- | --- |"]
     for cid, c in CLASSES.items():
         for i, (bid, bname, _, _) in enumerate(c["branches"]):
-            nts = ", ".join(f"**{t}**" if fx else t for t, _, fx in NOTABLES[(cid, bid)])
-            kss = ", ".join(t for t, _, _ in KEYSTONES[(cid, bid)])
-            mas = "; ".join([describe([m]) for m in MASTERIES[(cid, bid)]] + [fx_text([("dmg", SKILL_MASTERY_MULT, SKILL_MASTERY[(cid, bid)])]).rstrip(".")])
-            out.append(f"| {c['name'] if i == 0 else ''} | {bname} | {nts} | {kss} | {mas} |")
+            nts = ", ".join(f"**{t}**" if [e for e in fx if e[0] != "dmg" or e[2] != SKILL_MASTERY[(cid, bid)]] else t for t, _, fx in NOTABLES[(cid, bid)])
+            kss = KEYSTONES[(cid, bid)][0][0]
+            skl = fx_text([("dmg", SKILL_MASTERY_MULT, SKILL_MASTERY[(cid, bid)])]).rstrip(".")
+            out.append(f"| {c['name'] if i == 0 else ''} | {bname} | {nts} | {kss} | {skl} |")
     out += ["", "### What each notable mechanic does", "", "| Class | Notable | Mechanic | Stats |", "| --- | --- | --- | --- |"]
     for cid, c in CLASSES.items():
         first = True
@@ -979,17 +1046,35 @@ def write_guide_tables():
                     out.append(f"| {c['name'] if first else ''} | {t} | {fx_text(fx)} | {describe(rew)} |")
                     first = False
     out += ["", "### What each keystone does", "",
-            f"Keystones cost {KEYSTONE_COST} points and need {KEYSTONE_SPENT} points spent in your tree. You can take **one keystone per region**; the drawback is the price.", "",
-            "| Class | Keystone | Mechanic | Stats |", "| --- | --- | --- | --- |"]
+            f"Keystones cost {KEYSTONE_COST} point and have no other requirement: the drawback is the price. Each region ends in one, "
+            "and six **hybrid keystones** sit where two classes' sections meet, off the Jewel Socket on the fourth-ring link between them.", "",
+            "| Where | Keystone | Mechanic | Stats |", "| --- | --- | --- | --- |"]
     for cid, c in CLASSES.items():
-        first = True
-        for bid, *_ in c["branches"]:
-            for t, rew, fx in KEYSTONES[(cid, bid)]:
-                out.append(f"| {c['name'] if first else ''} | {t} | {fx_text(fx)} | {describe(rew)} |")
-                first = False
+        for bid, bname, *_ in c["branches"]:
+            t, rew, fx = KEYSTONES[(cid, bid)][0]
+            out.append(f"| {c['name']} {bname} | {t} | {fx_text(fx)} | {describe(rew)} |")
+    for (c0, c1), (t, rew, fx) in HYBRID_KEYSTONES.items():
+        out.append(f"| Hybrid: {CLASSES[c0]['name']} and {CLASSES[c1]['name']} | {t} | {fx_text(fx)} | {describe(rew)} |")
     a, b = text.index(start), text.index(end)
+    text = text[:a] + "\n".join(out) + "\n\n" + text[b:]
+    # Ascendancy nodes: from "**Spending the points.**" up to "Every major node also gives".
+    start, end = "**Spending the points.**", "Every major node also gives"
+    if start in text and end in text:
+        out = [start + " Open the skill screen (K) and switch to your class's *Ascendancy* tab. The first trial's 3 points buy your "
+               "ascendancy's root (1) and a **major node** (2). Each later trial gives 2 more: another major node, or from 5 points spent "
+               "one of the two **capstones** (taking one locks the other). The 9 points in all buy the root, 3 of the 4 majors and a capstone. "
+               "Every node changes how you fight, and also adds a few stats.", "",
+               "| Class | Ascendancy | Major nodes (2 points each) | Capstones (2 points, pick 1) |", "| --- | --- | --- | --- |"]
+        for cid, c in CLASSES.items():
+            for i, (aid, aname, _, _) in enumerate(ASC[cid]):
+                fx = ASC_FX[aid]
+                maj = "<br>".join(f"**{fx[k][0]}:** {fx_text(fx[k][1])}" for k in (0, 1, 2, 5))
+                cap = "<br>".join(f"**{fx[k][0]}:** {fx_text(fx[k][1])}" for k in (3, 4))
+                out.append(f"| {c['name'] if i == 0 else ''} | {aname} | {maj} | {cap} |")
+        a, b = text.index(start), text.index(end)
+        text = text[:a] + "\n".join(out) + "\n\n" + text[b:]
     with open(path, "w", encoding="utf-8") as f:
-        f.write(text[:a] + "\n".join(out) + "\n\n" + text[b:])
+        f.write(text)
 
 
 if __name__ == "__main__":
