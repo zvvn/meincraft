@@ -124,5 +124,6 @@ const arpgEndSelftest = (st, check) => {
   ARPG_END_CHOICES.forEach(c => check('end', `stage end_${c}`, ARPG_STORY_STAGES.indexOf('end_' + c) >= 0))
   // The game clock behind the siege, End, Otherside and tower timers: a whole tick count that is running
   const now = arpgNow(st.server)
-  arpgStResult(st, now > 0 && Math.floor(now) === now ? 'PASS' : 'FAIL', 'clock.arpg_now', `${now} ticks`)
+  arpgStResult(st, now > 0 && Math.floor(now) === now ? 'PASS' : 'FAIL', 'clock.arpg_now',
+    `${now} ticks (server tick ${st.server.tickCount}, saved ${st.server.persistentData.getLong('arpg_clock')})`)
 }
