@@ -1011,7 +1011,6 @@ These are planned or undecided. They are **not** in the game yet.
 | Custom party mod | 💭 | Would replace FTB Teams parties and the 100-block sharing |
 | Class, level and ascendancy HUD | 💭 | Today: skill screen (K) and `/arpg info` |
 | The Ledger Gate and chapter 2 quests to Cinderhold | 🚧 | Being built ([PR 68](https://github.com/zvvn/meincraft/pull/68), not merged yet). Also names each town waystone after its town |
-| Gemcutter's Bench screen | 🚧 | A screen for socketing gems ([PR 69](https://github.com/zvvn/meincraft/pull/69), not merged yet). Today: hold the items and right-click the Bench, or use `/gems` |
 | Maps: hand-built rooms | 🚧 | Maps work with placeholder rooms; hand-built Crypt and Fortress rooms come next (see [Maps](#maps-)) |
 | Hunger and food | 💭 | Vanilla hunger for now. After playtesting: keep it, turn it off, or turn food into timed buffs |
 
@@ -1066,9 +1065,9 @@ The character sheet is a key, not a command: press **C**.
 
 | Command | What it does |
 | --- | --- |
-| `/gems` | How skill gems and the Gemcutter's Bench work |
-| `/gems take <socket>` | Takes gem number `<socket>` out of the weapon or spellbook in your main hand |
-| `/gems unlink <link>` | Takes support gem number `<link>` off the weapon in your main hand |
+| `/gems` | How skill gems and the Gemcutter's Bench work. You rarely need the commands below: right-click the Bench to open its screen (sneak for the chat list) |
+| `/gems take <socket>` | Takes gem number `<socket>` out of the weapon or spellbook in your main hand. Stand at a Bench |
+| `/gems unlink <link>` | Takes support gem number `<link>` off the weapon in your main hand. Stand at a Bench |
 | `/gems shop` | Lists the gem shop with prices. Stand at a Gemcutter's Bench (next to each Stash). Click an entry to buy |
 | `/gems buy skill <spell>` / `support <id>` / `sigil` | Buys a level 1 skill gem, a lesser support gem or a Linking Sigil with gold. Same as clicking in `/gems shop` |
 
