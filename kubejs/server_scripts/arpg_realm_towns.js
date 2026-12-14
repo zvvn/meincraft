@@ -317,6 +317,17 @@ ServerEvents.tick(event => {
   console.info('[realm town] Brask is dead; Wennet runs the Exchange')
 })
 
+// Standing in a town counts for its quest (arpg:story/<town>, e.g. "Cinderhold" in chapter 2).
+PlayerEvents.tick(event => {
+  const p = event.player
+  if (p.tickCount % 40 !== 23 || p.isSpectator()) return
+  const key = arpgRtAt(p.level, p.x, p.z, 0)
+  if (key && !p.tags.contains('arpg_rt_in_' + key)) {
+    p.tags.add('arpg_rt_in_' + key)
+    arpgRun(p.server, `advancement grant ${p.username} only arpg:story/${key}`)
+  }
+})
+
 // First time in the Nether with Cinderhold built: where it is.
 PlayerEvents.tick(event => {
   const p = event.player

@@ -104,6 +104,146 @@
 			]
 		}
 		{
+			id: "5134888191B396D9"
+			x: 0.0d
+			y: -3.0d
+			title: "The Ledger's Road"
+			description: [
+				"The seals aren't the only thing the Ledger trades past. Odile keeps a road to the Nether, and a town at the end of it."
+				""
+				"Ask Odile how to reach the Nether. She gives you a Ledger pass."
+			]
+			dependencies: [
+				"7B531D3E0B371F41"
+			]
+			tasks: [
+				{
+					id: "3D24C38075FC9CF4"
+					type: "advancement"
+					advancement: "arpg:story/ledger_pass"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "149D8F75F3B89032"
+					type: "item"
+					item: "minecraft:gold_ingot"
+					count: 8
+				}
+				{
+					id: "50420E87821F5F83"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "40CC349E0D4E8C02"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "60D9D73DD0EB9142"
+			x: 2.0d
+			y: -3.0d
+			title: "Cinderhold"
+			description: [
+				"The Ledger Gate stands on Lanternfall's south lane, just east of Gate Square: an obsidian arch with gold on top. Step into it."
+				"It opens on Cinderhold, the Ledger's foundry town in the Nether. Touch the waystone in its Gate Square, and you can warp there from anywhere."
+				"The gate works both ways."
+			]
+			dependencies: [
+				"5134888191B396D9"
+			]
+			tasks: [
+				{
+					id: "46E70DC75358E66C"
+					type: "advancement"
+					advancement: "arpg:story/cinderhold"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "2B3F84A8ACFD95B0"
+					type: "command"
+					command: "/give {p} minecraft:potion[potion_contents={potion:\"minecraft:long_fire_resistance\"}] 2"
+					permission_level: 2
+					silent: true
+					title: "2 Potions of Fire Resistance"
+				}
+				{
+					id: "6DA0EB91F29126BB"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "5E7B4CBE0F746C02"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "5C762916CA113D9A"
+			x: 4.0d
+			y: -3.0d
+			title: "Ledger Business"
+			description: [
+				"Cinderhold is Factor Brask's town. Report at the Exchange, the gold-trimmed hall on the plaza."
+				""
+				"Talk to Wennet, the clerk on the first floor. Then climb to Brask's office and hear what the Ledger wants with the seals."
+			]
+			dependencies: [
+				"60D9D73DD0EB9142"
+			]
+			tasks: [
+				{
+					id: "11ECAC3F28B3B275"
+					type: "advancement"
+					advancement: "arpg:story/talk_wennet_ch2"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "2C80C962E989EF2A"
+					type: "item"
+					item: "minecraft:quartz"
+					count: 32
+				}
+				{
+					id: "2F825DFB01C4A4F6"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "5EB3FEC4FD1CA64F"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
 			id: "4A6E643CAA5524EA"
 			x: 0.0d
 			y: 0.0d

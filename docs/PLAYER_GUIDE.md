@@ -72,6 +72,9 @@ Ascendancy trials (level 30 and 60) and bounties run alongside the chapters.
 
 1. ***The Ledger's Offer:*** talk to **Odile Venn** at the counting house on Ledger Row (east). The Ledger wants a Sealkeeper broken.
 2. ***The Choir's Warning:*** talk to Brother Fen, who would rather you didn't.
+   - ***The Ledger's Road:*** ask Odile how to reach the Nether. She gives you a Ledger pass.
+   - ***Cinderhold:*** step into the **Ledger Gate**, the obsidian arch with gold on top on the south lane just east of Gate Square. It carries you straight to Cinderhold's Gate Square in the Nether, and back the same way. Touch the waystone there.
+   - ***Ledger Business:*** talk to Wennet in Cinderhold's Exchange, then to Factor Brask upstairs.
 3. ***Storm-Touched:*** kill 3 elites (Apotheosis elites, not the blue and yellow pack monsters). Kills by anyone within 100 blocks count.
 4. ***Gem Cutter:*** find an Apotheosis gem and socket it in a smithing table. See [Gear, loot and gems](#8-gear-loot-and-gems).
 5. ***The Old Roads:*** activate 3 waystones.
@@ -205,7 +208,9 @@ The story so far is told in the quest book, in what the townsfolk say, and in lo
 
 ### Cinderhold (the Nether)
 
-Cinderhold is the Ledger's foundry town in the Nether, the first of the realm towns. It is built once per world a few seconds after the server starts, a little north of the spot under Lanternfall (Lanternfall's position divided by 8), so a portal from Lanternfall comes out close to it: a basalt road runs 48 blocks south from its gate. The first time you enter the Nether, chat tells you which way it is and how far.
+Cinderhold is the Ledger's foundry town in the Nether, the first of the realm towns. It is built once per world a few seconds after the server starts, a little north of the spot under Lanternfall (Lanternfall's position divided by 8).
+
+**Getting there: the Ledger Gate.** An obsidian arch with gold on top stands on Lanternfall's south lane, just east of Gate Square. Step into it and you come out in Cinderhold's Gate Square; its twin there brings you back. It lets you through once you're past chapter 1 (Odile's ***The Ledger's Road*** quest hands you the pass). A Nether portal you build near Lanternfall also comes out close to the town: a basalt road runs 48 blocks south from its gate, and the first time you enter the Nether, chat tells you which way it is and how far.
 
 It is about four times Lanternfall's size, walled, and busy: the Great Foundry and its lava race, the Exchange on Exchange Plaza, the Barter Yard where piglins trade under a truce, the Pit (a fighting ring), the crane basin on the lava, the strider pens, the slag spur, Hammer Lane's shops, the Cooled Slag tavern, and the haulers' houses. The same rules as Lanternfall apply inside the walls: no breaking or placing blocks, no explosions, buckets or fire, items are kept, and no monsters or monster packs (anything that wanders in is removed).
 
@@ -1072,6 +1077,7 @@ Every command the pack adds, then the vanilla and mod commands an op needs most.
 | `/arpg hollow tower` | Starts a Dark Tower wave run where you stand |
 | `/arpg ilse city` / `town` / `escape` | Summons Ilse next to you as in the Ancient City / places her in the Wake Yard / starts the Warden escape where you stand |
 | `/arpg outpost info` | Where each realm outpost is |
+| `/arpg ledgergate info` / `build` | Op: where the two Ledger Gate arches are / try again to build a missing one (only on open ground) |
 | `/arpg realmtown info` | Where each realm town is (Cinderhold so far), and progress while one is being built |
 | `/arpg realmtown tp / build / npcs / export <town>` | Op: go to a town / build or rebuild it at its site (undoes edits inside) / respawn its townsfolk / save it back to its tiles for a build pass |
 | `/arpg outpost here <key>` / `npc <key>` | Builds an outpost on you (stand in its realm, only if the world has none) / respawns its NPC. Keys: `listening_post` (Otherside), `sky_dock` (Aether), `last_light` (overworld, 1,500+ blocks from Lanternfall), `old_bell` (the End) |
@@ -1337,6 +1343,7 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-14:** The **Ledger Gate**: a portal arch on Lanternfall's south lane carries you to Cinderhold and back. New chapter 2 quests lead there: *The Ledger's Road* (Odile's pass), *Cinderhold* and *Ledger Business*.
 - **2026-12-14:** Cinderhold, the Ledger's foundry town in the Nether, is built in every world (existing ones too, on the next server start). It has a waystone, a Stash, a Gemcutter's Bench and new townsfolk with story dialogue. See [Cinderhold](#cinderhold-the-nether).
 - **2026-12-14:** Maps have loot chests: one or two per map, filled from every mod's loot by map tier, item quantity and item rarity.
 - **2026-12-14:** The Map Device has a screen: click a map to open it or enter it, and close your map early with its Close button (or `/map close`). A used-up or finished map no longer blocks opening a new one.
