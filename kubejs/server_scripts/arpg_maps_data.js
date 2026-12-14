@@ -21,7 +21,7 @@ const ARPG_MAPS = {
   PORTALS: 6,                  // entries per map (each death costs one when you come back)
   LIFETIME: 20 * 60 * 60,      // a map closes 60 minutes after it opened
   AFTER_DONE: 20 * 60 * 10,    // ... or 10 minutes after its boss died
-  EMPTY_NO_PORTALS: 20 * 60 * 5, // ... or after 5 minutes empty with no portals left
+  EMPTY_NO_PORTALS: 20 * 10,   // ... or 10 seconds after it is empty with no portals left
   GEN_WAIT: 40,                // ticks between loading the plot's chunks and placing the layout
   SCAN_WAIT: 20,               // ticks between placing the layout and reading its markers
   REACH: 6,                    // blocks from the Map Device to open or enter

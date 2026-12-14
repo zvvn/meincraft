@@ -956,10 +956,12 @@ Like Path of Exile's maps: an endgame item that opens a private layout of random
 - **Buying maps:** **Maren Quill**, the Cartographer, in Lanternfall's market hall sells Normal Tier 1 maps for **1,000 gold** each once you are level 75 and past the endgame gate. Talk to her and click **Buy a Tier 1 map**. Magic and Rare maps can't be bought: you find them.
 - **Finding maps:** map monsters drop maps (more from Magic and Rare monsters, more with item quantity), sometimes a tier lower. Outside maps, monsters in World Tier 6 and 7 drop Tier 1 maps once you can run them. Killing a map's boss gives everyone inside a map of that tier, and 30% of the time one of the next tier too.
 - **Completing a map:** kill the boss. Everyone inside gets gold, 1 to 3 skill gems, a jewel, XP, maps and a chance at a Scroll of Unlearning, and an exit pad appears by the boss.
-- **Opening a map:** your hideout has a **Map Device** (a dark stone altar with a purple ring) near the Stash. Hold a map in your main hand, right-click the Device and click **[Open this map]**. The map is used up.
-- **Going in:** right-click the Device with an empty hand (or click **[Enter]** in chat). Each entry uses one of the map's **6 portals**, including coming back after a death. Your FTB Teams party can enter your map from the Map Device in their own hideout.
+- **The Map Device:** your hideout has one (a dark stone altar with a purple ring) near the Stash. Right-click it for its screen: the top row shows the open maps you can enter (yours and your party's), the bottom row shows the maps in your bags, and the middle row has help and **Close your map**. Sneak and right-click for the same in chat.
+- **Opening a map:** click a map in the Device's bottom row (or hold it and use `/map open` at the Device). The map is used up.
+- **Going in:** click the map in the Device's top row (or **[Enter]** in chat). Each entry uses one of the map's **6 portals**, including coming back after a death. Your FTB Teams party can enter your map from the Map Device in their own hideout.
 - **Going home:** step back onto the crying obsidian pad at the entrance, or type `/map leave`.
-- **One map at a time** per player. A map closes 60 minutes after it opens, 10 minutes after it's complete, or 5 minutes after it's empty with no portals left. Anyone still inside goes home.
+- **Closing a map:** click **Close your map** on the Device twice, or type `/map close`. It ends the map at once and sends anyone inside home.
+- **One map at a time** per player. Opening a new map closes your old one by itself when it's complete or out of portals and nobody is inside; otherwise close it first. A map also closes 60 minutes after it opens, 10 minutes after it's complete, or 10 seconds after it's empty with no portals left. Anyone still inside goes home.
 - **Inside:** nobody can break or place blocks, explosions break nothing, and `/hideout` doesn't work. Falling into the void puts you back at the entrance.
 
 | Command | What it does |
@@ -968,6 +970,7 @@ Like Path of Exile's maps: an endgame item that opens a private layout of random
 | `/map open` | Opens the map in your main hand (stand at the Map Device) |
 | `/map enter` | Goes into your map or your party's (stand at the Map Device) |
 | `/map leave` | Back to where you went in from |
+| `/map close` | Ends your map early (asks you to confirm); anyone inside goes home |
 
 ## 14. Coming soon
 
@@ -1008,7 +1011,7 @@ Every command the pack adds, then the vanilla and mod commands an op needs most.
 | `/hideout setspawn` | Set where you and guests arrive. Stand on the spot in your own hideout |
 | `/hideout movestash` | Move your hideout's Stash to the block in front of you (also replaces a missing one) |
 | `/stash` | Lists your stash tabs and how full each is |
-| `/map`, `/map open`, `/map enter`, `/map leave` | Maps: see [Maps](#maps-) |
+| `/map`, `/map open`, `/map enter`, `/map leave`, `/map close` | Maps: see [Maps](#maps-) |
 | `/stash <number>` | Opens that tab. Stand at a Stash block |
 | `/stash buy` / `/stash buy confirm` | Shows the price of your next tab / pays it |
 | `/stash rename <number> <name>` | Names a tab. Use quotes for spaces: `/stash rename 2 "Boss loot"` |
@@ -1306,6 +1309,7 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-14:** The Map Device has a screen: click a map to open it or enter it, and close your map early with its Close button (or `/map close`). A used-up or finished map no longer blocks opening a new one.
 - **2026-12-14:** The Cartographer, Maren Quill, sells Normal Tier 1 maps for 1,000 gold in Lanternfall's market hall, and the new **Atlas** quest chapter follows your maps from the first one to Tier 3. See [Maps](#maps-).
 - **2026-12-14:** Maps have monsters: Magic and Rare packs in every room, a boss with a boss bar, map modifiers on every monster, item quantity and rarity, map drops, and a reward for everyone inside when the boss dies. See [Maps](#maps-).
 - **2026-12-12:** Maps (early version): a Map Device in every hideout opens Tier 1 to 3 maps (Normal, Magic or Rare) into a random layout for you and your party, with 6 portals. Monsters and loot come in the next update. See [Maps](#maps-).
