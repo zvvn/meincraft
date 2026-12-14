@@ -821,6 +821,7 @@ const arpgMapsBuildTest = (ctx, done) => {
   const server = ctx.server
   if (!arpgMpLevel(server)) { done(['FAIL', 'no maps dimension']); return }
   const d = arpgMpRoll(1, 'magic', 'crypt')
+  const t0 = arpgMpNow(server)   // the map clock must move while the map builds (60+ ticks), or maps never time out
   arpgMpBuild(server, d, { uuid: '00000000-0000-0000-0000-0000000a4b05', name: 'selftest' }, (slot, err) => {
     if (slot < 0) { done(['FAIL', `the map did not build: ${err}`]); return }
     const res = []
@@ -832,6 +833,7 @@ const arpgMapsBuildTest = (ctx, done) => {
       if (String(level.getBlock(e.x, e.y - 1, e.z).id) !== 'minecraft:crying_obsidian') res.push('no entrance pad')
       if (spots < 2) res.push(`only ${spots} monster spot(s)`)
       if (!rec.contains('boss')) res.push('no boss')
+      if (!(arpgMpNow(server) > t0)) res.push(`the map clock did not move (${t0} -> ${arpgMpNow(server)})`)
       if (rec.getInt('monsters') < 10) res.push(`only ${rec.getInt('monsters')} monster(s)`)
       if (arpgMpDist2(e, b) < 10 * 10) res.push('the boss spot is next to the entrance')
       if (arpgMpMarkers(level, slot, false).length) res.push('markers were left behind')
