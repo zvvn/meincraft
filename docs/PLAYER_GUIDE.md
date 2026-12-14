@@ -184,7 +184,7 @@ Lanternfall is the starter town and your respawn point. It is built at world spa
 
 **Marrow's Compass.** Every class starter kit includes it (older characters get one at their next login; `/arpg compass` replaces a lost one). Right-click it to find your next story objective: it searches for the nearest place that holds it (a Sealkeeper's lair, the next Twilight Forest boss, an Ancient City, an Aether dungeon, and so on) and points there like a lodestone compass. If the objective is in another realm, it tells you which. Searching can take a second.
 
-**The town waystone.** A waystone stands just inside the south gate. Activate it once, and you can warp home from any waystone you've found.
+**The town waystone.** A waystone named *Lanternfall* stands just inside the south gate. Activate it once, and you can warp home from any waystone you've found.
 
 **The town Stash.** A Stash (an iron-banded strongbox) stands in the Gate Square, across the fountain from the waystone. It opens your own stash tabs, the same ones as the Stash in your hideout. See [Your Stash](#your-stash-).
 
@@ -927,7 +927,7 @@ Two different rules decide who shares what:
 
 - **Map:** FTB Chunks gives you a minimap. Press **M** for the full map. Right-click on the full map to add a waypoint.
 - **Claims:** claim chunks on the full map to protect your base. Your party shares them.
-- **Waystones:** right-click a waystone to activate it. From any waystone you can travel to any one you have activated. Villages often have one. *Warp scrolls* (chapter 2 reward) take you to a waystone from anywhere.
+- **Waystones:** right-click a waystone to activate it. From any waystone you can travel to any one you have activated. Villages often have one. The pack's own waystones (Lanternfall, Cinderhold, the outposts and Marrow's camp) are named after their place; if you rename one, your name stays. *Warp scrolls* (chapter 2 reward) take you to a waystone from anywhere.
 - **Dungeons:** YUNG's Better Dungeons, mineshafts and trial chambers are good early targets. When Dungeons Arise structures are bigger and harder, so save them for chapter 2 and up.
 
 ### Hideouts ✅
@@ -1344,6 +1344,7 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 Newest first. One line per pack update that changes how the game plays.
 
 - **2026-12-14:** The **Ledger Gate**: a portal arch on Lanternfall's south lane carries you to Cinderhold and back. New chapter 2 quests lead there: *The Ledger's Road* (Odile's pass), *Cinderhold* and *Ledger Business*.
+- **2026-12-14:** Town waystones are named after their town (Lanternfall, Cinderhold), and the outpost and camp waystones after their place, in existing worlds too. Before, they showed as unnamed.
 - **2026-12-14:** Cinderhold, the Ledger's foundry town in the Nether, is built in every world (existing ones too, on the next server start). It has a waystone, a Stash, a Gemcutter's Bench and new townsfolk with story dialogue. See [Cinderhold](#cinderhold-the-nether).
 - **2026-12-14:** Maps have loot chests: one or two per map, filled from every mod's loot by map tier, item quantity and item rarity.
 - **2026-12-14:** The Map Device has a screen: click a map to open it or enter it, and close your map early with its Close button (or `/map close`). A used-up or finished map no longer blocks opening a new one.

@@ -160,6 +160,7 @@ const arpgStData = (st) => {
   arpgSafetySelftest(st, check)
   arpgCompassSelftest(st, check)
   arpgTownWaystoneSelftest(st, check)
+  arpgWaystoneNamesSelftest(st, check)
   arpgHideoutSelftest(st, check)
   arpgMapsSelftest(st, check)
   arpgStashSelftest(st, check)
