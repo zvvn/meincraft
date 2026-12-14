@@ -119,7 +119,7 @@ const arpgPkClaimed = (level, x, z) => {
 
 const arpgPkKeptOut = (level, x, z) => {
   const dim = String(level.dimension), server = level.server, d = ARPG_PK.KEEP_OUT
-  if (dim === ARPG_HO.DIM) return true
+  if (dim === ARPG_HO.DIM || dim === ARPG_MAPS.DIM) return true   // maps place their own monsters (arpg_maps.js)
   if (dim === 'minecraft:overworld') {
     if (arpgInTown(server, x, z, d)) return true
     if (x > ARPG_ARENA.x - 500 && x < ARPG_ARENA.x + ARPG_ARENA.slots * ARPG_ARENA.spacing + 500 && Math.abs(z - ARPG_ARENA.z) < 500) return true

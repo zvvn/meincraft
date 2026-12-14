@@ -23,6 +23,17 @@ Story, towns, NPCs and the world itself. Story bible: [docs/STORY.md](docs/STORY
 | Chapter 7: text, the old bell, town rebuild, endings | Planned |
 | Tier 6 zone for the Forsaken Wastes | Planned (Last Light uses a 1,500-block distance for now) |
 
+## In progress: maps (Path of Exile style)
+
+Endgame maps: Tier 1 to 3, Normal / Magic / Rare with up to 6 modifiers, opened at a Map Device in the hideout.
+
+| Step | Status |
+| --- | --- |
+| Engine: map items, Map Device, `arpg:maps` dimension, jigsaw layouts (placeholder rooms), portals, closing, rules inside | Done |
+| Monsters and loot: packs and boss at the markers, modifier effects, item quantity and rarity, map drops, reward chest | Next |
+| Rooms: hand-built Crypt and Fortress pieces (Player), jigsaw pools and export | Planned |
+| Cartographer (buys Normal Tier 1 maps for gold), Atlas quest chapter | Planned |
+
 ## Planned: after Phase 5 — evaluate small custom mods
 
 Once the main build is fleshed out and Phase 5 testing is done, look at writing small NeoForge 1.21.1 mods for the few things KubeJS and config can't do well. Only build one if testing shows a real gap.

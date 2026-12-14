@@ -122,6 +122,15 @@ Keep at least the last 3 daily copies and one from before every pack update. Tes
   force-loaded chunk keeps ticking with nobody near it.
 - **Lanternfall and hideouts** are protected by the pack's own scripts.
 
+## Maps
+
+Each map is built in a new plot of the `arpg:maps` dimension; plots are never reused, so the dimension only
+grows (a map is roughly 50 to 250 chunks of rooms). To clear old maps, stop the server and delete
+`world/dimensions/arpg/maps/`. Do it only while the server is off: open maps are lost, and players who logged
+out inside one are sent home when they log in. At most 6 maps are open at once (`MAX_OPEN` in
+`kubejs/server_scripts/arpg_maps_data.js`). While a map is built, its plot (256 chunks) is force-loaded for
+about 3 seconds; `/arpg maps list` shows open maps and `/arpg maps close <plot|all>` closes them.
+
 ## When the server crashes
 
 1. Look in `crash-reports/` for the newest file, or the end of `logs/latest.log`.

@@ -942,6 +942,26 @@ Like Path of Exile's stash: storage that belongs to you and follows you between 
 | `/stash buy` | Shows the price of your next tab; `/stash buy confirm` pays it |
 | `/stash rename <number> <name>` | Names a tab |
 
+### Maps 🚧
+
+Like Path of Exile's maps: an endgame item that opens a private layout of random rooms for you and your party. **Early version:** layouts, the Map Device, portals and closing work now. Monsters, the boss, modifier effects and map loot come next, so a map is empty for the moment.
+
+- **Map tiers 1 to 3**, each **Normal** (white), **Magic** (blue, 1 or 2 modifiers) or **Rare** (yellow, 3 to 6 modifiers). Higher tier, higher rarity and every modifier add item quantity and item rarity, shown on the map.
+- **When they open:** Tier 1 at level 75 with the Leviathan dead, Tier 2 at level 86 with the Wither dead, Tier 3 at level 92.
+- **Themes:** Sunken Crypt and Burning Fortress, each with its own room set. Every map builds a new random layout.
+- **Opening a map:** your hideout has a **Map Device** (a dark stone altar with a purple ring) near the Stash. Hold a map in your main hand, right-click the Device and click **[Open this map]**. The map is used up.
+- **Going in:** right-click the Device with an empty hand (or click **[Enter]** in chat). Each entry uses one of the map's **6 portals**, including coming back after a death. Your FTB Teams party can enter your map from the Map Device in their own hideout.
+- **Going home:** step back onto the crying obsidian pad at the entrance, or type `/map leave`. When a map is complete, a second pad appears by the boss.
+- **One map at a time** per player. A map closes 60 minutes after it opens, 10 minutes after it's complete, or 5 minutes after it's empty with no portals left. Anyone still inside goes home.
+- **Inside:** nobody can break or place blocks, explosions break nothing, and `/hideout` doesn't work. Falling into the void puts you back at the entrance.
+
+| Command | What it does |
+| --- | --- |
+| `/map` | Your open map (and your party's): portals left and time left |
+| `/map open` | Opens the map in your main hand (stand at the Map Device) |
+| `/map enter` | Goes into your map or your party's (stand at the Map Device) |
+| `/map leave` | Back to where you went in from |
+
 ## 14. Coming soon
 
 These are planned or undecided. They are **not** in the game yet.
@@ -953,6 +973,7 @@ These are planned or undecided. They are **not** in the game yet.
 | Lanternfall's look | 🚧 | The first hand-built pass is in. NPCs still use the default Easy NPC skin |
 | Custom party mod | 💭 | Would replace FTB Teams parties and the 100-block sharing |
 | Class, level and ascendancy HUD | 💭 | Today: skill screen (K) and `/arpg info` |
+| Maps: monsters, boss, modifiers, loot, Cartographer | 🚧 | Maps open and can be explored; their monsters and rewards come next (see [Maps](#maps-)) |
 | Hunger and food | 💭 | Vanilla hunger for now. After playtesting: keep it, turn it off, or turn food into timed buffs |
 
 ## 15. Commands
@@ -980,6 +1001,7 @@ Every command the pack adds, then the vanilla and mod commands an op needs most.
 | `/hideout setspawn` | Set where you and guests arrive. Stand on the spot in your own hideout |
 | `/hideout movestash` | Move your hideout's Stash to the block in front of you (also replaces a missing one) |
 | `/stash` | Lists your stash tabs and how full each is |
+| `/map`, `/map open`, `/map enter`, `/map leave` | Maps: see [Maps](#maps-) |
 | `/stash <number>` | Opens that tab. Stand at a Stash block |
 | `/stash buy` / `/stash buy confirm` | Shows the price of your next tab / pays it |
 | `/stash rename <number> <name>` | Names a tab. Use quotes for spaces: `/stash rename 2 "Boss loot"` |
@@ -1163,6 +1185,7 @@ Three layers, from cheapest to most thorough. The first two run on GitHub by the
 | `/arpg selftest data` | Every id the pack uses exists: bosses, dimensions, kit and reward items and spells, keystone effects, skill tree attributes, quest items, entities and advancements. Also the Stash: the block exists and stands in Lanternfall, a tab saves and loads every slot with its item data, a change is saved at once, an item from a missing mod is kept aside (once), and buying a tab takes the gold |
 | `/arpg selftest story` | Chapter 3: the six Hollow Crew summon with their names and health, Marrow's camp template places (in the sky above you, then cleared), and (fake player) Fen's dog tag check and hand-in |
 | `/arpg selftest hideout` | Hideouts: a fake player can't break a block or hurt a cow in a plot that isn't theirs, and can break the block in their own. (`data` also checks the hideout dimension exists, the plot edges, that an island builds, and that the attack and spell hooks are live) |
+| `/arpg selftest maps` | Maps: builds a real Crypt map, checks its entrance pad, monster and boss spots and that no markers are left, completes it (exit pad) and closes it. (`data` also checks the maps dimension, every theme's pools and pieces, the modifier rolls and that a map item reads back what was written) |
 | `/arpg selftest safety` | An item lying in town stays there; on a server console (fake player) also that an item dropped in town goes back to the inventory and that a refused block placement in town keeps the item |
 | `/arpg selftest guards` | A zombie appears 4 blocks from the west gate guard's post: the guard must hurt it, then walk back to its post. Then the guard is shut in a glass box in the sky: it must notice it can't walk home and be recalled to its post. Last, the two guards are swapped onto each other's posts: each must walk back to its own |
 | `/arpg selftest npc` | NPC pathfinding on glass courses in the sky above spawn: a test NPC must walk around a wall, step up a 1-block ledge without rising more than a jump, give up on a goal sealed in glass without climbing the wall, and two NPCs walking head-on must pass each other without being shoved off their line |
@@ -1275,6 +1298,7 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-12:** Maps (early version): a Map Device in every hideout opens Tier 1 to 3 maps (Normal, Magic or Rare) into a random layout for you and your party, with 6 portals. Monsters and loot come in the next update. See [Maps](#maps-).
 - **2026-12-11:** Character sheet: press **C** for your level, XP, life and mana plus Offence, Defence and Misc tabs with every damage, speed, resistance, armor and evasion number. See [Your character sheet](#your-character-sheet-press-c). C was vanilla's "Save Hotbar Activator" (creative only); that key is now unbound unless you had changed it.
 - **2026-12-10:** Bigger skill tree: every region has a **fourth cluster** (8 new notables per class, another pick-one mastery) before its keystones. Links between regions now exist only at the second cluster and are 3 nodes long (stat, Jewel Socket, stat), so there are 18 Jewel Sockets instead of 54. Keystones need 34 points spent (was 25). Talent points were refunded once.
 - **2026-12-10:** The stash screen has numbered tab buttons along its top: click one to switch tabs. Tabs are now named 1, 2, 3 (a name you gave a tab stays). Sneak + right-click a Stash still lists your tabs in chat.
