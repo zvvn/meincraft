@@ -61,9 +61,9 @@ const arpgLgBlocker = (level, p) => {
 }
 const arpgLgClear = (level, p) => arpgLgBlocker(level, p) === ''
 
-// Light an arch: the opening is 3 wide, 3 high. the opening is 3 wide, 3 high. Set block by block, not with /fill: /fill (and /setblock) check
-  // each portal block against its neighbours as it goes in, and a portal block with no portal next to it yet
-  // counts as a broken portal and turns to air. Set directly, each one sees the ones already placed.
+// Light an arch: the opening is 3 wide, 3 high. Set block by block, not with /fill: /fill (and /setblock)
+// check each portal block against its neighbours as it goes in, and a portal block with no portal next to it
+// yet counts as a broken portal and turns to air. Set directly, each one sees the ones already placed.
 const arpgLgLight = (level, p) => {
   for (var lu = -1; lu <= 1; lu++) {
     for (var lv = 1; lv <= 3; lv++) {
