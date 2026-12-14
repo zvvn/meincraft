@@ -531,6 +531,17 @@ const arpgStFxCheck = (ctx, tag, e) => {
     return (done) => s.scheduleInTicks(45, () => { var r = p.isOnFire(); p.setRemainingFireTicks(0); done(r ? ['PASS', 'you are on fire'] : ['FAIL', 'you were not set on fire within 2 s']) })
   }
   if (type === 'undying') return ['SKIP', 'undying is a manual test (it needs a lethal hit)']
+  if (type === 'summon_cd') {
+    var withCd = arpgSkSummonCd(p, 'irons_spellbooks:raise_dead')
+    p.removeTag(tag)
+    var withoutCd = arpgSkSummonCd(p, 'irons_spellbooks:raise_dead')
+    var noSpell = arpgSkSummonCd(p, 'irons_spellbooks:fireball')
+    p.addTag(tag)
+    var diff = withCd - withoutCd
+    if (noSpell !== 0) return ['FAIL', `Fireball (not a Minion skill) got ${noSpell} summon cooldown`]
+    return Math.abs(diff - e[1]) < 1e-6 || (withCd >= ARPG_SK_SUMMON_CD_CAP && diff >= 0) ? ['PASS', `Raise Dead cooldown -${Math.round(withCd * 100)}%`]
+      : ['FAIL', `Raise Dead cooldown -${Math.round(withCd * 100)}% with the node, -${Math.round(withoutCd * 100)}% without (want ${e[1]} more)`]
+  }
   if (type === 'gem_level') {
     var gk = arpgStGemFor(e[2])
     if (!gk) return ['FAIL', `no skill gem matches '${e[2]}'`]

@@ -292,6 +292,8 @@ Every active skill is a gem, like in Path of Exile. A gem is one spell at one le
 
 **How skills scale.** Spell skills scale with Spell Power and their school's Spell Power, as before. **Attack** skills (Stomp, Earthquake, Echoing Strikes, Burning Dash and the like) also add 60% of your weapon's damage to every hit. Flaming Strike, Divine Smite, Shadow Slash and Raise Hell already add your full weapon damage. **Bow** skills (Arrow Volley, Fire Arrow, Poison Arrow, Magic Arrow, Lightning Lance) need a bow or crossbow in your hand and scale with Arrow Damage. A weapon skill has the same cooldown as the same skill in a spellbook.
 
+**Summon cooldowns.** *Raise Dead* has a 60 second cooldown (Iron's default of 150 s is replaced; the spellbook tooltip still shows 150). The Necromancer's Bone region shortens it: its stat notables (Bone Armor, Lord of Bones, Grave Legion, Marrow Lord) each give 10% shorter Minion skill cooldowns, and its mastery offers +8% Cooldown Reduction. Taking all of that brings Raise Dead to about 20 seconds; Cooldown Reduction on gear goes further.
+
 **The skill tree scales skills.** Attack skill hits count as melee and Bow skill hits count as arrows, so every melee and arrow notable, keystone and ascendancy node (Heavy Blows, Titan's Grip, Ambush, Steady Aim, Sniper and the rest) also boosts them. Every mastery ring has a fourth option, **10% more damage with the region's skills** (for example Attack skills in Two-Handed, Bow skills in Hunter, minion damage in Bone). Each cluster has its own, so taking it in all four clusters of a region stacks. Both trial-2 capstones of each ascendancy give **+1 level to its themed gems**:
 
 | Class | +1 gem level |
@@ -439,7 +441,7 @@ Hover a node in game for its exact numbers. Notables in **bold** have a mechanic
 | Sorcerer | Fire | **Kindling**, Mana Font, **Inferno**, Quick Cast, **Combustion**, Flame Ward, **Fire Nova**, Searing Focus | Pyre Heart, Wildfire, Phoenix | +40 Max Mana; +5% Cast Time Reduction; +5% Spell Resistance; 10% more damage with Projectile skills |
 |  | Ice | **Frostbite**, Glacial Ward, **Permafrost**, Clear Mind, **Winter's Grasp**, Ice Armor, **Shatterpoint**, Frozen Heart | Absolute Zero, Glacial Shell, Shatter | +8% Mana Regen; +3 Armor; +5% Cooldown Reduction; 10% more damage with Area skills |
 |  | Storm | **Static**, Overcharge, **Thunderhead**, Arc Mastery, **Overload**, Stormrider, **Siphoning Storm**, Storm Mind | Eye of the Storm, Supercell, Tempest | +5% Cooldown Reduction; +4% Movement Speed; +3% Spell Power; 10% more damage with Spell skills |
-| Necromancer | Bone | **Grave Call**, Bone Armor, **Legion**, Lord of Bones, **Bone Shield**, Grave Legion, **Bone Spikes**, Marrow Lord | Army of the Dead, Bone King, Ossuary | +6% Summon Damage; +3 Armor; +40 Max Mana; 10% more damage from your summons |
+| Necromancer | Bone | **Grave Call**, **Bone Armor**, **Legion**, **Lord of Bones**, **Bone Shield**, **Grave Legion**, **Bone Spikes**, **Marrow Lord** | Army of the Dead, Bone King, Ossuary | +8% Cooldown Reduction; +3 Armor; +40 Max Mana; 10% more damage from your summons |
 |  | Blood | **Sanguine**, Vitae, **Hemomancy**, Leech, **Blood Pact**, Transfusion, **Bloodbath**, Crimson Reserves | Crimson Pact, Bloodbound, Hemorrhage | +2% Life Steal; +4 Max Health; +8% Mana Regen; 10% more damage with Projectile skills |
 |  | Curse | **Hex**, Dark Pool, **Doom**, Malice, **Malediction**, Void Gaze, **Creeping Dread**, Abyssal Mind | Void Touched, Harbinger of Doom, Hex Master | +3% Spell Power; +5% Cast Time Reduction; +5% Spell Resistance; 10% more damage with skills against poisoned, withered, slowed or weakened enemies |
 
@@ -508,9 +510,13 @@ Hover a node in game for its exact numbers. Notables in **bold** have a mechanic
 |  | Overload | 30% chance on hit with lightning spells to gain Speed 1 for 2 s. | +8% Lightning Spell Power |
 |  | Siphoning Storm | Heal 3% of damage dealt with lightning spells. | +5% Lightning Spell Power |
 | Necromancer | Grave Call | 15% more damage from your summons. |  |
+|  | Bone Armor | 10% shorter cooldown on Minion skills (Raise Dead, Summon Vex, ...). | +3 Armor, +3% Summon Damage |
 |  | Legion | 25% chance on hit from your summons to apply Slowness 1 for 2 s. |  |
+|  | Lord of Bones | 10% shorter cooldown on Minion skills (Raise Dead, Summon Vex, ...). | +8% Cooldown Reduction, +5% Summon Damage |
 |  | Bone Shield | On kill: Absorption 1 for 4 s. | +3 Armor |
+|  | Grave Legion | 10% shorter cooldown on Minion skills (Raise Dead, Summon Vex, ...). | +15% Summon Damage, +5% Cooldown Reduction |
 |  | Bone Spikes | Hits from your summons also deal 15% of their damage to other enemies within 2 blocks. | +5% Summon Damage |
+|  | Marrow Lord | 10% shorter cooldown on Minion skills (Raise Dead, Summon Vex, ...). | +10% Summon Damage, +3 Armor |
 |  | Sanguine | Heal 4% of damage dealt with blood spells. |  |
 |  | Hemomancy | 20% more damage with spells while you are below 50% health. |  |
 |  | Blood Pact | Heal 3% of max health on kill. | +8% Blood Spell Power |

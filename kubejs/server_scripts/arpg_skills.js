@@ -4,7 +4,8 @@
 // Supports apply to a cast or hit of a skill socketed in a weapon the caster holds (main or off hand), so a
 // skill in the spellbook never gets them. A support whose `works` tag the skill lacks does nothing.
 //   SpellOnCastEvent             Empower (+levels), mana cost (each support's mana %, then Efficiency)
-//   SpellCooldownAddedEvent.Pre  weapon skills use the full book cooldown (undoes Iron's swordsCooldownMultiplier), then Quickened
+//   SpellCooldownAddedEvent.Pre  base cooldown overrides (ARPG_SK_BASE_CD), weapon skills use the full book cooldown
+//                                (undoes Iron's swordsCooldownMultiplier), then Quickened and the tree's summon_cd nodes
 //   (hurt hook)                  stat bridge, Concentrated Power, Brutality, then Leech and Kindle on the final hit:
 //                                arpgSkSkillHit, called from the damage hook in arpg_ascendancy_fx.js
 //   SpellSummonEvent             Minion Might (attack damage modifier on the summoned creature)
@@ -134,15 +135,41 @@ const arpgSkHitDamage = (amount, spellId, active, weaponDmg, arrowMult, targetLo
   return dmg
 }
 
+// Base cooldowns (seconds) that replace Iron's default for a spell. Iron's Raise Dead is 150 s, which left
+// summoners waiting most of a fight; with the bone region's cooldown nodes it reaches about 20 s.
+const ARPG_SK_BASE_CD = { 'irons_spellbooks:raise_dead': 60 }
+// Most a Minion skill's cooldown can be shortened by 'summon_cd' tree nodes (before Iron's Cooldown Reduction).
+const ARPG_SK_SUMMON_CD_CAP = 0.6
+
+// Scale from Iron's configured cooldown to ours (1 if the spell has no override). The event's cooldown already
+// has Iron's Cooldown Reduction applied, so scaling it keeps that.
+const arpgSkBaseScale = (spell, spellId) => {
+  const base = ARPG_SK_BASE_CD[arpgGmFull(spellId)]
+  if (!base) return 1
+  var ticks = 0
+  try { ticks = Number(spell.getSpellCooldown()) } catch (e) { ticks = 0 }
+  return ticks > 0 ? base * 20 / ticks : 1
+}
+
+// Share of a Minion skill's cooldown taken off by the caster's 'summon_cd' tree nodes (added together, capped).
+const arpgSkSummonCd = (player, spellId) => {
+  if (arpgSkTags(spellId).indexOf('minion') < 0) return 0
+  var r = 0
+  arpgFx(player).forEach(x => { if (x[0] === 'summon_cd') r += x[1] })
+  return Math.min(ARPG_SK_SUMMON_CD_CAP, r)
+}
+
 // Weapon skills cost the same cooldown as book skills: Iron's multiplies sword casts by swordsCooldownMultiplier.
-const arpgSkCooldown = (cooldown, isSword, active) => {
-  var cd = cooldown
+// scale: base cooldown override (arpgSkBaseScale); summonCd: share taken off by summon_cd nodes (arpgSkSummonCd).
+const arpgSkCooldown = (cooldown, isSword, active, scale, summonCd) => {
+  var cd = cooldown * (scale || 1)
   if (isSword) {
     var m = 1
     try { m = Number(ArpgSkServerConfigs.SWORDS_CD_MULTIPLIER.get()) } catch (e) { m = 1 }
     if (m > 0) cd = cd / m
   }
   if (active.quickened) cd *= 1 - active.quickened / 100
+  if (summonCd) cd *= 1 - summonCd
   return Math.max(0, Math.round(cd))
 }
 
@@ -197,8 +224,10 @@ arpgSkHook('cast', 'SpellOnCastEvent', e => {
 
 arpgSkHook('cooldown', 'SpellCooldownAddedEvent$Pre', e => {
   const sword = String(e.getCastSource()) === 'SWORD'
-  const active = sword ? arpgSkActive(e.entity, String(e.getSpell().getSpellId())) : {}
-  const cd = arpgSkCooldown(e.getEffectiveCooldown(), sword, active)
+  const spell = e.getSpell()
+  const id = String(spell.getSpellId())
+  const active = sword ? arpgSkActive(e.entity, id) : {}
+  const cd = arpgSkCooldown(e.getEffectiveCooldown(), sword, active, arpgSkBaseScale(spell, id), arpgSkSummonCd(e.entity, id))
   if (cd !== e.getEffectiveCooldown()) e.setEffectiveCooldown(cd)
 })
 
@@ -309,6 +338,13 @@ const arpgSkillsSelftest = (st, check) => {
   try { mult = Number(ArpgSkServerConfigs.SWORDS_CD_MULTIPLIER.get()) } catch (e) { mult = -1 }
   check('skills', `Iron's swordsCooldownMultiplier readable (${mult})`, mult >= 0)
   if (mult > 0) check('skills', 'a weapon skill gets the full cooldown, then Quickened', arpgSkCooldown(Math.round(100 * mult), true, { quickened: 25 }) === 75)
+  // Iron's spell config (getSpellCooldown) is only built once a player has joined, so this uses a stand-in spell.
+  const fake150 = { getSpellCooldown: () => 3000 }
+  check('skills', `Raise Dead base cooldown: Iron's 150 s becomes ${ARPG_SK_BASE_CD['irons_spellbooks:raise_dead']} s`,
+    arpgSkCooldown(3000, false, {}, arpgSkBaseScale(fake150, 'raise_dead')) === 1200 && arpgSkBaseScale(fake150, 'fireball') === 1)
+  check('skills', 'summon route: 45% Cooldown Reduction and 40% summon cooldown take Raise Dead to 20 s or less',
+    arpgSkCooldown(1200 * 0.55, false, {}, 1, 0.4) <= 400)
+  check('skills', 'Minion skills only for summon cooldown nodes', arpgSkTags('raise_dead').indexOf('minion') >= 0 && arpgSkTags('fireball').indexOf('minion') < 0)
   const w = Item.of('minecraft:iron_sword')
   arpgGmSocket(w, { spell: 'stomp', level: 1 })
   arpgGmLink(w, { id: 'minion_might', grade: 2 })
