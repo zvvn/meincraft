@@ -45,16 +45,21 @@ const arpgLgArrival = (server, which) => {
 const arpgLgCell = (p, u, v) => p.axis === 'x' ? [p.x + u, p.y + v, p.z] : [p.x, p.y + v, p.z + u]
 
 // True when the arch's footprint and the air above it are clear (grass, flowers and paving count as clear).
-const arpgLgClear = (level, p) => {
+const arpgLgClearId = (id) => id === 'minecraft:air' || id === 'minecraft:cave_air' ||
+  /(short_grass|tall_grass|fern|poppy|dandelion|tulip|cornflower|allium|daisy|bluet|lily_of_the_valley|torchflower|nether_portal)$/.test(id)
+
+// The first block in the arch's footprint that isn't clear, as "id at x y z", or '' when it's all clear.
+const arpgLgBlocker = (level, p) => {
   for (var u = -3; u <= 3; u++) {
     for (var v = 0; v <= 6; v++) {
       var c = arpgLgCell(p, u, v)
       var id = String(level.getBlock(c[0], c[1], c[2]).id)
-      if (id !== 'minecraft:air' && !/(short_grass|tall_grass|fern|poppy|dandelion|tulip|cornflower|allium|daisy|bluet|lily_of_the_valley|torchflower|nether_portal)$/.test(id)) return false
+      if (!arpgLgClearId(id)) return `${id} at ${c[0]} ${c[1]} ${c[2]}`
     }
   }
-  return true
+  return ''
 }
+const arpgLgClear = (level, p) => arpgLgBlocker(level, p) === ''
 
 const arpgLgBuild = (server, which) => {
   const key = 'arpg_lg_' + which
@@ -66,6 +71,7 @@ const arpgLgBuild = (server, which) => {
   if (!arpgLgClear(level, p)) {
     server.persistentData.putBoolean(key, true)
     console.warn(`[ledger gate] ${which}: the spot at ${p.x} ${p.y} ${p.z} is built over; no arch placed`)
+    server.persistentData.putString(key + '_result', 'spot taken: ' + arpgLgBlocker(level, p))
     return 'spot taken'
   }
   const set = (u, v, id) => { var c = arpgLgCell(p, u, v); level.getBlock(c[0], c[1], c[2]).set(id) }
@@ -82,6 +88,7 @@ const arpgLgBuild = (server, which) => {
   const c0 = arpgLgCell(p, -1, 1), c1 = arpgLgCell(p, 1, 3)
   arpgRun(server, `execute in ${p.dim} run fill ${c0[0]} ${c0[1]} ${c0[2]} ${c1[0]} ${c1[1]} ${c1[2]} minecraft:nether_portal[axis=${p.axis}]`)
   server.persistentData.putBoolean(key, true)
+  server.persistentData.putString(key + '_result', 'built, then found ' + String(level.getBlock(p.x, p.y + 1, p.z).id))
   console.info(`[ledger gate] ${which} arch built at ${p.x} ${p.y} ${p.z}`)
   return 'built'
 }
@@ -165,10 +172,13 @@ const arpgLedgerGateSelftest = (st, check) => {
   ;['lanternfall', 'cinderhold'].forEach(which => {
     const a = arpgLgArch(server, which)
     if (!a) return
-    if (!server.persistentData.getBoolean('arpg_lg_' + which)) arpgLgBuild(server, which)
+    var r = server.persistentData.getBoolean('arpg_lg_' + which) ? 'done before' : arpgLgBuild(server, which)
+    if (server.persistentData.getString('arpg_lg_' + which + '_result')) r = server.persistentData.getString('arpg_lg_' + which + '_result')
     const level = arpgRtLevel(server, a.dim)
     level.getChunk(a.x >> 4, a.z >> 4)
     const id = String(level.getBlock(a.x, a.y + 1, a.z).id)
-    check('ledger gate', `${which} arch lit (found ${id})`, id === 'minecraft:nether_portal')
+    const frame = String(level.getBlock(a.x, a.y, a.z).id)
+    // the name carries the details, so the CI summary (which lists only names) says what went wrong
+    check(`ledger gate ${which} (found ${id}, frame ${frame}, build: ${r}, at ${a.x} ${a.y} ${a.z})`, 'arch lit', id === 'minecraft:nether_portal')
   })
 }
