@@ -72,6 +72,9 @@ Ascendancy trials (level 30 and 60) and bounties run alongside the chapters.
 
 1. ***The Ledger's Offer:*** talk to **Odile Venn** at the counting house on Ledger Row (east). The Ledger wants a Sealkeeper broken.
 2. ***The Choir's Warning:*** talk to Brother Fen, who would rather you didn't.
+   - ***The Ledger's Road:*** ask Odile how to reach the Nether. She gives you a Ledger pass.
+   - ***Cinderhold:*** step into the **Ledger Gate**, the obsidian arch with gold on top on the south lane just east of Gate Square. It carries you straight to Cinderhold's Gate Square in the Nether, and back the same way. Touch the waystone there.
+   - ***Ledger Business:*** talk to Wennet in Cinderhold's Exchange, then to Factor Brask upstairs.
 3. ***Storm-Touched:*** kill 3 elites (Apotheosis elites, not the blue and yellow pack monsters). Kills by anyone within 100 blocks count.
 4. ***Gem Cutter:*** find an Apotheosis gem and socket it in a smithing table. See [Gear, loot and gems](#8-gear-loot-and-gems).
 5. ***The Old Roads:*** activate 3 waystones.
@@ -182,7 +185,7 @@ Lanternfall is the starter town and your respawn point. It is built at world spa
 
 **Marrow's Compass.** Every class starter kit includes it (older characters get one at their next login; `/arpg compass` replaces a lost one). Right-click it to find your next story objective: it searches for the nearest place that holds it (a Sealkeeper's lair, the next Twilight Forest boss, an Ancient City, an Aether dungeon, and so on) and points there like a lodestone compass. If the objective is in another realm, it tells you which. Searching can take a second.
 
-**The town waystone.** A waystone stands just inside the south gate. Activate it once, and you can warp home from any waystone you've found.
+**The town waystone.** A waystone named *Lanternfall* stands just inside the south gate. Activate it once, and you can warp home from any waystone you've found.
 
 **The town Stash.** A Stash (an iron-banded strongbox) stands in the Gate Square, across the fountain from the waystone. It opens your own stash tabs, the same ones as the Stash in your hideout. See [Your Stash](#your-stash-).
 
@@ -206,9 +209,13 @@ The story so far is told in the quest book, in what the townsfolk say, and in lo
 
 ### Cinderhold (the Nether)
 
-Cinderhold is the Ledger's foundry town in the Nether, the first of the realm towns. It is built once per world a few seconds after the server starts, a little north of the spot under Lanternfall (Lanternfall's position divided by 8), so a portal from Lanternfall comes out close to it: a basalt road runs 48 blocks south from its gate. The first time you enter the Nether, chat tells you which way it is and how far.
+Cinderhold is the Ledger's foundry town in the Nether, the first of the realm towns. It is built once per world a few seconds after the server starts, a little north of the spot under Lanternfall (Lanternfall's position divided by 8).
+
+**Getting there: the Ledger Gate.** An obsidian arch with gold on top stands on Lanternfall's south lane, just east of Gate Square. Step into it and you come out in Cinderhold's Gate Square; its twin there brings you back. It lets you through once you're past chapter 1 (Odile's ***The Ledger's Road*** quest hands you the pass). A Nether portal you build near Lanternfall also comes out close to the town: a basalt road runs 48 blocks south from its gate, and the first time you enter the Nether, chat tells you which way it is and how far.
 
 It is about four times Lanternfall's size, walled, and busy: the Great Foundry and its lava race, the Exchange on Exchange Plaza, the Barter Yard where piglins trade under a truce, the Pit (a fighting ring), the crane basin on the lava, the strider pens, the slag spur, Hammer Lane's shops, the Cooled Slag tavern, and the haulers' houses. The same rules as Lanternfall apply inside the walls: no breaking or placing blocks, no explosions, buckets or fire, items are kept, and no monsters or monster packs (anything that wanders in is removed).
+
+**The streets.** Market stalls ring Exchange Plaza and line the main streets, with stallholders (townsfolk and piglin traders) behind the counters. Between the big buildings are small houses, sheds, open-air forges, loading cranes, ore carts and stacked cargo, with hands working the yards. In a world where Cinderhold was built before this update, an op can run `/arpg realmtown build cinderhold` to rebuild it with the new streets (this undoes any edits inside the town).
 
 **Gate Square**, just inside the south gate, has a waystone, a Stash and a Gemcutter's Bench.
 
@@ -923,7 +930,7 @@ Two different rules decide who shares what:
 
 - **Map:** FTB Chunks gives you a minimap. Press **M** for the full map. Right-click on the full map to add a waypoint.
 - **Claims:** claim chunks on the full map to protect your base. Your party shares them.
-- **Waystones:** right-click a waystone to activate it. From any waystone you can travel to any one you have activated. Villages often have one. *Warp scrolls* (chapter 2 reward) take you to a waystone from anywhere.
+- **Waystones:** right-click a waystone to activate it. From any waystone you can travel to any one you have activated. Villages often have one. The pack's own waystones (Lanternfall, Cinderhold, the outposts and Marrow's camp) are named after their place; if you rename one, your name stays. *Warp scrolls* (chapter 2 reward) take you to a waystone from anywhere.
 - **Dungeons:** YUNG's Better Dungeons, mineshafts and trial chambers are good early targets. When Dungeons Arise structures are bigger and harder, so save them for chapter 2 and up.
 
 ### Hideouts ✅
@@ -1010,7 +1017,6 @@ These are planned or undecided. They are **not** in the game yet.
 | Lanternfall's look | 🚧 | The first hand-built pass is in. NPCs still use the default Easy NPC skin |
 | Custom party mod | 💭 | Would replace FTB Teams parties and the 100-block sharing |
 | Class, level and ascendancy HUD | 💭 | Today: skill screen (K) and `/arpg info` |
-| The Ledger Gate and chapter 2 quests to Cinderhold | 🚧 | Being built ([PR 68](https://github.com/zvvn/meincraft/pull/68), not merged yet). Also names each town waystone after its town |
 | Gemcutter's Bench screen | 🚧 | A screen for socketing gems ([PR 69](https://github.com/zvvn/meincraft/pull/69), not merged yet). Today: hold the items and right-click the Bench, or use `/gems` |
 | Maps: hand-built rooms | 🚧 | Maps work with placeholder rooms; hand-built Crypt and Fortress rooms come next (see [Maps](#maps-)) |
 | Hunger and food | 💭 | Vanilla hunger for now. After playtesting: keep it, turn it off, or turn food into timed buffs |
@@ -1182,6 +1188,8 @@ Other tags the pack uses:
 | `/arpg realmtown build <town>` | Builds or rebuilds the town at its site. Undoes edits inside it |
 | `/arpg realmtown npcs <town>` | Respawns the town's townsfolk |
 | `/arpg realmtown export <town>` | Saves the town as it stands back into its tiles (for a build pass) |
+| `/arpg ledgergate info` | Where the two Ledger Gate arches are, and whether each is built |
+| `/arpg ledgergate build` | Tries again to build a missing arch (only on open ground; never over your edits) |
 | `/arpg outpost info` | Where each realm outpost is |
 | `/arpg outpost here <key>` | Builds an outpost on you (stand in its realm; only if the world has none). Keys: `listening_post` (Otherside), `sky_dock` (Aether), `last_light` (overworld, 1,500+ blocks from Lanternfall), `old_bell` (the End) |
 | `/arpg outpost npc <key>` | Respawns that outpost's NPC |
@@ -1413,8 +1421,10 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-14:** The **Ledger Gate**: a portal arch on Lanternfall's south lane carries you to Cinderhold and back. New chapter 2 quests lead there: *The Ledger's Road* (Odile's pass), *Cinderhold* and *Ledger Business*.
+- **2026-12-14:** Cinderhold is busier: market stalls round the plaza and along the main streets, small houses, sheds, forges, cranes and carts between the big buildings, paved yards and 48 more townsfolk. Existing worlds keep the old layout until an op runs `/arpg realmtown build cinderhold`.
+- **2026-12-14:** Town waystones are named after their town (Lanternfall, Cinderhold), and the outpost and camp waystones after their place, in existing worlds too. Before, they showed as unnamed.
 - **2026-12-14:** [Commands](#15-commands) reorganized by topic, with a server admin quick start. Adds the missing map, realm town, maps admin and self-test commands, the `crew_oath` unique and the newer lore books. Walkthrough points to maps after the story. Ledger Gate and Gemcutter's Bench screen listed under Coming soon.
-
 - **2026-12-14:** Cinderhold, the Ledger's foundry town in the Nether, is built in every world (existing ones too, on the next server start). It has a waystone, a Stash, a Gemcutter's Bench and new townsfolk with story dialogue. See [Cinderhold](#cinderhold-the-nether).
 - **2026-12-14:** Maps have loot chests: one or two per map, filled from every mod's loot by map tier, item quantity and item rarity.
 - **2026-12-14:** The Map Device has a screen: click a map to open it or enter it, and close your map early with its Close button (or `/map close`). A used-up or finished map no longer blocks opening a new one.

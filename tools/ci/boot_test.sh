@@ -77,6 +77,8 @@ grep -aE "selftest|ARPG SELFTEST|Unknown or incomplete" server.out | cut -c1-300
 # A command that failed: the lines just before it usually say why
 grep -aE -B8 "unexpected error occurred trying to execute" server.out | cut -c1-400 | tail -60 || true
 grep -a "\[selftest\]" logs/kubejs/server.log 2>/dev/null | grep -av " PASS " | cut -c1-300 | tail -100 || true
+echo "== Self-test failures with their details"
+grep -a "\[selftest\] FAIL" logs/kubejs/server.log 2>/dev/null | cut -c1-400 | tail -40 || true
 echo "== Last lines of the server output"
 tail -25 server.out | cut -c1-300
 
