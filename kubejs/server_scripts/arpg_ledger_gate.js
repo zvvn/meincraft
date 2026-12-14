@@ -61,6 +61,18 @@ const arpgLgBlocker = (level, p) => {
 }
 const arpgLgClear = (level, p) => arpgLgBlocker(level, p) === ''
 
+// Light an arch: the opening is 3 wide, 3 high. the opening is 3 wide, 3 high. Set block by block, not with /fill: /fill (and /setblock) check
+  // each portal block against its neighbours as it goes in, and a portal block with no portal next to it yet
+  // counts as a broken portal and turns to air. Set directly, each one sees the ones already placed.
+const arpgLgLight = (level, p) => {
+  for (var lu = -1; lu <= 1; lu++) {
+    for (var lv = 1; lv <= 3; lv++) {
+      var pc = arpgLgCell(p, lu, lv)
+      level.getBlock(pc[0], pc[1], pc[2]).set('minecraft:nether_portal', { axis: p.axis })
+    }
+  }
+}
+
 const arpgLgBuild = (server, which) => {
   const key = 'arpg_lg_' + which
   if (server.persistentData.getBoolean(key)) return 'done before'
@@ -84,19 +96,35 @@ const arpgLgBuild = (server, which) => {
     }
     set(u, 6, Math.abs(u) === 3 ? 'minecraft:lantern' : 'minecraft:air')
   }
-  // light it: the opening is 3 wide, 3 high
-  const c0 = arpgLgCell(p, -1, 1), c1 = arpgLgCell(p, 1, 3)
-  arpgRun(server, `execute in ${p.dim} run fill ${c0[0]} ${c0[1]} ${c0[2]} ${c1[0]} ${c1[1]} ${c1[2]} minecraft:nether_portal[axis=${p.axis}]`)
+  arpgLgLight(level, p)
   server.persistentData.putBoolean(key, true)
   server.persistentData.putString(key + '_result', 'built, then found ' + String(level.getBlock(p.x, p.y + 1, p.z).id))
   console.info(`[ledger gate] ${which} arch built at ${p.x} ${p.y} ${p.z}`)
   return 'built'
 }
 
+// The first version of the gate lit its arches with /fill, which left them dark. Relight an arch whose
+// frame stands with an empty opening, once its chunk is loaded.
+const arpgLgRelight = (server, which) => {
+  const p = arpgLgArch(server, which)
+  if (!p) return
+  const level = arpgRtLevel(server, p.dim)
+  if (!level || !level.isLoaded(new ArpgTownBlockPos(p.x, p.y, p.z))) return
+  if (String(level.getBlock(p.x, p.y, p.z).id) !== 'minecraft:obsidian') { server.persistentData.putBoolean('arpg_lg_' + which + '_lit', true); return }
+  if (String(level.getBlock(p.x, p.y + 1, p.z).id) === 'minecraft:air') {
+    arpgLgLight(level, p)
+    console.info(`[ledger gate] ${which} arch relit`)
+  }
+  if (String(level.getBlock(p.x, p.y + 1, p.z).id) === 'minecraft:nether_portal') server.persistentData.putBoolean('arpg_lg_' + which + '_lit', true)
+}
+
 ServerEvents.tick(event => {
   const server = event.server
   if (server.tickCount % 200 !== 91) return
   ;['lanternfall', 'cinderhold'].forEach(which => {
+    if (server.persistentData.getBoolean('arpg_lg_' + which) && !server.persistentData.getBoolean('arpg_lg_' + which + '_lit')) {
+      try { arpgLgRelight(server, which) } catch (e) { console.error(`[ledger gate] relight ${which}: ${e}`) }
+    }
     if (server.persistentData.getBoolean('arpg_lg_' + which)) return
     try { arpgLgBuild(server, which) } catch (e) { console.error(`[ledger gate] ${which}: ${e}`) }
   })
