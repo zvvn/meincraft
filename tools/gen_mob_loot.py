@@ -15,6 +15,8 @@ Jewels and Scrolls of Unlearning from normal mobs are rolled in arpg_xp.js (rate
 Maps (kubejs/server_scripts/arpg_maps*.js) get the same modifiers per map World Tier (MAP_TIERS), as
 mob_gear_map_t<N>(_magic|_rare).json and mob_loot_map_t<N>.json: dimension arpg:maps and the monster tag arpg_mt<N>.
 Item rarity in maps also upgrades gear through the tags arpg_mr_magic / arpg_mr_rare (rolled by the map script).
+Map chests: arpg:chests/map_t<N> (mixed materials from every mod) and arpg:chests/map_gear_<band> (empty tables that
+the chest_gear_map_<band> affix modifiers turn into one affixed item each); arpg_maps_chests.js rolls them.
 
 Formats checked against source: Apotheosis 1.21 AffixLootModifier/AffixTableEntry, LootPatternMatcher, WorldTierCondition;
 NeoForge 1.21.1 AddTableLootModifier ("neoforge:add_table", field "table"); Iron's Spells "irons_spellbooks:randomize_spell".
@@ -119,6 +121,46 @@ ZONE_MATS = {
 }
 
 
+# ---- Map chests (kubejs/server_scripts/arpg_maps_chests.js) ----
+# arpg:chests/map_t<N>: one item stack per roll, from every mod's pool at once. The script rolls it a number of
+# times that grows with the map's item quantity. Category weights (the entries inside share their category's weight):
+CHEST_CATEGORIES = {"zone": 30, "consumable": 18, "magic": 20, "apoth": 20, "scroll": 8, "rare": 4}
+CHEST_RARE = [("apotheosis:sigil_of_socketing", 5), ("apotheosis:sigil_of_withdrawal", 3), ("apotheosis:godforged_pearl", 2),
+              ("minecraft:netherite_scrap", 3), ("minecraft:echo_shard", 3), ("minecraft:enchanted_golden_apple", 1)]
+# arpg:chests/map_gear_<band>: empty tables that the affixed-gear modifiers fill (one item each). The script picks the
+# band from the map's item rarity. Chests may roll Mythic, like elites and bosses.
+CHEST_GEAR = {
+    "common": ["apotheosis:common", "apotheosis:uncommon", "apotheosis:rare", "apotheosis:epic"],
+    "magic": ["apotheosis:uncommon", "apotheosis:rare", "apotheosis:epic"],
+    "rare": ["apotheosis:rare", "apotheosis:epic", "apotheosis:mythic"],
+}
+
+
+def chest_table(t):
+    cats = {
+        "zone": [(it, w, c, []) for zt in sorted(ZONE_MATS) for it, w, c in ZONE_MATS[zt]],
+        "consumable": [(it, w, c, f) for it, w, tiers, c, f in CONSUMABLES if t in tiers],
+        "magic": [(it, w, c, f) for it, w, tiers, c, f in MAGIC_MATS if t in tiers],
+        "apoth": [(it, w, c, f) for it, w, tiers, c, f in APOTH_MATS if t in tiers],
+        "rare": [(it, w, 1, []) for it, w in CHEST_RARE],
+    }
+    entries = []
+    for cat, cw in CHEST_CATEGORIES.items():
+        if cat == "scroll":
+            lo, hi = SCROLL_QUALITY[t - 1]
+            entries.append({"type": "minecraft:item", "name": "irons_spellbooks:scroll", "weight": cw * 10, "functions": [
+                {"function": "irons_spellbooks:randomize_spell", "quality": {"min": lo, "max": hi}}]})
+            continue
+        es = cats[cat]
+        tot = sum(w for _, w, _, _ in es)
+        for it, w, c, f in es:
+            # chests give a little more of each stack than a kill
+            cc = (c, c) if c == 1 else c
+            cc = (cc[0], cc[1] + 1)
+            entries.append(entry(it, max(1, round(cw * 10 * w / tot)), cc, f))
+    return {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": entries}]}
+
+
 def read_config():
     """World Tier dimensions and boss ids from 00_arpg_config.js (the single source for both)."""
     text = open(CONFIG, encoding="utf-8").read()
@@ -200,7 +242,7 @@ def main():
     mods_dir = os.path.join(DATA, "arpg", "loot_modifiers")
     if os.path.isdir(mods_dir):
         for f in os.listdir(mods_dir):
-            if re.fullmatch(r"mob_(gear|loot)_(map_)?t\d+(_magic|_rare)?\.json", f):
+            if re.fullmatch(r"mob_(gear|loot)_(map_)?t\d+(_magic|_rare)?\.json", f) or re.fullmatch(r"chest_gear_map_[a-z]+\.json", f):
                 os.remove(os.path.join(mods_dir, f))
 
     modifiers = []
@@ -241,6 +283,16 @@ def main():
                 {"condition": "apotheosis:loot_table_pattern_matcher", "path_regex": "entities/.*"}],
             "table": f"arpg:zone/t{t}"})
         modifiers += [f"arpg:mob_gear_map_t{t}_magic", f"arpg:mob_gear_map_t{t}_rare", f"arpg:mob_gear_map_t{t}", f"arpg:mob_loot_map_t{t}"]
+
+    # Map chests
+    for t in MAP_TIERS:
+        write(f"arpg/loot_table/chests/map_t{t}.json", chest_table(t))
+    for band, rarities in CHEST_GEAR.items():
+        write(f"arpg/loot_table/chests/map_gear_{band}.json", {"type": "minecraft:chest", "pools": []})
+        write(f"arpg/loot_modifiers/chest_gear_map_{band}.json", {
+            "type": "apotheosis:affix_loot", "conditions": [],
+            "entries": [{"pattern": {"path_regex": f"chests/map_gear_{band}"}, "chance": 1.0, "rarities": rarities}]})
+        modifiers.append(f"arpg:chest_gear_map_{band}")
 
     write("neoforge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": modifiers})
     print(f"zones with drops: {sorted(t for t in TIERS if dims.get(t))}, bosses excluded: {len(bosses)}")

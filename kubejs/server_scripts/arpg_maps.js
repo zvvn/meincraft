@@ -429,6 +429,7 @@ const arpgMpBuild = (server, d, owner, done) => {
         })
         r.put('spots', spots)
         arpgMpPad(server, plan.entry.x, plan.entry.y, plan.entry.z)
+        arpgMcPlace(server, r, d, plan)   // loot chests (arpg_maps_chests.js), filled when first opened
         // monsters and the boss (arpg_maps_monsters.js), a few spots per tick, while the plot is still loaded
         arpgMmPopulate(server, slot, d, plan, (count) => {
           var r2 = arpgMpGet(server, slot)
@@ -893,10 +894,11 @@ const arpgMapsBuildTest = (ctx, done) => {
       if (rec.getInt('monsters') < 10) res.push(`only ${rec.getInt('monsters')} monster(s)`)
       if (arpgMpDist2(e, b) < 10 * 10) res.push('the boss spot is next to the entrance')
       if (arpgMpMarkers(level, slot, false).length) res.push('markers were left behind')
+      var chests = arpgMapsChestTest(server, rec, res)
       if (!arpgMpComplete(server, slot)) res.push('could not complete')
       var x = arpgMpSpot(rec, 'x')
       if (String(level.getBlock(x.x, x.y - 1, x.z).id) !== 'minecraft:crying_obsidian') res.push('no exit pad after completion')
-      var info = `${spots} monster spots, ${rec.getInt('monsters')} monsters, boss ${Math.round(Math.sqrt(arpgMpDist2(e, b)))} blocks from the entrance`
+      var info = `${spots} monster spots, ${rec.getInt('monsters')} monsters, boss ${Math.round(Math.sqrt(arpgMpDist2(e, b)))} blocks from the entrance, ${chests}`
       arpgMpClose(server, slot, 'self-test')
       if (arpgMpGet(server, slot)) res.push('still open after closing')
       done(res.length ? ['FAIL', res.join('; ')] : ['PASS', `built, completed and closed a Crypt map: ${info}`])
