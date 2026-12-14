@@ -242,7 +242,7 @@ const arpgTowerEnd = (server, key, won) => {
     arpgRun(server, `kill @e[tag=${run.tag}]`)
     server.players.forEach(p => {
       if (arpgDim(p) !== run.dim || Math.hypot(p.x - run.x, p.z - run.z) > ARPG_HOLLOW.TOWER.LEASH * 2) return
-      p.persistentData.putLong('arpg_tower_retry', p.level.gameTime + ARPG_HOLLOW.TOWER.COOLDOWN)
+      p.persistentData.putLong('arpg_tower_retry', arpgNow(server) + ARPG_HOLLOW.TOWER.COOLDOWN)
       p.tell(Text.gray('The crew melts back into the grey. They\'ll be waiting when you come back.'))
     })
   }
@@ -279,7 +279,7 @@ PlayerEvents.tick(event => {
   if (arpgDim(p) !== 'twilightforest:twilight_forest' || p.isCreative() || p.isSpectator()) return
   if (!p.tags.contains('arpg_gate_early') || p.tags.contains('arpg_gate_mid')) return
   if (arpgAdvDone(p, 'arpg:story/tower_run')) return
-  if (p.level.gameTime < p.persistentData.getLong('arpg_tower_retry')) return
+  if (arpgNow(p.server) < p.persistentData.getLong('arpg_tower_retry')) return
   const key = arpgInDarkTower(p)
   if (!key || ARPG_TOWER_RUNS[key]) return
   arpgTowerStart(p, key)

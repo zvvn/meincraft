@@ -84,14 +84,14 @@ const arpgEndRebuild = (server) => {
 // Called by arpgSiegeEnd after a first won siege has placed the damage
 const arpgEndSiegeFell = (server) => {
   const pd = server.persistentData
-  if (pd.contains('arpg_end_rebuild_at')) pd.putLong('arpg_end_rebuild_at', server.overworld().gameTime + ARPG_END.LATE_REBUILD)
+  if (pd.contains('arpg_end_rebuild_at')) pd.putLong('arpg_end_rebuild_at', arpgNow(server) + ARPG_END.LATE_REBUILD)
 }
 
 ServerEvents.tick(event => {
   const server = event.server
   if (server.tickCount % 200 !== 57) return
   const pd = server.persistentData
-  const now = server.overworld().gameTime
+  const now = arpgNow(server)
   if (!pd.contains('arpg_end_rebuild_at')) {
     var dragon = false
     server.players.forEach(p => { if (arpgAdvDone(p, 'arpg:boss/minecraft_ender_dragon')) dragon = true })
@@ -122,4 +122,8 @@ const arpgEndSelftest = (st, check) => {
   check('end', 'npc ilse_end', !!ARPG_NPCS.ilse_end)
   ;['old_choir', 'last_ringer'].forEach(id => check('end', `lore ${id}`, !!ARPG_LORE[id]))
   ARPG_END_CHOICES.forEach(c => check('end', `stage end_${c}`, ARPG_STORY_STAGES.indexOf('end_' + c) >= 0))
+  // The game clock behind the siege, End, Otherside and tower timers: a whole tick count that is running
+  const now = arpgNow(st.server)
+  arpgStResult(st, now > 0 && Math.floor(now) === now ? 'PASS' : 'FAIL', 'clock.arpg_now',
+    `${now} ticks (server tick ${st.server.tickCount}, saved ${st.server.persistentData.getLong('arpg_clock')})`)
 }
