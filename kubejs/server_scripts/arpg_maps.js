@@ -274,6 +274,7 @@ const arpgMpUseDevice = (player) => {
     return
   }
   list.forEach(slot => player.tell(Text.green('[Enter] ').clickRunCommand(`/map enter ${slot}`).append(arpgMpDescribe(player.server, slot))))
+  if (arpgMpOwnSlot(player) >= 0) player.tell(Text.red('[Close your map]').clickRunCommand('/map close').hover(Text.gray('Ends it early. Anyone inside is sent home.')))
 }
 
 BlockEvents.rightClicked('kubejs:map_device', event => {
@@ -284,7 +285,8 @@ BlockEvents.rightClicked('kubejs:map_device', event => {
     if (arpgHoInHideout(p) && !arpgHoMayTouch(p, b.x, b.z)) { arpgHoDeny(p, b.x, b.z); event.cancel(); return }
     ARPG_MP_NEAR[String(p.uuid)] = { dim: String(b.level.dimension), x: b.x, y: b.y, z: b.z }
     try {
-      arpgMpUseDevice(p)
+      // the screen (arpg_maps_device.js); sneaking, or a screen that fails to open, gives the chat version
+      if (p.isShiftKeyDown() || !arpgMdOpen(p)) arpgMpUseDevice(p)
     } catch (e) {
       console.error(`[maps] device for ${p.username} failed: ${e}${e && e.stack ? '\n' + e.stack : ''}`)
       p.tell(Text.red(`The Map Device hit a script error: ${e}. It is in the server log; please report it.`))
@@ -427,6 +429,7 @@ const arpgMpBuild = (server, d, owner, done) => {
         })
         r.put('spots', spots)
         arpgMpPad(server, plan.entry.x, plan.entry.y, plan.entry.z)
+        arpgMcPlace(server, r, d, plan)   // loot chests (arpg_maps_chests.js), filled when first opened
         // monsters and the boss (arpg_maps_monsters.js), a few spots per tick, while the plot is still loaded
         arpgMmPopulate(server, slot, d, plan, (count) => {
           var r2 = arpgMpGet(server, slot)
@@ -478,18 +481,52 @@ const arpgMpSendBack = (player, msg) => {
   if (msg) player.tell(msg)
 }
 
-const arpgMpOpen = (player) => {
+// The player's own open (or building) map, or -1.
+const arpgMpOwnSlot = (player) => {
+  const me = String(player.uuid)
+  const mine = arpgMpSlots(player.server).filter(s => String(arpgMpGet(player.server, s).getString('owner')) === me)
+  return mine.length ? mine[0] : -1
+}
+
+// A map nobody can use any more: complete, or out of portals, with nobody inside.
+const arpgMpSpent = (server, slot) => {
+  const rec = arpgMpGet(server, slot)
+  if (!rec || String(rec.getString('state')) === 'gen') return false
+  if (arpgMpPlayersIn(server, slot).length) return false
+  return String(rec.getString('state')) === 'done' || rec.getInt('portals') <= 0
+}
+
+// Closes the player's own map early (the Map Device's Close button, /map close confirm). Everyone inside goes home.
+const arpgMpCloseOwn = (player) => {
+  const slot = arpgMpOwnSlot(player)
+  if (slot < 0) { player.tell(Text.gray('You have no open map.')); return 0 }
+  if (String(arpgMpGet(player.server, slot).getString('state')) === 'gen') { player.tell(Text.gray('Your map is still being built. Try again in a moment.')); return 0 }
+  const title = String(arpgMpGet(player.server, slot).getString('title'))
+  arpgMpClose(player.server, slot, `${player.username} closed the map.`)
+  player.tell(Text.gray(`You closed your map (${title}).`))
+  return 1
+}
+
+const arpgMpOpen = (player) => arpgMpOpenStack(player, player.mainHandItem)
+
+// Opens a map from this stack (one of the player's own: the main hand, or a slot the Map Device screen picked).
+const arpgMpOpenStack = (player, held) => {
   const server = player.server
   if (!arpgMpAtDevice(player)) { player.tell(Text.red('Stand at the Map Device in your hideout to open a map.')); return 0 }
-  const held = player.mainHandItem
   const d = arpgMpData(held)
   if (!d) { player.tell(Text.red('Hold the map in your main hand.')); return 0 }
   const why = arpgMpLocked(player, d.tier)
   if (why) { player.tell(Text.red(why)); return 0 }
   const me = String(player.uuid)
+  var own = arpgMpOwnSlot(player)
+  // a finished or used-up map with nobody in it makes way for the new one
+  if (own >= 0 && arpgMpSpent(server, own)) { arpgMpClose(server, own, 'The map fades away.'); own = -1 }
+  if (own >= 0) {
+    player.tell(Text.red('You already have a map open. ').append(Text.yellow('[Close it]').clickRunCommand('/map close confirm')
+      .hover(Text.gray('Closes it now. Anyone inside is sent home.'))).append(Text.red(' or use the Close button on the Map Device.')))
+    return 0
+  }
   const slots = arpgMpSlots(server)
-  const mine = slots.filter(s => String(arpgMpGet(server, s).getString('owner')) === me)
-  if (mine.length) { player.tell(Text.red('You already have a map open. Finish it or wait for it to close.')); return 0 }
   if (slots.length >= ARPG_MAPS.MAX_OPEN) { player.tell(Text.red(`${slots.length} maps are open on the server already. Try again in a few minutes.`)); return 0 }
   if (!arpgMpLevel(server)) {
     player.tell(Text.red('The maps realm is not loaded on this server. Tell an admin (see the server log).'))
@@ -509,6 +546,7 @@ const arpgMpOpen = (player) => {
       return
     }
     if (!p) return
+    arpgMpGrant(p, 'open')
     p.tell(Text.gold('Your map is open. ').append(Text.green('[Enter]').clickRunCommand(`/map enter ${slot}`))
       .append(Text.gray(` (${arpgMpGet(server, slot).getInt('portals')} portals; use the Map Device)`)))
     try {
@@ -623,6 +661,7 @@ ServerEvents.tick(event => {
     }
     if (now - opened > ARPG_MAPS.LIFETIME) { arpgMpClose(server, slot, 'Time is up: the map collapses.'); return }
     if (state === 'done' && now - Number(rec.getLong('doneAt')) > ARPG_MAPS.AFTER_DONE) { arpgMpClose(server, slot, 'The map fades away.'); return }
+    // no portals and nobody inside: nobody can get back in, so it goes after a short grace (a teleport in flight)
     if (rec.getInt('portals') <= 0 && !arpgMpPlayersIn(server, slot).length) {
       if (!rec.contains('emptySince')) rec.putLong('emptySince', now)
       else if (now - Number(rec.getLong('emptySince')) > ARPG_MAPS.EMPTY_NO_PORTALS) arpgMpClose(server, slot, 'The map fades away.')
@@ -720,6 +759,13 @@ ServerEvents.commandRegistry(event => {
       .executes(ctx => arpgMpSafe('', ctx, arpgMpInfo))
       .then(Commands.literal('open').executes(ctx => arpgMpSafe('open', ctx, arpgMpOpen)))
       .then(Commands.literal('leave').executes(ctx => arpgMpSafe('leave', ctx, arpgMpLeave)))
+      .then(Commands.literal('close')
+        .executes(ctx => arpgMpSafe('close', ctx, p => {
+          p.tell(Text.gray('Closing your map sends anyone inside home and can\'t be undone. ')
+            .append(Text.red('[Close it]').clickRunCommand('/map close confirm')))
+          return 1
+        }))
+        .then(Commands.literal('confirm').executes(ctx => arpgMpSafe('close', ctx, arpgMpCloseOwn))))
       .then(Commands.literal('enter')
         .executes(ctx => arpgMpSafe('enter', ctx, p => arpgMpEnter(p, null)))
         .then(Commands.argument('plot', Arguments.INTEGER.create(event))
@@ -750,6 +796,17 @@ ServerEvents.commandRegistry(event => {
               .then(Commands.argument('theme', Arguments.WORD.create(event))
                 .executes(ctx => op(ctx, src => give(src, Number(Arguments.INTEGER.getResult(ctx, 'tier')), String(Arguments.WORD.getResult(ctx, 'rarity')),
                   String(Arguments.WORD.getResult(ctx, 'theme')))))))))
+        // quest rewards: /arpg maps reward <player> <tier> <rarity>
+        .then(Commands.literal('reward')
+          .then(Commands.argument('target', Arguments.PLAYER.create(event))
+            .then(Commands.argument('tier', Arguments.INTEGER.create(event))
+              .then(Commands.argument('rarity', Arguments.WORD.create(event))
+                .executes(ctx => op(ctx, src => {
+                  const tier = Number(Arguments.INTEGER.getResult(ctx, 'tier')), rarity = String(Arguments.WORD.getResult(ctx, 'rarity'))
+                  if (!ARPG_MAPS.TIERS[tier] || !ARPG_MAPS.RARITIES[rarity]) { src.sendFailure(Text.red('Tier is 1 to 3; rarity is normal, magic or rare.')); return 0 }
+                  arpgGive(Arguments.PLAYER.getResult(ctx, 'target'), arpgMapSpec(arpgMpRoll(tier, rarity, null)))
+                  return 1
+                }))))))
         .then(Commands.literal('list').executes(ctx => op(ctx, src => {
           const slots = arpgMpSlots(src.server)
           src.sendSystemMessage(Text.gold(`${slots.length} map(s) open (cap ${ARPG_MAPS.MAX_OPEN}).`))
@@ -785,6 +842,8 @@ const arpgMapsSelftest = (st, check) => {
   const server = st.server
   check('maps', `dimension ${ARPG_MAPS.DIM}`, arpgMpLevel(server) != null)
   check('maps', 'ExplosionEvent.Detonate hook', ARPG_MP_HOOKS.explosion)
+  arpgMapsShopSelftest(st, check)
+  arpgMapsDeviceSelftest(st, check)
   const pools = arpgStDynReg(server, ArpgStRegistries.TEMPLATE_POOL)
   const mgr = server.getStructureManager()
   Object.keys(ARPG_MAPS.THEMES).forEach(th => {
@@ -835,10 +894,11 @@ const arpgMapsBuildTest = (ctx, done) => {
       if (rec.getInt('monsters') < 10) res.push(`only ${rec.getInt('monsters')} monster(s)`)
       if (arpgMpDist2(e, b) < 10 * 10) res.push('the boss spot is next to the entrance')
       if (arpgMpMarkers(level, slot, false).length) res.push('markers were left behind')
+      var chests = arpgMapsChestTest(server, rec, res)
       if (!arpgMpComplete(server, slot)) res.push('could not complete')
       var x = arpgMpSpot(rec, 'x')
       if (String(level.getBlock(x.x, x.y - 1, x.z).id) !== 'minecraft:crying_obsidian') res.push('no exit pad after completion')
-      var info = `${spots} monster spots, ${rec.getInt('monsters')} monsters, boss ${Math.round(Math.sqrt(arpgMpDist2(e, b)))} blocks from the entrance`
+      var info = `${spots} monster spots, ${rec.getInt('monsters')} monsters, boss ${Math.round(Math.sqrt(arpgMpDist2(e, b)))} blocks from the entrance, ${chests}`
       arpgMpClose(server, slot, 'self-test')
       if (arpgMpGet(server, slot)) res.push('still open after closing')
       done(res.length ? ['FAIL', res.join('; ')] : ['PASS', `built, completed and closed a Crypt map: ${info}`])

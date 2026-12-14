@@ -303,6 +303,7 @@ FX_ARITY = {
     "kill_burst": (2, 2), "kill_spread": (4, 4), "self_effect": (2, 2), "aura": (3, 3),
     "kill_ignite": (2, 2), "hurt_burst": (3, 3), "self_burn": (0, 0),
     "gem_level": (3, 3),  # (levels, gem scope, text); read by arpg_skills.js
+    "summon_cd": (1, 1),  # (fraction); read by arpg_skills.js
 }
 # Index of the condition field for each type, and which condition function reads it.
 FX_COND = {"dmg": (2, "deal"), "hit_effect": (5, "deal"), "ignite": (3, "deal"), "hit_buff": (5, "deal"),

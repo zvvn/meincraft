@@ -247,11 +247,13 @@ QUEST_BOSSES = [
 ]
 GATES = ["early", "mid", "late", "endgame"]
 # Must match ARPG_NPCS (with dialogue nodes) and ARPG_STORY_STAGES in kubejs/server_scripts/arpg_story*.js
-STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin", "wren", "ilse_city", "ilse", "archivist", "envoy", "marshal", "ilse_end",
+STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin", "wren", "ilse_city", "ilse", "archivist", "envoy", "marshal", "ilse_end", "cartographer",
               "brask", "wennet", "hesper", "gant", "sorrel"]
 STORY_STAGES = ["arrive", "ch1", "ch2", "ch3", "ch3_end", "later", "ch4_ilse", "ch5", "ch5_truth", "ch6", "ch6_after", "ch7", "ch7_bell", "end_silence", "end_toll"]
 # Story beats granted by arpg_story.js / arpg_hollow.js / arpg_otherside.js
 STORY_ADVS = ["surge", "roster", "names", "tower_run", "crew_home", "murals", "escape", "waited", "knife", "harbinger_spec", "dock", "ledger", "harrow_truth", "ilse_note", "fen_rang", "siege", "ilse_told", "wool", "end_silence", "end_toll"]
+# Map milestones granted by arpg_maps*.js
+MAP_ADVS = ["open", "bought", "done_t1", "done_t2", "done_t3", "done_rare", "done_six"]
 ADV_DIR = os.path.join(HERE, "..", "kubejs", "data", "arpg", "advancement")
 
 
@@ -263,7 +265,8 @@ def write_advancements():
     impossible = '{\n  "criteria": {\n    "done": { "trigger": "minecraft:impossible" }\n  }\n}\n'
     paths = [f"boss/{b.replace(':', '_')}" for b in QUEST_BOSSES] + [f"gate/{g}" for g in GATES] + ["elites_3"] \
         + [f"trial/{s}_{l}" for s in ("challenge", "ascended") for l in (1, 2)] \
-        + [f"story/talk_{n}_{st}" for n in STORY_NPCS for st in STORY_STAGES] + [f"story/{a}" for a in STORY_ADVS]
+        + [f"story/talk_{n}_{st}" for n in STORY_NPCS for st in STORY_STAGES] + [f"story/{a}" for a in STORY_ADVS] \
+        + [f"maps/{a}" for a in MAP_ADVS]
     for pth in paths:
         f = os.path.join(ADV_DIR, pth + ".json")
         os.makedirs(os.path.dirname(f), exist_ok=True)
@@ -897,6 +900,62 @@ def chapter_trials():
     return chapter(k, 10, "Ascendancy Trials", "minecraft:totem_of_undying", quests)
 
 
+def map_reward(key, tier, rarity):
+    return command_reward(key + "/map", f"/arpg maps reward {{p}} {tier} {rarity}", f"A {rarity.capitalize()} Tier {tier} map")
+
+
+def chapter_atlas():
+    """Maps (arpg_maps*.js): the Cartographer in Lanternfall's market hall, then the three map tiers."""
+    k = "atlas"
+    quests = [
+        quest(f"{k}/cartographer", 0, 0, "The Cartographer",
+              ["Maren Quill maps what the Storm has eaten. She keeps a stall in Lanternfall's market hall.",
+               "Once you are level 75 and past the endgame gate, she has work for you: talk to her."],
+              [adv_done(f"{k}/cartographer/gate", "arpg:gate/endgame"),
+               talk_task(f"{k}/cartographer/t", "cartographer", "ch7")],
+              [map_reward(f"{k}/cartographer", 1, "normal"), quest_xp(f"{k}/cartographer", XP)]),
+        quest(f"{k}/bought", 2, -2, "Paid in Gold",
+              ["Buy a Tier 1 map from Maren. Plain maps cost gold; the cursed ones you have to find."],
+              [adv_done(f"{k}/bought/t", "arpg:maps/bought")],
+              [quest_xp(f"{k}/bought", XP)],
+              deps=[f"{k}/cartographer"]),
+        quest(f"{k}/open", 2, 0, "Through the Door",
+              ["Hold a map and right-click the Map Device in your hideout, next to your Stash.",
+               "It opens a door into the place the map shows. Your party can walk through it too."],
+              [adv_done(f"{k}/open/t", "arpg:maps/open")],
+              [quest_xp(f"{k}/open", XP)],
+              deps=[f"{k}/cartographer"]),
+        quest(f"{k}/t1", 4, 0, "Drowned Places",
+              ["Clear a Tier 1 map and kill its boss. The way out appears where it falls, and every player inside gets paid."],
+              [adv_done(f"{k}/t1/t", "arpg:maps/done_t1")],
+              [map_reward(f"{k}/t1", 1, "magic"), quest_xp(f"{k}/t1", XP)],
+              deps=[f"{k}/open"]),
+        quest(f"{k}/rare", 4, 2, "Cursed Paper",
+              ["Finish a Rare map. Rare maps carry three to six curses, and the worse they are, the more they pay."],
+              [adv_done(f"{k}/rare/t", "arpg:maps/done_rare")],
+              [map_reward(f"{k}/rare", 1, "rare"), quest_xp(f"{k}/rare", XP)],
+              deps=[f"{k}/t1"]),
+        quest(f"{k}/six", 6, 2, "Six Curses",
+              ["Finish a Rare map with all six curses on it."],
+              [adv_done(f"{k}/six/t", "arpg:maps/done_six")],
+              [map_reward(f"{k}/six", 3, "rare"), quest_xp(f"{k}/six", FINALE_XP)],
+              deps=[f"{k}/rare"]),
+        quest(f"{k}/t2", 6, 0, "Deeper Grey",
+              ["Tier 2 maps open at level 86, once the Wither is dead. Clear one and kill its boss."],
+              [adv_done(f"{k}/t2/t", "arpg:maps/done_t2")],
+              [map_reward(f"{k}/t2", 2, "rare"), quest_xp(f"{k}/t2", XP)],
+              deps=[f"{k}/t1"]),
+        quest(f"{k}/t3", 8, 0, "The Edge of the Atlas",
+              ["Tier 3 maps open at level 92. Their monsters are tougher and their loot is the best in the pack.",
+               "Clear one and kill its boss."],
+              [adv_done(f"{k}/t3/t", "arpg:maps/done_t3")],
+              [map_reward(f"{k}/t3", 3, "rare"), item_reward(f"{k}/t3/dust", "apotheosis:gem_dust", 32),
+               quest_xp(f"{k}/t3", FINALE_XP)],
+              deps=[f"{k}/t2"], shape="hexagon", size=1.5),
+    ]
+    return chapter(k, 12, "Atlas", "kubejs:map", quests)
+
+
 def write(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
@@ -918,7 +977,7 @@ def main():
         "drop_loot_crates": False,
     })
     write(os.path.join(OUT, "chapter_groups.snbt"), {"chapter_groups": []})
-    chapters = [chapter_awakening(), chapter_wilds(), chapter_twilight(), chapter_otherside(), chapter_skyward(), chapter_wastes(), chapter_end(), chapter_trials(), chapter_bounties()]
+    chapters = [chapter_awakening(), chapter_wilds(), chapter_twilight(), chapter_otherside(), chapter_skyward(), chapter_wastes(), chapter_end(), chapter_trials(), chapter_bounties(), chapter_atlas()]
     n_adv = write_advancements()
     for ch in chapters:
         write(os.path.join(OUT, "chapters", ch["filename"] + ".snbt"), ch)

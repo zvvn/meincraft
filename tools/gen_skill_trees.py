@@ -196,13 +196,16 @@ NOTABLES = {
    ("Arc Mastery", [attr(IS+"spell_power", 0.05, M), attr(IS+"cast_time_reduction", 0.03, M)], []),
    ("Overload", [attr(IS+"lightning_spell_power", 0.08, M)], [("hit_buff", "minecraft:speed", 2, 0, 0.3, "spell:lightning")]),
    ("Stormrider", [attr(MC+"movement_speed", 0.08, M), attr(IS+"cooldown_reduction", 0.05, M)], [])],
+ # Summon route: each stat-pair notable also has 10% shorter Minion skill cooldowns, and the region's mastery
+ # offers +8% Cooldown Reduction. Raise Dead (60 s base) with all four notables, Lord of Bones and Grave Legion
+ # and the cooldown mastery in all four rings: 60 x (1 - 0.45) x (1 - 0.40) = 19.8 s.
  ("necromancer", "bone"): [
    ("Grave Call", [], [("dmg", 1.15, "summon")]),
-   ("Bone Armor", [attr(MC+"armor", 3), attr(IS+"summon_damage", 0.03, M)], []),
+   ("Bone Armor", [attr(MC+"armor", 3), attr(IS+"summon_damage", 0.03, M)], [("summon_cd", 0.10)]),
    ("Legion", [], [("hit_effect", "minecraft:slowness", 2, 0, 0.25, "summon")]),
-   ("Lord of Bones", [attr(IS+"cooldown_reduction", 0.08, M), attr(IS+"summon_damage", 0.05, M)], []),
+   ("Lord of Bones", [attr(IS+"cooldown_reduction", 0.08, M), attr(IS+"summon_damage", 0.05, M)], [("summon_cd", 0.10)]),
    ("Bone Shield", [attr(MC+"armor", 3)], [("kill_effect", "minecraft:absorption", 4, 0)]),
-   ("Grave Legion", [attr(IS+"summon_damage", 0.15, M), attr(IS+"cooldown_reduction", 0.05, M)], [])],
+   ("Grave Legion", [attr(IS+"summon_damage", 0.15, M), attr(IS+"cooldown_reduction", 0.05, M)], [("summon_cd", 0.10)])],
  ("necromancer", "blood"): [
    ("Sanguine", [], [("leech", 0.04, "spell:blood")]),
    ("Vitae", [attr(MC+"max_health", 6), attr(IS+"blood_spell_power", 0.03, M)], []),
@@ -252,7 +255,7 @@ for _key, _pair in {
  ("sorcerer", "storm"): [("Siphoning Storm", [attr(IS+"lightning_spell_power", 0.05, M)], [("leech", 0.03, "spell:lightning")]),
                          ("Storm Mind", [attr(IS+"spell_power", 0.05, M), attr(IS+"cooldown_reduction", 0.05, M)], [])],
  ("necromancer", "bone"): [("Bone Spikes", [attr(IS+"summon_damage", 0.05, M)], [("splash", 0.15, 2, "summon")]),
-                           ("Marrow Lord", [attr(IS+"summon_damage", 0.10, M), attr(MC+"armor", 3)], [])],
+                           ("Marrow Lord", [attr(IS+"summon_damage", 0.10, M), attr(MC+"armor", 3)], [("summon_cd", 0.10)])],
  ("necromancer", "blood"): [("Bloodbath", [attr(IS+"blood_spell_power", 0.05, M)], [("kill_heal", 0.02)]),
                             ("Crimson Reserves", [attr(MC+"max_health", 8), attr(IS+"blood_spell_power", 0.05, M)], [])],
  ("necromancer", "curse"): [("Creeping Dread", [attr(IS+"eldritch_spell_power", 0.05, M)], [("hit_effect", "minecraft:slowness", 2, 0, 0.3, "spell:eldritch")]),
@@ -354,7 +357,7 @@ MASTERIES = {
  ("sorcerer", "fire"): [attr(IS+"max_mana", 40), attr(IS+"cast_time_reduction", 0.05, M), attr(IS+"spell_resist", 0.05, M)],
  ("sorcerer", "ice"): [attr(IS+"mana_regen", 0.08, M), attr(MC+"armor", 3), attr(IS+"cooldown_reduction", 0.05, M)],
  ("sorcerer", "storm"): [attr(IS+"cooldown_reduction", 0.05, M), attr(MC+"movement_speed", 0.04, M), attr(IS+"spell_power", 0.03, M)],
- ("necromancer", "bone"): [attr(IS+"summon_damage", 0.06, M), attr(MC+"armor", 3), attr(IS+"max_mana", 40)],
+ ("necromancer", "bone"): [attr(IS+"cooldown_reduction", 0.08, M), attr(MC+"armor", 3), attr(IS+"max_mana", 40)],
  ("necromancer", "blood"): [attr(A+"life_steal", 0.02), attr(MC+"max_health", 4), attr(IS+"mana_regen", 0.08, M)],
  ("necromancer", "curse"): [attr(IS+"spell_power", 0.03, M), attr(IS+"cast_time_reduction", 0.05, M), attr(IS+"spell_resist", 0.05, M)],
 }
@@ -686,6 +689,9 @@ def describe(rewards):
 #   ("aura", effect, amplifier, radius)                  you and party members nearby, refreshed every 2 s
 #   ("self_effect", effect, amplifier)                   kept on you
 #   ("undying", cooldown_seconds)                        survive a killing blow at 1 health, then regenerate
+#   ("summon_cd", fraction)                              shorter cooldown on Minion skills (Raise Dead, Summon Vex, ...);
+#                                                        added together, then applied after Iron's Cooldown Reduction
+#                                                        (arpg_skills.js). Raise Dead's base is 60 s (ARPG_SK_BASE_CD).
 # hit_effect and ignite take an optional last cond (same as dmg); without one they apply to your own hits only.
 # More dmg conds: sprinting, full_hp (you), airborne (you), far (target 15+ blocks away), burning, slowed,
 #   cursed (target has poison, wither, slowness or weakness). More taken conds: melee, full_hp.
@@ -856,6 +862,8 @@ def fx_text(fx):
             out.append(f"Permanent {e[1].split(':')[1].replace('_', ' ').title()} {e[2] + 1}")
         elif t == "gem_level":
             out.append(f"+{e[1]} level to {e[3]}")
+        elif t == "summon_cd":
+            out.append(f"{round(e[1] * 100)}% shorter cooldown on Minion skills (Raise Dead, Summon Vex, ...)")
         elif t == "undying":
             out.append(f"Survive a killing blow at 1 health and regenerate (once every {e[1] // 60} min)")
     return ". ".join(out) + "."

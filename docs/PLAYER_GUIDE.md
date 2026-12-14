@@ -196,6 +196,7 @@ Lanternfall is the starter town and your respawn point. It is built at world spa
 | **Odile Venn** of the Ledger | Counting house, Ledger Row (east) | Gold, bounties (the board is next to her) |
 | **Brother Fen** of the Choir | Round tower, west | Spells and the Inscription Table |
 | **Talsin Kell**, the Smith | Forge, south-east | Gear and gems |
+| **Maren Quill**, the Cartographer | Market hall, south of Ledger Row (east) | Sells Normal Tier 1 maps for gold once you can run them (see [Maps](#maps-)) |
 | Gate guards | South gate | Local gossip |
 
 The story so far is told in the quest book, in what the townsfolk say, and in lore books that quests give you. *Night Watch* (chapter 1) is a fight: stand in the south gate's arch and hold it against three waves.
@@ -310,6 +311,8 @@ Every active skill is a gem, like in Path of Exile. A gem is one spell at one le
 | Rallying | Buff and Heal skills | casting gives you and players within 8 blocks Strength 1 for 3 / 4 / 6 s | +20% |
 
 **How skills scale.** Spell skills scale with Spell Power and their school's Spell Power, as before. **Attack** skills (Stomp, Earthquake, Echoing Strikes, Burning Dash and the like) also add 60% of your weapon's damage to every hit. Flaming Strike, Divine Smite, Shadow Slash and Raise Hell already add your full weapon damage. **Bow** skills (Arrow Volley, Fire Arrow, Poison Arrow, Magic Arrow, Lightning Lance) need a bow or crossbow in your hand and scale with Arrow Damage. A weapon skill has the same cooldown as the same skill in a spellbook.
+
+**Summon cooldowns.** *Raise Dead* has a 60 second cooldown (Iron's default of 150 s is replaced; the spellbook tooltip still shows 150). The Necromancer's Bone region shortens it: its stat notables (Bone Armor, Lord of Bones, Grave Legion, Marrow Lord) each give 10% shorter Minion skill cooldowns, and its mastery offers +8% Cooldown Reduction. Taking all of that brings Raise Dead to about 20 seconds; Cooldown Reduction on gear goes further.
 
 **The skill tree scales skills.** Attack skill hits count as melee and Bow skill hits count as arrows, so every melee and arrow notable, keystone and ascendancy node (Heavy Blows, Titan's Grip, Ambush, Steady Aim, Sniper and the rest) also boosts them. Every mastery ring has a fourth option, **10% more damage with the region's skills** (for example Attack skills in Two-Handed, Bow skills in Hunter, minion damage in Bone). Each cluster has its own, so taking it in all four clusters of a region stacks. Both trial-2 capstones of each ascendancy give **+1 level to its themed gems**:
 
@@ -458,7 +461,7 @@ Hover a node in game for its exact numbers. Notables in **bold** have a mechanic
 | Sorcerer | Fire | **Kindling**, Mana Font, **Inferno**, Quick Cast, **Combustion**, Flame Ward, **Fire Nova**, Searing Focus | Pyre Heart, Wildfire, Phoenix | +40 Max Mana; +5% Cast Time Reduction; +5% Spell Resistance; 10% more damage with Projectile skills |
 |  | Ice | **Frostbite**, Glacial Ward, **Permafrost**, Clear Mind, **Winter's Grasp**, Ice Armor, **Shatterpoint**, Frozen Heart | Absolute Zero, Glacial Shell, Shatter | +8% Mana Regen; +3 Armor; +5% Cooldown Reduction; 10% more damage with Area skills |
 |  | Storm | **Static**, Overcharge, **Thunderhead**, Arc Mastery, **Overload**, Stormrider, **Siphoning Storm**, Storm Mind | Eye of the Storm, Supercell, Tempest | +5% Cooldown Reduction; +4% Movement Speed; +3% Spell Power; 10% more damage with Spell skills |
-| Necromancer | Bone | **Grave Call**, Bone Armor, **Legion**, Lord of Bones, **Bone Shield**, Grave Legion, **Bone Spikes**, Marrow Lord | Army of the Dead, Bone King, Ossuary | +6% Summon Damage; +3 Armor; +40 Max Mana; 10% more damage from your summons |
+| Necromancer | Bone | **Grave Call**, **Bone Armor**, **Legion**, **Lord of Bones**, **Bone Shield**, **Grave Legion**, **Bone Spikes**, **Marrow Lord** | Army of the Dead, Bone King, Ossuary | +8% Cooldown Reduction; +3 Armor; +40 Max Mana; 10% more damage from your summons |
 |  | Blood | **Sanguine**, Vitae, **Hemomancy**, Leech, **Blood Pact**, Transfusion, **Bloodbath**, Crimson Reserves | Crimson Pact, Bloodbound, Hemorrhage | +2% Life Steal; +4 Max Health; +8% Mana Regen; 10% more damage with Projectile skills |
 |  | Curse | **Hex**, Dark Pool, **Doom**, Malice, **Malediction**, Void Gaze, **Creeping Dread**, Abyssal Mind | Void Touched, Harbinger of Doom, Hex Master | +3% Spell Power; +5% Cast Time Reduction; +5% Spell Resistance; 10% more damage with skills against poisoned, withered, slowed or weakened enemies |
 
@@ -527,9 +530,13 @@ Hover a node in game for its exact numbers. Notables in **bold** have a mechanic
 |  | Overload | 30% chance on hit with lightning spells to gain Speed 1 for 2 s. | +8% Lightning Spell Power |
 |  | Siphoning Storm | Heal 3% of damage dealt with lightning spells. | +5% Lightning Spell Power |
 | Necromancer | Grave Call | 15% more damage from your summons. |  |
+|  | Bone Armor | 10% shorter cooldown on Minion skills (Raise Dead, Summon Vex, ...). | +3 Armor, +3% Summon Damage |
 |  | Legion | 25% chance on hit from your summons to apply Slowness 1 for 2 s. |  |
+|  | Lord of Bones | 10% shorter cooldown on Minion skills (Raise Dead, Summon Vex, ...). | +8% Cooldown Reduction, +5% Summon Damage |
 |  | Bone Shield | On kill: Absorption 1 for 4 s. | +3 Armor |
+|  | Grave Legion | 10% shorter cooldown on Minion skills (Raise Dead, Summon Vex, ...). | +15% Summon Damage, +5% Cooldown Reduction |
 |  | Bone Spikes | Hits from your summons also deal 15% of their damage to other enemies within 2 blocks. | +5% Summon Damage |
+|  | Marrow Lord | 10% shorter cooldown on Minion skills (Raise Dead, Summon Vex, ...). | +10% Summon Damage, +3 Armor |
 |  | Sanguine | Heal 4% of damage dealt with blood spells. |  |
 |  | Hemomancy | 20% more damage with spells while you are below 50% health. |  |
 |  | Blood Pact | Heal 3% of max health on kill. | +8% Blood Spell Power |
@@ -776,6 +783,7 @@ The quest book follows your whole journey and hands out XP, gear, gems and respe
 | 6. The Forsaken Wastes | ✅ | Elder Guardian, the Ancient Remnant (Cursed Pyramid, desert), Ignis (Burning Arena, Nether), then the Leviathan (Sunken City, deep ocean; endgame gate). Story: Ilse leaves, Fen rings, the siege of Lanternfall, Ilse comes back, Last Light |
 | 7. The End of All Things | ✅ | Enter the End, the Ender Dragon, the Ender Guardian (Ruined Citadel), then the Wither: class legendary reward and your name announced to the server. Story: Ilse at the first bell, then Silence or Toll (pick one) and the epilogue |
 | Bounty Board | ✅ | Repeatable bounties, below |
+| Atlas | ✅ | Maps: meet the Cartographer, buy and open a map, clear Tier 1, 2 and 3 maps, finish a Rare map and one with six modifiers. Rewards are maps (see [Maps](#maps-)) |
 | Exploration quests | 🚧 | One quest per structure mod |
 
 **Bounty Board.** Bounties repeat a set time after you complete them (real time, per player or party).
@@ -970,12 +978,16 @@ Like Path of Exile's maps: an endgame item that opens a private layout of random
 - **Themes:** Sunken Crypt (undead, illagers, spiders) and Burning Fortress (wither skeletons, blazes, piglin brutes). Every map builds a new random layout.
 - **Monsters:** every room has a Magic or Rare pack and a few Normal monsters; corridors have a few more. The boss waits in the boss arena (or the farthest room), with a boss bar. Map monster modifiers (Hasted, Armoured, Burning...) apply to every monster in the map. Monsters get 40% more life per extra player inside.
 - **Item quantity** gives kills extra rolls of their loot. **Item rarity** makes Normal monsters drop gear like Magic ones (and Magic like Rare) now and then.
+- **Buying maps:** **Maren Quill**, the Cartographer, in Lanternfall's market hall sells Normal Tier 1 maps for **1,000 gold** each once you are level 75 and past the endgame gate. Talk to her and click **Buy a Tier 1 map**. Magic and Rare maps can't be bought: you find them.
 - **Finding maps:** map monsters drop maps (more from Magic and Rare monsters, more with item quantity), sometimes a tier lower. Outside maps, monsters in World Tier 6 and 7 drop Tier 1 maps once you can run them. Killing a map's boss gives everyone inside a map of that tier, and 30% of the time one of the next tier too.
+- **Loot chests:** every map has a chest in one of its rooms, often two (Rare maps always two). The first player to open one fills it for everyone: materials from every realm's mods, potions and elixirs, inks, Apotheosis materials, spell scrolls, a chance of a sigil, affixed gear (Mythic possible), and sometimes a jewel and a skill gem. Item quantity adds more of everything, item rarity makes the gear better, and higher map tiers give more.
 - **Completing a map:** kill the boss. Everyone inside gets gold, 1 to 3 skill gems, a jewel, XP, maps and a chance at a Scroll of Unlearning, and an exit pad appears by the boss.
-- **Opening a map:** your hideout has a **Map Device** (a dark stone altar with a purple ring) near the Stash. Hold a map in your main hand, right-click the Device and click **[Open this map]**. The map is used up.
-- **Going in:** right-click the Device with an empty hand (or click **[Enter]** in chat). Each entry uses one of the map's **6 portals**, including coming back after a death. Your FTB Teams party can enter your map from the Map Device in their own hideout.
+- **The Map Device:** your hideout has one (a dark stone altar with a purple ring) near the Stash. Right-click it for its screen: the top row shows the open maps you can enter (yours and your party's), the bottom row shows the maps in your bags, and the middle row has help and **Close your map**. Sneak and right-click for the same in chat.
+- **Opening a map:** click a map in the Device's bottom row (or hold it and use `/map open` at the Device). The map is used up.
+- **Going in:** click the map in the Device's top row (or **[Enter]** in chat). Each entry uses one of the map's **6 portals**, including coming back after a death. Your FTB Teams party can enter your map from the Map Device in their own hideout.
 - **Going home:** step back onto the crying obsidian pad at the entrance, or type `/map leave`.
-- **One map at a time** per player. A map closes 60 minutes after it opens, 10 minutes after it's complete, or 5 minutes after it's empty with no portals left. Anyone still inside goes home.
+- **Closing a map:** click **Close your map** on the Device twice, or type `/map close`. It ends the map at once and sends anyone inside home.
+- **One map at a time** per player. Opening a new map closes your old one by itself when it's complete or out of portals and nobody is inside; otherwise close it first. A map also closes 60 minutes after it opens, 10 minutes after it's complete, or 10 seconds after it's empty with no portals left. Anyone still inside goes home.
 - **Inside:** nobody can break or place blocks, explosions break nothing, and `/hideout` doesn't work. Falling into the void puts you back at the entrance.
 
 | Command | What it does |
@@ -984,6 +996,7 @@ Like Path of Exile's maps: an endgame item that opens a private layout of random
 | `/map open` | Opens the map in your main hand (stand at the Map Device) |
 | `/map enter` | Goes into your map or your party's (stand at the Map Device) |
 | `/map leave` | Back to where you went in from |
+| `/map close` | Ends your map early (asks you to confirm); anyone inside goes home |
 
 ## 14. Coming soon
 
@@ -996,7 +1009,7 @@ These are planned or undecided. They are **not** in the game yet.
 | Lanternfall's look | 🚧 | The first hand-built pass is in. NPCs still use the default Easy NPC skin |
 | Custom party mod | 💭 | Would replace FTB Teams parties and the 100-block sharing |
 | Class, level and ascendancy HUD | 💭 | Today: skill screen (K) and `/arpg info` |
-| Maps: hand-built rooms, the Cartographer | 🚧 | Maps work with placeholder rooms. The Cartographer will sell Normal Tier 1 maps for gold (see [Maps](#maps-)) |
+| Maps: hand-built rooms | 🚧 | Maps work with placeholder rooms; hand-built Crypt and Fortress rooms come next (see [Maps](#maps-)) |
 | Hunger and food | 💭 | Vanilla hunger for now. After playtesting: keep it, turn it off, or turn food into timed buffs |
 
 ## 15. Commands
@@ -1024,7 +1037,7 @@ Every command the pack adds, then the vanilla and mod commands an op needs most.
 | `/hideout setspawn` | Set where you and guests arrive. Stand on the spot in your own hideout |
 | `/hideout movestash` | Move your hideout's Stash to the block in front of you (also replaces a missing one) |
 | `/stash` | Lists your stash tabs and how full each is |
-| `/map`, `/map open`, `/map enter`, `/map leave` | Maps: see [Maps](#maps-) |
+| `/map`, `/map open`, `/map enter`, `/map leave`, `/map close` | Maps: see [Maps](#maps-) |
 | `/stash <number>` | Opens that tab. Stand at a Stash block |
 | `/stash buy` / `/stash buy confirm` | Shows the price of your next tab / pays it |
 | `/stash rename <number> <name>` | Names a tab. Use quotes for spaces: `/stash rename 2 "Boss loot"` |
@@ -1050,6 +1063,7 @@ Every command the pack adds, then the vanilla and mod commands an op needs most.
 | `/arpg town info` | Where Lanternfall is and whether its bell is in place |
 | `/arpg town tp` | Teleports you to the plaza |
 | `/arpg town npcs` | Respawns the townsfolk at their spots |
+| `/arpg maps reward <player> <tier> <rarity>` | Gives a player a random map (used by Atlas quest rewards) |
 | `/arpg town build` | Builds Lanternfall centred on you. Only in a world that has none yet |
 | `/arpg town rebuild` | Places the town's tiles again at the same spot. Undoes every change inside the town |
 | `/arpg town export` | Saves the town as it stands into `<world>/generated/arpg/structures/lanternfall/` |
@@ -1210,7 +1224,7 @@ Three layers, from cheapest to most thorough. The first two run on GitHub by the
 | `/arpg selftest data` | Every id the pack uses exists: bosses, dimensions, kit and reward items and spells, keystone effects, skill tree attributes, quest items, entities and advancements. Also the Stash: the block exists and stands in Lanternfall, a tab saves and loads every slot with its item data, a change is saved at once, an item from a missing mod is kept aside (once), and buying a tab takes the gold |
 | `/arpg selftest story` | Chapter 3: the six Hollow Crew summon with their names and health, Marrow's camp template places (in the sky above you, then cleared), and (fake player) Fen's dog tag check and hand-in |
 | `/arpg selftest hideout` | Hideouts: a fake player can't break a block or hurt a cow in a plot that isn't theirs, and can break the block in their own. (`data` also checks the hideout dimension exists, the plot edges, that an island builds, and that the attack and spell hooks are live) |
-| `/arpg selftest maps` | Maps: builds a real Crypt map, checks its entrance pad, monster and boss spots, that it has a boss and at least 10 monsters, and that no markers are left, completes it (exit pad) and closes it. (`data` also checks the maps dimension, every theme's pools and pieces, the modifier rolls that a map item reads back what was written, that every theme has monsters and a boss that exist, and that monster modifiers link to pack modifiers) |
+| `/arpg selftest maps` | Maps: builds a real Crypt map, checks its entrance pad, monster and boss spots, that it has a boss and at least 10 monsters, that no markers are left, and that a loot chest stands and fills, completes it (exit pad) and closes it. (`data` also checks the maps dimension, every theme's pools and pieces, the modifier rolls that a map item reads back what was written, that every theme has monsters and a boss that exist, that monster modifiers link to pack modifiers, and that the Cartographer has her spot, dialogue and a gated buy reply) |
 | `/arpg selftest safety` | An item lying in town stays there; on a server console (fake player) also that an item dropped in town goes back to the inventory and that a refused block placement in town keeps the item |
 | `/arpg selftest guards` | A zombie appears 4 blocks from the west gate guard's post: the guard must hurt it, then walk back to its post. Then the guard is shut in a glass box in the sky: it must notice it can't walk home and be recalled to its post. Last, the two guards are swapped onto each other's posts: each must walk back to its own |
 | `/arpg selftest npc` | NPC pathfinding on glass courses in the sky above spawn: a test NPC must walk around a wall, step up a 1-block ledge without rising more than a jump, give up on a goal sealed in glass without climbing the wall, and two NPCs walking head-on must pass each other without being shoved off their line |
@@ -1324,6 +1338,9 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 Newest first. One line per pack update that changes how the game plays.
 
 - **2026-12-14:** Cinderhold, the Ledger's foundry town in the Nether, is built in every world (existing ones too, on the next server start). It has a waystone, a Stash, a Gemcutter's Bench and new townsfolk with story dialogue. See [Cinderhold](#cinderhold-the-nether).
+- **2026-12-14:** Maps have loot chests: one or two per map, filled from every mod's loot by map tier, item quantity and item rarity.
+- **2026-12-14:** The Map Device has a screen: click a map to open it or enter it, and close your map early with its Close button (or `/map close`). A used-up or finished map no longer blocks opening a new one.
+- **2026-12-14:** The Cartographer, Maren Quill, sells Normal Tier 1 maps for 1,000 gold in Lanternfall's market hall, and the new **Atlas** quest chapter follows your maps from the first one to Tier 3. See [Maps](#maps-).
 - **2026-12-14:** Maps have monsters: Magic and Rare packs in every room, a boss with a boss bar, map modifiers on every monster, item quantity and rarity, map drops, and a reward for everyone inside when the boss dies. See [Maps](#maps-).
 - **2026-12-12:** Maps (early version): a Map Device in every hideout opens Tier 1 to 3 maps (Normal, Magic or Rare) into a random layout for you and your party, with 6 portals. Monsters and loot come in the next update. See [Maps](#maps-).
 - **2026-12-11:** Character sheet: press **C** for your level, XP, life and mana plus Offence, Defence and Misc tabs with every damage, speed, resistance, armor and evasion number. See [Your character sheet](#your-character-sheet-press-c). C was vanilla's "Save Hotbar Activator" (creative only); that key is now unbound unless you had changed it.

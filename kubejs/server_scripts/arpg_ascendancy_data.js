@@ -1966,6 +1966,12 @@ const ARPG_ASC_FX = {
    "summon"
   ]
  ],
+ "arpg_nt_necromancer_bone_notable_2": [
+  [
+   "summon_cd",
+   0.1
+  ]
+ ],
  "arpg_nt_necromancer_bone_notable_3": [
   [
    "hit_effect",
@@ -1976,6 +1982,12 @@ const ARPG_ASC_FX = {
    "summon"
   ]
  ],
+ "arpg_nt_necromancer_bone_notable_4": [
+  [
+   "summon_cd",
+   0.1
+  ]
+ ],
  "arpg_nt_necromancer_bone_notable_5": [
   [
    "kill_effect",
@@ -1984,12 +1996,24 @@ const ARPG_ASC_FX = {
    0
   ]
  ],
+ "arpg_nt_necromancer_bone_notable_6": [
+  [
+   "summon_cd",
+   0.1
+  ]
+ ],
  "arpg_nt_necromancer_bone_notable_7": [
   [
    "splash",
    0.15,
    2,
    "summon"
+  ]
+ ],
+ "arpg_nt_necromancer_bone_notable_8": [
+  [
+   "summon_cd",
+   0.1
   ]
  ],
  "arpg_nt_necromancer_blood_notable_1": [
