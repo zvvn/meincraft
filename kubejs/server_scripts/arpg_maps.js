@@ -24,9 +24,8 @@
 // blocks, buckets, fire and spawn eggs do nothing, /hideout is blocked (leave by the pad or /map leave), and
 // falling into the void or going past the plot edge puts you back at the entrance.
 //
-// Not yet (next steps of the design): monsters and the boss at the markers, modifier effects, item quantity
-// and rarity on kills, map drops, the reward chest, the Cartographer. Admins can mark a map complete with
-// /arpg maps complete <plot> to test the exit pad.
+// Monsters, the boss, modifier effects, item quantity and rarity, map drops and the completion reward:
+// arpg_maps_monsters.js. Admins can mark a map complete with /arpg maps complete <plot> to test the exit pad.
 //
 // /map                       your open map, if any
 // /map open                  open the map in your main hand (at a Map Device)
@@ -429,12 +428,18 @@ const arpgMpBuild = (server, d, owner, done) => {
         })
         r.put('spots', spots)
         arpgMpPad(server, plan.entry.x, plan.entry.y, plan.entry.z)
-        r.putString('state', 'open')
-        r.putLong('opened', arpgMpNow(server))
-        arpgMpForceload(server, slot, false)
-        console.info(`[maps] plot ${slot} open: ${d.theme} tier ${d.tier} ${d.rarity} for ${owner.name}, ${marks.length} markers, ` +
-          `${plan.packs.length} monster spots, boss at ${plan.boss.x} ${plan.boss.y} ${plan.boss.z}`)
-        done(slot, null)
+        // monsters and the boss (arpg_maps_monsters.js), a few spots per tick, while the plot is still loaded
+        arpgMmPopulate(server, slot, d, plan, (count) => {
+          var r2 = arpgMpGet(server, slot)
+          if (!r2) { done(-1, 'closed while it was being built'); return }
+          r2.putString('state', 'open')
+          r2.putLong('opened', arpgMpNow(server))
+          r2.putInt('monsters', count)
+          arpgMpForceload(server, slot, false)
+          console.info(`[maps] plot ${slot} open: ${d.theme} tier ${d.tier} ${d.rarity} for ${owner.name}, ${marks.length} markers, ` +
+            `${plan.packs.length} monster spots, ${count} monsters, boss at ${plan.boss.x} ${plan.boss.y} ${plan.boss.z}`)
+          done(slot, null)
+        })
       } catch (e) { fail(`scan: ${e}${e && e.stack ? '\n' + e.stack : ''}`) }
     }
     server.scheduleInTicks(ARPG_MAPS.SCAN_WAIT, scan)
@@ -452,6 +457,7 @@ const arpgMpTeleportIn = (player, slot) => {
 const arpgMpSendBack = (player, msg) => {
   const server = player.server, pd = player.persistentData
   pd.remove('arpg_map'); pd.remove('arpg_map_armed')
+  arpgMmPlayerMods(player, [])
   let level = null, s = null
   if (pd.contains('arpg_map_ret')) {
     var r = pd.getCompound('arpg_map_ret')
@@ -588,6 +594,7 @@ const arpgMpClose = (server, slot, why) => {
   const rec = arpgMpGet(server, slot)
   if (!rec) return false
   arpgMpAll(server).remove(String(slot))
+  arpgRun(server, `bossbar remove arpg:map_${slot}`)
   arpgMpPlayersIn(server, slot).forEach(p => arpgMpSendBack(p, Text.gray(why || 'The map collapses around you.')))
   const level = arpgMpLevel(server)
   if (level) {
@@ -806,6 +813,7 @@ const arpgMapsSelftest = (st, check) => {
   check('maps', 'quantity and rarity rise with tier and rarity', t1.iiq === 0 && t3.iiq > t1.iiq && t3.iir > t1.iir && t3.portals === 3)
   const pk = arpgMpLevel(server)
   check('maps', 'monster packs keep out of maps', !pk || arpgPkKeptOut(pk, 0, 0))
+  arpgMapsMonstersSelftest(st, check)
 }
 
 // Live part: builds a real Crypt map for a made-up owner, checks its markers and pads, closes it.
@@ -823,12 +831,14 @@ const arpgMapsBuildTest = (ctx, done) => {
       var spots = rec.getList('spots', 10).size()
       if (String(level.getBlock(e.x, e.y - 1, e.z).id) !== 'minecraft:crying_obsidian') res.push('no entrance pad')
       if (spots < 2) res.push(`only ${spots} monster spot(s)`)
+      if (!rec.contains('boss')) res.push('no boss')
+      if (rec.getInt('monsters') < 10) res.push(`only ${rec.getInt('monsters')} monster(s)`)
       if (arpgMpDist2(e, b) < 10 * 10) res.push('the boss spot is next to the entrance')
       if (arpgMpMarkers(level, slot, false).length) res.push('markers were left behind')
       if (!arpgMpComplete(server, slot)) res.push('could not complete')
       var x = arpgMpSpot(rec, 'x')
       if (String(level.getBlock(x.x, x.y - 1, x.z).id) !== 'minecraft:crying_obsidian') res.push('no exit pad after completion')
-      var info = `${spots} monster spots, boss ${Math.round(Math.sqrt(arpgMpDist2(e, b)))} blocks from the entrance`
+      var info = `${spots} monster spots, ${rec.getInt('monsters')} monsters, boss ${Math.round(Math.sqrt(arpgMpDist2(e, b)))} blocks from the entrance`
       arpgMpClose(server, slot, 'self-test')
       if (arpgMpGet(server, slot)) res.push('still open after closing')
       done(res.length ? ['FAIL', res.join('; ')] : ['PASS', `built, completed and closed a Crypt map: ${info}`])

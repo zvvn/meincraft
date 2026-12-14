@@ -15,7 +15,8 @@ const ARPG = {
     'twilightforest:twilight_forest': 2.0,   // VERIFY dimension id
     'deeperdarker:otherside': 4.0,           // VERIFY dimension id
     'aether:the_aether': 7.0,                // VERIFY dimension id
-    'minecraft:the_end': 7.0
+    'minecraft:the_end': 7.0,
+    'arpg:maps': 7.0                         // maps (arpg_maps.js)
   },
   ELITE_XP: 3.0,        // named mobs (Apotheosis elites and invaders carry custom names)
   BOSS_XP: 20.0,
@@ -144,6 +145,9 @@ const arpgDim = (entity) => String(entity.level.dimension)
 // World Tier (1-7) of the zone an entity is in.
 const arpgZoneTier = (entity) => {
   const dim = arpgDim(entity)
+  if (dim === 'arpg:maps') {   // a map counts as its own World Tier (arpg_maps_monsters.js)
+    try { var mt = arpgMpZoneTier(entity); if (mt) return mt } catch (e) { console.warn(`[maps] zone tier lookup failed: ${e}`) }
+  }
   for (const t of ARPG.WORLD_TIERS) { if (t.dims.indexOf(dim) >= 0) return t }
   return ARPG.WORLD_TIERS[0]
 }
