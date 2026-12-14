@@ -1,0 +1,17 @@
+{
+  "type": "apotheosis:affix_loot",
+  "conditions": [],
+  "entries": [
+    {
+      "pattern": {
+        "path_regex": "chests/map_gear_rare"
+      },
+      "chance": 1.0,
+      "rarities": [
+        "apotheosis:rare",
+        "apotheosis:epic",
+        "apotheosis:mythic"
+      ]
+    }
+  ]
+}

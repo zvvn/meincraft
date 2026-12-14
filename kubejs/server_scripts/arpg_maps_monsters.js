@@ -364,6 +364,7 @@ const arpgMmBossDied = (server, slot, rec) => {
       var up = Math.random() < ARPG_MAPS.BOSS_UP
       arpgMmGiveMap(p, tier)
       if (up) arpgMmGiveMap(p, tier + (tier < 3 ? 1 : 0))
+      arpgMpGrantDone(p, tier, String(rec.getString('rarity')), String(rec.getString('mods')).split(',').filter(x => x).length)
       p.tell(Text.gold(`Map reward: ${gold} gold, gems, ${up ? 'two maps' : 'a map'} and ${rw.xp[tier - 1]} XP.`))
     } catch (err) { console.error(`[maps] reward for ${p.username} failed: ${err}`) }
   })

@@ -1,0 +1,383 @@
+{
+	id: "65D0316D60E7CD2B"
+	group: ""
+	order_index: 12
+	filename: "atlas"
+	title: "Atlas"
+	icon: {
+		id: "kubejs:map"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "697F089FEE336DA8"
+			x: 0.0d
+			y: 0.0d
+			title: "The Cartographer"
+			description: [
+				"Maren Quill maps what the Storm has eaten. She keeps a stall in Lanternfall's market hall."
+				"Once you are level 75 and past the endgame gate, she has work for you: talk to her."
+			]
+			dependencies: [ ]
+			tasks: [
+				{
+					id: "684FB2ECA392E60E"
+					type: "advancement"
+					advancement: "arpg:gate/endgame"
+					criterion: "done"
+				}
+				{
+					id: "0EFE2E7B9B8AF7DC"
+					type: "advancement"
+					advancement: "arpg:story/talk_cartographer_ch7"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "69F5460D8210E152"
+					type: "command"
+					command: "/arpg maps reward {p} 1 normal"
+					permission_level: 2
+					silent: true
+					title: "A Normal Tier 1 map"
+				}
+				{
+					id: "164CEB68F3D38E07"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "5F30ED71EE70E7DA"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "1C6BACCBF3DCEC96"
+			x: 2.0d
+			y: -2.0d
+			title: "Paid in Gold"
+			description: [
+				"Buy a Tier 1 map from Maren. Plain maps cost gold; the cursed ones you have to find."
+			]
+			dependencies: [
+				"697F089FEE336DA8"
+			]
+			tasks: [
+				{
+					id: "64DC91F5D915CECF"
+					type: "advancement"
+					advancement: "arpg:maps/bought"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "0341309A614E6042"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "32220E6B6730516E"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "5775CABDE32BA3D0"
+			x: 2.0d
+			y: 0.0d
+			title: "Through the Door"
+			description: [
+				"Hold a map and right-click the Map Device in your hideout, next to your Stash."
+				"It opens a door into the place the map shows. Your party can walk through it too."
+			]
+			dependencies: [
+				"697F089FEE336DA8"
+			]
+			tasks: [
+				{
+					id: "4D2CC3FCA31A9C1D"
+					type: "advancement"
+					advancement: "arpg:maps/open"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "159DE8C057C6A079"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "66969753E0BD6128"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "2A48230F88F25B1C"
+			x: 4.0d
+			y: 0.0d
+			title: "Drowned Places"
+			description: [
+				"Clear a Tier 1 map and kill its boss. The way out appears where it falls, and every player inside gets paid."
+			]
+			dependencies: [
+				"5775CABDE32BA3D0"
+			]
+			tasks: [
+				{
+					id: "4226CB8C87B54DF8"
+					type: "advancement"
+					advancement: "arpg:maps/done_t1"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "12A9040F5A332F19"
+					type: "command"
+					command: "/arpg maps reward {p} 1 magic"
+					permission_level: 2
+					silent: true
+					title: "A Magic Tier 1 map"
+				}
+				{
+					id: "7FF4D27B52A76D8F"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "036EE918E96C3CA7"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "1B6D3FCF25674A50"
+			x: 4.0d
+			y: 2.0d
+			title: "Cursed Paper"
+			description: [
+				"Finish a Rare map. Rare maps carry three to six curses, and the worse they are, the more they pay."
+			]
+			dependencies: [
+				"2A48230F88F25B1C"
+			]
+			tasks: [
+				{
+					id: "38BFB51258036675"
+					type: "advancement"
+					advancement: "arpg:maps/done_rare"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "17453FD01C63638C"
+					type: "command"
+					command: "/arpg maps reward {p} 1 rare"
+					permission_level: 2
+					silent: true
+					title: "A Rare Tier 1 map"
+				}
+				{
+					id: "06364D067FECCC6C"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "74199DCD8698DC7E"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "67C0EF68409C960D"
+			x: 6.0d
+			y: 2.0d
+			title: "Six Curses"
+			description: [
+				"Finish a Rare map with all six curses on it."
+			]
+			dependencies: [
+				"1B6D3FCF25674A50"
+			]
+			tasks: [
+				{
+					id: "7EF63781D5DDDC40"
+					type: "advancement"
+					advancement: "arpg:maps/done_six"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "005E294E25D74B96"
+					type: "command"
+					command: "/arpg maps reward {p} 3 rare"
+					permission_level: 2
+					silent: true
+					title: "A Rare Tier 3 map"
+				}
+				{
+					id: "1F6854E5C71FE2A3"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+				{
+					id: "1AB019BE874E3F4D"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "54452CCBBDFBC198"
+			x: 6.0d
+			y: 0.0d
+			title: "Deeper Grey"
+			description: [
+				"Tier 2 maps open at level 86, once the Wither is dead. Clear one and kill its boss."
+			]
+			dependencies: [
+				"2A48230F88F25B1C"
+			]
+			tasks: [
+				{
+					id: "26B5B64E88FDBA77"
+					type: "advancement"
+					advancement: "arpg:maps/done_t2"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "4DEC51CAAF125142"
+					type: "command"
+					command: "/arpg maps reward {p} 2 rare"
+					permission_level: 2
+					silent: true
+					title: "A Rare Tier 2 map"
+				}
+				{
+					id: "70E93A2CDC2B042F"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "17DB1D07A8B72E27"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "209EC63252B0D6F1"
+			x: 8.0d
+			y: 0.0d
+			title: "The Edge of the Atlas"
+			description: [
+				"Tier 3 maps open at level 92. Their monsters are tougher and their loot is the best in the pack."
+				"Clear one and kill its boss."
+			]
+			dependencies: [
+				"54452CCBBDFBC198"
+			]
+			tasks: [
+				{
+					id: "1074C3AC61BEFA5E"
+					type: "advancement"
+					advancement: "arpg:maps/done_t3"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "04CE5A8F3D196B90"
+					type: "command"
+					command: "/arpg maps reward {p} 3 rare"
+					permission_level: 2
+					silent: true
+					title: "A Rare Tier 3 map"
+				}
+				{
+					id: "6A37D1AECC6BF9FA"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 32
+				}
+				{
+					id: "2E8D824999CD9993"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+				{
+					id: "4496F116A8E696D4"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 2"
+					permission_level: 2
+					silent: true
+					title: "+2 skill points"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+		}
+	]
+	quest_links: [ ]
+	images: [ ]
+}

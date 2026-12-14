@@ -1277,6 +1277,61 @@ const ARPG_NPCS = {
     }
   },
 
+  // The Cartographer (arpg_maps_shop.js): sells Normal Tier 1 maps for gold in the market hall, once maps are open to you.
+  cartographer: {
+    name: 'Maren Quill', title: 'the Cartographer', color: 'aqua',
+    hand: 'minecraft:map',
+    nodes: {
+      arrive: {
+        text: ['*A woman in an ink-stained coat is pinning a half-finished chart to a market post. Most of it is grey.',
+               'Mind the wet ones. I map what the Storm has eaten. It is mostly blank, and it is getting blanker.',
+               'Come back when you can walk into the grey and out again. Then we can talk business.'],
+        opts: [['What do you sell?', 'wares'], ['How do maps work?', 'howto']]
+      },
+      ch1: { same: 'arrive' }, ch2: { same: 'arrive' }, ch3: { same: 'arrive' }, ch3_end: { same: 'arrive' },
+      later: { same: 'arrive' }, ch4_ilse: { same: 'arrive' }, ch5: { same: 'arrive' }, ch5_truth: { same: 'arrive' },
+      ch6: {
+        text: ['The Storm is closer every week. My charts of the coast are wrong by Tuesday.',
+               '*She scratches out a village with one stroke of her pen.',
+               'When you\'ve stood where the old world ended, come and see me. I\'ll have something for you.'],
+        opts: [['What do you sell?', 'wares'], ['How do maps work?', 'howto']]
+      },
+      ch6_after: { same: 'ch6' },
+      ch7: {
+        text: ['There you are. You\'ve been past the edge, then. Good. Then you can read these.',
+               'The Storm keeps whole places inside it: crypts, fortresses, halls that drowned with their owners still inside. A map of one is a door to it.',
+               'Open one at the Map Device in your hideout, clear it, kill whatever holds it, and come back richer.'],
+        opts: [['Buy a Tier 1 map', 'buy', 'maps_open'], ['What do you sell?', 'wares'], ['How do maps work?', 'howto']]
+      },
+      ch7_bell: { same: 'ch7' },
+      end_silence: {
+        text: ['The Storm stopped where it stood. So did all its little drowned places. Perfect for mapping: nothing moves any more.',
+               'Except the things inside them. Those still move.'],
+        opts: [['Buy a Tier 1 map', 'buy', 'maps_open'], ['What do you sell?', 'wares'], ['How do maps work?', 'howto']]
+      },
+      end_toll: {
+        text: ['Everyone came home, and the places they left behind are still out there, empty and angry about it.',
+               'I have never sold so many maps. Odile wants a cut.'],
+        opts: [['Buy a Tier 1 map', 'buy', 'maps_open'], ['What do you sell?', 'wares'], ['How do maps work?', 'howto']]
+      },
+      wares: {
+        text: ['Plain maps. Tier 1, no curses on them, nothing fancy: a door, a place, and whatever is waiting.',
+               'The cursed ones, the Magic and the Rare, you\'ll have to find in the grey yourself. They drop from what lives there.',
+               'You can buy from me at level 75, once you\'ve passed the endgame gate.'],
+        opts: [['Buy a Tier 1 map', 'buy', 'maps_open']]
+      },
+      howto: {
+        text: ['Put a map in your hand and right-click the Map Device in your hideout, next to your Stash. It opens a door; you and your party walk through.',
+               'Each map has a boss. Kill it and the way out appears, with your pay. A map takes six trips through its door, fewer on some cursed ones, so try not to die much.',
+               'Tier 2 maps open after the Wither at level 86, and Tier 3 at level 92. Magic and Rare maps carry curses, and the worse the curse, the better the loot.']
+      },
+      buy: {
+        text: ['*Maren pulls a blank sheet from the rack, holds it up to the grey light, and starts to ink a door onto it.'],
+        need: 'maps_open', action: 'buy_map'
+      }
+    }
+  },
+
   guard: {
     name: 'Gate Guard', title: '', color: 'gray',
     hand: 'minecraft:iron_sword',
