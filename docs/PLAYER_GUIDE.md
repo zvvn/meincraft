@@ -63,7 +63,7 @@ Ascendancy trials (level 30 and 60) and bounties run alongside the chapters.
 7. ***Night Watch:*** talk to Sabeline again, then stand in the arch of the south gate and hold it against three waves until the bell rings. If you walk away, the fight is called off. Talk to her to try again.
 8. ***First Blood:*** kill 10 hostile monsters outside the walls.
 9. ***Tools of the Trade:*** talk to **Talsin Kell** at the forge (south-east), then craft an iron pickaxe and a shield. Reward: a full chainmail set.
-10. ***Learn Your Craft:*** talk to **Brother Fen** in the Choir's tower (west). Land a combo (Warrior, Paladin, Rogue), hit something with an arrow (Ranger) or cast a spell (casters), tick the box, and claim your class reward.
+10. ***Learn Your Craft:*** talk to **Brother Fen** in the Choir's tower (west) and use your class skill once: hold your starter weapon and press **V** (Warrior, Paladin, Rogue, Ranger with the bow), or cast a spell from your equipped spellbook (Sorcerer, Necromancer, or a Paladin's Heal). The quest ticks itself; then claim your class reward.
 11. ***Delve:*** find a dungeon: a YUNG's Better Dungeons crypt, a mineshaft or trial chambers. You get **Marrow's map**, a lore book. Read it and show it around town: the townsfolk have new things to say.
 
 **Along the way:** every level and every first-time quest gives a skill point, so press **K** often. Rewards that don't fit in your bags wait in your Lost & Found (`/arpg lostfound`).
@@ -281,8 +281,8 @@ Spells come from **Iron's Spells 'n Spellbooks**. Sorcerers and Necromancers liv
 Every active skill is a gem, like in Path of Exile. A gem is one spell at one level (*Fireball Gem, level 3*). Socket it into a weapon or a spellbook and the skill shows up on your spell wheel.
 
 - **Where:** at a **Gemcutter's Bench**. One stands next to every Stash: in your hideout and in Lanternfall's Gate Square.
-- **Socket:** hold the weapon or spellbook in your main hand and the gem in your off hand (F swaps hands), then right-click the Bench.
-- **Take out:** hold the weapon or book with an empty off hand and right-click the Bench. Your gems are listed in chat; click **[Take out]** (or type `/gems take <n>` while at the Bench). You always get the gem back at its level.
+- **The Bench screen:** right-click the Bench (with nothing to socket in your off hand) to open it. The **top row** shows your weapons and spellbooks: click one to pick it. The **middle row** shows the picked item's skills and, on a weapon, its support links: click a skill to take it out, or a support to unlink it (you always get it back at its level and grade). The **bottom row** shows the skill gems, support gems and Linking Sigils in your bags: click one to put it on the picked item.
+- **Quick way:** hold the weapon or spellbook in your main hand and the gem (or support, or sigil) in your off hand (F swaps hands), then right-click the Bench. **Sneak** and right-click for the old chat list with **[Take out]** and **[Unlink]** buttons (or type `/gems take <n>` while at the Bench).
 - **Weapons** (swords, axes, Epic Fight weapons, bows, crossbows, tridents, shields, staves) hold **1 skill**, cast while you hold the weapon in either hand. A new gem pushes the old one back into your inventory.
 - **Spellbooks** hold one skill per slot (copper 5, gold 8, netherite 12). Equip the book in its slot to use them.
 - **Level requirement:** a gem needs your character to be at least the level on its tooltip: level 1 gems at 1, level 2 at 8, then 16, 24, 34, 45, 56, 68, 80 and 92.
@@ -1023,7 +1023,6 @@ These are planned or undecided. They are **not** in the game yet.
 | Lanternfall's look | 🚧 | The first hand-built pass is in. NPCs still use the default Easy NPC skin |
 | Custom party mod | 💭 | Would replace FTB Teams parties and the 100-block sharing |
 | Class, level and ascendancy HUD | 💭 | Today: skill screen (K) and `/arpg info` |
-| Gemcutter's Bench screen | 🚧 | A screen for socketing gems ([PR 69](https://github.com/zvvn/meincraft/pull/69), not merged yet). Today: hold the items and right-click the Bench, or use `/gems` |
 | Maps: hand-built rooms | 🚧 | Maps work with placeholder rooms; hand-built Crypt and Fortress rooms come next (see [Maps](#maps-)) |
 | Hunger and food | 💭 | Vanilla hunger for now. After playtesting: keep it, turn it off, or turn food into timed buffs |
 
@@ -1079,9 +1078,9 @@ The character sheet is a key, not a command: press **C**.
 
 | Command | What it does |
 | --- | --- |
-| `/gems` | How skill gems and the Gemcutter's Bench work |
-| `/gems take <socket>` | Takes gem number `<socket>` out of the weapon or spellbook in your main hand |
-| `/gems unlink <link>` | Takes support gem number `<link>` off the weapon in your main hand |
+| `/gems` | How skill gems and the Gemcutter's Bench work. You rarely need the commands below: right-click the Bench to open its screen (sneak for the chat list) |
+| `/gems take <socket>` | Takes gem number `<socket>` out of the weapon or spellbook in your main hand. Stand at a Bench |
+| `/gems unlink <link>` | Takes support gem number `<link>` off the weapon in your main hand. Stand at a Bench |
 | `/gems shop` | Lists the gem shop with prices. Stand at a Gemcutter's Bench (next to each Stash). Click an entry to buy |
 | `/gems buy skill <spell>` / `support <id>` / `sigil` | Buys a level 1 skill gem, a lesser support gem or a Linking Sigil with gold. Same as clicking in `/gems shop` |
 
@@ -1433,6 +1432,7 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 Newest first. One line per pack update that changes how the game plays.
 
 - **2026-12-14:** The skill tree is rebuilt on Path of Exile 2's structure. **Strength, Dexterity and Intelligence** sections with hybrids between them, class starts on a **central circle** that joins them all, **travel nodes** (+5 to an attribute, shown on the character sheet and `/arpg attributes`; no stat effects yet), links at the second and fourth clusters, 30 jewel sockets. **Masteries are gone**: their 10% region skill damage moved onto notables, and the Bone summon route now uses 15% notables and +2% Cooldown Reduction small passives (Raise Dead still gets under 20 s). **24 keystones** (one per region plus 6 hybrid ones), no points-spent rule or one-per-region limit. Every node costs 1 point. **Ascendancies** now come from **four trials** (levels 30, 45, 60, 75) of 2 points each, and each ascendancy has a fourth major node. Everyone's talent and ascendancy points are refunded once; if you had done the old level 60 trial, it counts as trials 2 and 3.
+- **2026-12-14:** Fix: *Learn Your Craft* now ticks itself the first time you use any class skill, a skill gem in your weapon (V) or a spell from your spellbook, so Sorcerers and Necromancers can finish it too. The old tick box is gone.
 - **2026-12-14:** The **Ledger Gate**: a portal arch on Lanternfall's south lane carries you to Cinderhold and back. New chapter 2 quests lead there: *The Ledger's Road* (Odile's pass), *Cinderhold* and *Ledger Business*.
 - **2026-12-14:** Cinderhold is busier: market stalls round the plaza and along the main streets, small houses, sheds, forges, cranes and carts between the big buildings, paved yards and 48 more townsfolk. Existing worlds keep the old layout until an op runs `/arpg realmtown build cinderhold`.
 - **2026-12-14:** Town waystones are named after their town (Lanternfall, Cinderhold), and the outpost and camp waystones after their place, in existing worlds too. Before, they showed as unnamed.
@@ -1450,6 +1450,7 @@ Newest first. One line per pack update that changes how the game plays.
 
 - **2026-12-10:** Walkthrough covers the chapter 4 and 5 story (Ilse Marrow, the Warden escape, the Listening Post, the sky-dock raid). New section [15. Commands](#15-commands): every pack command for players and ops, plus useful vanilla and mod admin commands. Testing moved to [16. Admin and testing](#16-admin-and-testing).
 
+- **2026-12-14:** The Gemcutter's Bench has a screen: right-click it to pick a weapon or spellbook, click gems and supports from your bags to socket or link them, and click a socketed one to take it out. Sneak for the old chat version.
 - **2026-12-10:** Scrolls in loot now show up as skill gems already: on the ground (mob drops) and in chests and barrels as you open them.
 - **2026-12-10:** Gems level up from 10% of your kill XP. Linking Sigils add support links (up to 5 per weapon). Ten new supports: Chill, Arc, Venom, Culling Strike, Executioner, Detonate, Minion Vigor, Swift Minions, Lifetap and Rallying. See [Skill gems](#skill-gems).
 - **2026-12-10:** The skill tree scales skill gems: Attack skills count as melee and Bow skills as arrows for every tree node, each mastery ring has a new "10% more damage with <region> skills" option, and ascendancy capstones give +1 level to themed gems. See [Skill gems](#skill-gems).

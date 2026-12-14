@@ -197,6 +197,7 @@ const ARPG_SELFTEST_IDS = {
   "arpg:boss/twilightforest_minoshroom",
   "arpg:boss/twilightforest_naga",
   "arpg:class_chosen",
+  "arpg:class_skill",
   "arpg:elites_3",
   "arpg:gate/early",
   "arpg:gate/endgame",

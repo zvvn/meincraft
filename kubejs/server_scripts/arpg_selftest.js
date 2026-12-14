@@ -167,6 +167,7 @@ const arpgStData = (st) => {
   arpgGemsSelftest(st, check)
   arpgSkillsSelftest(st, check)
   arpgGemLootSelftest(st, check)
+  arpgGemsGuiSelftest(st, check)
   arpgPacksSelftest(st, check)
   arpgHollowSelftest(st, check)
   arpgCampSelftest(st, check)

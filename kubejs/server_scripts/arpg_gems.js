@@ -307,7 +307,7 @@ const arpgGmName = (spellId) => Text.translate(`spell.${arpgGmFull(spellId).repl
 const arpgGmHelp = (player) => {
   player.tell(Text.gold('Gemcutter’s Bench: ').append(Text.gray(
     'hold a weapon or spellbook in your main hand and a skill gem in your off hand, then right-click the Bench to socket it. ' +
-    'A support gem in your off hand links to a weapon\u2019s skill. Right-click with an empty off hand to see and take out its gems. ' +
+    'A support gem in your off hand links to a weapon\u2019s skill. Right-click with an empty off hand to open the Bench screen; sneak for this chat list. ' +
     'Two identical gems, one in each hand, combine into one a level higher. ')).append(Text.yellow('[Gem shop]').clickRunCommand('/gems shop')))
 }
 
@@ -353,25 +353,24 @@ const arpgGmCombine = (player, main, off) => {
   return 1
 }
 
-const arpgGmUseBench = (player) => {
-  const main = player.getMainHandItem(), off = player.getOffhandItem()
-  if (arpgGemOf(main) && arpgGemOf(off)) return arpgGmCombine(player, main, off)
-  const kind = arpgGmKind(main)
-  if (!kind) { arpgGmHelp(player); return 0 }
-  if (String(off.id) === ARPG_GM.SIGIL) return arpgGmUseSigil(player, main, off)
-  const sup = arpgSupportOf(off)
-  if (sup) {
-    var lr = arpgGmLink(main, sup)
-    if (!lr.ok) { player.tell(Text.yellow(lr.msg)); return 0 }
-    off.shrink(1)
-    arpgGmResync(player)
-    player.tell(Text.green(`Linked ${arpgSupName(sup.id, sup.grade)}: ${arpgSupText(sup.id, sup.grade)}.`))
-    console.info(`[gems] ${player.username} linked ${sup.id} ${sup.grade} to ${main.id}`)
-    arpgGmPanel(player, main)
-    return 1
-  }
-  const gem = arpgGemOf(off)
-  if (!gem) { arpgGmPanel(player, main); return 1 }
+// Link the support gem stack `supStack` (one is used) to `holder`. Returns 1 on success.
+const arpgGmDoLink = (player, holder, supStack) => {
+  const sup = arpgSupportOf(supStack)
+  if (!sup) return 0
+  const lr = arpgGmLink(holder, sup)
+  if (!lr.ok) { player.tell(Text.yellow(lr.msg)); return 0 }
+  supStack.shrink(1)
+  arpgGmResync(player)
+  player.tell(Text.green(`Linked ${arpgSupName(sup.id, sup.grade)}: ${arpgSupText(sup.id, sup.grade)}.`))
+  console.info(`[gems] ${player.username} linked ${sup.id} ${sup.grade} to ${holder.id}`)
+  return 1
+}
+
+// Socket the skill gem stack `gemStack` (one is used) into `holder`. Returns 1 on success.
+const arpgGmDoSocket = (player, holder, gemStack) => {
+  const gem = arpgGemOf(gemStack)
+  if (!gem) return 0
+  const kind = arpgGmKind(holder)
   const need = arpgGmReq(gem.level)
   if (arpgLevel(player) < need && !player.isCreative()) {
     player.tell(Text.red(`A level ${gem.level} gem needs character level ${need}.`))
@@ -385,17 +384,30 @@ const arpgGmUseBench = (player) => {
       return 0
     }
   }
-  const r = arpgGmSocket(main, gem)
+  const r = arpgGmSocket(holder, gem)
   if (!r.ok) { player.tell(Text.yellow(r.msg)); return 0 }
-  off.shrink(1)
+  gemStack.shrink(1)
   r.popped.forEach(g => arpgGive(player, arpgGemSpec(g.spell, g.level)))
   arpgGmResync(player)
   var msg = Text.green('Socketed ').append(arpgGmName(gem.spell).aqua()).append(Text.green(` level ${gem.level}.`))
   if (r.popped.length) msg = msg.append(Text.gray(' The old gem is back in your inventory.'))
   player.tell(msg)
   if (kind === 'book') player.tell(Text.gray('Equip the book in its spellbook slot to use its skills.'))
-  console.info(`[gems] ${player.username} socketed ${gem.spell} ${gem.level} into ${main.id}`)
+  console.info(`[gems] ${player.username} socketed ${gem.spell} ${gem.level} into ${holder.id}`)
   return 1
+}
+
+// Right-click with items in hand: two identical gems combine; a holder in the main hand takes the gem, support
+// or Linking Sigil in the off hand. Returns null when the hands hold nothing to act on (the screen opens instead).
+const arpgGmUseBench = (player) => {
+  const main = player.getMainHandItem(), off = player.getOffhandItem()
+  if (arpgGemOf(main) && arpgGemOf(off)) return arpgGmCombine(player, main, off)
+  const kind = arpgGmKind(main)
+  if (!kind) return null
+  if (String(off.id) === ARPG_GM.SIGIL) return arpgGmUseSigil(player, main, off)
+  if (arpgSupportOf(off)) { var l = arpgGmDoLink(player, main, off); if (l) arpgGmPanel(player, main); return l }
+  if (arpgGemOf(off)) return arpgGmDoSocket(player, main, off)
+  return null
 }
 
 BlockEvents.rightClicked(ARPG_GM.BLOCK, event => {
@@ -404,7 +416,14 @@ BlockEvents.rightClicked(ARPG_GM.BLOCK, event => {
   if (String(event.hand) === 'MAIN_HAND') {
     ARPG_GM_NEAR[String(p.uuid)] = { dim: String(b.level.dimension), x: b.x, y: b.y, z: b.z }
     try {
-      arpgGmUseBench(p)
+      // Sneak for the chat version. Items in hand act at once; otherwise the Bench screen opens (arpg_gems_gui.js).
+      var r = arpgGmUseBench(p)
+      if (r === null) {
+        if (p.isShiftKeyDown() || !arpgGgOpen(p)) {
+          if (arpgGmKind(p.getMainHandItem())) arpgGmPanel(p, p.getMainHandItem())
+          else arpgGmHelp(p)
+        }
+      }
     } catch (e) {
       console.error(`[gems] bench for ${p.username} failed: ${e}${e && e.stack ? '\n' + e.stack : ''}`)
       p.tell(Text.red(`The Gemcutter's Bench hit a script error: ${e}. It is in the server log; please report it.`))
@@ -504,14 +523,14 @@ const arpgGmAddLink = (holder) => {
   arpgGmSetData(holder, tag)
   return { ok: true, msg: '' }
 }
-const arpgGmUseSigil = (player, main, off) => {
+const arpgGmUseSigil = (player, main, off, quiet) => {
   const r = arpgGmAddLink(main)
   if (!r.ok) { player.tell(Text.yellow(r.msg)); return 0 }
   off.shrink(1)
   arpgGmResync(player)
   player.tell(Text.green(`The weapon now has ${arpgGmLinks(main)} support links.`))
   console.info(`[gems] ${player.username} used a Linking Sigil on ${main.id}`)
-  arpgGmPanel(player, main)
+  if (!quiet) arpgGmPanel(player, main)
   return 1
 }
 

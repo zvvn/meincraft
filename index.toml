@@ -14,7 +14,7 @@ hash = "b4b3ad1cffb3f8ef726f9a2be9f118cb9bfea8b23c0c49759879567b7fed4bfc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/awakening.snbt"
-hash = "3282c388849d34042256b2d541a7821ace76ab01adad1a766daef42ad9600232"
+hash = "ea0fadb3255801d8ba17daf3afd4459d251021c8eb8caea687c26b287541f606"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/bounties.snbt"
@@ -279,6 +279,10 @@ hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 [[files]]
 file = "kubejs/data/arpg/advancement/class_chosen.json"
 hash = "eab5f3064f03bad3da78a8a2a54df496bfcec959428b6668a97b1d9332e60f7d"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/class_skill.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/elites_3.json"
@@ -2586,11 +2590,15 @@ hash = "32624258b5f2c7723445c303087fb65bac14fc3c9b8de9a4f47ba6f290eebe67"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gems.js"
-hash = "b03633b509fc751661d8e637b104add360215582b94998e007400795fb6b4d7a"
+hash = "c4ec41fa0f76a17404d91e89fce0a0e7a66c1b8df17fe7ec0020a55141722fa6"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gems_data.js"
 hash = "acfd3e7ccb754d55c0fb103f0b2d506b1bfae117b32eba18d7f9a8d21a84283e"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_gems_gui.js"
+hash = "bbb225cf224eb0601b70365dbe12f2caacbc9a67cfacd525376ad16fc4cab959"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gems_loot.js"
@@ -2674,7 +2682,7 @@ hash = "848fd54db26032757023a5e9d1b817e3ce08cd70d759a1368657387839d1f726"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_quests.js"
-hash = "0d5f1b9e128058ddaf07557530dac9c2e969a5ddce6fbeef27fe9127a60563e0"
+hash = "b46241091f995f25af4598acf6875567e50bee76a309adb82d0c75091e77912b"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_realm_town_data_cinderhold.js"
@@ -2690,11 +2698,11 @@ hash = "caef176c7967e4cbbb6680e178933d0217bfb12a98bf7eba280dcbef2162914a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "726d47f778584e9ea2260c9bb67f2406de08d9c9e588b6ce7dda4b56332dc908"
+hash = "4c73816d31457e2673ba04f3aadda6848c51563927831a4717e5407e56aa691f"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
-hash = "ff426b562d80a97e7e813924584e8a60da60b1975f7b01bfcdb7c7c7ccd38749"
+hash = "4ae182a19827a4868f9f65ffff34a9d18ece00cc386e25cd50b796f0144a227c"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_siege.js"
@@ -2706,7 +2714,7 @@ hash = "707f543196ed300c0b0c5f7ae55ff61e9ca30a719b1680931b896da90cf7a2e5"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_skills.js"
-hash = "38e0ca22601e81d44329ce1055f8055757a496c98b739112601bd79d996e820d"
+hash = "7b872e721e1370a73935dc5043af7254ead92b55f8eb5adf540b358510f261a7"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_skyward.js"
