@@ -197,11 +197,13 @@ def chapter_awakening():
               ["Brother Fen keeps the Choir's tower in the west quarter, with its spellbooks and Inscription Table.",
                "\"A book in your hand is a paperweight.\"",
                "",
-               "Casters: put your spellbook in its slot and cast a spell from it.",
-               "Warriors, Paladins and Rogues fight with Epic Fight's combos: land one. Rangers: hit something with an arrow.",
-               "Talk to Fen, then tick the box when you have, and claim gear for your class."],
+               "Every class starts with a skill. Use it once:",
+               "Warriors, Paladins, Rogues and Rangers: hold your starter weapon (Rangers: the bow) and press V.",
+               "Sorcerers and Necromancers: equip your spellbook in its slot, hold R to pick a spell on the wheel, then press V to cast it.",
+               "Paladins can also cast Heal from their spellbook. Necromancers: Raise Dead or Blood Needles both count.",
+               "Talk to Fen as well, then claim gear for your class."],
               [talk_task(f"{k}/learn/talk", "fen", "ch1"),
-               checkmark(f"{k}/learn/t")],
+               adv_done(f"{k}/learn/skill", "arpg:class_skill")],
               [command_reward(f"{k}/learn/class", "/arpg questreward {p} learn", "Class reward: 2 scrolls or a weapon or armor piece"),
                quest_xp(f"{k}/learn", XP)],
               deps=[f"{k}/firstblood"]),
@@ -263,7 +265,7 @@ def boss_adv(entity):
 
 def write_advancements():
     impossible = '{\n  "criteria": {\n    "done": { "trigger": "minecraft:impossible" }\n  }\n}\n'
-    paths = [f"boss/{b.replace(':', '_')}" for b in QUEST_BOSSES] + [f"gate/{g}" for g in GATES] + ["elites_3"] \
+    paths = [f"boss/{b.replace(':', '_')}" for b in QUEST_BOSSES] + [f"gate/{g}" for g in GATES] + ["elites_3", "class_skill"] \
         + [f"trial/{s}_{l}" for s in ("challenge", "ascended") for l in (1, 2)] \
         + [f"story/talk_{n}_{st}" for n in STORY_NPCS for st in STORY_STAGES] + [f"story/{a}" for a in STORY_ADVS] \
         + [f"maps/{a}" for a in MAP_ADVS]

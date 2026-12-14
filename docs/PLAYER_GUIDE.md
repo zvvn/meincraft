@@ -63,7 +63,7 @@ Ascendancy trials (level 30 and 60) and bounties run alongside the chapters.
 7. ***Night Watch:*** talk to Sabeline again, then stand in the arch of the south gate and hold it against three waves until the bell rings. If you walk away, the fight is called off. Talk to her to try again.
 8. ***First Blood:*** kill 10 hostile monsters outside the walls.
 9. ***Tools of the Trade:*** talk to **Talsin Kell** at the forge (south-east), then craft an iron pickaxe and a shield. Reward: a full chainmail set.
-10. ***Learn Your Craft:*** talk to **Brother Fen** in the Choir's tower (west). Land a combo (Warrior, Paladin, Rogue), hit something with an arrow (Ranger) or cast a spell (casters), tick the box, and claim your class reward.
+10. ***Learn Your Craft:*** talk to **Brother Fen** in the Choir's tower (west) and use your class skill once: hold your starter weapon and press **V** (Warrior, Paladin, Rogue, Ranger with the bow), or cast a spell from your equipped spellbook (Sorcerer, Necromancer, or a Paladin's Heal). The quest ticks itself; then claim your class reward.
 11. ***Delve:*** find a dungeon: a YUNG's Better Dungeons crypt, a mineshaft or trial chambers. You get **Marrow's map**, a lore book. Read it and show it around town: the townsfolk have new things to say.
 
 **Along the way:** every level and every first-time quest gives a skill point, so press **K** often. Rewards that don't fit in your bags wait in your Lost & Found (`/arpg lostfound`).
@@ -1337,6 +1337,7 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-14:** Fix: *Learn Your Craft* now ticks itself the first time you use any class skill, a skill gem in your weapon (V) or a spell from your spellbook, so Sorcerers and Necromancers can finish it too. The old tick box is gone.
 - **2026-12-14:** Cinderhold, the Ledger's foundry town in the Nether, is built in every world (existing ones too, on the next server start). It has a waystone, a Stash, a Gemcutter's Bench and new townsfolk with story dialogue. See [Cinderhold](#cinderhold-the-nether).
 - **2026-12-14:** Maps have loot chests: one or two per map, filled from every mod's loot by map tier, item quantity and item rarity.
 - **2026-12-14:** The Map Device has a screen: click a map to open it or enter it, and close your map early with its Close button (or `/map close`). A used-up or finished map no longer blocks opening a new one.
