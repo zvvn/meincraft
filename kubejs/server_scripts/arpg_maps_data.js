@@ -110,6 +110,7 @@ const ARPG_MAPS = {
   // Boss: a map of the same tier for everyone inside, BOSS_UP chance of one tier higher (Tier 3: a second Tier 3 map).
   BOSS_UP: 0.3,
   // Completion reward for everyone inside: gold x tier multiplier x (1 + IIQ), gems, a jewel, scroll chance, XP.
+  SHOP_PRICE: 1000,   // gold for a Normal Tier 1 map from the Cartographer (arpg_maps_shop.js)
   REWARD: { gold: 300, goldMult: [1.5, 2, 3], gems: [1, 3], jewel: 1.0, respec: 0.1, xp: [20000, 40000, 70000] },
 
   // Rare map names: one word from each list ("Gloom Maw").

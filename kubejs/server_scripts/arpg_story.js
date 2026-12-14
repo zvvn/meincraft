@@ -15,13 +15,13 @@ const ARPG_NPC_ENTITY = 'easy_npc:humanoid'
 const ARPG_NPC_FALLBACK = 'minecraft:villager'
 const ARPG_STORY_STAGES = ['arrive', 'ch1', 'ch2', 'ch3', 'ch3_end', 'later', 'ch4_ilse', 'ch5', 'ch5_truth', 'ch6', 'ch6_after', 'ch7', 'ch7_bell', 'end_silence', 'end_toll']
 const ARPG_TALK_RANGE = 8
-const ARPG_STORY_CHECKS = ['has_roster', 'has_tags', 'has_murals', 'has_knife', 'told_wren', 'escape_ready', 'dock_done', 'siege_ready', 'siege_retry', 'siege_drill', 'siege_past', 'has_wool', 'can_choose']
-const ARPG_STORY_ACTIONS = ['surge_ready', 'roster', 'names', 'crew_home', 'murals', 'escape', 'waited', 'knife', 'knife_home', 'harbinger_spec', 'lifeboat', 'dock_ready', 'ledger_price', 'harrow_truth', 'ilse_note', 'fen_rings', 'fen_rang', 'siege_start', 'siege_drill', 'ilse_told', 'hallowmere', 'wool', 'old_choir', 'last_ringer', 'end_silence', 'end_toll']
+const ARPG_STORY_CHECKS = ['has_roster', 'has_tags', 'has_murals', 'has_knife', 'told_wren', 'escape_ready', 'dock_done', 'siege_ready', 'siege_retry', 'siege_drill', 'siege_past', 'has_wool', 'can_choose', 'maps_open']
+const ARPG_STORY_ACTIONS = ['surge_ready', 'roster', 'names', 'crew_home', 'murals', 'escape', 'waited', 'knife', 'knife_home', 'harbinger_spec', 'lifeboat', 'dock_ready', 'ledger_price', 'harrow_truth', 'ilse_note', 'fen_rings', 'fen_rang', 'siege_start', 'siege_drill', 'ilse_told', 'hallowmere', 'wool', 'old_choir', 'last_ringer', 'end_silence', 'end_toll', 'buy_map']
 const ArpgStoryBuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 
 // Which NPC stands on which town spot (spots come from tools/gen_town.py)
 const ARPG_NPC_SPOTS = {
-  harrow: 'harrow', sabeline: 'sabeline', odile: 'odile', fen: 'fen', tamsin: 'tamsin',
+  harrow: 'harrow', sabeline: 'sabeline', odile: 'odile', fen: 'fen', tamsin: 'tamsin', market: 'cartographer',
   guard_w: 'guard', guard_e: 'guard'
 }
 
@@ -53,22 +53,25 @@ const arpgNpcSummonNbt = (key, npc, face) => {
   return nbt
 }
 
-const arpgTownSpawnNpcs = (server) => {
+// One townsperson on their spot (any old body there is removed first). Returns false when the town has no such spot.
+const arpgTownSpawnNpc = (server, spot) => {
+  const key = ARPG_NPC_SPOTS[spot]
+  const s = key ? arpgTownSpot(server, spot) : null
+  if (!s) return false
   const level = server.overworld()
   const ent = ArpgStoryBuiltIn.ENTITY_TYPE.containsKey(ArpgRL.parse(ARPG_NPC_ENTITY)) ? ARPG_NPC_ENTITY : ARPG_NPC_FALLBACK
+  level.getChunk(s.x >> 4, s.z >> 4)
+  arpgRun(server, `execute in minecraft:overworld run kill @e[tag=arpg_npc_${key},x=${s.x},y=${s.y},z=${s.z},distance=..3]`)
+  let nbt = arpgNpcSummonNbt(key, ARPG_NPCS[key], s.face)
+  if (ent === ARPG_NPC_FALLBACK) nbt += ',NoAI:1b,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}'
+  arpgRun(server, `execute in minecraft:overworld run summon ${ent} ${s.x + 0.5} ${s.y} ${s.z + 0.5} {${nbt}}`)
+  return true
+}
+
+const arpgTownSpawnNpcs = (server) => {
   let n = 0
-  Object.keys(ARPG_NPC_SPOTS).forEach(spot => {
-    const key = ARPG_NPC_SPOTS[spot]
-    const s = arpgTownSpot(server, spot)
-    if (!s) return
-    level.getChunk(s.x >> 4, s.z >> 4)
-    arpgRun(server, `execute in minecraft:overworld run kill @e[tag=arpg_npc_${key},x=${s.x},y=${s.y},z=${s.z},distance=..3]`)
-    let nbt = arpgNpcSummonNbt(key, ARPG_NPCS[key], s.face)
-    if (ent === ARPG_NPC_FALLBACK) nbt += ',NoAI:1b,VillagerData:{profession:"minecraft:none",level:1,type:"minecraft:plains"}'
-    arpgRun(server, `execute in minecraft:overworld run summon ${ent} ${s.x + 0.5} ${s.y} ${s.z + 0.5} {${nbt}}`)
-    n++
-  })
-  console.info(`[story] spawned ${n} townsfolk as ${ent}`)
+  Object.keys(ARPG_NPC_SPOTS).forEach(spot => { if (arpgTownSpawnNpc(server, spot)) n++ })
+  console.info(`[story] spawned ${n} townsfolk`)
   return n
 }
 
@@ -86,6 +89,7 @@ const arpgTownSpawnNpcs = (server) => {
 //   siege_past  the town already fell (someone else's Fen rang)
 //   dock_done   held the sky-dock against the Ledger and hasn't told Odile yet (chapter 5)
 //   can_choose  the Wither is dead and no ending chosen yet (chapter 7, arpg_end.js)
+//   maps_open   may run Tier 1 maps (level 75 and the endgame gate; arpg_maps.js)
 //   escape_ready  next to city Ilse, not out yet and not already running (arpg_otherside.js)
 const arpgStoryCheck = (player, check) => {
   if (!check) return true
@@ -101,6 +105,7 @@ const arpgStoryCheck = (player, check) => {
   if (check === 'siege_drill') return arpgSiegeDrill(player)
   if (check === 'siege_past') return arpgSiegeFlag(player.server, 'done')
   if (check === 'can_choose') return arpgEndCanChoose(player)
+  if (check === 'maps_open') return arpgMpLocked(player, 1) == null
   if (check === 'dock_done') return arpgAdvDone(player, 'arpg:story/dock') && !arpgAdvDone(player, 'arpg:story/ledger')
   return false
 }
@@ -194,6 +199,8 @@ const arpgTalkAction = (player, action) => {
     arpgEndChoose(player, 'silence', false)
   } else if (action === 'end_toll') {
     arpgEndChoose(player, 'toll', false)
+  } else if (action === 'buy_map') {
+    arpgMpShopBuy(player)
   } else if (action === 'hallowmere') {
     if (!player.tags.contains('arpg_hallowmere')) {
       arpgGiveLore(player, 'hallowmere')

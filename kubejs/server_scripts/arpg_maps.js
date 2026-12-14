@@ -509,6 +509,7 @@ const arpgMpOpen = (player) => {
       return
     }
     if (!p) return
+    arpgMpGrant(p, 'open')
     p.tell(Text.gold('Your map is open. ').append(Text.green('[Enter]').clickRunCommand(`/map enter ${slot}`))
       .append(Text.gray(` (${arpgMpGet(server, slot).getInt('portals')} portals; use the Map Device)`)))
     try {
@@ -750,6 +751,17 @@ ServerEvents.commandRegistry(event => {
               .then(Commands.argument('theme', Arguments.WORD.create(event))
                 .executes(ctx => op(ctx, src => give(src, Number(Arguments.INTEGER.getResult(ctx, 'tier')), String(Arguments.WORD.getResult(ctx, 'rarity')),
                   String(Arguments.WORD.getResult(ctx, 'theme')))))))))
+        // quest rewards: /arpg maps reward <player> <tier> <rarity>
+        .then(Commands.literal('reward')
+          .then(Commands.argument('target', Arguments.PLAYER.create(event))
+            .then(Commands.argument('tier', Arguments.INTEGER.create(event))
+              .then(Commands.argument('rarity', Arguments.WORD.create(event))
+                .executes(ctx => op(ctx, src => {
+                  const tier = Number(Arguments.INTEGER.getResult(ctx, 'tier')), rarity = String(Arguments.WORD.getResult(ctx, 'rarity'))
+                  if (!ARPG_MAPS.TIERS[tier] || !ARPG_MAPS.RARITIES[rarity]) { src.sendFailure(Text.red('Tier is 1 to 3; rarity is normal, magic or rare.')); return 0 }
+                  arpgGive(Arguments.PLAYER.getResult(ctx, 'target'), arpgMapSpec(arpgMpRoll(tier, rarity, null)))
+                  return 1
+                }))))))
         .then(Commands.literal('list').executes(ctx => op(ctx, src => {
           const slots = arpgMpSlots(src.server)
           src.sendSystemMessage(Text.gold(`${slots.length} map(s) open (cap ${ARPG_MAPS.MAX_OPEN}).`))
@@ -785,6 +797,7 @@ const arpgMapsSelftest = (st, check) => {
   const server = st.server
   check('maps', `dimension ${ARPG_MAPS.DIM}`, arpgMpLevel(server) != null)
   check('maps', 'ExplosionEvent.Detonate hook', ARPG_MP_HOOKS.explosion)
+  arpgMapsShopSelftest(st, check)
   const pools = arpgStDynReg(server, ArpgStRegistries.TEMPLATE_POOL)
   const mgr = server.getStructureManager()
   Object.keys(ARPG_MAPS.THEMES).forEach(th => {
