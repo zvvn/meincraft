@@ -9,6 +9,10 @@ file = "config/ftbquests/quests/chapter_groups.snbt"
 hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/atlas.snbt"
+hash = "b4b3ad1cffb3f8ef726f9a2be9f118cb9bfea8b23c0c49759879567b7fed4bfc"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/awakening.snbt"
 hash = "3282c388849d34042256b2d541a7821ace76ab01adad1a766daef42ad9600232"
 
@@ -297,6 +301,34 @@ file = "kubejs/data/arpg/advancement/gate/mid.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
+file = "kubejs/data/arpg/advancement/maps/bought.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/maps/done_rare.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/maps/done_six.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/maps/done_t1.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/maps/done_t2.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/maps/done_t3.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/maps/open.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
 file = "kubejs/data/arpg/advancement/story/crew_home.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
@@ -422,6 +454,66 @@ hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/story/talk_archivist_later.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_cartographer_arrive.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_cartographer_ch1.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_cartographer_ch2.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_cartographer_ch3.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_cartographer_ch3_end.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_cartographer_ch4_ilse.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_cartographer_ch5.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_cartographer_ch5_truth.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_cartographer_ch6.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_cartographer_ch6_after.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_cartographer_ch7.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_cartographer_ch7_bell.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_cartographer_end_silence.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_cartographer_end_toll.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/talk_cartographer_later.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
@@ -1213,6 +1305,18 @@ file = "kubejs/data/arpg/function/jewel_socket_open.mcfunction"
 hash = "714ec0d4cc773deb6047a14936e5a936e24da31a8c1bc0f2f83305f24694626c"
 
 [[files]]
+file = "kubejs/data/arpg/loot_modifiers/chest_gear_map_common.json"
+hash = "485cc4c7eaf7bbb21ae608d626d23c653ea19f571c2bbd31ef4f3e4d06bd3330"
+
+[[files]]
+file = "kubejs/data/arpg/loot_modifiers/chest_gear_map_magic.json"
+hash = "10a4a45b16902dd9f7942e5edf88551924b354b69d6cf079e8f3374526fac807"
+
+[[files]]
+file = "kubejs/data/arpg/loot_modifiers/chest_gear_map_rare.json"
+hash = "9d6acf11ed0ca3d02f73651a6d1459af925a7482169d4d04b5f4d24f4b6fe88a"
+
+[[files]]
 file = "kubejs/data/arpg/loot_modifiers/mob_gear_map_t6.json"
 hash = "d6023a15a953cae3a4703a1c1feb86c0a1d994fbbdb784a031edbe04989b032e"
 
@@ -1339,6 +1443,26 @@ hash = "b0b33f96f30142d5ed178c53b0f399c0f26fda2c876777d1d9c039a83d5e2732"
 [[files]]
 file = "kubejs/data/arpg/loot_modifiers/mob_loot_t7.json"
 hash = "538eec37acf7ea5e45cd84faa36ad0bc07cc5a4c660a337638f8a5264efd3e3b"
+
+[[files]]
+file = "kubejs/data/arpg/loot_table/chests/map_gear_common.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/arpg/loot_table/chests/map_gear_magic.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/arpg/loot_table/chests/map_gear_rare.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/arpg/loot_table/chests/map_t6.json"
+hash = "20e9faf5b5b0419663fb32a08850da2bcbcfcc05463ddd53c9933b1e4e94fd99"
+
+[[files]]
+file = "kubejs/data/arpg/loot_table/chests/map_t7.json"
+hash = "ba871eb31fe5918681aa6d64c9e4a1eb6f111b12396609907cdea4ccc3e60ea2"
 
 [[files]]
 file = "kubejs/data/arpg/loot_table/zone/t1.json"
@@ -1474,7 +1598,7 @@ hash = "17fc986f1a2354d53923e75615ccaf2ec6558b3c6b7e75ee1b861de5fda46846"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/definitions.json"
-hash = "e2d9cc014be9e5e37f5f7359acf01d6e13fb1f3656bec119d8618204bf937400"
+hash = "33b5def8d2dda84c35fd4e39b470ace057cb167f8add9e0d42f6f0fe360a1196"
 
 [[files]]
 file = "kubejs/data/arpg/puffish_skills/categories/character/experience.json"
@@ -1802,7 +1926,7 @@ hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
 
 [[files]]
 file = "kubejs/data/neoforge/loot_modifiers/global_loot_modifiers.json"
-hash = "04f6c96f356678bb77b6b5d1d3c52f26b6ee7f9a7a2ecd69f639db30880e436a"
+hash = "0957c02e7620b06feff9c153ac9e81044d943236631adb2972f5b146e3b734f0"
 
 [[files]]
 file = "kubejs/server_scripts/00_arpg_config.js"
@@ -1810,7 +1934,7 @@ hash = "4b0f5ba40856a1e42cdc71ea28e9b6c9bf67dfece71e19816055231b4c5ffcdf"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_ascendancy_data.js"
-hash = "75286e48b57b36b52b9c4c9a39544e162af59b88bc0cceefd1e423a681256284"
+hash = "706cd13a83ece954a00f24e74fb12c350e3adb2b844e9e7b01437403ff277b4d"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_ascendancy_fx.js"
@@ -1910,15 +2034,27 @@ hash = "cbd4884dfe41dd8055b43ba8f5d89602e38432405b11f204b0de79bcf45a14d7"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_maps.js"
-hash = "e4a566205b285e0e1e2a2bbd0530fed46163cce1d6dc65da3df464a8c432a3f6"
+hash = "ceeca7c81d6c62b0395cbf94e03292755d13f86e9f9ea8e96c018c29d7c66a4c"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_maps_chests.js"
+hash = "a3d19d591d0c39a02c355449cefb826a8f9ac9bcfd9b92bdd9cb5d0e9ee58a21"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_maps_data.js"
-hash = "0aae6f3988b2b7b5cd2a0b23a6c35abedd205494b1f22af9a254f0a3159ab020"
+hash = "e88244fee90bc62f3f7dba8d4ba34e3796ef47cc2c8b9796b67f8ad2bd7eaeec"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_maps_device.js"
+hash = "472383f99d1ef40f71042dc0d881fd3fb5c1ea4280f9ad33b485c7305e5d3d16"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_maps_monsters.js"
-hash = "4de2ff9eaf846c76b16ac84660f00d57e5590617247ecec6e0ec28c8edee6de6"
+hash = "0ddba1550a5474b80050fca360864720b9d9cb3ee289aaafff335e93606d6e93"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_maps_shop.js"
+hash = "f0a9f23ae8127309c3d02239b85901e9709f98794559e8877b9363659f26a115"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_mobpacks.js"
@@ -1954,11 +2090,11 @@ hash = "d043525d42882ef9113f01e64ba0f88eddef6fcf673a44a269eb2c05dfcb22fe"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "fd8336840d40926b179f6a0eab0d3ee518ce501a048ef572bffd14b88f17df70"
+hash = "6a5e2f8d84f2d9e8cd7fe28ce94eb0dbb816a43e8bdb9bc5786fc563bc26c1a3"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
-hash = "66ccb498504925d81275e3314142cacc15523fa4a9e642a91ba8ac0f0c9fb1c3"
+hash = "edf21584bacd4c1eb00fdc66e8b4356bf72359f242daa636ebb598bc2a82b45c"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_siege.js"
@@ -1970,7 +2106,7 @@ hash = "707f543196ed300c0b0c5f7ae55ff61e9ca30a719b1680931b896da90cf7a2e5"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_skills.js"
-hash = "7f5afa39827a6439b5245ec0c27101eccade1ff7a85989191bf1a6cd5a5c4b33"
+hash = "38e0ca22601e81d44329ce1055f8055757a496c98b739112601bd79d996e820d"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_skyward.js"
@@ -1982,11 +2118,11 @@ hash = "2bfcbbbc53f206b4ce7673073015637c6bd23e86f6b747e057ca53e2cd9efcee"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story.js"
-hash = "8abf98d7e64a53efb6e4a24ce36fc3cc30dd30eaeffaee456a2c36d5d764125d"
+hash = "a7ef5b92bf217724f0638703fe9f3472fe4c6296a36bab3af068d9260e4d370c"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story_data.js"
-hash = "997f5ff5ba550c27517b8b67c6507939f434fb1a53ab92cfae2bb2cd97635f20"
+hash = "298ec8084f92b3e003bcfc286d10b1b5c2746fb329297953bfce262ec9497e73"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town.js"
