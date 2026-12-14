@@ -99,7 +99,7 @@ const arpgSiegeRing = (server) => {
 
 const arpgSiegeStart = (server, drill) => {
   if (ARPG_SIEGE_RUN || !arpgTownState(server)) return false
-  ARPG_SIEGE_RUN = { wave: -1, waveStart: 0, startAt: server.overworld().gameTime + ARPG_SIEGE.WARNING, empty: 0, drill: !!drill, players: [] }
+  ARPG_SIEGE_RUN = { wave: -1, waveStart: 0, startAt: arpgNow(server) + ARPG_SIEGE.WARNING, empty: 0, drill: !!drill, players: [] }
   arpgSiegeTell(server, drill
     ? 'Sabeline\'s whistle: the Storm is pushing at the breach again. To Bell Hill!'
     : 'On the horizon the grey stops, and turns, and comes. Every bell-ringer in Lanternfall knows what that sound was for. To Bell Hill!', 'gold')
@@ -176,7 +176,7 @@ ServerEvents.tick(event => {
   }
   const run = ARPG_SIEGE_RUN
   if (!run) return
-  const now = server.overworld().gameTime
+  const now = arpgNow(server)
   if (now < run.startAt) return
   const near = arpgSiegeInTown(server)
   near.forEach(p => { if (run.players.indexOf(p.username) < 0) run.players.push(p.username) })

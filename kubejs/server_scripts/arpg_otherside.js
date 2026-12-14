@@ -113,7 +113,7 @@ const arpgEscapeStart = (player, force) => {
   })
   if (!runners.length) runners.push(player)
   ARPG_ESCAPES[id] = { id: id, tag: tag, x: ox, y: oy, z: oz, lead: player.username, runners: runners.map(p => p.username),
-    level: player.level, start: player.level.gameTime, killed: false }
+    level: player.level, start: arpgNow(server), killed: false }
   if (ilse) { ilse.addTag(tag); ilse.addTag('arpg_escape_ilse') }
   // The Warden comes up out of the sculk somewhere behind you
   const w = arpgHollowSpot(player.level, ox, oy, oz, ARPG_ESCAPE.WARDEN_MIN, ARPG_ESCAPE.WARDEN_MAX)
@@ -179,14 +179,14 @@ const arpgEscapeEnd = (server, id) => {
 }
 
 const arpgEscapeFail = (player, why) => {
-  player.persistentData.putLong('arpg_escape_retry', player.level.gameTime + ARPG_ESCAPE.RETRY)
+  player.persistentData.putLong('arpg_escape_retry', arpgNow(player.server) + ARPG_ESCAPE.RETRY)
   player.tell(Text.gray(why).italic())
 }
 
 const arpgEscapeTick = (server) => {
   Object.keys(ARPG_ESCAPES).forEach(id => {
     const run = ARPG_ESCAPES[id]
-    const now = run.level.gameTime
+    const now = arpgNow(server)
     const warden = arpgEscapeWarden(run)
     const timedOut = now - run.start > ARPG_ESCAPE.TIMEOUT
     run.runners.slice().forEach(n => {
@@ -237,7 +237,7 @@ PlayerEvents.tick(event => {
   const p = event.player
   if (p.tickCount % 100 !== 61 || p.y > 0 || arpgDim(p) !== 'minecraft:overworld') return
   if (!p.tags.contains('arpg_gate_mid') || p.isSpectator() || arpgEscapeDone(p) || arpgEscapeOf(p)) return
-  if (p.level.gameTime < p.persistentData.getLong('arpg_escape_retry')) return
+  if (arpgNow(p.server) < p.persistentData.getLong('arpg_escape_retry')) return
   if (!arpgInAncientCity(p) || arpgIlseCityNear(p, 48)) return
   arpgIlseCitySpawn(p)
 })

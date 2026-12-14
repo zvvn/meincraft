@@ -73,6 +73,14 @@ file = "kubejs/assets/kubejs/textures/block/gem_bench_top.png"
 hash = "70dc9f9ec5631787b7fe0ea47648920a4bc3bcadeda237869547fdfdcad7df81"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/block/map_device_side.png"
+hash = "e89a8dc46effb28693baa7261a0b0a168d9cc5fa7c96c4bddb736e355cf1feb3"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/map_device_top.png"
+hash = "0695e9c5acea9c1dd3b40f23eabcb6c406a636022d94b48b735b7f7dc4e209e9"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/block/stash_bottom.png"
 hash = "0643ef6d8f9cf5766dd0cde37df563b9a5bedc5876ea867c577e6c022d53e7e8"
 
@@ -91,6 +99,10 @@ hash = "7b4a6cdc37b05e3feb7208a9bbfec2026270ce1e59b4ef55e2059dde1eae6867"
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/linking_sigil.png"
 hash = "2caad53701098e80c860c33d1674aac3a1a1e10537ef9d6eef90d8ab5a0748b5"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/map.png"
+hash = "6269d33ef883f79bff444f1e4e01ee350b2a1b6acf265015dcd87fa61fc7df77"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/respec_scroll.png"
@@ -1181,8 +1193,16 @@ file = "kubejs/data/arpg/dimension/hideouts.json"
 hash = "1c082f12b5f1c47c0dcff7d385abfa25b2aa0814bdaca1925577888ec752c5cc"
 
 [[files]]
+file = "kubejs/data/arpg/dimension/maps.json"
+hash = "4a96f42985616d7dd87cb6cf7fe6126d1dbdd9ca784813a18711b8a7683ddd79"
+
+[[files]]
 file = "kubejs/data/arpg/dimension_type/hideout.json"
 hash = "6ab75d6d1e761147e1dd0f42de730b17d7d8684945aa2675770b5560392a4c45"
+
+[[files]]
+file = "kubejs/data/arpg/dimension_type/map.json"
+hash = "8cda2bf35d571434456da782de7b07f8975717bb8225cb49aec45127e027dcdb"
 
 [[files]]
 file = "kubejs/data/arpg/function/jewel_socket_close.mcfunction"
@@ -1533,6 +1553,86 @@ file = "kubejs/data/arpg/structure/lanternfall_siege/repair_3_2.nbt"
 hash = "6209fe68e42d810cd2efb37199c3b66608e895cbb0070a15897f8997541161c1"
 
 [[files]]
+file = "kubejs/data/arpg/structure/maps/crypt/boss.nbt"
+hash = "994914dbe5b65e469317d8797a476b2b1dd19491a3816c2602f81f21755a3b9d"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/crypt/cap.nbt"
+hash = "c53d3c3a52f200c2c3b0e460a60b49a1b4e9cf6397461c3da89530d2fcb88d67"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/crypt/corridor.nbt"
+hash = "cd0bd29845b7a90620bd35a0b7991e8f8e752e4cb0819ae8d6c1fe73c360628b"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/crypt/corridor_long.nbt"
+hash = "0e8c2c64fb6b0a3624af9f4d8f5ed37ca462ecbe6f77244fb38f276027864367"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/crypt/corridor_turn.nbt"
+hash = "8a98847929eb69cb71b07eec2fa630be8d6fd3a44cd61af40a23b08a5d25b825"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/crypt/entrance.nbt"
+hash = "901803805d8702f44614e4843ef26b8220cf2978196e381ab07b618bbab6e667"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/crypt/room_cross.nbt"
+hash = "2ae3117af496f3b43da59dd5a5fffe838c90a28272fb03f66bf8608a62fc19ae"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/crypt/room_large.nbt"
+hash = "abfa68b0112a695a2f7a8b2112ccafa4aa82c70cee4d3e8ca6f402b8f2be131b"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/crypt/room_pillars.nbt"
+hash = "53f94a3456bba339e5c6dcd8e45f42f6c0a78de9647cf2a077082eaa6a3b0d16"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/crypt/room_small.nbt"
+hash = "2b58b81372a9620413a4e3e51b41ccd989697a5410678433924cdd85b2551398"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/fortress/boss.nbt"
+hash = "933c5acfc4b6206ef2e11c2a3fb5c5aa9a5a236124ef4a7db98c3002c08ef63b"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/fortress/cap.nbt"
+hash = "0cdd356968d3c712711b988ab9991dc8865c8d0badd425d292815974e2d6d76f"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/fortress/corridor.nbt"
+hash = "9a3e2e5e8b55a0e4b48ffac1024da0b7e9328eb7cb32b2ebccdce5de549780d3"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/fortress/corridor_long.nbt"
+hash = "160e9b6017076afa9276f8c74ec3013483fe803a76701a6fbf5de74803befe8f"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/fortress/corridor_turn.nbt"
+hash = "e359c52f66866fe1a7eb34c6a1e57b13ff281daa8914dfea2f8bc478c6afbecc"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/fortress/entrance.nbt"
+hash = "0fe5ae2e289a19ffe600463e52163f0bdbf5ef3b4e9902e26be83423d545cdce"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/fortress/room_cross.nbt"
+hash = "192b431989c8fea4f845d75d85cd70d4fbc09de0ce00130d7db7bc73da094e35"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/fortress/room_large.nbt"
+hash = "c4d99100059827b2a646ed6f6d3c342d6b4c6e95b66cb8a774e0dfdf549fe780"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/fortress/room_pillars.nbt"
+hash = "091dc162f47ac7d0c13a18f2858cc96eb73a6afe925e2fa3b804d6c7ae3b251b"
+
+[[files]]
+file = "kubejs/data/arpg/structure/maps/fortress/room_small.nbt"
+hash = "b90cda4742923fc42765f04b49532f2b62648ae7bd50d1e1b2ab0c470a6fc515"
+
+[[files]]
 file = "kubejs/data/arpg/structure/marrow_camp.nbt"
 hash = "974ad9465dceb78c6b0dd19748cb9ca5ddc6824f3535fe74ce4de920d4431d27"
 
@@ -1567,6 +1667,38 @@ hash = "49427577ec74bcb4c993f3b1ac64f1cee297f16694708260216c68438880f108"
 [[files]]
 file = "kubejs/data/arpg/tags/worldgen/structure/dungeons.json"
 hash = "82378c8808d276dae41b1ea70addf2a2e32ce49d2350f66fb4c0abbdaf49f51f"
+
+[[files]]
+file = "kubejs/data/arpg/worldgen/template_pool/maps/crypt/caps.json"
+hash = "70a55fa8ad51cc396f67bc19e13e62988f39d9c1857ec4938029c81e79a07e23"
+
+[[files]]
+file = "kubejs/data/arpg/worldgen/template_pool/maps/crypt/corridors.json"
+hash = "3129f7ed5817ba67bbcf1bbc2b85f88ee2da159df55a14aa728c0fad12a61237"
+
+[[files]]
+file = "kubejs/data/arpg/worldgen/template_pool/maps/crypt/rooms.json"
+hash = "9a8bcd6939e344914a3929f56a6cbb6a79fdcbd0678e5def68399b89f07771d7"
+
+[[files]]
+file = "kubejs/data/arpg/worldgen/template_pool/maps/crypt/start.json"
+hash = "0100310e395994a6eaccdbca26e781c8a82a603a3dd7de69340d37ab06497a53"
+
+[[files]]
+file = "kubejs/data/arpg/worldgen/template_pool/maps/fortress/caps.json"
+hash = "5626250400e3685d34196078116110363464d7e2764ad16c88b3ffca90aa51cf"
+
+[[files]]
+file = "kubejs/data/arpg/worldgen/template_pool/maps/fortress/corridors.json"
+hash = "55f307665bc02d4973a971df5b8ff1d93042608c02d4482ffb1d1f6fb1706afa"
+
+[[files]]
+file = "kubejs/data/arpg/worldgen/template_pool/maps/fortress/rooms.json"
+hash = "6a25a8cc3df446e54db3bfd19710291dac69ace4f7ef316b15ecb7597b287fa6"
+
+[[files]]
+file = "kubejs/data/arpg/worldgen/template_pool/maps/fortress/start.json"
+hash = "267fba2fe3d1a2a64eda958d6d1b4becd46458641ffb5dad8e9d2b56a5802fe9"
 
 [[files]]
 file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/abyssal_shroud.json"
@@ -1730,7 +1862,7 @@ hash = "10f6d47d7a11f38e5d099c0e93d7cfb7c92c51fb9a237086d7ad8920c0c7f16a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_hideout.js"
-hash = "b235d8bced575a902bcaacd6865ca1aeca8f582feded4814eda2d30d05f4f2a0"
+hash = "b32525ede168a5927308df90f4ae9ee8eb0a077126c1cf7736e7dee27299e351"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_hollow.js"
@@ -1745,8 +1877,16 @@ file = "kubejs/server_scripts/arpg_level_health.js"
 hash = "cbd4884dfe41dd8055b43ba8f5d89602e38432405b11f204b0de79bcf45a14d7"
 
 [[files]]
+file = "kubejs/server_scripts/arpg_maps.js"
+hash = "bc93806eeb74011624309ffcbff4df4818266f4cc63f1f2ce2a4abd57b68b759"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_maps_data.js"
+hash = "63648d1d535c27eee80866387f8d751a66717d12063c91738b33a5f7f46a9732"
+
+[[files]]
 file = "kubejs/server_scripts/arpg_mobpacks.js"
-hash = "04d3629e2740b075e5751f3a4bc11926c9ff7f56c6343404eb3da0c481d98223"
+hash = "8b9080200591ad8e82e0a55c94157237f27edeaf6c1a6f62dbe3a54ad8e42c79"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_mobpacks_data.js"
@@ -1778,7 +1918,7 @@ hash = "d043525d42882ef9113f01e64ba0f88eddef6fcf673a44a269eb2c05dfcb22fe"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "42654c845dd8e391db1ff81783bbceaf35af5e5680c955774fb4aa25a7fc76c3"
+hash = "fd8336840d40926b179f6a0eab0d3ee518ce501a048ef572bffd14b88f17df70"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
@@ -1846,7 +1986,7 @@ hash = "c502ac7b4dbd35d905b8fff597f4231ee46ffd8ef380bbe9ef21971bf7fe76c9"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_blocks.js"
-hash = "60312f08dd3c2666fdfaef671b627ec25b45970e8e6f462230a668fd01dbbd3b"
+hash = "e565ed613ac3f4a76152db5583861327fb07b13dbef01b1811eec4bbcc8d5ef0"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_charsheet_client.js"
@@ -1854,7 +1994,7 @@ hash = "b44ab3c96cd1e9e1da945956212b563e234dab063e2f9c2099bdc21c223d18ff"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_items.js"
-hash = "d80ceb5e08ad7609c399d2633492b412d66f767793e808974f3baabfd1515f58"
+hash = "ac213b23cfc220d31d56a112283d1ddb7628381fbb3fdad74f4123e300bc8015"
 
 [[files]]
 file = "kubejs/startup_scripts/arpg_shared_state.js"
