@@ -1574,6 +1574,9 @@ def build():
     watchtower(286, 66, 16, "cone")
     for spec in HOUSES:
         house(*spec)
+    # (the Ledger Gate's arch stands on the west side of Gate Square, arpg_ledger_gate.js; the square's claim
+    # keeps the infill below off it)
+    busy_town()
     for msg in check_claims():
         print("PLAN:", msg)
     # a few lamps along the long streets
@@ -1588,6 +1591,287 @@ def build():
     # hired hands about the streets (ambient townsfolk)
     w.marks["hand_plaza"] = (150, G + 1, 172, "east")
     w.marks["hand_gate"] = (170, G + 1, 280, "west")
+
+
+# ---------------------------------------------------------------- the busy town: stalls, yards and clutter
+# A trade town shouldn't have bare ground between its buildings. After the hand-placed buildings, this pass
+# fills what's left: market stalls ring the plaza and line the main streets, small houses and sheds go in the
+# bigger gaps, and crates, ore carts, forges and cranes in the small ones. Each piece keeps a clear path round
+# itself and in front of every door. Ground near the streets is paved. Stalls and some yards get a
+# townsperson (the `crowd` spots; arpg_realm_towns.js gives each one an NPC).
+CROWD = {}
+STALL_COLORS = ["red", "orange", "yellow", "black", "brown", "purple", "cyan", "lime"]
+FACES = ["north", "east", "south", "west"]
+GOODS = [M + "barrel[facing=up]", M + "decorated_pot", M + "lantern[hanging=false]", M + "candle[candles=3,lit=true]",
+         M + "flower_pot", M + "gold_block", M + "raw_iron_block", M + "chain[axis=x]", M + "crimson_fungus",
+         M + "warped_fungus", M + "magma_block", M + "quartz_block", M + "brewing_stand", M + "composter"]
+
+
+def crowd(name, f, x, z, kind):
+    wx, wy, wz = f.world_pos(x, 1, z)
+    CROWD[name] = kind
+    w.marks[name] = (wx, wy, wz, FACES[f.rot])
+
+
+def stall(f, wd, dp, color, keeper=None):
+    """A market stall: posts, a striped canopy, a counter across the front, stock behind."""
+    for x, z in ((0, 0), (wd - 1, 0), (0, dp - 1), (wd - 1, dp - 1)):
+        for y in range(1, 4):
+            f.set(x, y, z, M + "crimson_fence")
+    for x in range(-1, wd + 1):
+        for z in range(-1, dp):
+            f.set(x, 4, z, M + (f"{color}_wool" if (x + z) % 2 == 0 else "white_wool"))
+    for x in range(1, wd - 1):
+        f.set(x, 1, 0, M + "stripped_crimson_stem[axis=x]")
+        if rng.random() < 0.7:
+            f.set(x, 2, 0, rng.choice(GOODS))
+    for x in range(1, wd - 1):
+        if rng.random() < 0.6:
+            f.set(x, 1, dp - 1, M + "barrel[facing=up]")
+            if rng.random() < 0.4:
+                f.set(x, 2, dp - 1, M + "barrel[facing=up]")
+    if keeper:
+        crowd(keeper[0], f, wd // 2, 1, keeper[1])
+
+
+def crates(f, wd, dp, hand=None):
+    """Stacked cargo waiting for a cart: barrels, bundled stems, a lamp post."""
+    for x in range(wd):
+        for z in range(dp):
+            r = rng.random()
+            if r < 0.45:
+                h = 1 + (rng.random() < 0.45) + (rng.random() < 0.2)
+                for y in range(1, h + 1):
+                    f.set(x, y, z, [(M + "barrel[facing=up]", 4), (M + "stripped_crimson_stem[axis=x]", 1),
+                                    (M + "stripped_warped_stem[axis=z]", 1), (M + "crimson_planks", 1)])
+            elif r < 0.55:
+                f.set(x, 1, z, sl("crimson", "bottom"))
+    f.set(0, 1, 0, M + "polished_basalt[axis=y]")
+    f.set(0, 2, 0, M + "polished_blackstone_wall")
+    f.set(0, 3, 0, M + "lantern[hanging=false]")
+    if hand:
+        f.set(wd // 2, 1, -1, AIR)
+        crowd(hand[0], f, wd // 2, -1, hand[1])
+
+
+def ore_cart(f, wd, dp):
+    """A hand cart heaped with ore, shafts out front."""
+    f.set(1, 1, 0, M + "crimson_fence")
+    for z in range(1, dp):
+        for x in range(wd):
+            f.set(x, 1, z, sl("crimson", "top"))
+            f.set(x, 2, z, [(M + "raw_iron_block", 3), (M + "raw_gold_block", 2), (M + "coal_block", 2),
+                            (M + "nether_quartz_ore", 1), (M + "nether_gold_ore", 2), (M + "gilded_blackstone", 1)]
+                  if rng.random() < 0.8 else AIR)
+
+
+def forge_corner(f, wd, dp):
+    """An open-air smithy: a blast furnace, an anvil, a lava cauldron and a hoist."""
+    f.set(0, 1, dp - 1, M + "blast_furnace[facing=north,lit=true]")
+    f.set(1, 1, dp - 1, M + "lava_cauldron")
+    f.set(wd - 1, 1, dp - 1, M + "smithing_table")
+    f.set(1, 1, 0, M + "anvil[facing=east]")
+    f.set(wd - 1, 1, 0, M + "grindstone[face=floor,facing=north]")
+    for y in range(1, 5):
+        f.set(wd - 1, y, 1, M + "polished_basalt[axis=y]")
+    f.set(wd - 2, 4, 1, M + "polished_blackstone_wall")
+    f.set(wd - 2, 3, 1, M + "chain[axis=y]")
+
+
+def lean_to(f, wd, dp, wood):
+    """A shed: three walls, a slab roof, an open front stacked with stock."""
+    for x in range(wd):
+        for z in range(dp):
+            edge = x in (0, wd - 1) or z == dp - 1
+            for y in range(1, 4):
+                if edge:
+                    f.set(x, y, z, [(M + f"{wood}_planks", 3), (M + "nether_bricks", 2)])
+            f.set(x, 4, z, sl(wood))
+    for x in range(1, wd - 1):
+        f.set(x, 1, dp - 2, M + "barrel[facing=up]")
+        if rng.random() < 0.5:
+            f.set(x, 2, dp - 2, M + "barrel[facing=up]")
+
+
+def crane(f, wd, dp):
+    """A loading crane: a basalt mast, a jib, and a cage on a chain."""
+    for y in range(1, 10):
+        f.set(1, y, 1, M + "polished_basalt[axis=y]")
+    for z in range(1, dp + 2):
+        f.set(1, 10, z, M + "polished_blackstone_wall")
+    for y in range(5, 10):
+        f.set(1, y, dp + 1, M + "chain[axis=y]")
+    f.set(1, 4, dp + 1, M + "iron_bars")
+    f.set(0, 1, 0, M + "barrel[facing=up]")
+    f.set(2, 1, 2, M + "barrel[facing=up]")
+
+
+def busy_town():
+    import numpy as np
+    seen = np.zeros((SIZE, SIZE), dtype=bool)        # cells pieces can't use
+    for x in range(SIZE):
+        for z in range(SIZE):
+            if not inside(x, z) or edge_dist(x, z, 4) <= 3:
+                seen[x, z] = True
+    built = np.zeros((SIZE, SIZE), dtype=bool)       # anything standing above the street
+    for (x, y, z), b in w.b.items():
+        if G < y <= G + 6 and b != AIR and 0 <= x < SIZE and 0 <= z < SIZE:
+            built[x, z] = True
+    for (x, y, z, _) in w.marks.values():
+        built[max(0, x - 1):x + 2, max(0, z - 1):z + 2] = True
+    # the crane basin and the slag spur are working ground with no claims of their own; lava is never built on
+    seen[0:40, 94:192] = True
+    seen[282:SIZE, 150:230] = True
+    for x in range(SIZE):
+        for z in range(SIZE):
+            if "lava" in w.get(x, G, z) or "lava" in w.get(x, G - 1, z):
+                seen[max(0, x - 2):x + 3, max(0, z - 2):z + 3] = True
+    road_cells = np.zeros((SIZE, SIZE), dtype=bool)
+    for n, x0, z0, x1, z1 in CLAIMS:
+        if n.startswith("road"):
+            road_cells[x0:x1 + 1, z0:z1 + 1] = True
+        else:
+            seen[max(0, x0 - 2):x1 + 3, max(0, z0 - 2):z1 + 3] = True
+    # two blocks clear round everything already standing (doors stay reachable)
+    from numpy.lib.stride_tricks import sliding_window_view as win
+    pad = np.pad(built, 2)
+    seen |= win(pad, (5, 5)).any(axis=(2, 3))
+    seen |= road_cells
+
+    # distance (in steps) from the nearest street, and the direction it lies in
+    dist = np.full((SIZE, SIZE), 999, dtype=int)
+    from collections import deque
+    q = deque()
+    for x, z in zip(*np.nonzero(road_cells)):
+        dist[x, z] = 0
+        q.append((x, z))
+    while q:
+        x, z = q.popleft()
+        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            a, b = x + dx, z + dz
+            if 0 <= a < SIZE and 0 <= b < SIZE and dist[a, b] > dist[x, z] + 1 and inside(a, b):
+                dist[a, b] = dist[x, z] + 1
+                q.append((a, b))
+
+    def free(x0, z0, W, D, gap):
+        if x0 - gap < 0 or z0 - gap < 0 or x0 + W + gap > SIZE or z0 + D + gap > SIZE:
+            return False
+        return not seen[x0:x0 + W, z0:z0 + D].any() and not built[x0 - gap:x0 + W + gap, z0 - gap:z0 + D + gap].any()
+
+    def take(name, x0, z0, W, D, gap):
+        claim(name, x0, z0, x0 + W - 1, z0 + D - 1)
+        seen[max(0, x0 - gap):x0 + W + gap, max(0, z0 - gap):z0 + D + gap] = True
+
+    def facing_road(x0, z0, W, D):
+        """The side (0 N, 1 E, 2 S, 3 W) whose edge is nearest a street."""
+        sides = [dist[x0:x0 + W, max(0, z0 - 1)].min(), dist[min(SIZE - 1, x0 + W), z0:z0 + D].min(),
+                 dist[x0:x0 + W, min(SIZE - 1, z0 + D)].min(), dist[max(0, x0 - 1), z0:z0 + D].min()]
+        return int(np.argmin(sides))
+
+    def frame(x0, z0, W, D, rot):
+        return Frame(w, x0, G, z0, W if rot % 2 == 0 else D, D if rot % 2 == 0 else W, rot)
+
+    n_crowd = [0]
+
+    def next_crowd(kind):
+        n_crowd[0] += 1
+        return (f"crowd_{n_crowd[0]}", kind)
+
+    # 1. the plaza ring: eight stalls facing the column
+    for i, a in enumerate((35, 55, 125, 145, 215, 235, 305, 325)):
+        r = math.radians(a)
+        cx, cz = round(160 + 16 * math.cos(r)), round(160 + 16 * math.sin(r))
+        dx, dz = 160 - cx, 160 - cz
+        rot = (1 if dx > 0 else 3) if abs(dx) > abs(dz) else (2 if dz > 0 else 0)
+        W, D = (5, 3) if rot % 2 == 0 else (3, 5)
+        x0, z0 = cx - W // 2, cz - D // 2
+        if built[x0 - 1:x0 + W + 1, z0 - 1:z0 + D + 1].any():
+            continue
+        f = frame(x0, z0, W, D, rot)
+        stall(f, f.w, f.d, STALL_COLORS[i], next_crowd("piglin_trader" if i % 2 else "hauler"))
+        built[x0:x0 + W, z0:z0 + D] = True
+
+    # 2. stalls along the main streets, backs to the buildings, fronts on the kerb
+    streets = [(156, 184, 164, 266, "x"), (156, 100, 164, 135, "x"), (40, 156, 135, 163, "z"),
+               (185, 156, 282, 163, "z"), (40, 66, 280, 70, "z"), (170, 260, 253, 263, "z"), (40, 226, 150, 229, "z")]
+    k = 0
+    for (x0, z0, x1, z1, axis) in streets:
+        if axis == "x":      # a north-south street: stalls on its west and east kerbs
+            for z in range(z0 + 2, z1 - 4, 8):
+                for side, (sx, rot) in enumerate(((x0 - 4, 1), (x1 + 1, 3))):
+                    if free(sx, z, 3, 5, 1):
+                        f = frame(sx, z, 3, 5, rot)
+                        stall(f, f.w, f.d, STALL_COLORS[k % 8], next_crowd("piglin_trader" if k % 3 == 1 else "hauler") if k % 2 == 0 else None)
+                        take(f"stall {sx},{z}", sx, z, 3, 5, 1)
+                        k += 1
+        else:                # an east-west street: stalls on its north and south kerbs
+            for x in range(x0 + 2, x1 - 4, 8):
+                for side, (sz, rot) in enumerate(((z0 - 4, 2), (z1 + 1, 0))):
+                    if free(x, sz, 5, 3, 1):
+                        f = frame(x, sz, 5, 3, rot)
+                        stall(f, f.w, f.d, STALL_COLORS[k % 8], next_crowd("piglin_trader" if k % 3 == 1 else "hauler") if k % 2 == 0 else None)
+                        take(f"stall {x},{sz}", x, sz, 5, 3, 1)
+                        k += 1
+
+    counts = {}
+
+    # 3. small houses in the bigger gaps, doors to the nearest street
+    mats, roofs, woods = ["nb", "rb", "bs", "bk", "ba"], ["hip", "hipb", "flat", "gable", "lean"], ["crimson", "warped"]
+    xtra = [("chimney",), ("awning",), ("balcony", "lantern"), ("chimney", "lantern"), ("banner",), ("awning", "chimney")]
+    for (W, D) in ((10, 9), (9, 8), (8, 8), (8, 7), (7, 7)):
+        for z0 in range(4, SIZE - D - 4, 2):
+            for x0 in range(4, SIZE - W - 4, 2):
+                if not free(x0, z0, W, D, 2) or dist[x0:x0 + W, z0:z0 + D].min() > 14:
+                    continue
+                rot = facing_road(x0, z0, W, D)
+                wd, dp = (W, D) if rot % 2 == 0 else (D, W)
+                floors = 1 + (rng.random() < 0.6) + (rng.random() < 0.25)
+                house(x0, z0, wd, dp, floors, rng.choice(mats), rng.choice(roofs), rot, rng.choice(woods), rng.choice(xtra))
+                CLAIMS[-1] = ("infill " + CLAIMS[-1][0],) + CLAIMS[-1][1:]
+                seen[max(0, x0 - 2):x0 + W + 2, max(0, z0 - 2):z0 + D + 2] = True
+                # keep the doorstep clear: two cells in front of the door
+                built[x0:x0 + W, z0:z0 + D] = True
+                counts["house"] = counts.get("house", 0) + 1
+
+    # 4. sheds, forges, cranes, carts and cargo in what's left
+    pieces = [(5, 4, "shed"), (4, 4, "forge"), (3, 3, "crane"), (4, 3, "crates"), (3, 2, "crates"), (2, 4, "cart")]
+    for (W, D, kind) in pieces:
+        for z0 in range(4, SIZE - D - 4, 3):
+            for x0 in range(4, SIZE - W - 4, 3):
+                if not free(x0, z0, W, D, 1) or dist[x0:x0 + W, z0:z0 + D].min() > 18:
+                    continue
+                if kind == "crane" and counts.get("crane", 0) >= 8 or kind == "forge" and counts.get("forge", 0) >= 10:
+                    continue
+                rot = facing_road(x0, z0, W, D)
+                f = frame(x0, z0, W, D, rot)
+                if kind == "shed":
+                    lean_to(f, f.w, f.d, rng.choice(woods))
+                elif kind == "forge":
+                    forge_corner(f, f.w, f.d)
+                elif kind == "crane":
+                    crane(f, f.w, f.d)
+                elif kind == "cart":
+                    ore_cart(f, f.w, f.d)
+                else:
+                    hand = next_crowd("hauler") if counts.get("crates", 0) % 4 == 0 and n_crowd[0] < 48 else None
+                    crates(f, f.w, f.d, hand)
+                counts[kind] = counts.get(kind, 0) + 1
+                take(f"{kind} {x0},{z0}", x0, z0, W, D, 2)
+
+    # 5. pave the ground near the streets; further out it's worn yard
+    paved = 0
+    for x in range(SIZE):
+        for z in range(SIZE):
+            if not inside(x, z) or road_cells[x, z]:
+                continue
+            g = w.get(x, G, z)
+            if not any(g == m for m, _ in YARD):
+                continue
+            d = dist[x, z]
+            if d <= 6 or d <= 14 and rng.random() < 0.7 or rng.random() < 0.3:
+                put(x, G, z, PAVE)
+                paved += 1
+    print(f"busy town: {counts}, {k} street stalls, {n_crowd[0]} townsfolk spots, {paved} cells paved")
 
 
 # ---------------------------------------------------------------- output
@@ -1630,7 +1914,8 @@ def write_outputs(render):
         write_nbt(os.path.join(out_dir, f"t_{i}_{j}.nbt"), structure_no_air(x0, 0, z0, x0 + TILE, HEIGHT, z0 + TILE))
         tiles.append({"id": f"arpg:cinderhold/t_{i}_{j}", "dx": x0, "dz": z0})
     spots = {k: {"x": v[0], "y": v[1], "z": v[2], "face": v[3]} for k, v in sorted(w.marks.items())}
-    data = {"size": SIZE, "height": HEIGHT, "ground": G, "tile": TILE, "tiles": tiles, "spots": spots}
+    data = {"size": SIZE, "height": HEIGHT, "ground": G, "tile": TILE, "tiles": tiles, "spots": spots,
+            "crowd": dict(sorted(CROWD.items(), key=lambda kv: int(kv[0].split("_")[1])))}
     js = ("// GENERATED by tools/gen_cinderhold.py. Do not edit by hand.\n"
           "// Cinderhold's tiles and named spots, in town-local coordinates (x, z from the plan's north-west corner;\n"
           "// y from the template's bottom, where `ground` is the street layer).\n"
@@ -1647,6 +1932,7 @@ def write_outputs(render):
         R.iso(w, os.path.join(img_dir, "cinderhold_exchange.png"), tile=8, crop=(120, 200, 90, 190))
         R.iso(w, os.path.join(img_dir, "cinderhold_foundry.png"), tile=7, crop=(0, 110, 90, 200))
         R.iso(w, os.path.join(img_dir, "cinderhold_gate.png"), tile=7, crop=(120, 200, 250, 320))
+        R.iso(w, os.path.join(img_dir, "cinderhold_streets.png"), tile=7, crop=(130, 230, 180, 260))
         print("renders written to docs/images/")
 
 

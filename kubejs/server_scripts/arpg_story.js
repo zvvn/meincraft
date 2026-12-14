@@ -16,7 +16,7 @@ const ARPG_NPC_FALLBACK = 'minecraft:villager'
 const ARPG_STORY_STAGES = ['arrive', 'ch1', 'ch2', 'ch3', 'ch3_end', 'later', 'ch4_ilse', 'ch5', 'ch5_truth', 'ch6', 'ch6_after', 'ch7', 'ch7_bell', 'end_silence', 'end_toll']
 const ARPG_TALK_RANGE = 8
 const ARPG_STORY_CHECKS = ['has_roster', 'has_tags', 'has_murals', 'has_knife', 'told_wren', 'escape_ready', 'dock_done', 'siege_ready', 'siege_retry', 'siege_drill', 'siege_past', 'has_wool', 'can_choose', 'maps_open', 'brask_here', 'brask_gone']
-const ARPG_STORY_ACTIONS = ['surge_ready', 'roster', 'names', 'crew_home', 'murals', 'escape', 'waited', 'knife', 'knife_home', 'harbinger_spec', 'lifeboat', 'dock_ready', 'ledger_price', 'harrow_truth', 'ilse_note', 'fen_rings', 'fen_rang', 'siege_start', 'siege_drill', 'ilse_told', 'hallowmere', 'wool', 'old_choir', 'last_ringer', 'end_silence', 'end_toll', 'buy_map']
+const ARPG_STORY_ACTIONS = ['surge_ready', 'roster', 'names', 'crew_home', 'murals', 'escape', 'waited', 'knife', 'knife_home', 'harbinger_spec', 'lifeboat', 'dock_ready', 'ledger_price', 'harrow_truth', 'ilse_note', 'fen_rings', 'fen_rang', 'siege_start', 'siege_drill', 'ilse_told', 'hallowmere', 'wool', 'old_choir', 'last_ringer', 'end_silence', 'end_toll', 'buy_map', 'ledger_pass']
 const ArpgStoryBuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 
 // Which NPC stands on which town spot (spots come from tools/gen_town.py)
@@ -170,6 +170,9 @@ const arpgTalkAction = (player, action) => {
       player.tags.add('arpg_dock_ready')
       player.tell(Text.yellow('Quest: stand on the shore end of the pier and hold the sky-dock.'))
     }
+  } else if (action === 'ledger_pass') {
+    if (!player.tags.contains('arpg_ledger_pass')) player.tell(Text.yellow('Quest: walk through the Ledger Gate on the south lane, east of Gate Square, to Cinderhold.'))
+    arpgLgGivePass(player)
   } else if (action === 'ledger_price') {
     grant('ledger')
   } else if (action === 'harrow_truth') {
