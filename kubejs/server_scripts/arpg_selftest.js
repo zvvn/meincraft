@@ -132,7 +132,7 @@ const arpgStData = (st) => {
   }
   check('attribute', 'minecraft:player.block_break_speed', arpgStHasIn(ArpgStBuiltIn.ATTRIBUTE, 'minecraft:player.block_break_speed'))
 
-  ;['respec_scroll', 'tome_of_rebirth', 'trial_key_1', 'trial_key_2']
+  ;['respec_scroll', 'tome_of_rebirth', 'trial_key_1', 'trial_key_2', 'trial_key_3', 'trial_key_4']
     .forEach(i => check('item', 'kubejs:' + i, arpgStHasIn(items, 'kubejs:' + i)))
 
   // Effect ids used by keystones and ascendancy nodes

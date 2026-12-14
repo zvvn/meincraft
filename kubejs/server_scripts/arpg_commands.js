@@ -3,6 +3,7 @@
 // /arpg info                 - shows your level, class, gates and active keystone/ascendancy mechanics
 // /arpg fxdebug              - toggles a hit-by-hit readout of which mechanics fired
 // /arpg respec [confirm]     - pay gold to reset your talents
+// /arpg attributes [move ..] - your Strength, Dexterity and Intelligence (arpg_attributes.js)
 // /arpg gold <player> <n>    - op: add or take gold
 // /arpg compass              - a new Marrow's Compass if you lost yours
 // /arpg lostfound            - claim items from your Lost & Found (they didn't fit in your inventory)
@@ -47,6 +48,8 @@ ServerEvents.commandRegistry(event => {
           const fx = []
           p.tags.forEach(t => { if (ARPG_ASC_FX[String(t)]) fx.push(String(t).replace(/^arpg_(ks|ax|nt)_/, '')) })
           p.tell(`Active keystone and ascendancy mechanics: ${fx.join(', ') || 'none'}`)
+          const at = arpgAttributes(p)
+          p.tell(`Strength ${at.s} | Dexterity ${at.d} | Intelligence ${at.i} (/arpg attributes)`)
           const zt = arpgZoneTier(p)
           p.tell(`World Tier ${zt.tier} (${zt.name}) | Gold: ${arpgGold(p)} | Respec cost: ${arpgRespecCost(p)}`)
           return 1

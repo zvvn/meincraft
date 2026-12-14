@@ -29,7 +29,7 @@
   "sharpshooter_m1": {
     "title": "Steady Aim",
     "description": "20% more damage with arrows and Bow skills. Also +6% Arrow Damage.",
-    "extra_description": "Sharpshooter, trial 1. Pick 2 of 3.",
+    "extra_description": "Sharpshooter major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -65,7 +65,7 @@
   "sharpshooter_m2": {
     "title": "Opening Shot",
     "description": "15% more damage against enemies at full health. Also +6% Arrow Damage.",
-    "extra_description": "Sharpshooter, trial 1. Pick 2 of 3.",
+    "extra_description": "Sharpshooter major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -101,7 +101,7 @@
   "sharpshooter_m3": {
     "title": "Pinning Shot",
     "description": "40% chance on hit to apply Slowness 2 for 3 s. Also +6% Arrow Damage.",
-    "extra_description": "Sharpshooter, trial 1. Pick 2 of 3.",
+    "extra_description": "Sharpshooter major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -134,10 +134,46 @@
       }
     ]
   },
+  "sharpshooter_m4": {
+    "title": "Far Shot",
+    "description": "20% more damage with projectiles (arrows and projectile spells) against enemies 15 or more blocks away. Also +6% Arrow Damage.",
+    "extra_description": "Sharpshooter major node, 2 points.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "apothic_attributes:arrow_damage",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_sharpshooter_m4",
+          "lock_command": "tag @s remove arpg_ax_sharpshooter_m4"
+        }
+      }
+    ]
+  },
   "sharpshooter_c1": {
     "title": "Deadeye",
     "description": "35% more damage with arrows and Bow skills. +1 level to Bow gems. Also +5% Crit Chance, +20% Arrow Velocity.",
-    "extra_description": "Sharpshooter, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Sharpshooter capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -151,7 +187,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -182,7 +218,7 @@
   "sharpshooter_c2": {
     "title": "Headhunter",
     "description": "On kill: Strength 1 for 5 s. 10% more damage with arrows and Bow skills. +1 level to Bow gems. Also +5% Crit Chance, +20% Arrow Velocity.",
-    "extra_description": "Sharpshooter, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Sharpshooter capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -196,7 +232,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -254,7 +290,7 @@
   "beastmaster_m1": {
     "title": "Pack Bond",
     "description": "25% more damage from your summons. Also +3 Max Health, +6% Summon Damage.",
-    "extra_description": "Beastmaster, trial 1. Pick 2 of 3.",
+    "extra_description": "Beastmaster major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -298,7 +334,7 @@
   "beastmaster_m2": {
     "title": "Wild Mending",
     "description": "Aura: you and allies within 8 blocks have Regeneration 1. Also +3 Max Health, +6% Summon Damage.",
-    "extra_description": "Beastmaster, trial 1. Pick 2 of 3.",
+    "extra_description": "Beastmaster major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -342,7 +378,7 @@
   "beastmaster_m3": {
     "title": "Thick Hide",
     "description": "10% less damage taken. Also +3 Max Health, +6% Summon Damage.",
-    "extra_description": "Beastmaster, trial 1. Pick 2 of 3.",
+    "extra_description": "Beastmaster major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -383,10 +419,54 @@
       }
     ]
   },
+  "beastmaster_m4": {
+    "title": "Feral Bond",
+    "description": "Heal 4% of damage dealt from your summons. Also +3 Max Health, +6% Summon Damage.",
+    "extra_description": "Beastmaster major node, 2 points.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 3,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_beastmaster_m4",
+          "lock_command": "tag @s remove arpg_ax_beastmaster_m4"
+        }
+      }
+    ]
+  },
   "beastmaster_c1": {
     "title": "Pack Leader",
     "description": "40% more damage from your summons. +1 level to Minion gems. Also +15% Summon Damage.",
-    "extra_description": "Beastmaster, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Beastmaster capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -400,7 +480,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -423,7 +503,7 @@
   "beastmaster_c2": {
     "title": "Alpha Call",
     "description": "Aura: you and allies within 8 blocks have Strength 1. 15% more damage from your summons. +1 level to Minion gems. Also +15% Summon Damage.",
-    "extra_description": "Beastmaster, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Beastmaster capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -437,7 +517,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -487,7 +567,7 @@
   "warden_m1": {
     "title": "Grove Ward",
     "description": "20% more damage with nature spells. Also +6% Nature Spell Power.",
-    "extra_description": "Warden, trial 1. Pick 2 of 3.",
+    "extra_description": "Warden major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -523,7 +603,7 @@
   "warden_m2": {
     "title": "Thorns",
     "description": "30% chance on hit to apply Poison 1 for 4 s. Also +6% Nature Spell Power.",
-    "extra_description": "Warden, trial 1. Pick 2 of 3.",
+    "extra_description": "Warden major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -559,7 +639,7 @@
   "warden_m3": {
     "title": "Wild Growth",
     "description": "Aura: you and allies within 6 blocks have Regeneration 1. Also +6% Nature Spell Power.",
-    "extra_description": "Warden, trial 1. Pick 2 of 3.",
+    "extra_description": "Warden major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -592,10 +672,46 @@
       }
     ]
   },
+  "warden_m4": {
+    "title": "Thornwall",
+    "description": "Enemies that hit you in melee get Poison 1 for 3 s. Also +6% Nature Spell Power.",
+    "extra_description": "Warden major node, 2 points.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:nature_spell_power",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_warden_m4",
+          "lock_command": "tag @s remove arpg_ax_warden_m4"
+        }
+      }
+    ]
+  },
   "warden_c1": {
     "title": "Wrath of the Wild",
     "description": "35% more damage with nature spells. +1 level to Nature gems. Also +12% Nature Spell Power, +3% Dodge Chance.",
-    "extra_description": "Warden, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Warden capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -609,7 +725,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -640,7 +756,7 @@
   "warden_c2": {
     "title": "Verdant Ward",
     "description": "20% less damage taken. +1 level to Nature gems. Also +12% Nature Spell Power, +3% Dodge Chance.",
-    "extra_description": "Warden, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Warden capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -654,7 +770,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {

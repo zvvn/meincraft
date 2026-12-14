@@ -1,32 +1,37 @@
 {
   "assassin_root": {
-    "x": -200,
+    "x": -220,
     "y": 0,
     "definition": "assassin_root",
     "root": true
   },
   "assassin_m1": {
-    "x": -255,
+    "x": -295,
     "y": 70,
     "definition": "assassin_m1"
   },
   "assassin_m2": {
-    "x": -200,
+    "x": -245,
     "y": 70,
     "definition": "assassin_m2"
   },
   "assassin_m3": {
-    "x": -145,
+    "x": -195,
     "y": 70,
     "definition": "assassin_m3"
   },
+  "assassin_m4": {
+    "x": -145,
+    "y": 70,
+    "definition": "assassin_m4"
+  },
   "assassin_c1": {
-    "x": -235,
+    "x": -260,
     "y": 150,
     "definition": "assassin_c1"
   },
   "assassin_c2": {
-    "x": -165,
+    "x": -180,
     "y": 150,
     "definition": "assassin_c2"
   },
@@ -37,32 +42,37 @@
     "root": true
   },
   "shadowdancer_m1": {
-    "x": -55,
+    "x": -75,
     "y": 70,
     "definition": "shadowdancer_m1"
   },
   "shadowdancer_m2": {
-    "x": 0,
+    "x": -25,
     "y": 70,
     "definition": "shadowdancer_m2"
   },
   "shadowdancer_m3": {
-    "x": 55,
+    "x": 25,
     "y": 70,
     "definition": "shadowdancer_m3"
   },
+  "shadowdancer_m4": {
+    "x": 75,
+    "y": 70,
+    "definition": "shadowdancer_m4"
+  },
   "shadowdancer_c1": {
-    "x": -35,
+    "x": -40,
     "y": 150,
     "definition": "shadowdancer_c1"
   },
   "shadowdancer_c2": {
-    "x": 35,
+    "x": 40,
     "y": 150,
     "definition": "shadowdancer_c2"
   },
   "venomblade_root": {
-    "x": 200,
+    "x": 220,
     "y": 0,
     "definition": "venomblade_root",
     "root": true
@@ -73,22 +83,27 @@
     "definition": "venomblade_m1"
   },
   "venomblade_m2": {
-    "x": 200,
+    "x": 195,
     "y": 70,
     "definition": "venomblade_m2"
   },
   "venomblade_m3": {
-    "x": 255,
+    "x": 245,
     "y": 70,
     "definition": "venomblade_m3"
   },
+  "venomblade_m4": {
+    "x": 295,
+    "y": 70,
+    "definition": "venomblade_m4"
+  },
   "venomblade_c1": {
-    "x": 165,
+    "x": 180,
     "y": 150,
     "definition": "venomblade_c1"
   },
   "venomblade_c2": {
-    "x": 235,
+    "x": 260,
     "y": 150,
     "definition": "venomblade_c2"
   }

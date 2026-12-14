@@ -45,17 +45,17 @@ The folders mirror the pack instance. Copy `kubejs/` into the root of both the s
 - **Class = root node.** All six class roots sit in one tree with `exclusive_root`, so choosing one locks the others. The root adds the tag `arpg_class_<class>`; scripts and quests read that tag.
 - **XP curve.** Values per level are in `experience.json`, fitted to roughly 6 h to level 20, 30 h to 45, 120 h to 70, 300 h to 90 and 580 h to 100 for an average player at 1× XP. `ARPG.XP_MULT` (2.0) halves that: about 290 h to level 100.
 - **Gear tiers.** `tools/gen_progression.py` sorts weapons, armor, tools and spellbooks into 9 tiers with a level each (iron 6, diamond 22, netherite 45, up to 88). `arpg_gear_lock.js` keeps under-level armor and spellbooks off, halves damage with an under-level weapon and slows mining with an under-level tool; `client_scripts/arpg_gear_tooltip.js` shows the level. `startup_scripts/arpg_aether_stats.js` raises Aether gear to its tier.
-- **Tree shape.** One shared web (`tools/gen_skill_trees.py`): 6 class roots, 18 themed regions, each a path through 4 circular clusters (8, 10, 12 and 12 nodes, 2 notables each) to 3 keystones. Neighbouring regions are linked only at the second cluster, by a stat, Jewel Socket, stat link (18 sockets). Each cluster holds a pick-one mastery; keystones cost 2 points, need 34 spent, one per region. About 1,300 nodes. Points: 1 per level, plus 1 per first-time quest completion and 2 per chapter finale (FTB Quests command rewards), about 150 at level 100.
+- **Tree shape.** One shared web on Path of Exile 2's structure (`tools/gen_skill_trees.py`): Strength (southwest), Dexterity (southeast) and Intelligence (north) sections with hybrids between, 6 class roots on a central circle that joins them, 18 themed regions, each a path through 4 circular clusters (8, 10, 12 and 12 nodes, 2 notables each) to a keystone, plus 6 hybrid keystones where classes meet. Neighbouring regions are linked at the second and fourth cluster. 210 travel nodes give +5 Strength, Dexterity or Intelligence (tags `arpg_tv_<s|d|i>_<n>`, counted by `arpg_attributes.js`; tracked only, no stat effects yet). 30 Jewel Sockets, no masteries, every node costs 1 point. About 1,070 nodes. Points: 1 per level, plus 1 per first-time quest completion and 2 per chapter finale (FTB Quests command rewards), about 150 at level 100.
 - **Boss gates.** Killing a gate boss gives every player within 100 blocks the tag `arpg_gate_<early|mid|late|endgame>`:
 
 | Gate | Bosses (any one) | Opens |
 | --- | --- | --- |
 | early | Ferrous Wroughtnaut, Frostmaw, Umvuthi (Mowzie's Mobs) | Twilight Forest |
-| mid | Ur-Ghast (Twilight Forest) | Otherside (Deeper and Darker), ascendancy trial 1 at level 30 |
-| late | Netherite Monstrosity or The Harbinger (Cataclysm) | Aether, ascendancy trial 2 at level 60 |
-| endgame | The Leviathan (Cataclysm) | The End |
+| mid | Ur-Ghast (Twilight Forest) | Otherside (Deeper and Darker), ascendancy trials 1 and 2 at levels 30 and 45 |
+| late | Netherite Monstrosity or The Harbinger (Cataclysm) | Aether, ascendancy trial 3 at level 60 |
+| endgame | The Leviathan (Cataclysm) | The End, ascendancy trial 4 at level 75 |
 
-- **Ascendancies.** Each trial is a class challenge, then a Trial Key that opens a sky arena (`arpg_trials.js`). Clearing the arena runs the same check as `/arpg ascend <player> 1` (or `2`, op only, for testing): level and gate, then unlocks the player's `asc_<class>` tree with 5 points (trial 1) or 8 total (trial 2). A Tome of Rebirth resets the ascendancy, and the earned trials carry over to the next class.
+- **Ascendancies.** Each trial is a class challenge, then a Trial Key that opens a sky arena (`arpg_trials.js`). Clearing the arena runs the same check as `/arpg ascend <player> <1-4>` (op only, for testing): level and gate, then unlocks the player's `asc_<class>` tree. Four trials (levels 30, 45, 60, 75, `ARPG.ASCENDANCY`) give 3, 2, 2 and 2 points: root, 3 of 4 major nodes and 1 of 2 capstones. A Tome of Rebirth resets the ascendancy, and the earned trials carry over to the next class.
 
 
 ## Auto-update in Prism (recommended)

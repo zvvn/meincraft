@@ -9,6 +9,7 @@ key, so regenerating keeps player progress.
 Run: python3 tools/gen_quests.py
 """
 import hashlib
+import math
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -404,7 +405,7 @@ def chapter_twilight():
     quests.append(quest(f"{k}/urghast", x, 0, "The Mourning Ghast",
                         ["The Dark Tower stands in the Dark Forest. At its peak the Ur-Ghast weeps over an empty throne.",
                          "Ilse came this way. Look for her mark.",
-                         "Its fall opens the Otherside and your First Ascension trial (level 30)."],
+                         "Its fall opens the Otherside and your First and Second Ascension trials (levels 30 and 45)."],
                         [adv_done(f"{k}/urghast/t", "arpg:gate/mid")],
                         [item_reward(f"{k}/urghast/respec", "kubejs:respec_scroll"),
                          item_reward(f"{k}/urghast/totem", "minecraft:totem_of_undying"),
@@ -497,7 +498,7 @@ def chapter_otherside():
         quest(f"{k}/boss", 6, 0, "Forged in Ruin",
               ["The old world built a hunter for people like you, and a forge to build it.",
                "Defeat the Netherite Monstrosity (Nether, Soul Black Smith) or The Harbinger (overworld, deep in the Ancient Factory).",
-               "Either one opens the Aether and your Second Ascension trial (level 60)."],
+               "Either one opens the Aether and your Third Ascension trial (level 60)."],
               [adv_done(f"{k}/boss/t", "arpg:gate/late")],
               [item_reward(f"{k}/boss/tome", "kubejs:tome_of_rebirth"),
                item_reward(f"{k}/boss/respec", "kubejs:respec_scroll"),
@@ -869,33 +870,41 @@ def chapter_bounties():
 def chapter_trials():
     k = "trials"
     quests = []
-    for layer, (gate, lvl, unlock, title, boss) in enumerate([
-            ("mid", 30, "twilight/urghast", "First Ascension", "the Trial Champion and its two guards"),
-            ("late", 60, "otherside/boss", "Second Ascension", "Ignis, the flaming knight")], start=1):
+    # Four trials (PoE 2 pacing, ARPG.ASCENDANCY in 00_arpg_config.js). slug keeps quest ids stable: the level 60
+    # trial was trial 2 before the four-trial rebuild, so its quests keep the "2" keys and their completion.
+    # mult: the class challenge multiplier (ARPG.ASCENDANCY[layer].challenge).
+    trials = [
+        ("1", "mid", 30, ["twilight/urghast"], "First Ascension", "the Trial Champion and its two guards", 1),
+        ("45", "mid", 45, ["twilight/urghast", f"{k}/1/arena"], "Second Ascension", "a stronger Trial Champion and four guards", 1.5),
+        ("2", "late", 60, ["otherside/boss", f"{k}/45/arena"], "Third Ascension", "Ignis, the flaming knight", 2),
+        ("4", "endgame", 75, ["wastes/leviathan", f"{k}/2/arena"], "Fourth Ascension", "Ignis and two Trial Champions", 3),
+    ]
+    for layer, (slug, gate, lvl, unlock, title, boss, mult) in enumerate(trials, start=1):
         y = (layer - 1) * 3
-        m = layer
-        ch = [t.format(w=3 * m, p=20 * m, r=5 * m, ra=15 * m, s=10 * m, n=25 * m) for t in CHALLENGE_TEXT]
+        m = mult
+        c = lambda n: math.ceil(n * m)
+        ch = [t.format(w=c(3), p=c(20), r=c(5), ra=c(15), s=c(10), n=c(25)) for t in CHALLENGE_TEXT]
         quests += [
-            quest(f"{k}/{layer}/ready", 0, y, title,
+            quest(f"{k}/{slug}/ready", 0, y, title,
                   [f"Reach level {lvl}. Your class challenge starts counting once you are level {lvl} and this tier's boss is down.",
                    "Progress shows above your hotbar."],
-                  [adv_done(f"{k}/{layer}/ready/t", f"arpg:gate/{gate}")],
-                  [quest_xp(f"{k}/{layer}/ready", XP)],
-                  deps=[unlock]),
-            quest(f"{k}/{layer}/challenge", 2, y, "Class Challenge",
+                  [adv_done(f"{k}/{slug}/ready/t", f"arpg:gate/{gate}")],
+                  [quest_xp(f"{k}/{slug}/ready", XP)],
+                  deps=unlock),
+            quest(f"{k}/{slug}/challenge", 2, y, "Class Challenge",
                   ["Complete your class's challenge to earn a Trial Key:", ""] + ch,
-                  [adv_done(f"{k}/{layer}/challenge/t", f"arpg:trial/challenge_{layer}")],
-                  [quest_xp(f"{k}/{layer}/challenge", XP)],
-                  deps=[f"{k}/{layer}/ready"]),
-            quest(f"{k}/{layer}/arena", 4, y, "The Arena",
+                  [adv_done(f"{k}/{slug}/challenge/t", f"arpg:trial/challenge_{layer}")],
+                  [quest_xp(f"{k}/{slug}/challenge", XP)],
+                  deps=[f"{k}/{slug}/ready"]),
+            quest(f"{k}/{slug}/arena", 4, y, "The Arena",
                   ["Right-click the Trial Key in the overworld. You are taken to a sealed arena in the sky.",
                    f"Defeat {boss} to ascend. If you die or log out first, the key comes back and you can try again.",
                    "After the fight, loot the two chests, then step onto the crying obsidian pad to return to where you used the key.",
                    "Press K: your Ascendancy tree has new points."],
-                  [adv_done(f"{k}/{layer}/arena/t", f"arpg:trial/ascended_{layer}")],
-                  [item_reward(f"{k}/{layer}/arena/gapple", "minecraft:enchanted_golden_apple", layer),
-                   quest_xp(f"{k}/{layer}/arena", FINALE_XP)],
-                  deps=[f"{k}/{layer}/challenge"], shape="hexagon", size=1.5),
+                  [adv_done(f"{k}/{slug}/arena/t", f"arpg:trial/ascended_{layer}")],
+                  [item_reward(f"{k}/{slug}/arena/gapple", "minecraft:enchanted_golden_apple", layer),
+                   quest_xp(f"{k}/{slug}/arena", FINALE_XP)],
+                  deps=[f"{k}/{slug}/challenge"], shape="hexagon", size=1.5),
         ]
     return chapter(k, 10, "Ascendancy Trials", "minecraft:totem_of_undying", quests)
 

@@ -203,7 +203,7 @@
 			description: [
 				"The old world built a hunter for people like you, and a forge to build it."
 				"Defeat the Netherite Monstrosity (Nether, Soul Black Smith) or The Harbinger (overworld, deep in the Ancient Factory)."
-				"Either one opens the Aether and your Second Ascension trial (level 60)."
+				"Either one opens the Aether and your Third Ascension trial (level 60)."
 			]
 			dependencies: [
 				"4E49CB070903FC6A"

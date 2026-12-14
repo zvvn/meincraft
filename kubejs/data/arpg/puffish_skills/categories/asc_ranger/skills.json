@@ -1,32 +1,37 @@
 {
   "sharpshooter_root": {
-    "x": -200,
+    "x": -220,
     "y": 0,
     "definition": "sharpshooter_root",
     "root": true
   },
   "sharpshooter_m1": {
-    "x": -255,
+    "x": -295,
     "y": 70,
     "definition": "sharpshooter_m1"
   },
   "sharpshooter_m2": {
-    "x": -200,
+    "x": -245,
     "y": 70,
     "definition": "sharpshooter_m2"
   },
   "sharpshooter_m3": {
-    "x": -145,
+    "x": -195,
     "y": 70,
     "definition": "sharpshooter_m3"
   },
+  "sharpshooter_m4": {
+    "x": -145,
+    "y": 70,
+    "definition": "sharpshooter_m4"
+  },
   "sharpshooter_c1": {
-    "x": -235,
+    "x": -260,
     "y": 150,
     "definition": "sharpshooter_c1"
   },
   "sharpshooter_c2": {
-    "x": -165,
+    "x": -180,
     "y": 150,
     "definition": "sharpshooter_c2"
   },
@@ -37,32 +42,37 @@
     "root": true
   },
   "beastmaster_m1": {
-    "x": -55,
+    "x": -75,
     "y": 70,
     "definition": "beastmaster_m1"
   },
   "beastmaster_m2": {
-    "x": 0,
+    "x": -25,
     "y": 70,
     "definition": "beastmaster_m2"
   },
   "beastmaster_m3": {
-    "x": 55,
+    "x": 25,
     "y": 70,
     "definition": "beastmaster_m3"
   },
+  "beastmaster_m4": {
+    "x": 75,
+    "y": 70,
+    "definition": "beastmaster_m4"
+  },
   "beastmaster_c1": {
-    "x": -35,
+    "x": -40,
     "y": 150,
     "definition": "beastmaster_c1"
   },
   "beastmaster_c2": {
-    "x": 35,
+    "x": 40,
     "y": 150,
     "definition": "beastmaster_c2"
   },
   "warden_root": {
-    "x": 200,
+    "x": 220,
     "y": 0,
     "definition": "warden_root",
     "root": true
@@ -73,22 +83,27 @@
     "definition": "warden_m1"
   },
   "warden_m2": {
-    "x": 200,
+    "x": 195,
     "y": 70,
     "definition": "warden_m2"
   },
   "warden_m3": {
-    "x": 255,
+    "x": 245,
     "y": 70,
     "definition": "warden_m3"
   },
+  "warden_m4": {
+    "x": 295,
+    "y": 70,
+    "definition": "warden_m4"
+  },
   "warden_c1": {
-    "x": 165,
+    "x": 180,
     "y": 150,
     "definition": "warden_c1"
   },
   "warden_c2": {
-    "x": 235,
+    "x": 260,
     "y": 150,
     "definition": "warden_c2"
   }

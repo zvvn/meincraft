@@ -14,6 +14,10 @@
         "pyromancer_m3"
       ],
       [
+        "pyromancer_root",
+        "pyromancer_m4"
+      ],
+      [
         "pyromancer_m1",
         "pyromancer_c1"
       ],
@@ -22,11 +26,19 @@
         "pyromancer_c1"
       ],
       [
+        "pyromancer_m3",
+        "pyromancer_c1"
+      ],
+      [
         "pyromancer_m2",
         "pyromancer_c2"
       ],
       [
         "pyromancer_m3",
+        "pyromancer_c2"
+      ],
+      [
+        "pyromancer_m4",
         "pyromancer_c2"
       ],
       [
@@ -42,6 +54,10 @@
         "cryomancer_m3"
       ],
       [
+        "cryomancer_root",
+        "cryomancer_m4"
+      ],
+      [
         "cryomancer_m1",
         "cryomancer_c1"
       ],
@@ -50,11 +66,19 @@
         "cryomancer_c1"
       ],
       [
+        "cryomancer_m3",
+        "cryomancer_c1"
+      ],
+      [
         "cryomancer_m2",
         "cryomancer_c2"
       ],
       [
         "cryomancer_m3",
+        "cryomancer_c2"
+      ],
+      [
+        "cryomancer_m4",
         "cryomancer_c2"
       ],
       [
@@ -70,6 +94,10 @@
         "stormcaller_m3"
       ],
       [
+        "stormcaller_root",
+        "stormcaller_m4"
+      ],
+      [
         "stormcaller_m1",
         "stormcaller_c1"
       ],
@@ -78,11 +106,19 @@
         "stormcaller_c1"
       ],
       [
+        "stormcaller_m3",
+        "stormcaller_c1"
+      ],
+      [
         "stormcaller_m2",
         "stormcaller_c2"
       ],
       [
         "stormcaller_m3",
+        "stormcaller_c2"
+      ],
+      [
+        "stormcaller_m4",
         "stormcaller_c2"
       ]
     ]

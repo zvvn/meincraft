@@ -1,4 +1,4 @@
-// Ascendancy trials. Each trial has two steps:
+// Ascendancy trials (four: levels 30, 45, 60 and 75, see ARPG.ASCENDANCY). Each trial has two steps:
 //  1. A class challenge, counted here once the player qualifies (level + gate boss, see ARPG.ASCENDANCY).
 //     Finishing it gives a Trial Key (kubejs:trial_key_<layer>) and the arpg:trial/challenge_<layer> advancement.
 //  2. Using the key sends the player to a sealed arena in the sky. Killing everything there runs
@@ -9,7 +9,7 @@
 // checked against Iron's Spellbooks 1.21 source.
 
 const ARPG_TRIAL_CHALLENGES = {
-  // need: count for layer 1; layer 2 doubles it
+  // need: count for trial 1; later trials multiply it by ARPG.ASCENDANCY[layer].challenge
   warrior:     { need: 3,  text: 'Kill elites while wearing no armor' },
   paladin:     { need: 20, text: 'Kill monsters with holy spells' },
   rogue:       { need: 5,  text: 'Kill elites without taking damage from a mob in the 20 seconds before' },
@@ -25,7 +25,7 @@ const arpgIsElite = (entity) => {
   return pd.getBoolean('apoth.boss') || pd.getBoolean('apoth.miniboss')
 }
 
-// The trial the player is working on now (1 or 2), or 0.
+// The trial the player is working on now (1 to 4), or 0.
 const arpgActiveTrial = (player) => {
   const done = player.persistentData.getInt('arpg_asc_layers')
   const layer = done + 1
@@ -34,6 +34,8 @@ const arpgActiveTrial = (player) => {
   if (arpgLevel(player) < cfg.level || !player.tags.contains('arpg_gate_' + cfg.gate)) return 0
   return layer
 }
+
+const arpgTrialNeed = (ch, layer) => Math.ceil(ch.need * ARPG.ASCENDANCY[layer].challenge)
 
 const arpgTrialKey = (player, layer, suffix) => `arpg_trial${layer}_${arpgClassOf(player)}${suffix || ''}`
 
@@ -44,7 +46,7 @@ const arpgTrialProgress = (player, suffix) => {
   const ch = ARPG_TRIAL_CHALLENGES[cls]
   const pd = player.persistentData
   if (pd.getBoolean(arpgTrialKey(player, layer, '_done'))) return
-  const need = ch.need * layer
+  const need = arpgTrialNeed(ch, layer)
   const key = arpgTrialKey(player, layer, suffix)
   const n = Math.min(need, pd.getInt(key) + 1)
   pd.putInt(key, n)
@@ -125,14 +127,22 @@ const arpgArenaSpawn = (server, slot, layer) => {
   const tags = `Tags:["arpg_arena_${slot}"],PersistenceRequired:1b`
   const o = 'execute in minecraft:overworld run '
   const mobs = []
+  // Trial Champion: a wither skeleton with this much health, attack damage and armor, at (dx, dz)
+  const champion = (dx, dz, hp, dmg, armor) => mobs.push(`summon minecraft:wither_skeleton ${p.x + dx} ${p.y} ${p.z + dz} {${tags},CustomName:'"Trial Champion"',Health:${hp}f,` +
+    `attributes:[{id:"minecraft:generic.max_health",base:${hp}d},{id:"minecraft:generic.attack_damage",base:${dmg}d},{id:"minecraft:generic.armor",base:${armor}d}],` +
+    `HandItems:[{id:"minecraft:netherite_sword",count:1},{}]}`)
+  const guard = (dx, dz) => mobs.push(`summon minecraft:wither_skeleton ${p.x + dx} ${p.y} ${p.z + dz} {${tags},CustomName:'"Trial Guard"'}`)
   if (layer === 1) {
-    mobs.push(`summon minecraft:wither_skeleton ${p.x} ${p.y} ${p.z + 8} {${tags},CustomName:'"Trial Champion"',Health:300f,` +
-      `attributes:[{id:"minecraft:generic.max_health",base:300d},{id:"minecraft:generic.attack_damage",base:14d},{id:"minecraft:generic.armor",base:10d}],` +
-      `HandItems:[{id:"minecraft:netherite_sword",count:1},{}]}`)
-    mobs.push(`summon minecraft:wither_skeleton ${p.x - 6} ${p.y} ${p.z + 6} {${tags},CustomName:'"Trial Guard"'}`)
-    mobs.push(`summon minecraft:wither_skeleton ${p.x + 6} ${p.y} ${p.z + 6} {${tags},CustomName:'"Trial Guard"'}`)
+    champion(0, 8, 300, 14, 10)
+    guard(-6, 6); guard(6, 6)
+  } else if (layer === 2) {
+    champion(0, 8, 500, 18, 14)
+    guard(-6, 6); guard(6, 6); guard(-8, 10); guard(8, 10)
+  } else if (layer === 3) {
+    mobs.push(`summon cataclysm:ignis ${p.x} ${p.y} ${p.z + 10} {${tags}}`)
   } else {
     mobs.push(`summon cataclysm:ignis ${p.x} ${p.y} ${p.z + 10} {${tags}}`)
+    champion(-8, 6, 600, 20, 16); champion(8, 6, 600, 20, 16)
   }
   mobs.forEach(m => arpgRun(server, o + m))
   return mobs.length
@@ -161,7 +171,7 @@ const arpgArenaWin = (player) => {
   arpgRun(server, `advancement grant ${player.username} only arpg:trial/ascended_${layer}`)
   const p = arpgArenaPos(slot)
   const o = 'execute in minecraft:overworld run '
-  const table = layer === 1 ? 'minecraft:chests/ancient_city' : 'minecraft:chests/bastion_treasure'
+  const table = layer <= 2 ? 'minecraft:chests/ancient_city' : 'minecraft:chests/bastion_treasure'
   arpgRun(server, `${o}setblock ${p.x - 1} ${p.y} ${p.z} minecraft:chest[facing=south]{LootTable:"${table}"}`)
   arpgRun(server, `${o}setblock ${p.x + 1} ${p.y} ${p.z} minecraft:chest[facing=south]{Items:[` +
     `{Slot:0b,id:"minecraft:diamond",count:${4 * layer}},` +
@@ -229,6 +239,8 @@ const arpgUseKey = (event, layer) => {
 
 ItemEvents.rightClicked('kubejs:trial_key_1', event => arpgUseKey(event, 1))
 ItemEvents.rightClicked('kubejs:trial_key_2', event => arpgUseKey(event, 2))
+ItemEvents.rightClicked('kubejs:trial_key_3', event => arpgUseKey(event, 3))
+ItemEvents.rightClicked('kubejs:trial_key_4', event => arpgUseKey(event, 4))
 
 // Arena mob deaths and player deaths
 EntityEvents.death(event => {

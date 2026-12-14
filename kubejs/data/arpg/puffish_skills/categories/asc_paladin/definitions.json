@@ -29,7 +29,7 @@
   "crusader_m1": {
     "title": "Holy Strike",
     "description": "15% more damage with melee attacks and Attack skills. Also +6% Holy Spell Power, +3% Melee Damage.",
-    "extra_description": "Crusader, trial 1. Pick 2 of 3.",
+    "extra_description": "Crusader major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -73,7 +73,7 @@
   "crusader_m2": {
     "title": "Rebuke",
     "description": "25% chance on hit to apply Weakness 1 for 4 s. Also +6% Holy Spell Power, +3% Melee Damage.",
-    "extra_description": "Crusader, trial 1. Pick 2 of 3.",
+    "extra_description": "Crusader major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -117,7 +117,7 @@
   "crusader_m3": {
     "title": "Divine Fire",
     "description": "15% more damage with holy spells. Also +6% Holy Spell Power, +3% Melee Damage.",
-    "extra_description": "Crusader, trial 1. Pick 2 of 3.",
+    "extra_description": "Crusader major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -158,10 +158,54 @@
       }
     ]
   },
+  "crusader_m4": {
+    "title": "Consecrated Blade",
+    "description": "30% chance on hit with melee attacks and Attack skills to set the target on fire for 3 s. Also +6% Holy Spell Power, +3% Melee Damage.",
+    "extra_description": "Crusader major node, 2 points.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:holy_spell_power",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_damage",
+          "value": 0.03,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_crusader_m4",
+          "lock_command": "tag @s remove arpg_ax_crusader_m4"
+        }
+      }
+    ]
+  },
   "crusader_c1": {
     "title": "Divine Champion",
     "description": "20% more damage with melee attacks and Attack skills. Heal 3% of max health on kill. +1 level to Holy Attack gems. Also +5% Crit Chance, +10% Holy Spell Power.",
-    "extra_description": "Crusader, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Crusader capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -175,7 +219,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -206,7 +250,7 @@
   "crusader_c2": {
     "title": "Holy Avenger",
     "description": "30% more damage with holy spells. +1 level to Holy Attack gems. Also +5% Crit Chance, +10% Holy Spell Power.",
-    "extra_description": "Crusader, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Crusader capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -220,7 +264,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -278,7 +322,7 @@
   "guardian_m1": {
     "title": "Sacred Shield",
     "description": "10% less damage taken. Also +8% Armor, +4% Spell Resistance.",
-    "extra_description": "Guardian, trial 1. Pick 2 of 3.",
+    "extra_description": "Guardian major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -322,7 +366,7 @@
   "guardian_m2": {
     "title": "Blessed Ground",
     "description": "Aura: you and allies within 8 blocks have Regeneration 1. Also +8% Armor, +4% Spell Resistance.",
-    "extra_description": "Guardian, trial 1. Pick 2 of 3.",
+    "extra_description": "Guardian major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -366,7 +410,7 @@
   "guardian_m3": {
     "title": "Spellward",
     "description": "20% less damage taken from magic. Also +8% Armor, +4% Spell Resistance.",
-    "extra_description": "Guardian, trial 1. Pick 2 of 3.",
+    "extra_description": "Guardian major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -407,10 +451,54 @@
       }
     ]
   },
+  "guardian_m4": {
+    "title": "Retribution",
+    "description": "Enemies that hit you in melee get Weakness 1 for 4 s. Also +8% Armor, +4% Spell Resistance.",
+    "extra_description": "Guardian major node, 2 points.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_resist",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_guardian_m4",
+          "lock_command": "tag @s remove arpg_ax_guardian_m4"
+        }
+      }
+    ]
+  },
   "guardian_c1": {
     "title": "Sanctuary Aura",
     "description": "Aura: you and allies within 8 blocks have Resistance 1. +1 level to Heal gems. Also +10% Max Health, +15% Mana Regen.",
-    "extra_description": "Guardian, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Guardian capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -424,7 +512,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -455,7 +543,7 @@
   "guardian_c2": {
     "title": "Martyrdom",
     "description": "25% less damage taken while below 50% health. Heal 5% of max health on kill. +1 level to Heal gems. Also +10% Max Health, +15% Mana Regen.",
-    "extra_description": "Guardian, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Guardian capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -469,7 +557,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -527,7 +615,7 @@
   "inquisitor_m1": {
     "title": "Zealotry",
     "description": "20% more damage against enemies at full health. Also +8% Holy Spell Power.",
-    "extra_description": "Inquisitor, trial 1. Pick 2 of 3.",
+    "extra_description": "Inquisitor major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -563,7 +651,7 @@
   "inquisitor_m2": {
     "title": "Searing Word",
     "description": "15% more damage with spells. Also +8% Holy Spell Power.",
-    "extra_description": "Inquisitor, trial 1. Pick 2 of 3.",
+    "extra_description": "Inquisitor major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -599,7 +687,7 @@
   "inquisitor_m3": {
     "title": "Brand of Guilt",
     "description": "50% chance on hit to apply Glowing 1 for 6 s. 25% chance on hit to apply Weakness 1 for 4 s. Also +8% Holy Spell Power.",
-    "extra_description": "Inquisitor, trial 1. Pick 2 of 3.",
+    "extra_description": "Inquisitor major node, 2 points.",
     "icon": {
       "type": "item",
       "data": {
@@ -632,10 +720,46 @@
       }
     ]
   },
+  "inquisitor_m4": {
+    "title": "Sentence",
+    "description": "15% more damage against poisoned, withered, slowed or weakened enemies. Also +8% Holy Spell Power.",
+    "extra_description": "Inquisitor major node, 2 points.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:echo_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.25,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:holy_spell_power",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "unlock_command": "tag @s add arpg_ax_inquisitor_m4",
+          "lock_command": "tag @s remove arpg_ax_inquisitor_m4"
+        }
+      }
+    ]
+  },
   "inquisitor_c1": {
     "title": "Purge",
     "description": "35% more damage against enemies below 35% health. +1 level to Holy Spell gems. Also +3 Armor Pierce, +8% Cooldown Reduction.",
-    "extra_description": "Inquisitor, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Inquisitor capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -649,7 +773,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {
@@ -680,7 +804,7 @@
   "inquisitor_c2": {
     "title": "Inquisition",
     "description": "20% more damage with spells. 10% less damage taken from magic. +1 level to Holy Spell gems. Also +3 Armor Pierce, +8% Cooldown Reduction.",
-    "extra_description": "Inquisitor, trial 2 capstone. Pick 1 of 2 (needs 5 points spent).",
+    "extra_description": "Inquisitor capstone, 2 points. Pick 1 of 2 (needs 5 points spent).",
     "icon": {
       "type": "item",
       "data": {
@@ -694,7 +818,7 @@
       }
     },
     "size": 1.5,
-    "cost": 3,
+    "cost": 2,
     "required_spent_points": 5,
     "rewards": [
       {

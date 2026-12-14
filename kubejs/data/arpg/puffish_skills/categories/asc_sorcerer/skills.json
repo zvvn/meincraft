@@ -1,32 +1,37 @@
 {
   "pyromancer_root": {
-    "x": -200,
+    "x": -220,
     "y": 0,
     "definition": "pyromancer_root",
     "root": true
   },
   "pyromancer_m1": {
-    "x": -255,
+    "x": -295,
     "y": 70,
     "definition": "pyromancer_m1"
   },
   "pyromancer_m2": {
-    "x": -200,
+    "x": -245,
     "y": 70,
     "definition": "pyromancer_m2"
   },
   "pyromancer_m3": {
-    "x": -145,
+    "x": -195,
     "y": 70,
     "definition": "pyromancer_m3"
   },
+  "pyromancer_m4": {
+    "x": -145,
+    "y": 70,
+    "definition": "pyromancer_m4"
+  },
   "pyromancer_c1": {
-    "x": -235,
+    "x": -260,
     "y": 150,
     "definition": "pyromancer_c1"
   },
   "pyromancer_c2": {
-    "x": -165,
+    "x": -180,
     "y": 150,
     "definition": "pyromancer_c2"
   },
@@ -37,32 +42,37 @@
     "root": true
   },
   "cryomancer_m1": {
-    "x": -55,
+    "x": -75,
     "y": 70,
     "definition": "cryomancer_m1"
   },
   "cryomancer_m2": {
-    "x": 0,
+    "x": -25,
     "y": 70,
     "definition": "cryomancer_m2"
   },
   "cryomancer_m3": {
-    "x": 55,
+    "x": 25,
     "y": 70,
     "definition": "cryomancer_m3"
   },
+  "cryomancer_m4": {
+    "x": 75,
+    "y": 70,
+    "definition": "cryomancer_m4"
+  },
   "cryomancer_c1": {
-    "x": -35,
+    "x": -40,
     "y": 150,
     "definition": "cryomancer_c1"
   },
   "cryomancer_c2": {
-    "x": 35,
+    "x": 40,
     "y": 150,
     "definition": "cryomancer_c2"
   },
   "stormcaller_root": {
-    "x": 200,
+    "x": 220,
     "y": 0,
     "definition": "stormcaller_root",
     "root": true
@@ -73,22 +83,27 @@
     "definition": "stormcaller_m1"
   },
   "stormcaller_m2": {
-    "x": 200,
+    "x": 195,
     "y": 70,
     "definition": "stormcaller_m2"
   },
   "stormcaller_m3": {
-    "x": 255,
+    "x": 245,
     "y": 70,
     "definition": "stormcaller_m3"
   },
+  "stormcaller_m4": {
+    "x": 295,
+    "y": 70,
+    "definition": "stormcaller_m4"
+  },
   "stormcaller_c1": {
-    "x": 165,
+    "x": 180,
     "y": 150,
     "definition": "stormcaller_c1"
   },
   "stormcaller_c2": {
-    "x": 235,
+    "x": 260,
     "y": 150,
     "definition": "stormcaller_c2"
   }

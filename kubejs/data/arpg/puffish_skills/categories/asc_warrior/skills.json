@@ -1,32 +1,37 @@
 {
   "juggernaut_root": {
-    "x": -200,
+    "x": -220,
     "y": 0,
     "definition": "juggernaut_root",
     "root": true
   },
   "juggernaut_m1": {
-    "x": -255,
+    "x": -295,
     "y": 70,
     "definition": "juggernaut_m1"
   },
   "juggernaut_m2": {
-    "x": -200,
+    "x": -245,
     "y": 70,
     "definition": "juggernaut_m2"
   },
   "juggernaut_m3": {
-    "x": -145,
+    "x": -195,
     "y": 70,
     "definition": "juggernaut_m3"
   },
+  "juggernaut_m4": {
+    "x": -145,
+    "y": 70,
+    "definition": "juggernaut_m4"
+  },
   "juggernaut_c1": {
-    "x": -235,
+    "x": -260,
     "y": 150,
     "definition": "juggernaut_c1"
   },
   "juggernaut_c2": {
-    "x": -165,
+    "x": -180,
     "y": 150,
     "definition": "juggernaut_c2"
   },
@@ -37,32 +42,37 @@
     "root": true
   },
   "berserker_m1": {
-    "x": -55,
+    "x": -75,
     "y": 70,
     "definition": "berserker_m1"
   },
   "berserker_m2": {
-    "x": 0,
+    "x": -25,
     "y": 70,
     "definition": "berserker_m2"
   },
   "berserker_m3": {
-    "x": 55,
+    "x": 25,
     "y": 70,
     "definition": "berserker_m3"
   },
+  "berserker_m4": {
+    "x": 75,
+    "y": 70,
+    "definition": "berserker_m4"
+  },
   "berserker_c1": {
-    "x": -35,
+    "x": -40,
     "y": 150,
     "definition": "berserker_c1"
   },
   "berserker_c2": {
-    "x": 35,
+    "x": 40,
     "y": 150,
     "definition": "berserker_c2"
   },
   "warlord_root": {
-    "x": 200,
+    "x": 220,
     "y": 0,
     "definition": "warlord_root",
     "root": true
@@ -73,22 +83,27 @@
     "definition": "warlord_m1"
   },
   "warlord_m2": {
-    "x": 200,
+    "x": 195,
     "y": 70,
     "definition": "warlord_m2"
   },
   "warlord_m3": {
-    "x": 255,
+    "x": 245,
     "y": 70,
     "definition": "warlord_m3"
   },
+  "warlord_m4": {
+    "x": 295,
+    "y": 70,
+    "definition": "warlord_m4"
+  },
   "warlord_c1": {
-    "x": 165,
+    "x": 180,
     "y": 150,
     "definition": "warlord_c1"
   },
   "warlord_c2": {
-    "x": 235,
+    "x": 260,
     "y": 150,
     "definition": "warlord_c2"
   }
