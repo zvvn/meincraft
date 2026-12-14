@@ -599,10 +599,21 @@ const arpgStFireArrow = (ctx, withTag, done) => {
 const ARPG_ST_KINDS = ['melee', 'arrow', 'spell:fire', 'spell:holy', 'magic_arrow', 'firebolt', 'arrow_volley', 'stomp', 'summon']
 const ARPG_ST_KIND_SCHOOL = { 'spell:fire': 'fire', 'spell:holy': 'holy', magic_arrow: 'ender', firebolt: 'fire', arrow_volley: 'evocation', stomp: 'nature' }
 // Parts that name the kind of hit; every other part is a state, checked as the test set it up.
-const arpgStIsTagPart = (c) => ['melee', 'arrow', 'projectile', 'spell', 'area', 'summon', 'direct'].indexOf(c) >= 0 || c.startsWith('spell:')
+const arpgStIsTagPart = (c) => ['melee', 'arrow', 'projectile', 'spell', 'area', 'summon', 'direct'].indexOf(c) >= 0 || c.startsWith('spell:') ||
+  c === 'skill' || c.startsWith('skill:')
+// Kinds that are skill gem hits, by gem key (ARPG_GEMS): 'skill' and 'skill:<scope>' conditions (region skill
+// damage on notables) cover them when the gem is in the scope, the same check as arpgSkGemMatch in arpg_skills.js.
+const ARPG_ST_KIND_GEM = { arrow_volley: 'arrow_volley', stomp: 'stomp' }
 const arpgStPromised = (cond, kind) => {
   if (cond.indexOf('+') >= 0) return cond.split('+').every(c => arpgStPromised(c, kind))
   var school = ARPG_ST_KIND_SCHOOL[kind]
+  if (cond === 'skill' || cond.startsWith('skill:')) {
+    var gem = ARPG_ST_KIND_GEM[kind]
+    if (!gem) return false
+    if (cond === 'skill') return true
+    var sp = arpgGmSpell(gem)
+    return !!sp && arpgSkGemMatch(String(sp.getSpellId()), arpgSkSchool(sp), cond.substring(6))
+  }
   switch (cond) {
     case 'melee': return kind === 'melee' || kind === 'stomp'          // Attack skills count as melee
     case 'arrow': return kind === 'arrow' || kind === 'arrow_volley'   // Bow skills count as arrows; other spell arrows don't
