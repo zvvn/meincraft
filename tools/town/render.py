@@ -7,6 +7,13 @@ from voxel import parse
 
 COLORS = [
     # (substring of block id, rgb) - first match wins
+    ("lava", (230, 100, 20)), ("magma", (150, 60, 20)), ("shroomlight", (240, 150, 70)),
+    ("gilded_blackstone", (110, 80, 40)), ("polished_basalt", (85, 85, 92)), ("smooth_basalt", (72, 72, 78)),
+    ("basalt", (80, 80, 86)), ("red_nether_brick", (90, 20, 22)), ("nether_brick", (60, 30, 36)),
+    ("netherrack", (110, 45, 45)), ("soul_soil", (75, 58, 46)), ("soul_lantern", (120, 210, 230)),
+    ("quartz", (230, 225, 215)), ("warped_wart", (30, 140, 130)), ("warped", (50, 120, 115)),
+    ("nether_gold_ore", (130, 70, 50)), ("nether_quartz_ore", (140, 90, 80)), ("coal_block", (25, 25, 28)),
+    ("chain", (60, 65, 75)),
     ("lantern", (255, 196, 90)), ("glowstone", (250, 210, 120)), ("shroomlight", (240, 150, 70)),
     ("lightning_rod", (190, 110, 80)), ("bell", (230, 190, 60)), ("campfire", (110, 80, 50)),
     ("water", (60, 110, 210)), ("glass", (180, 210, 225)), ("iron_bars", (120, 120, 125)),
@@ -60,7 +67,7 @@ def shade(c, f):
 
 def opaque(world, x, y, z):
     s = world.b.get((x, y, z))
-    if s is None:
+    if s is None or s == "minecraft:air":
         return False
     n = parse(s)[0]
     return not any(k in n for k in NONSOLID)
@@ -82,7 +89,7 @@ def iso(world, path, tile=8, crop=None):
 
     items = []
     for (x, y, z), s in world.b.items():
-        if x not in xs or z not in zs or s == "minecraft:air":
+        if x not in xs or z not in zs or s == "minecraft:air" or s == "minecraft:structure_void":
             continue
         if opaque(world, x, y + 1, z) and opaque(world, x + 1, y, z) and opaque(world, x, y, z + 1):
             continue

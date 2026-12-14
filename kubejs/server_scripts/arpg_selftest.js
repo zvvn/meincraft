@@ -170,6 +170,7 @@ const arpgStData = (st) => {
   arpgHollowSelftest(st, check)
   arpgCampSelftest(st, check)
   arpgOutpostSelftest(st, check)
+  arpgRealmTownSelftest(st, check)
   arpgOthersideSelftest(st, check)
   arpgSkywardSelftest(st, check)
   arpgSiegeSelftest(st, check)

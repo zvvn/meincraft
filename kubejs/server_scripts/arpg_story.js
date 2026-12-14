@@ -15,7 +15,7 @@ const ARPG_NPC_ENTITY = 'easy_npc:humanoid'
 const ARPG_NPC_FALLBACK = 'minecraft:villager'
 const ARPG_STORY_STAGES = ['arrive', 'ch1', 'ch2', 'ch3', 'ch3_end', 'later', 'ch4_ilse', 'ch5', 'ch5_truth', 'ch6', 'ch6_after', 'ch7', 'ch7_bell', 'end_silence', 'end_toll']
 const ARPG_TALK_RANGE = 8
-const ARPG_STORY_CHECKS = ['has_roster', 'has_tags', 'has_murals', 'has_knife', 'told_wren', 'escape_ready', 'dock_done', 'siege_ready', 'siege_retry', 'siege_drill', 'siege_past', 'has_wool', 'can_choose', 'maps_open']
+const ARPG_STORY_CHECKS = ['has_roster', 'has_tags', 'has_murals', 'has_knife', 'told_wren', 'escape_ready', 'dock_done', 'siege_ready', 'siege_retry', 'siege_drill', 'siege_past', 'has_wool', 'can_choose', 'maps_open', 'brask_here', 'brask_gone']
 const ARPG_STORY_ACTIONS = ['surge_ready', 'roster', 'names', 'crew_home', 'murals', 'escape', 'waited', 'knife', 'knife_home', 'harbinger_spec', 'lifeboat', 'dock_ready', 'ledger_price', 'harrow_truth', 'ilse_note', 'fen_rings', 'fen_rang', 'siege_start', 'siege_drill', 'ilse_told', 'hallowmere', 'wool', 'old_choir', 'last_ringer', 'end_silence', 'end_toll', 'buy_map']
 const ArpgStoryBuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 
@@ -91,6 +91,7 @@ const arpgTownSpawnNpcs = (server) => {
 //   can_choose  the Wither is dead and no ending chosen yet (chapter 7, arpg_end.js)
 //   maps_open   may run Tier 1 maps (level 75 and the endgame gate; arpg_maps.js)
 //   escape_ready  next to city Ilse, not out yet and not already running (arpg_otherside.js)
+//   brask_here / brask_gone  Factor Brask still runs Cinderhold / died on the sky-dock (arpg_realm_towns.js)
 const arpgStoryCheck = (player, check) => {
   if (!check) return true
   if (check === 'has_roster') return player.tags.contains('arpg_roster') && !arpgAdvDone(player, 'arpg:story/names')
@@ -107,6 +108,8 @@ const arpgStoryCheck = (player, check) => {
   if (check === 'can_choose') return arpgEndCanChoose(player)
   if (check === 'maps_open') return arpgMpLocked(player, 1) == null
   if (check === 'dock_done') return arpgAdvDone(player, 'arpg:story/dock') && !arpgAdvDone(player, 'arpg:story/ledger')
+  if (check === 'brask_here') return !arpgRtBraskGone(player.server)
+  if (check === 'brask_gone') return arpgRtBraskGone(player.server)
   return false
 }
 
