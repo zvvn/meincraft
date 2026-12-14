@@ -53,6 +53,13 @@ const ARPG_REALM_TOWNS = {
   }
 }
 
+// The crowd: stallholders and hands the generator scattered through the town (its `crowd` spots, each with
+// the NPC that stands there).
+Object.keys(ARPG_REALM_TOWNS).forEach(key => {
+  const crowd = ARPG_REALM_TOWNS[key].data().crowd || {}
+  Object.keys(crowd).forEach(spot => { ARPG_REALM_TOWNS[key].npcs[spot] = crowd[spot] })
+})
+
 const ARPG_RT_CFG = {
   START_TICK: 200,     // first try after the server starts (Lanternfall is built on load)
   BUDGET_MS: 20,       // building work per tick
