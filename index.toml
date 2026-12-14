@@ -1213,6 +1213,30 @@ file = "kubejs/data/arpg/function/jewel_socket_open.mcfunction"
 hash = "714ec0d4cc773deb6047a14936e5a936e24da31a8c1bc0f2f83305f24694626c"
 
 [[files]]
+file = "kubejs/data/arpg/loot_modifiers/mob_gear_map_t6.json"
+hash = "d6023a15a953cae3a4703a1c1feb86c0a1d994fbbdb784a031edbe04989b032e"
+
+[[files]]
+file = "kubejs/data/arpg/loot_modifiers/mob_gear_map_t6_magic.json"
+hash = "5b5d30070b1c8d135d388f680b0b85b4456ad47819ec6593828fd446081243c9"
+
+[[files]]
+file = "kubejs/data/arpg/loot_modifiers/mob_gear_map_t6_rare.json"
+hash = "ed229dd1ce5bde256e0ef0247ca2f9edc5abeadb84c2a405702404b4ffe0607d"
+
+[[files]]
+file = "kubejs/data/arpg/loot_modifiers/mob_gear_map_t7.json"
+hash = "058fef3c2426602144286c59279c6101b3792d67f3d7e525d1ac361c3c829928"
+
+[[files]]
+file = "kubejs/data/arpg/loot_modifiers/mob_gear_map_t7_magic.json"
+hash = "a1490e0f4cb2e03040d24b0a14bc2872a349f295662e59c217c15fe63036d51e"
+
+[[files]]
+file = "kubejs/data/arpg/loot_modifiers/mob_gear_map_t7_rare.json"
+hash = "fa7aa0d60bb27ab46ed72c46c681cbb136356a9aafde7a0874cf03c4b742632e"
+
+[[files]]
 file = "kubejs/data/arpg/loot_modifiers/mob_gear_t1.json"
 hash = "14148f92221d1e7a1dea478503b691833998c3c0f198b9c276f44407b3cfc0c9"
 
@@ -1283,6 +1307,14 @@ hash = "afe4bc8a758dec66f3d165197b19e2a384db91a8e4b5889eeed0f05fd1b79d53"
 [[files]]
 file = "kubejs/data/arpg/loot_modifiers/mob_gear_t7_rare.json"
 hash = "e31969648e01aeb46242a01ab9c4fa092bd368d383dc0f696fd93d945f8bb296"
+
+[[files]]
+file = "kubejs/data/arpg/loot_modifiers/mob_loot_map_t6.json"
+hash = "26dc61a4d866fb4c74ecff4c6d822755f6c110845e1bf4701563baefe8916686"
+
+[[files]]
+file = "kubejs/data/arpg/loot_modifiers/mob_loot_map_t7.json"
+hash = "218afa000f0f75c8afb57bb28d0a8a6e214b5d243f01f660e6a47d2b94cb6831"
 
 [[files]]
 file = "kubejs/data/arpg/loot_modifiers/mob_loot_t1.json"
@@ -1770,11 +1802,11 @@ hash = "044a98d13c6b7e29750facc8a0d242838a4ed576bbe178318dffd3202b63fcb8"
 
 [[files]]
 file = "kubejs/data/neoforge/loot_modifiers/global_loot_modifiers.json"
-hash = "8dc4e8138b011cd47ada6b3a9651732a97e1b031694f6a11d9e6f373c42c29f6"
+hash = "04f6c96f356678bb77b6b5d1d3c52f26b6ee7f9a7a2ecd69f639db30880e436a"
 
 [[files]]
 file = "kubejs/server_scripts/00_arpg_config.js"
-hash = "147f05965fba104b10db1b16a88381c7470ed2cdfa17a03af93b962f23d13165"
+hash = "4b0f5ba40856a1e42cdc71ea28e9b6c9bf67dfece71e19816055231b4c5ffcdf"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_ascendancy_data.js"
@@ -1878,15 +1910,19 @@ hash = "cbd4884dfe41dd8055b43ba8f5d89602e38432405b11f204b0de79bcf45a14d7"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_maps.js"
-hash = "bc93806eeb74011624309ffcbff4df4818266f4cc63f1f2ce2a4abd57b68b759"
+hash = "e4a566205b285e0e1e2a2bbd0530fed46163cce1d6dc65da3df464a8c432a3f6"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_maps_data.js"
-hash = "63648d1d535c27eee80866387f8d751a66717d12063c91738b33a5f7f46a9732"
+hash = "0aae6f3988b2b7b5cd2a0b23a6c35abedd205494b1f22af9a254f0a3159ab020"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_maps_monsters.js"
+hash = "4de2ff9eaf846c76b16ac84660f00d57e5590617247ecec6e0ec28c8edee6de6"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_mobpacks.js"
-hash = "8b9080200591ad8e82e0a55c94157237f27edeaf6c1a6f62dbe3a54ad8e42c79"
+hash = "2dcb7720189b3a207b598cab34d81536fc5d201a138edfe2577b61e71649528f"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_mobpacks_data.js"
