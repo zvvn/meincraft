@@ -49,19 +49,21 @@ const ARPG_MAPS = {
 
   // ---- Modifiers. group: at most one modifier of a group per map. iiq / iir: percent added.
   // prefix / suffix: the Magic map's name ("Hasted Sunken Crypt Map of Swarms").
-  // The effects are applied by arpg_maps.js once monsters spawn in maps (marked "later" until then).
+  // pk: the monster-pack modifier (ARPG_PK_MODS, arpg_mobpacks_data.js) whose mechanics every monster in the map gets.
+  // The others are applied by arpg_maps.js: swarming / elite (pack counts), empowered (the boss), shrouded / drained /
+  // fragile (players inside), few_portals (portals).
   MODS: {
-    hasted:       { group: 'speed', prefix: 'Hasted', text: 'Monsters have 25% increased movement speed', iiq: 8, iir: 5, weight: 10 },
-    armoured:     { group: 'armour', prefix: 'Armoured', text: 'Monsters take 25% less damage from hits', iiq: 10, iir: 6, weight: 10 },
-    vampiric:     { group: 'leech', prefix: 'Vampiric', text: 'Monsters heal 25% of the damage they deal', iiq: 8, iir: 5, weight: 10 },
-    burning:      { group: 'element', prefix: 'Burning', text: 'Monster hits set you on fire', iiq: 8, iir: 5, weight: 6 },
-    chilling:     { group: 'element', prefix: 'Chilling', text: 'Monster hits slow you', iiq: 8, iir: 5, weight: 6 },
-    toxic:        { group: 'element', prefix: 'Toxic', text: 'Monster hits poison you', iiq: 8, iir: 5, weight: 6 },
-    regenerating: { group: 'regen', prefix: 'Regenerating', text: 'Monsters regenerate 1.5% of their life per second', iiq: 8, iir: 5, weight: 10 },
-    berserk:      { group: 'rage', prefix: 'Berserk', text: 'Monsters deal 40% more damage below half life', iiq: 10, iir: 6, weight: 8 },
-    spellwarded:  { group: 'ward', suffix: 'of Warding', text: 'Monsters take 40% less spell damage', iiq: 12, iir: 8, weight: 6 },
-    deflecting:   { group: 'ward', suffix: 'of Deflection', text: 'Monsters take 40% less projectile damage', iiq: 12, iir: 8, weight: 6 },
-    volatile:     { group: 'death', suffix: 'of Ruin', text: 'Monsters explode when they die', iiq: 10, iir: 6, weight: 8 },
+    hasted:       { group: 'speed', prefix: 'Hasted', text: 'Monsters have 25% increased movement speed', iiq: 8, iir: 5, weight: 10, pk: 'hasted' },
+    armoured:     { group: 'armour', prefix: 'Armoured', text: 'Monsters take 25% less damage from hits', iiq: 10, iir: 6, weight: 10, pk: 'armoured' },
+    vampiric:     { group: 'leech', prefix: 'Vampiric', text: 'Monsters heal 25% of the damage they deal', iiq: 8, iir: 5, weight: 10, pk: 'vampiric' },
+    burning:      { group: 'element', prefix: 'Burning', text: 'Monster hits set you on fire', iiq: 8, iir: 5, weight: 6, pk: 'flaming' },
+    chilling:     { group: 'element', prefix: 'Chilling', text: 'Monster hits slow you', iiq: 8, iir: 5, weight: 6, pk: 'chilling' },
+    toxic:        { group: 'element', prefix: 'Toxic', text: 'Monster hits poison you', iiq: 8, iir: 5, weight: 6, pk: 'toxic' },
+    regenerating: { group: 'regen', prefix: 'Regenerating', text: 'Monsters regenerate 1.5% of their life per second', iiq: 8, iir: 5, weight: 10, pk: 'regenerating' },
+    berserk:      { group: 'rage', prefix: 'Berserk', text: 'Monsters deal 40% more damage below half life', iiq: 10, iir: 6, weight: 8, pk: 'berserk' },
+    spellwarded:  { group: 'ward', suffix: 'of Warding', text: 'Monsters take 40% less spell damage', iiq: 12, iir: 8, weight: 6, pk: 'spellwarded' },
+    deflecting:   { group: 'ward', suffix: 'of Deflection', text: 'Monsters take 40% less projectile damage', iiq: 12, iir: 8, weight: 6, pk: 'deflecting' },
+    volatile:     { group: 'death', suffix: 'of Ruin', text: 'Monsters explode when they die', iiq: 10, iir: 6, weight: 8, pk: 'volatile' },
     swarming:     { group: 'packs', suffix: 'of Swarms', text: '30% more monster packs', iiq: 15, iir: 5, weight: 10 },
     elite:        { group: 'rares', suffix: 'of the Elite', text: 'Twice as many Rare packs', iiq: 12, iir: 12, weight: 8 },
     empowered:    { group: 'boss', suffix: 'of the Tyrant', text: 'The map boss has 50% more life and deals 25% more damage', iiq: 8, iir: 12, weight: 8 },
@@ -70,6 +72,45 @@ const ARPG_MAPS = {
     fragile:      { group: 'life', suffix: 'of Frailty', text: 'Players have 15% less maximum life', iiq: 12, iir: 10, weight: 8 },
     few_portals:  { group: 'portals', suffix: 'of Few Doors', text: 'Only 3 portals instead of 6', iiq: 10, iir: 10, weight: 6, portals: 3 }
   },
+
+  // ---- Monsters, by theme. [id, weight, 'any' | 'lead'] ('lead': only the Rare of a Rare pack). Missing ids are skipped.
+  MONSTERS: {
+    crypt: [['minecraft:zombie', 10, 'any'], ['minecraft:skeleton', 8, 'any'], ['minecraft:husk', 5, 'any'],
+      ['minecraft:stray', 5, 'any'], ['minecraft:spider', 6, 'any'], ['minecraft:cave_spider', 3, 'any'],
+      ['minecraft:vindicator', 4, 'any'], ['minecraft:witch', 2, 'lead'], ['minecraft:evoker', 2, 'lead'],
+      ['cataclysm:koboleton', 4, 'any'], ['cataclysm:kobolediator', 2, 'lead']],
+    fortress: [['minecraft:wither_skeleton', 10, 'any'], ['minecraft:blaze', 6, 'any'], ['minecraft:piglin_brute', 5, 'any'],
+      ['minecraft:skeleton', 4, 'any'], ['minecraft:hoglin', 3, 'any'], ['minecraft:ravager', 1, 'lead'],
+      ['cataclysm:ignited_revenant', 2, 'lead']]
+  },
+  // The map boss: a monster of the theme made Rare, then BOSS on top. [id, weight].
+  BOSSES: {
+    crypt: [['minecraft:vindicator', 4], ['minecraft:ravager', 2], ['minecraft:evoker', 2], ['cataclysm:kobolediator', 2]],
+    fortress: [['minecraft:wither_skeleton', 4], ['minecraft:piglin_brute', 3], ['minecraft:ravager', 2]]
+  },
+  BOSS: { life: 8.0, damage: 0.5, size: 0.4, xp: 25 },   // more life (x9 total over a Rare), more damage, size; XP = life x this
+
+  // ---- Monsters per spot. 'pack' spots (rooms): one pack plus a few Normal monsters. 'few' spots (corridors).
+  PACK_SPOT_NORMALS: [2, 4],     // Normal monsters beside each room pack
+  FEW_SPOT: [1, 3],              // Normal monsters at a corridor spot
+  FEW_PACK_CHANCE: 0.25,         // ... or, this often, a Magic pack instead
+  SWARMING_EXTRA: 0.3,           // Swarming: chance each spot gets a second pack
+  MAX_MOBS: 140,                 // monsters placed in one map at most
+  MORE_PER_TIER3: 0.25,          // Tier 3: monsters have this much more life (and the boss more damage)
+  PARTY_LIFE: 0.4,               // monsters in a map get 40% more life per extra player inside (checked on their first hit)
+  PARTY_IIQ: 15,                 // ... and the map +15% quantity
+  PARTY_IIR: 5,                  // ... and +5% rarity per extra player
+
+  // ---- Drops. Map drops per kill in a map, by rank, before item quantity:
+  MAP_DROP: { normal: 0.01, magic: 0.04, rare: 0.10 },
+  MAP_DROP_LOWER: 0.2,           // a drop is one tier lower this often (never below 1)
+  DROP_RARITY: [['normal', 60], ['magic', 30], ['rare', 10]],   // rarity of a dropped map
+  // Outside maps: Tier 1 maps from monsters in World Tier 6 and 7, for players who can run them.
+  WORLD_DROP: { normal: 0.004, magic: 0.015, rare: 0.04, minWorldTier: 6 },
+  // Boss: a map of the same tier for everyone inside, BOSS_UP chance of one tier higher (Tier 3: a second Tier 3 map).
+  BOSS_UP: 0.3,
+  // Completion reward for everyone inside: gold x tier multiplier x (1 + IIQ), gems, a jewel, scroll chance, XP.
+  REWARD: { gold: 300, goldMult: [1.5, 2, 3], gems: [1, 3], jewel: 1.0, respec: 0.1, xp: [20000, 40000, 70000] },
 
   // Rare map names: one word from each list ("Gloom Maw").
   NAMES: [

@@ -30,7 +30,7 @@ Endgame maps: Tier 1 to 3, Normal / Magic / Rare with up to 6 modifiers, opened 
 | Step | Status |
 | --- | --- |
 | Engine: map items, Map Device, `arpg:maps` dimension, jigsaw layouts (placeholder rooms), portals, closing, rules inside | Done |
-| Monsters and loot: packs and boss at the markers, modifier effects, item quantity and rarity, map drops, reward chest | Next |
+| Monsters and loot: packs and boss at the markers, modifier effects, item quantity and rarity, map drops, completion reward | Done |
 | Rooms: hand-built Crypt and Fortress pieces (Player), jigsaw pools and export | Planned |
 | Cartographer (buys Normal Tier 1 maps for gold), Atlas quest chapter | Planned |
 

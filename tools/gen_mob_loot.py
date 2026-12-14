@@ -12,6 +12,10 @@ in that zone's dimension, and never for bosses (#arpg:bosses, built from ARPG.BO
 (tag arpg_spawner, set by kubejs/startup_scripts/arpg_spawner_tag.js).
 Jewels and Scrolls of Unlearning from normal mobs are rolled in arpg_xp.js (rates in 00_arpg_config.js).
 
+Maps (kubejs/server_scripts/arpg_maps*.js) get the same modifiers per map World Tier (MAP_TIERS), as
+mob_gear_map_t<N>(_magic|_rare).json and mob_loot_map_t<N>.json: dimension arpg:maps and the monster tag arpg_mt<N>.
+Item rarity in maps also upgrades gear through the tags arpg_mr_magic / arpg_mr_rare (rolled by the map script).
+
 Formats checked against source: Apotheosis 1.21 AffixLootModifier/AffixTableEntry, LootPatternMatcher, WorldTierCondition;
 NeoForge 1.21.1 AddTableLootModifier ("neoforge:add_table", field "table"); Iron's Spells "irons_spellbooks:randomize_spell".
 """
@@ -43,6 +47,10 @@ PACK_RARITIES = {
     "magic": ["apotheosis:uncommon", "apotheosis:rare", "apotheosis:epic"],   # 150% increased rarity
     "rare": ["apotheosis:rare", "apotheosis:epic"],                          # 300% increased rarity
 }
+
+# Map World Tiers (ARPG_MAPS.TIERS[*].worldTier in arpg_maps_data.js) and the maps dimension.
+MAP_TIERS = [6, 7]
+MAP_DIM = "arpg:maps"
 
 # ---- Pools: (item, weight, tiers, count or (min, max), extra functions) ----
 def potion(p):
@@ -192,7 +200,7 @@ def main():
     mods_dir = os.path.join(DATA, "arpg", "loot_modifiers")
     if os.path.isdir(mods_dir):
         for f in os.listdir(mods_dir):
-            if re.fullmatch(r"mob_(gear|loot)_t\d+(_magic|_rare)?\.json", f):
+            if re.fullmatch(r"mob_(gear|loot)_(map_)?t\d+(_magic|_rare)?\.json", f):
                 os.remove(os.path.join(mods_dir, f))
 
     modifiers = []
@@ -216,6 +224,23 @@ def main():
                 {"condition": "apotheosis:loot_table_pattern_matcher", "path_regex": "entities/.*"}],
             "table": f"arpg:zone/t{t}"})
         modifiers += [f"arpg:mob_gear_t{t}", f"arpg:mob_loot_t{t}"]
+
+    # Maps: by the monster's map World Tier tag. Rarity tier = the higher of the pack rank and the map's upgrade.
+    any_tag = lambda tags: {"condition": "minecraft:any_of", "terms": [has_tag(t) for t in tags]}
+    no_tag = lambda tags: {"condition": "minecraft:inverted", "term": any_tag(tags)}
+    rare_tags, magic_tags = ["arpg_pk_rare", "arpg_mr_rare"], ["arpg_pk_magic", "arpg_mr_magic"]
+    for t in MAP_TIERS:
+        cond = conditions([MAP_DIM]) + [has_tag(f"arpg_mt{t}")]
+        gear = lambda extra, rarities: {"type": "apotheosis:affix_loot", "conditions": cond + extra,
+                                        "entries": [{"pattern": {"path_regex": "entities/.*"}, "chance": GEAR[t - 1], "rarities": rarities}]}
+        write(f"arpg/loot_modifiers/mob_gear_map_t{t}.json", gear([no_tag(rare_tags + magic_tags)], GEAR_RARITIES))
+        write(f"arpg/loot_modifiers/mob_gear_map_t{t}_magic.json", gear([any_tag(magic_tags), no_tag(rare_tags)], PACK_RARITIES["magic"]))
+        write(f"arpg/loot_modifiers/mob_gear_map_t{t}_rare.json", gear([any_tag(rare_tags)], PACK_RARITIES["rare"]))
+        write(f"arpg/loot_modifiers/mob_loot_map_t{t}.json", {
+            "type": "neoforge:add_table", "conditions": cond + [
+                {"condition": "apotheosis:loot_table_pattern_matcher", "path_regex": "entities/.*"}],
+            "table": f"arpg:zone/t{t}"})
+        modifiers += [f"arpg:mob_gear_map_t{t}_magic", f"arpg:mob_gear_map_t{t}_rare", f"arpg:mob_gear_map_t{t}", f"arpg:mob_loot_map_t{t}"]
 
     write("neoforge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": modifiers})
     print(f"zones with drops: {sorted(t for t in TIERS if dims.get(t))}, bosses excluded: {len(bosses)}")

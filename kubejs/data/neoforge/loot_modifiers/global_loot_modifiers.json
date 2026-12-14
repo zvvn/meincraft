@@ -24,6 +24,14 @@
     "arpg:mob_gear_t7_magic",
     "arpg:mob_gear_t7_rare",
     "arpg:mob_gear_t7",
-    "arpg:mob_loot_t7"
+    "arpg:mob_loot_t7",
+    "arpg:mob_gear_map_t6_magic",
+    "arpg:mob_gear_map_t6_rare",
+    "arpg:mob_gear_map_t6",
+    "arpg:mob_loot_map_t6",
+    "arpg:mob_gear_map_t7_magic",
+    "arpg:mob_gear_map_t7_rare",
+    "arpg:mob_gear_map_t7",
+    "arpg:mob_loot_map_t7"
   ]
 }

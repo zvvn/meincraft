@@ -264,7 +264,8 @@ const arpgPkTryPack = (p, force, forceRank) => {
   if (!force && chapter < ARPG_PK.MIN_CHAPTER) return 0
   if (!force && Math.random() >= ARPG_PK.CHANCE) return 0
   arpgPkPrune(ARPG_PK_LIVE)
-  if (!force && ARPG_PK_LIVE.length >= ARPG_PK.MAX_MOBS) return 0
+  // map monsters (arpg_maps_monsters.js) have their own cap and don't count here
+  if (!force && ARPG_PK_LIVE.filter(e => String(e.level.dimension) !== 'arpg:maps').length >= ARPG_PK.MAX_MOBS) return 0
   const packs = []
   ARPG_PK_LIVE.forEach(e => {
     if (e.level !== level || e.distanceToEntity(p) > ARPG_PK.NEAR) return
