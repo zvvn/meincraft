@@ -101,6 +101,43 @@ EntityEvents.death(event => {
   }
 })
 
+// A replaced key cannot be passed to a friend to skip their challenge. Ordinary keys stay unchanged.
+const ArpgTrialDC = Java.loadClass('net.minecraft.core.component.DataComponents')
+const arpgReplacementSpec = (player, layer) =>
+  `kubejs:trial_key_${layer}[custom_data={arpg_replacement:"${player.uuid}:${arpgClassOf(player)}"}]`
+
+// Only the current class's completed challenge can replace a lost key.
+const arpgRecoverTrialKey = (player) => {
+  const pd = player.persistentData
+  const layer = arpgActiveTrial(player)
+  if (!layer || !pd.getBoolean(arpgTrialKey(player, layer, '_done'))) {
+    player.tell(Text.red('Finish your current class challenge first.'))
+    return 0
+  }
+  if (pd.contains('arpg_arena_slot')) { player.tell(Text.red('You are already in a trial.')); return 0 }
+  const id = 'kubejs:trial_key_' + layer
+  const inv = player.inventory
+  for (var i = 0; i < inv.getContainerSize(); i++) {
+    if (String(inv.getItem(i).id) === id) { player.tell(Text.yellow('You already have this key.')); return 0 }
+  }
+  const stash = arpgStashList(player)
+  for (var j = 0; j < stash.size(); j++) {
+    if (String(stash.getCompound(j).getString('id')) === id) {
+      player.tell(Text.yellow('Your key is in Lost & Found. Use /arpg lostfound.'))
+      return 0
+    }
+  }
+  const now = arpgNow(player.server)
+  if (now < Number(pd.getLong('arpg_key_retry'))) {
+    player.tell(Text.yellow('Wait a minute between replacement keys.'))
+    return 0
+  }
+  if (!arpgGive(player, arpgReplacementSpec(player, layer))) return 0
+  pd.putLong('arpg_key_retry', now + 1200)
+  player.tell(Text.gold('Your lost Trial Key has been replaced.'))
+  return 1
+}
+
 // ---------- Arena ----------
 const arpgArenaPos = (slot) => ({
   x: ARPG_ARENA.x + slot * ARPG_ARENA.spacing, y: ARPG_ARENA.y, z: ARPG_ARENA.z
@@ -148,6 +185,41 @@ const arpgArenaSpawn = (server, slot, layer) => {
   return mobs.length
 }
 
+// A reservation outlives the player until teardown finishes. The serial also rejects
+// callbacks from an earlier attempt by the same player after a disconnect or death.
+const arpgArenaReserve = (server, player) => {
+  const spd = server.persistentData
+  const next = spd.getInt('arpg_arena_next')
+  for (var i = 0; i < ARPG_ARENA.slots; i++) {
+    var slot = (next + i) % ARPG_ARENA.slots
+    var key = 'arpg_arena_owner_' + slot
+    if (spd.contains(key)) continue
+    var serial = spd.getInt('arpg_arena_serial') + 1
+    var token = String(player.uuid) + ':' + serial
+    spd.putInt('arpg_arena_serial', serial)
+    spd.putInt('arpg_arena_next', slot + 1)
+    spd.putString(key, token)
+    player.persistentData.putString('arpg_arena_token', token)
+    return slot
+  }
+  return -1
+}
+
+const arpgArenaRelease = (server, slot, token) => {
+  const key = 'arpg_arena_owner_' + slot
+  if (!token || String(server.persistentData.getString(key)) !== token) return
+  arpgArenaClear(server, slot, true)
+  server.persistentData.remove(key)
+}
+
+// No trial survives a server restart. Players recover their keys and positions on login.
+ServerEvents.loaded(event => {
+  const server = event.server
+  for (var i = 0; i < ARPG_ARENA.slots; i++) {
+    arpgArenaRelease(server, i, String(server.persistentData.getString('arpg_arena_owner_' + i)))
+  }
+})
+
 // Send the player back to where they used the key and tear the arena down.
 const arpgArenaExit = (player, teleport) => {
   const pd = player.persistentData
@@ -155,10 +227,13 @@ const arpgArenaExit = (player, teleport) => {
   const slot = pd.getInt('arpg_arena_slot')
   const server = player.server
   const back = [pd.getDouble('arpg_arena_rx'), pd.getDouble('arpg_arena_ry'), pd.getDouble('arpg_arena_rz')]
-  ;['slot', 'layer', 'left', 'won', 'rx', 'ry', 'rz'].forEach(k => pd.remove('arpg_arena_' + k))
+  const token = String(pd.getString('arpg_arena_token'))
+  ;['replacement', 'token', 'slot', 'layer', 'left', 'won', 'rx', 'ry', 'rz'].forEach(k => pd.remove('arpg_arena_' + k))
+  // Pre-reservation saves have no token. Only clean the old arena if nobody has claimed it.
+  if (!token && !server.persistentData.contains('arpg_arena_owner_' + slot)) arpgArenaClear(server, slot, true)
   if (teleport && !player.isRemoved() && arpgDim(player) === 'minecraft:overworld' && player.y > ARPG_ARENA.y - 5)
     player.teleportTo(server.overworld(), back[0], back[1], back[2], player.yaw, player.pitch)
-  server.scheduleInTicks(1, () => arpgArenaClear(server, slot, true))
+  server.scheduleInTicks(1, () => arpgArenaRelease(server, slot, token))
 }
 
 // Victory: ascend, then leave two loot chests and an exit pad; the player walks onto the pad when done.
@@ -192,7 +267,8 @@ const arpgArenaLose = (player) => {
   const pd = player.persistentData
   if (!pd.contains('arpg_arena_slot')) return
   if (pd.getBoolean('arpg_arena_won')) { arpgArenaExit(player, true); return }
-  arpgGive(player, `kubejs:trial_key_${pd.getInt('arpg_arena_layer')}`)
+  const layer = pd.getInt('arpg_arena_layer')
+  arpgGive(player, pd.getBoolean('arpg_arena_replacement') ? arpgReplacementSpec(player, layer) : `kubejs:trial_key_${layer}`)
   player.tell(Text.red('The trial is lost. Your key returns to you: try again when ready.'))
   arpgArenaExit(player, true)
 }
@@ -216,22 +292,32 @@ const arpgUseKey = (event, layer) => {
   if (active !== layer) { player.tell(Text.red(`You are not ready for trial ${layer}.`)); return }
   if (player.persistentData.contains('arpg_arena_slot')) { player.tell(Text.red('You are already in a trial.')); return }
   if (arpgDim(player) !== 'minecraft:overworld') { player.tell(Text.red('Use the key in the overworld.')); return }
-  const spd = server.persistentData
-  const slot = spd.getInt('arpg_arena_next') % ARPG_ARENA.slots
-  spd.putInt('arpg_arena_next', slot + 1)
+  const custom = event.item.get(ArpgTrialDC.CUSTOM_DATA)
+  const replacement = custom && String(custom.copyTag().getString('arpg_replacement'))
+  if (replacement && replacement !== String(player.uuid) + ':' + arpgClassOf(player)) {
+    player.tell(Text.red('That replacement key belongs to another character or class.'))
+    return
+  }
+  const slot = arpgArenaReserve(server, player)
+  if (slot < 0) { player.tell(Text.yellow('All arenas are occupied. Try again shortly.')); return }
+  const token = String(player.persistentData.getString('arpg_arena_token'))
+  const current = () => !player.isRemoved() && String(player.persistentData.getString('arpg_arena_token')) === token &&
+    String(server.persistentData.getString('arpg_arena_owner_' + slot)) === token
   event.item.shrink(1)
   const pd = player.persistentData
+  pd.putBoolean('arpg_arena_replacement', !!replacement)
   pd.putInt('arpg_arena_slot', slot); pd.putInt('arpg_arena_layer', layer)
   pd.putDouble('arpg_arena_rx', player.x); pd.putDouble('arpg_arena_ry', player.y); pd.putDouble('arpg_arena_rz', player.z)
   const p = arpgArenaPos(slot), h = ARPG_ARENA.half
   arpgRun(server, `execute in minecraft:overworld run forceload add ${p.x - h} ${p.z - h} ${p.x + h} ${p.z + h}`)
   player.tell(Text.gold('The key turns. The trial begins...'))
   server.scheduleInTicks(20, () => {
+    if (!current()) return
     arpgArenaClear(server, slot, false)
     arpgArenaBuild(server, slot)
     player.teleportTo(server.overworld(), p.x + 0.5, p.y, p.z - 10 + 0.5, 0, 0)
     server.scheduleInTicks(60, () => {
-      if (!player.persistentData.contains('arpg_arena_slot')) return
+      if (!current()) return
       player.persistentData.putInt('arpg_arena_left', arpgArenaSpawn(server, slot, layer))
     })
   })
@@ -260,6 +346,16 @@ EntityEvents.death(event => {
     pd.putInt('arpg_arena_left', left)
     if (left === 0 && !pd.getBoolean('arpg_arena_won')) arpgArenaWin(p)
   })
+})
+
+// Leave the player record for the login refund. Never clear a later occupant's arena.
+PlayerEvents.loggedOut(event => {
+  const pd = event.player.persistentData
+  if (!pd.contains('arpg_arena_slot')) return
+  const server = event.player.server
+  const slot = pd.getInt('arpg_arena_slot')
+  const token = String(pd.getString('arpg_arena_token'))
+  server.scheduleInTicks(1, () => arpgArenaRelease(server, slot, token))
 })
 
 // Logged out mid-trial: send back and return the key

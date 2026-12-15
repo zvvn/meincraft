@@ -18,6 +18,8 @@ ServerEvents.commandRegistry(event => {
       .then(Commands.literal('hardcore')
         .then(Commands.literal('accept')
           .executes(ctx => arpgHardcoreAccept(ctx.source.playerOrException))))
+      .then(Commands.literal('trialkey')
+        .executes(ctx => arpgRecoverTrialKey(ctx.source.playerOrException)))
       .then(Commands.literal('ascend')
         .requires(src => src.hasPermission(2))
         .then(Commands.argument('target', Arguments.PLAYER.create(event))

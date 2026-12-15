@@ -153,6 +153,7 @@ const arpgMmPopulate = (server, slot, d, plan, done) => {
     if (rec) rec.putString('boss', String(boss.uuid))
   } else console.error(`[maps] plot ${slot}: no boss could be placed (${d.theme})`)
   const step = () => {
+    if (!arpgMpGet(server, slot)) return
     try {
       for (var n = 0; n < 3 && spots.length; n++) {
         if (count >= ARPG_MAPS.MAX_MOBS) { spots.length = 0; break }
