@@ -11,7 +11,7 @@ with a gap, ❌ missing.
 | 1 | Magic | ✅ | Iron's Spells, every spell a skill gem (`arpg_gems*.js`), support gems, spell power per school on the shared sheet, Gemcutter's Bench shop | Intelligence did nothing for casters (fixed here) |
 | 2 | Combat | ✅ | Epic Fight movesets, dodge and guard for Warrior / Paladin / Rogue; vanilla bows and spells for Ranger / casters; keystone and ascendancy mechanics in `arpg_ascendancy_fx.js` | Ranged and caster classes have no active dodge, only Dodge Chance. Fine for now |
 | 3 | Weapons, tools and gear | ⚠️ | 9 gear tiers with level locks, Apotheosis affixes and rarities, uniques, jewels, Aether gear raised to tier | **No set bonuses** (the goal asks for them). Passed to the gear and loot thread |
-| 4 | Stats and levels | ⚠️ → ✅ | Levels 1-100 from kill XP and quests, +1 Max Health per 5 levels, Str / Dex / Int from travel nodes | **Str / Dex / Int were tracked only**: 210 travel nodes gave nothing (fixed here) |
+| 4 | Stats and levels | ⚠️ → ✅ | Levels 1-100 from kill XP and quests, +1 Max Health per 5 levels, Str / Dex / Int from travel nodes | **Str / Dex / Int were tracked only**: about 250 travel nodes gave nothing (fixed here) |
 | 5 | Classes | ✅ | Six classes as exclusive roots in the tree, starter kits, class combat mode | None |
 | 6 | Ascendancies | ✅ | 2 per class, four trials (levels 30 / 45 / 60 / 75) gated by boss gates, arena fights | None |
 | 7 | Talent trees | ✅ | One shared PoE 2-style web, 18 regions, 24 keystones, jewel sockets, gold respec | Being reworked in its own thread (PR 74) |
