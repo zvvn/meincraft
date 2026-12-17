@@ -107,6 +107,14 @@ const arpgGive = (player, spec) => {
   return true
 }
 
+// Gives back an ItemStack the player put somewhere a tick ago (the button screens). If the player logged out
+// in between, their data is already saved: drop it where they stood instead, as vanilla does on logout.
+const arpgGiveBack = (player, stack) => {
+  const now = player.isRemoved() ? arpgHoOnline(player.server, String(player.uuid)) : player
+  if (now) arpgGive(now, stack)
+  else player.drop(stack, false)
+}
+
 // Moves stash entries into the inventory while they fit. Returns [delivered, still waiting].
 const arpgStashDeliver = (player) => {
   if (arpgStashCount(player) === 0) return [0, 0]
@@ -164,6 +172,11 @@ const arpgSafeExempt = (player) => player.hasPermissions(2) && player.isCreative
 
 const arpgReturnDrop = (player, ie) => {
   if (!ie || ie.isRemoved()) return
+  // Vanilla drops the cursor item and the 2x2 crafting grid when a player logs out (after their data is saved)
+  // or respawns (the old entity goes away). Give it to the player as they are now; if they are offline, leave
+  // it on the ground (it lasts 30 minutes here), since anything put in the old entity's data would be lost.
+  if (player.isRemoved()) player = arpgHoOnline(player.server, String(player.uuid))
+  if (!player) return
   const stack = ie.item.copy()
   ie.discard()
   if (!player.isAlive() || player.isRemoved()) { arpgStashPut(player, stack, false); return }

@@ -213,6 +213,14 @@ ServerEvents.loaded(event => {
   arpgRun(event.server, 'execute in minecraft:overworld run kill @e[tag=arpg_siege]')
 })
 
+// The kills above only reach loaded chunks. Siege mobs are persistent, so any left in chunks that were
+// unloaded when a siege ended (everyone walked off, or the server stopped) are removed when they load again.
+EntityEvents.spawned(event => {
+  const e = event.entity
+  if (ARPG_SIEGE_RUN || !e.tags.contains('arpg_siege')) return
+  event.server.scheduleInTicks(1, () => { if (!ARPG_SIEGE_RUN && !e.isRemoved()) e.discard() })
+})
+
 // ---------------------------------------------------------------- town damage and repair
 const arpgSiegePlace = (server, which) => {
   const t = arpgTownState(server)

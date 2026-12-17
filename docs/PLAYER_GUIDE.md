@@ -980,7 +980,7 @@ Like Path of Exile's stash: storage that belongs to you and follows you between 
 | --- | --- |
 | `/stash` | Lists your tabs and how full each one is |
 | `/stash <number>` | Opens that tab (stand at a Stash) |
-| `/stash buy` | Shows the price of your next tab; `/stash buy confirm` pays it |
+| `/stash buy` | Shows the price of your next tab; its [Buy] link pays it (`/stash buy confirm <tab>`) |
 | `/stash rename <number> <name>` | Names a tab |
 
 ### Maps ✅
@@ -1072,7 +1072,7 @@ The character sheet is a key, not a command: press **C**.
 | `/hideout movestash` | Move your hideout's Stash to the block in front of you (also replaces a missing one) |
 | `/stash` | Lists your stash tabs and how full each is |
 | `/stash <number>` | Opens that tab. Stand at a Stash block |
-| `/stash buy` / `/stash buy confirm` | Shows the price of your next tab / pays it |
+| `/stash buy` / `/stash buy confirm <tab>` | Shows the price of your next tab / pays it (the tab number must be the next tab, so an old link cannot buy a later one) |
 | `/stash rename <number> <name>` | Names a tab. Use quotes for spaces: `/stash rename 2 "Boss loot"` |
 
 ### Anyone: skill gems

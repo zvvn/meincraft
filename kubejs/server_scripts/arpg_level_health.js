@@ -44,3 +44,10 @@ PlayerEvents.tick(event => {
 })
 
 PlayerEvents.loggedIn(event => arpgSyncLevelHealth(event.player))
+
+// A respawned player starts with only base max health (the game copies base values, not modifiers, to the new
+// player) and is healed to that; put the bonus back at once and fill it, instead of respawning short of full.
+PlayerEvents.respawned(event => {
+  const player = event.player
+  if (arpgSyncLevelHealth(player)) player.setHealth(player.maxHealth)
+})
