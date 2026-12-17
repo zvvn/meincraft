@@ -1,0 +1,19 @@
+{
+  "type": "apotheosis:affix_loot_entry",
+  "stack": {
+    "count": 1,
+    "id": "minecraft:diamond_pickaxe"
+  },
+  "weights": {
+    "frontier": {
+      "weight": 2
+    },
+    "ascent": {
+      "weight": 3,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 1
+    }
+  }
+}

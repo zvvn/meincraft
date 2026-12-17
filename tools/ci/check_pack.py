@@ -330,7 +330,7 @@ def check_fx(tags: dict[str, list[str]]) -> None:
     for t in sorted(set(tags) - set(fx)):
         err(f"{', '.join(tags[t])}: adds tag {t} but ARPG_ASC_FX has no mechanics for it (the node does nothing)")
     for t in sorted(set(fx) - set(tags)):
-        if t.startswith("arpg_un_"):  # unique items: added by arpg_uniques.js while equipped, not by a skill node
+        if t.startswith(("arpg_un_", "arpg_set_")):  # uniques and armor sets: added by arpg_uniques.js / arpg_sets.js while worn, not by a skill node
             continue
         warnings.append(f"ARPG_ASC_FX: '{t}' is not added by any skill node")
     for t, effects in fx.items():

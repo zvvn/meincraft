@@ -74,7 +74,7 @@ const arpgSetApply = (player, sid, n, on) => {
     else if (!on && has) inst.removeModifier(rl)
   })
   if (b.tag) {
-    const tagged = player.tags.contains(b.tag)
+    var tagged = player.tags.contains(b.tag)
     if (on && !tagged) player.addTag(b.tag)
     else if (!on && tagged) player.removeTag(b.tag)
   }
@@ -93,7 +93,7 @@ const arpgSyncSets = (player, full) => {
     Object.keys(ARPG_SETS[sid].bonuses).forEach(n => arpgSetApply(player, sid, n, active.indexOf(sid + ':' + n) >= 0))
   })
   if (before !== undefined && before !== now) {
-    const old = before ? before.split(',') : []
+    var old = before ? before.split(',') : []
     active.filter(a => old.indexOf(a) < 0).forEach(a => {
       const p = a.split(':')
       player.setStatusMessage(Text.green(`${ARPG_SETS[p[0]].name} (${p[1]}): `)
@@ -132,14 +132,14 @@ const arpgSetsSelftest = (st, check) => {
       check('set_attribute', `${sid} ${b}: ${s[0]}`, ArpgSetBuiltIn.ATTRIBUTE.containsKey(ArpgRL.parse(s[0])))))
   })
   try {
-    const fp = ArpgStFakePlayers.getMinecraft(st.server.overworld())
-    const pieces = ['helmet', 'chestplate', 'leggings', 'boots']
-    const slots = [ArpgSetSlot.HEAD, ArpgSetSlot.CHEST, ArpgSetSlot.LEGS, ArpgSetSlot.FEET]
+    var fp = ArpgStFakePlayers.getMinecraft(st.server.overworld())
+    var pieces = ['helmet', 'chestplate', 'leggings', 'boots']
+    var slots = [ArpgSetSlot.HEAD, ArpgSetSlot.CHEST, ArpgSetSlot.LEGS, ArpgSetSlot.FEET]
     slots.forEach((s, i) => fp.setItemSlot(s, Item.of(`minecraft:iron_${pieces[i]}`)))
-    const counts = arpgSetCounts(fp)
+    var counts = arpgSetCounts(fp)
     check('sets', `fake player in full iron counts 4 Ironclad pieces (${counts.iron || 0})`, counts.iron === 4)
     arpgSetApply(fp, 'iron', '4', true)
-    const hp = arpgSetAttr(fp, 'minecraft:generic.max_health')
+    var hp = arpgSetAttr(fp, 'minecraft:generic.max_health')
     check('sets', 'Ironclad (4) adds its health modifier', !!hp && hp.hasModifier(ArpgRL.parse(arpgSetModId('iron', '4', 0))))
     check('sets', 'Ironclad (4) adds its tag', fp.tags.contains('arpg_set_iron_4'))
     arpgSetApply(fp, 'iron', '4', false)
