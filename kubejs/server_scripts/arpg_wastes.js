@@ -4,7 +4,17 @@
 //   - a warning the first time you come within EDGE_WARN blocks of it, if you are below the recommended level
 //   - a title when you cross into the Wastes or back out of them
 //   - the advancement arpg:realm/wastes the first time you stand in them (for quests)
+//   - the tag arpg_wastes on monsters that spawn there (for the World Tier 6 loot modifiers)
 // /arpg wastes   how far you are from the line, and which way Lanternfall is
+
+// Monsters that appear in the Wastes carry the tag arpg_wastes: the World Tier 6 loot modifiers
+// (tools/gen_mob_loot.py) need it, since a loot condition can't measure distance from Lanternfall.
+EntityEvents.spawned(event => {
+  const e = event.entity
+  if (!e.isLiving() || e.isPlayer() || !e.isMonster()) return
+  if (e.tags.contains('arpg_wastes') || arpgWastesDist(e) < ARPG.WASTES.dist) return
+  e.addTag('arpg_wastes')
+})
 
 const arpgWastesTitle = (player, title, sub, color) => {
   const n = player.username
