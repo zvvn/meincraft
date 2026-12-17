@@ -619,7 +619,17 @@ const ARPG_NPCS = {
   tamsin: {
     name: 'Talsin Kell', title: 'the Smith', color: 'green',
     hand: 'minecraft:iron_axe',
+    // Side quests that can come up at any stage (shown under every greeting while their check passes)
+    extra: [['Hesper Coil says your rivets are still too proud.', 't_rivets', 'has_rivets']],
     nodes: {
+      t_rivets: {
+        text: ['*Talsin stops with the hammer in the air. Then she laughs, properly, for the first time since you met her.',
+               'Eleven years, and that\'s her first word to me. Not "how are you". Not "sorry about the window".',
+               '*She picks a rivet out of the tray and turns it so it catches the light.',
+               'They sit proud because a proud rivet you can see. A flat one you have to trust. Tell her that. No, don\'t. She knows.',
+               'Here. For carrying it all that way. Don\'t spend it on anything she made.'],
+        need: 'has_rivets', action: 'rivets'
+      },
       arrive: {
         text: ['Mind the anvil, it bites. Talsin. I make the things that keep you un-dead for longer.',
                'An iron pickaxe and a shield: you\'ll want both before you go underground. If you can\'t make them yet, I\'ll pretend not to watch you try.'],
@@ -849,7 +859,15 @@ const ARPG_NPCS = {
   ilse: {
     name: 'Ilse Marrow', title: 'Captain', color: 'gray',
     hand: 'minecraft:iron_sword',
+    extra: [['Ma Sorrel kept your winnings from the Pit.', 'il_purse', 'has_purse']],
     nodes: {
+      il_purse: {
+        text: ['*Ilse turns the slips over one by one. Six of them, in Ma Sorrel\'s square hand, every one marked WON.',
+               'Six in a row. Whoever won these had a good left hook and no sense.',
+               '*She folds them into her coat, over the heart, and holds the purse out to you.',
+               'The Sweat House patched up every one of those fights, theirs and mine. Take it to them. Keep a cut for the walk; you\'ve earned it, and the Pit would want it spent.'],
+        need: 'has_purse', action: 'purse_home'
+      },
       stranger: {
         text: ['*A woman in a grey coat sits on an upturned crate, sharpening a knife. She doesn\'t look up.',
                'Not yet. You haven\'t been underneath. Come back when you\'ve heard how quiet it gets.']
@@ -1499,7 +1517,8 @@ const ARPG_NPCS = {
       ch1: { same: 'arrive' },
       h_talsin: {
         text: ['Know her? I taught her to pour. She left for Lanternfall because she wanted a forge with a window.',
-               '*She almost smiles.', 'Tell her I said her rivets are still too proud. She\'ll know what it means.']
+               '*She almost smiles.', 'Tell her I said her rivets are still too proud. She\'ll know what it means.'],
+        action: 'rivets_msg'
       },
       h_make: {
         text: ['Bar and plate for the Ledger, mostly: Lanternfall\'s walls, Lanternfall\'s gates, Lanternfall\'s everything.',
@@ -1609,7 +1628,14 @@ const ARPG_NPCS = {
   sorrel: {
     name: 'Ma Sorrel', title: 'the Pit Boss', color: 'red',
     hand: 'minecraft:iron_sword',
+    extra: [['Marrow\'s winnings. I can take them to her.', 's_purse', 'purse_offer']],
     nodes: {
+      s_purse: {
+        text: ['*Ma Sorrel reaches under the booth and comes up with a fat purse and six slips of paper tied with string.',
+               'Six fights, six wins, every one of them clean. The slips are hers; the purse is hers. Don\'t get ideas.',
+               'If she doesn\'t remember winning them, tell her about the third one. Hauler twice her size, and she let him think he had her for a whole minute.'],
+        need: 'purse_offer', action: 'purse'
+      },
       arrive: {
         text: ['*An old woman with a scar through both eyebrows sits in the booth above the Pit with a slate of odds.',
                'You want work or you want a fight? Same thing, here. The board\'s got the work. The Pit\'s got the fight.',

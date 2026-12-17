@@ -1,22 +1,37 @@
 // Boss gates, boss scaling for parties, boss loot and dimension locks.
 
-// Scale boss health by the number of players nearby when it first appears.
-EntityEvents.spawned(event => {
-  const entity = event.entity
-  const id = arpgTypeId(entity)
-  if (!Object.prototype.hasOwnProperty.call(ARPG.BOSSES, id)) return
+// Scale boss health by the number of players nearby when it first appears, or, for bosses placed by structures
+// (Cataclysm, Mowzie's), which join the world when their chunk generates or loads with nobody within range,
+// when first hurt. Health keeps its share of the new maximum.
+const arpgBossScale = (server, entity) => {
   if (entity.persistentData.getBoolean('arpg_scaled')) return
-  entity.persistentData.putBoolean('arpg_scaled', true)
   let near = 0
-  event.server.players.forEach(p => {
+  server.players.forEach(p => {
     if (arpgDim(p) === arpgDim(entity) && p.distanceToEntity(entity) <= ARPG.PARTY_RANGE) near++
   })
+  if (near === 0) return   // nobody here yet: checked again on the next load or hit
+  entity.persistentData.putBoolean('arpg_scaled', true)
   if (near <= 1) return
   const bonus = ARPG.BOSS_HP_PER_PLAYER * (near - 1)
-  event.server.scheduleInTicks(1, () => {
-    arpgRun(event.server, `attribute ${entity.uuid} minecraft:generic.max_health modifier add arpg:party_scale ${bonus} add_multiplied_base`)
-    entity.health = entity.maxHealth
+  server.scheduleInTicks(1, () => {
+    if (!entity.isAlive()) return
+    const share = entity.health / entity.maxHealth
+    arpgRun(server, `attribute ${entity.uuid} minecraft:generic.max_health modifier add arpg:party_scale ${bonus} add_multiplied_base`)
+    entity.health = entity.maxHealth * share
   })
+}
+
+EntityEvents.spawned(event => {
+  const entity = event.entity
+  if (!Object.prototype.hasOwnProperty.call(ARPG.BOSSES, arpgTypeId(entity))) return
+  arpgBossScale(event.server, entity)
+})
+
+EntityEvents.beforeHurt(event => {
+  const entity = event.entity
+  if (entity.isPlayer() || entity.persistentData.getBoolean('arpg_scaled')) return
+  if (!Object.prototype.hasOwnProperty.call(ARPG.BOSSES, arpgTypeId(entity))) return
+  arpgBossScale(event.server, entity)
 })
 
 // Gate tags, World Tier advancements and loot for everyone who fought nearby.

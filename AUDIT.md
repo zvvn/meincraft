@@ -1,6 +1,6 @@
 # Dependency audit
 
-Minecraft 1.21.1, NeoForge 21.1.268, 103 mod ids found in 52 jars (nested jars included).
+Minecraft 1.21.1, NeoForge 21.1.268, 104 mod ids found in 53 jars (nested jars included).
 
 ## Result
 
@@ -116,6 +116,7 @@ These come from CurseForge and are added in Prism by hand, so their versions and
 | `playeranimator` | 2.0.4+1.21.1 | player-animation-lib-forge-2.0.4+1.21.1.jar |
 | `puffish_skills` | 0.19.2 | puffish_skills-0.19.2-1.21-neoforge.jar |
 | `rhino` | 2101.2.7-build.85 | rhino-2101.2.7-build.85.jar |
+| `simplebackups` | 1.21-4.0.30 | SimpleBackups-1.21-4.0.30.jar |
 | `sodium` | 0.8.12+mc1.21.1 | sodium-neoforge-0.8.12+mc1.21.1.jar |
 | `spark` | 1.10.124 | spark-1.10.124-neoforge.jar |
 | `transition` | 1.0.28 | entityculling-neoforge-1.12.2-mc1.21.1.jar > TRansition-1.0.28-1.21.1-neoforge-SNAPSHOT.jar |

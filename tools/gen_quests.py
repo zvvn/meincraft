@@ -9,6 +9,7 @@ key, so regenerating keeps player progress.
 Run: python3 tools/gen_quests.py
 """
 import hashlib
+import json
 import math
 import os
 
@@ -102,7 +103,46 @@ def quest_xp(key, percent):
     return command_reward(key + "/xp", f"/arpg questxp {{p}} {percent}", f"Bonus XP ({percent}% of a level)")
 
 
-def quest(key, x, y, title, desc, tasks, rewards, deps=(), shape=None, size=None, repeat=0):
+# RPG-system rewards (kubejs/server_scripts/arpg_quest_rewards.js and arpg_commands.js). Gold scale: a Tier 1 zombie
+# pays ~5, an early boss a few thousand; a skill gem costs 250, a stash tab 2,000, a Tier 1 map 1,000.
+def gold(key, n):
+    return command_reward(key + "/gold", f"/arpg questgold {{p}} {n}", f"{n:,} gold")
+
+
+def gem(key, tier, bonus=0):
+    return command_reward(key + "/gem", f"/arpg questgem {{p}} {tier} {bonus}",
+                          f"A skill gem (World Tier {tier}{', +' + str(bonus) + ' level' + ('s' if bonus > 1 else '') if bonus else ''}), usually for your class")
+
+
+def support(key, sid="random", grade=1):
+    name = "A random support gem" if sid == "random" else f"Support gem: {SUPPORT_NAMES[sid]}"
+    return command_reward(key + "/support", f"/arpg questsupport {{p}} {sid} {grade}", f"{name} ({['Lesser', 'normal', 'Greater'][grade - 1]})")
+
+
+def jewel(key, tier):
+    return command_reward(key + "/jewel", f"/arpg jewel {{p}} {tier}", f"A jewel (World Tier {tier})")
+
+
+def sigil(key):
+    return command_reward(key + "/sigil", "/arpg questsigil {p}", "A Linking Sigil (+1 support link)")
+
+
+def _support_names():
+    """Support gem names from ARPG_SUPPORTS in kubejs/server_scripts/arpg_gems_data.js (written by tools/gen_gems.py)."""
+    import re
+    path = os.path.join(HERE, "..", "kubejs", "server_scripts", "arpg_gems_data.js")
+    text = open(path, encoding="utf-8").read()
+    block = text[text.index("const ARPG_SUPPORTS = "):]
+    return dict(re.findall(r'^\s+"?([a-z_]+)"?: \{"name": "([^"]+)"', block, re.M))
+
+
+SUPPORT_NAMES = _support_names()
+
+
+def quest(key, x, y, title, desc, tasks, rewards, deps=(), shape=None, size=None, repeat=0, points=True, hidden=False, optional=False):
+    """points: the first-completion skill point(s). hidden: invisible until its first task is done (class and
+    ascendancy quests, whose first task is the class or ascendancy advancement). optional: doesn't count towards
+    the chapter's completion (one of several exclusive choices)."""
     q = {
         "id": qid(key),
         "x": float(x),
@@ -115,12 +155,17 @@ def quest(key, x, y, title, desc, tasks, rewards, deps=(), shape=None, size=None
     }
     if shape:
         q["shape"] = shape
+    if hidden:
+        q["invisible"] = True
+        q["invisible_until_tasks"] = 1
+    if optional:
+        q["optional"] = True
     if size:
         q["size"] = float(size)
     if repeat:
         q["can_repeat"] = True
         q["repeat_cooldown"] = repeat   # seconds after completion before it can be done again
-    else:
+    elif points:
         # skill points on first completion: 2 for a chapter finale (hexagon), 1 for any other quest
         pts = 2 if shape == "hexagon" else 1
         q["rewards"] = q["rewards"] + [command_reward(key + "/points", f"/puffish_skills points add {{p}} arpg:character {pts}",
@@ -254,7 +299,7 @@ STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin", "wren", "ilse_city
               "brask", "wennet", "hesper", "gant", "sorrel"]
 STORY_STAGES = ["arrive", "ch1", "ch2", "ch3", "ch3_end", "later", "ch4_ilse", "ch5", "ch5_truth", "ch6", "ch6_after", "ch7", "ch7_bell", "end_silence", "end_toll"]
 # Story beats granted by arpg_story.js / arpg_hollow.js / arpg_otherside.js
-STORY_ADVS = ["surge", "roster", "names", "tower_run", "crew_home", "murals", "escape", "waited", "knife", "harbinger_spec", "dock", "ledger", "harrow_truth", "ilse_note", "fen_rang", "siege", "ilse_told", "wool", "end_silence", "end_toll", "ledger_pass", "cinderhold"]
+STORY_ADVS = ["purse", "rivets", "surge", "roster", "names", "tower_run", "crew_home", "murals", "escape", "waited", "knife", "harbinger_spec", "dock", "ledger", "harrow_truth", "ilse_note", "fen_rang", "siege", "ilse_told", "wool", "end_silence", "end_toll", "ledger_pass", "cinderhold"]
 # Map milestones granted by arpg_maps*.js
 MAP_ADVS = ["open", "bought", "done_t1", "done_t2", "done_t3", "done_rare", "done_six"]
 ADV_DIR = os.path.join(HERE, "..", "kubejs", "data", "arpg", "advancement")
@@ -269,7 +314,8 @@ def write_advancements():
     paths = [f"boss/{b.replace(':', '_')}" for b in QUEST_BOSSES] + [f"gate/{g}" for g in GATES] + ["elites_3", "class_skill"] \
         + [f"trial/{s}_{l}" for s in ("challenge", "ascended") for l in (1, 2)] \
         + [f"story/talk_{n}_{st}" for n in STORY_NPCS for st in STORY_STAGES] + [f"story/{a}" for a in STORY_ADVS] \
-        + [f"maps/{a}" for a in MAP_ADVS]
+        + [f"maps/{a}" for a in MAP_ADVS] \
+        + [f"class/{c}" for c in CLASS_ORDER] + [f"asc/{a}" for c in CLASS_ORDER for a in ascendancies(c)]
     for pth in paths:
         f = os.path.join(ADV_DIR, pth + ".json")
         os.makedirs(os.path.dirname(f), exist_ok=True)
@@ -865,9 +911,9 @@ def chapter_bounties():
                quest_xp(f"{k}/common", 10)],
               deps=["awakening/class"], repeat=DAY),
         quest(f"{k}/elite", 2, 0, "Bounty: Elite Hunt",
-              ["Daily bounty. Kill 3 Apotheosis elites or named bosses yourself.",
+              ["Daily bounty. Kill 3 Apotheosis elites or named bosses yourself, in any realm.",
                "Opens after the early gate. Repeats 24 hours after you complete it."],
-              [kill_task(f"{k}/elite/t", 3, tag="arpg:hostile", nbt_filter=ELITE_FILTER)],
+              [kill_task(f"{k}/elite/t", 3, tag="arpg:monsters", nbt_filter=ELITE_FILTER)],
               [item_reward(f"{k}/elite/sigil", "apotheosis:sigil_of_socketing"),
                item_reward(f"{k}/elite/dust", "apotheosis:gem_dust", 8),
                quest_xp(f"{k}/elite", 15)],
@@ -885,12 +931,12 @@ def chapter_bounties():
               ["Weekly bounty. Kill a gate boss and 50 elites or named bosses.",
                "Opens after the mid gate. Repeats 7 days after you complete it."],
               [kill_task(f"{k}/weekly/boss", 1, tag="arpg:gate_bosses"),
-               kill_task(f"{k}/weekly/elites", 50, tag="arpg:hostile", nbt_filter=ELITE_FILTER)],
+               kill_task(f"{k}/weekly/elites", 50, tag="arpg:monsters", nbt_filter=ELITE_FILTER)],
               [command_reward(f"{k}/weekly/class", "/arpg questreward {p} bounty_boss", "Rare scroll for your class (or sigils and dust)"),
                item_reward(f"{k}/weekly/respec", "kubejs:respec_scroll"),
                quest_xp(f"{k}/weekly", FINALE_XP)],
               deps=["twilight/urghast"], repeat=WEEK, shape="hexagon", size=1.5),
-    ]
+    ] + bounty_extras(k)
     return chapter(k, 11, "Bounty Board", "minecraft:paper", quests)
 
 
@@ -992,6 +1038,328 @@ def chapter_atlas():
     return chapter(k, 12, "Atlas", "kubejs:map", quests)
 
 
+# ---------- Class Paths (one column per class, hidden from everyone of another class) ----------
+CLASS_ORDER = ["warrior", "paladin", "rogue", "ranger", "sorcerer", "necromancer"]
+ASC_DIR = os.path.join(HERE, "..", "kubejs", "data", "arpg", "puffish_skills", "categories")
+# Must match ARPG_TRIAL_CHALLENGES in kubejs/server_scripts/arpg_trials.js and ARPG.ASCENDANCY in 00_arpg_config.js
+TRIAL_NEED = {"warrior": 3, "paladin": 20, "rogue": 5, "ranger": 15, "sorcerer": 10, "necromancer": 25}
+TRIAL_TEXT = {"warrior": "Kill {n} elites while wearing no armor.",
+              "paladin": "Kill {n} monsters with holy spells.",
+              "rogue": "Kill {n} elites without taking damage from a mob in the 20 seconds before each kill.",
+              "ranger": "Kill {n} monsters with arrows from 30 or more blocks away.",
+              "sorcerer": "Kill {n} monsters each with fire, ice and lightning spells.",
+              "necromancer": "Get {n} kills with your summons."}
+TRIAL_MULT = [1, 1.5, 2, 3]
+TRIAL_SLUG = ["1", "45", "2", "4"]      # the trials chapter's quest keys for layers 1-4
+TRIAL_LEVEL = [30, 45, 60, 75]
+CLASS_INFO = {
+    "warrior": ("Warrior", "minecraft:iron_sword", "flaming_strike", "brutality",
+                ["You fight up close, in heavy armor, with whatever is heaviest. You win by still standing.",
+                 "Scales with Strength, Health, Armor and Melee Damage. The tree's Defense, Two-Handed and Command regions are yours (south-west).",
+                 "Your starter greatsword carries Flaming Strike: hold it and press V."]),
+    "paladin": ("Paladin", "minecraft:golden_sword", "divine_smite", "rallying",
+                ["A sword in one hand and a prayer in the other. You heal the people next to you and smite what hurts them.",
+                 "Scales with Holy Spell Power, Melee Damage and Health. The Holy, Zeal and Bulwark regions are yours.",
+                 "Your longsword carries Divine Smite (V); your spellbook carries Heal."]),
+    "rogue": ("Rogue", "minecraft:shears", "shadow_slash", "culling",
+              ["Fast, fragile and very hard to pin down. Crits, poison and getting out before the fight notices you.",
+               "Scales with Dexterity, Attack Speed, Crit Chance and Crit Damage. The Blades, Shadow and Venom regions are yours (south-east).",
+               "Your dagger carries Shadow Slash: press V."]),
+    "ranger": ("Ranger", "minecraft:bow", "arrow_volley", "concentrated",
+               ["You kill things before they reach you, and keep moving so they never do.",
+                "Scales with Dexterity, Arrow Damage and Draw Speed. The Hunter, Marksman and Survival regions are yours.",
+                "Your bow carries Arrow Volley: hold it and press V."]),
+    "sorcerer": ("Sorcerer", "minecraft:blaze_rod", "fireball", "arc",
+                 ["Fire, ice and lightning, at range and in volume. Mana is your life bar as much as your health is.",
+                  "Scales with Intelligence, Spell Power for each school, Max Mana and Cooldown Reduction. The Storm, Ice and Fire regions are yours (north).",
+                  "Your spellbook holds Firebolt and Icicle: hold R to pick a spell, V to cast."]),
+    "necromancer": ("Necromancer", "minecraft:wither_skeleton_skull", "raise_dead", "minion_might",
+                    ["The dead fight for you, and your blood pays for the spells that keep them standing.",
+                     "Scales with Intelligence, Summon Damage, Blood and Eldritch Spell Power. The Curse, Blood and Bone regions are yours.",
+                     "Your spellbook holds Raise Dead and Blood Needles."]),
+}
+# The support gem each ascendancy's choice quest gives (ids in ARPG_SUPPORTS)
+ASC_SUPPORT = {"juggernaut": "leech", "berserker": "brutality", "warlord": "rallying",
+               "crusader": "brutality", "guardian": "rallying", "inquisitor": "executioner",
+               "assassin": "culling", "shadowdancer": "quickened", "venomblade": "venom",
+               "sharpshooter": "concentrated", "beastmaster": "minion_might", "warden": "efficiency",
+               "pyromancer": "kindle", "cryomancer": "chill", "stormcaller": "arc",
+               "bonelord": "minion_vigor", "lich": "lifetap", "bloodwitch": "leech"}
+
+
+def _asc_defs(cls):
+    with open(os.path.join(ASC_DIR, f"asc_{cls}", "definitions.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def ascendancies(cls):
+    """The ascendancy names in a class's asc tree, in tree order (each has a <name>_root node)."""
+    return [k[:-5] for k in _asc_defs(cls) if k.endswith("_root")]
+
+
+def chapter_classes():
+    k = "classes"
+    quests = []
+    for ci, cls in enumerate(CLASS_ORDER):
+        name, icon, _, sig, intro = CLASS_INFO[cls]
+        x = ci * 4
+        base = f"{k}/{cls}"
+        cls_task = lambda key: adv_done(key, f"arpg:class/{cls}")
+        quests.append(quest(f"{base}/path", x, 0, f"Path of the {name}",
+                            intro + ["", "Only you can see this column: it belongs to your class. The quests below follow you to all four ascension trials."],
+                            [cls_task(f"{base}/path/t")],
+                            [support(f"{base}/path", sig, 1), gold(f"{base}/path", 250)],
+                            hidden=True, points=False, shape="gear"))
+        prev = f"{base}/path"
+        defs = _asc_defs(cls)
+        for li in range(4):
+            n = math.ceil(TRIAL_NEED[cls] * TRIAL_MULT[li])
+            key = f"{base}/proving{li + 1}"
+            y = 1.5 if li == 0 else 3 + 1.5 * li
+            quests.append(quest(key, x, y, f"{name}'s Proving {['I', 'II', 'III', 'IV'][li]}",
+                                [f"Your class challenge for the {['First', 'Second', 'Third', 'Fourth'][li]} Ascension (level {TRIAL_LEVEL[li]}):",
+                                 TRIAL_TEXT[cls].format(n=n),
+                                 "It starts counting once you are level " + str(TRIAL_LEVEL[li]) + " and this tier's gate boss is down. Progress shows above your hotbar.",
+                                 "Done, it gives you a Trial Key: see the Ascendancy Trials chapter."],
+                                [cls_task(f"{key}/cls"), adv_done(f"{key}/t", f"arpg:trial/challenge_{li + 1}")],
+                                [gold(key, [1500, 3000, 6000, 10000][li]), gem(key, [3, 4, 5, 7][li], 1), quest_xp(key, XP)],
+                                deps=[prev], hidden=True, points=False))
+            prev = key
+            if li == 0:
+                # the three exclusive ascendancy choices, unlocked by the first trial's arena
+                for ai, asc in enumerate(ascendancies(cls)):
+                    akey = f"{base}/asc_{asc}"
+                    title = defs[f"{asc}_root"]["title"].replace("Ascendancy: ", "")
+                    majors = ", ".join(defs[f"{asc}_m{i}"]["title"] for i in range(1, 5))
+                    caps = [f"{defs[f'{asc}_c{i}']['title']}: {defs[f'{asc}_c{i}']['description']}" for i in (1, 2)]
+                    quests.append(quest(akey, x - 1 + ai, 3, title,
+                                        [f"One of the three {name} ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the {title} root.",
+                                         "Taking it locks the other two until a Tome of Rebirth.",
+                                         "", f"Major nodes: {majors}.", "Capstones (pick one):"] + caps,
+                                        [cls_task(f"{akey}/cls"), adv_done(f"{akey}/t", f"arpg:asc/{asc}")],
+                                        [support(akey, ASC_SUPPORT[asc], 2), jewel(akey, 4), gold(akey, 1500)],
+                                        deps=["trials/1/arena"], hidden=True, points=False, optional=True, shape="diamond"))
+    return chapter(k, 8, "Class Paths", "minecraft:armor_stand", quests)
+
+
+# ---------- Cinderhold (side chapter: the Ledger's foundry town in the Nether) ----------
+def chapter_cinderhold():
+    """Side quests for Cinderhold's townsfolk (docs/STORY.md, Realm towns). Starts once the town is reached
+    (wilds/cinderhold); never blocks the story."""
+    k = "cinderhold"
+    start = "wilds/cinderhold"
+    q = []
+    q.append(quest(f"{k}/number", 0, 0, "A Number in the Book",
+                   ["Wennet has written you into the Ledger.",
+                    "Talk to Wennet on the first floor of the Exchange. (Factor Brask has the office over the door, while he still runs the town.)",
+                    "", "Wennet buys gold, gems, quartz and netherite for gold coin, and sells what the Ledger has spare: click Trade under his words."],
+                   [talk_task(f"{k}/number/wennet", "wennet", "ch2")],
+                   [gold(f"{k}/number", 300), quest_xp(f"{k}/number", XP)],
+                   deps=[start], shape="gear", size=1.25))
+    # Ma Sorrel's board: one-off contracts for the foundry and the haulers
+    q.append(quest(f"{k}/board", 2, -2, "Ma Sorrel's Board",
+                   ["Ma Sorrel keeps the work board in the booth over the Pit. \"You come back from everything. That makes you a very good investment.\"",
+                    "Talk to her."],
+                   [talk_task(f"{k}/board/t", "sorrel", "ch2")],
+                   [gold(f"{k}/board", 200)],
+                   deps=[f"{k}/number"]))
+    q.append(quest(f"{k}/rods", 4, -3, "Rods for the Foundry",
+                   ["The foundry burns through blaze rods faster than the haulers can bring them.",
+                    "Kill 20 blazes (Nether fortresses)."],
+                   [kill_task(f"{k}/rods/t", 20, "minecraft:blaze")],
+                   [gold(f"{k}/rods", 800), item_reward(f"{k}/rods/rods", "minecraft:blaze_rod", 8), quest_xp(f"{k}/rods", XP)],
+                   deps=[f"{k}/board"]))
+    q.append(quest(f"{k}/fortress", 4, -2, "The Fortress Run",
+                   ["The haulers won't go near the fortress while the black skeletons walk it. Thin them out.",
+                    "Kill 15 wither skeletons."],
+                   [kill_task(f"{k}/fortress/t", 15, "minecraft:wither_skeleton")],
+                   [gold(f"{k}/fortress", 1000), gem(f"{k}/fortress", 2), quest_xp(f"{k}/fortress", XP)],
+                   deps=[f"{k}/board"]))
+    q.append(quest(f"{k}/valley", 4, -1, "Whatever Is in the Valley",
+                   ["Nobody who went into the soul sand valley came back to say what's there. Go and look.",
+                    "Kill 5 ghasts and 20 skeletons."],
+                   [kill_task(f"{k}/valley/ghast", 5, "minecraft:ghast"), kill_task(f"{k}/valley/skel", 20, "minecraft:skeleton")],
+                   [gold(f"{k}/valley", 1000), jewel(f"{k}/valley", 2), quest_xp(f"{k}/valley", XP)],
+                   deps=[f"{k}/board"]))
+    # Hesper and Talsin
+    q.append(quest(f"{k}/rivets", 2, 2, "Too Proud",
+                   ["Hesper Coil runs the Great Foundry. She taught Talsin to pour, and they haven't spoken in eleven years.",
+                    "Ask Hesper if she knows Talsin Kell. Then carry her message to the forge in Lanternfall."],
+                   [adv_done(f"{k}/rivets/t", "arpg:story/rivets")],
+                   [gold(f"{k}/rivets", 600), item_reward(f"{k}/rivets/dust", "apotheosis:gem_dust", 16), quest_xp(f"{k}/rivets", XP)],
+                   deps=[f"{k}/number"]))
+    q.append(quest(f"{k}/plate", 4, 2, "Older Than Any Forge",
+                   ["Hesper wants to know who could build an iron thing that never rusts in a thousand years.",
+                    "Break the Ferrous Wroughtnaut, then tell Hesper what it was like inside the plate."],
+                   [adv_done(f"{k}/plate/boss", boss_adv("mowziesmobs:ferrous_wroughtnaut")), talk_task(f"{k}/plate/talk", "hesper", "ch3")],
+                   [gold(f"{k}/plate", 1500), support(f"{k}/plate", "random", 1), quest_xp(f"{k}/plate", XP)],
+                   deps=[f"{k}/rivets"]))
+    q.append(quest(f"{k}/ironwood", 6, 2, "Something That Bends",
+                   ["Twilight wood burns too cool for Hesper's fire. \"Bring me something from past the seal that bends before it breaks.\"",
+                    "Hand in 8 ironwood ingots (smelted from raw ironwood, Twilight Forest)."],
+                   [dict(item_task(f"{k}/ironwood/t", "twilightforest:ironwood_ingot", 8), consume_items=True)],
+                   [gold(f"{k}/ironwood", 2000), gem(f"{k}/ironwood", 3), quest_xp(f"{k}/ironwood", XP)],
+                   deps=[f"{k}/plate"]))
+    # Brask and the Ledger
+    q.append(quest(f"{k}/timber", 2, 4, "Wood That Burns Slow",
+                   ["\"Bring me anything from the forest that burns slow. The foundry eats wood faster than the piglins eat gold.\"",
+                    "Hand Brask's haulers 64 dark logs from the Twilight Forest's Dark Forest. The Exchange pays on delivery."],
+                   [dict(item_task(f"{k}/timber/t", "twilightforest:dark_log", 64), consume_items=True)],
+                   [gold(f"{k}/timber", 1500), quest_xp(f"{k}/timber", XP)],
+                   deps=[f"{k}/number", "wilds/boss"]))
+    q.append(quest(f"{k}/forge", 4, 4, "The Deep Forge",
+                   ["Brask has made three offers for the Soul Black Smith's forge and got back two messengers.",
+                    "\"Kill what keeps it and the Ledger will pay you more than the forge is worth.\"",
+                    "Defeat the Netherite Monstrosity in the soul sand valleys."],
+                   [adv_done(f"{k}/forge/t", boss_adv("cataclysm:netherite_monstrosity"))],
+                   [gold(f"{k}/forge", 6000), sigil(f"{k}/forge"), quest_xp(f"{k}/forge", FINALE_XP)],
+                   deps=[f"{k}/timber"], shape="hexagon"))
+    q.append(quest(f"{k}/cloth", 6, 4, "Black Cloth on the Balcony",
+                   ["After the sky-dock, the Factor's balcony is hung with black. Wennet runs the Exchange now.",
+                    "Talk to Wennet, and ask Ma Sorrel whether anyone wants you dead for it."],
+                   [adv_done(f"{k}/cloth/dock", "arpg:story/dock"), talk_task(f"{k}/cloth/wennet", "wennet", "ch5_truth"),
+                    talk_task(f"{k}/cloth/sorrel", "sorrel", "ch5_truth")],
+                   [gold(f"{k}/cloth", 2500), quest_xp(f"{k}/cloth", XP)],
+                   deps=[f"{k}/forge"]))
+    q.append(quest(f"{k}/paid", 8, 4, "Nobody's Collecting",
+                   ["You held Lanternfall. Half the haulers have brothers on those walls. Go and see Ma Sorrel."],
+                   [talk_task(f"{k}/paid/t", "sorrel", "ch6_after")],
+                   [gold(f"{k}/paid", 4000), jewel(f"{k}/paid", 6), quest_xp(f"{k}/paid", XP)],
+                   deps=[f"{k}/cloth"]))
+    # Gant and the piglins
+    q.append(quest(f"{k}/barter", 2, -5, "Speaking Pig",
+                   ["Teodor Gant brokers the piglin truce in the Barter Yard. Ask him how to trade.",
+                    "Then drop gold at a piglin's feet out in the wild while wearing something gold."],
+                   [talk_task(f"{k}/barter/talk", "gant", "ch2"), advancement_task(f"{k}/barter/t", "minecraft:nether/distract_piglin")],
+                   [gold(f"{k}/barter", 500), item_reward(f"{k}/barter/helm", "minecraft:golden_helmet"), quest_xp(f"{k}/barter", XP)],
+                   deps=[f"{k}/number"]))
+    # Ma Sorrel and Ilse
+    q.append(quest(f"{k}/purse", 6, -5, "Six in a Row",
+                   ["Ma Sorrel still has Captain Marrow's winnings: six fights in the Pit, six wins. She doesn't keep money that isn't hers.",
+                    "Once Ilse is out of the Ancient City, ask Sorrel for the purse and take it to Ilse in the Wake Yard."],
+                   [adv_done(f"{k}/purse/t", "arpg:story/purse")],
+                   [gold(f"{k}/purse", 2500), gem(f"{k}/purse", 4, 1), quest_xp(f"{k}/purse", XP)],
+                   deps=[f"{k}/board", "otherside/escape"]))
+    return chapter(k, 7, "Cinderhold", "minecraft:gold_block", q)
+
+
+# ---------- Bounty Board extras: realm bounties, Rare hunts, Odile's contract ----------
+RARE_FILTER = '{Tags:["arpg_pk_rare"]}'
+# Entity tags the bounties count (kubejs/data/arpg/tags/entity_type/bounty_*.json, written by main()). Every id is
+# optional (required: false), so a mob a mod renames only drops out of the bounty; /arpg selftest lists it.
+BOUNTY_TAGS = {
+    "bounty_nether": ["minecraft:blaze", "minecraft:wither_skeleton", "minecraft:hoglin", "minecraft:piglin_brute", "minecraft:ghast",
+                      "minecraft:magma_cube", "cataclysm:ignited_berserker", "cataclysm:ignited_revenant"],
+    "bounty_twilight": ["twilightforest:redcap", "twilightforest:skeleton_druid", "twilightforest:hostile_wolf", "twilightforest:kobold",
+                        "twilightforest:hedge_spider", "twilightforest:swarm_spider", "twilightforest:redcap_sapper", "twilightforest:fire_beetle",
+                        "twilightforest:slime_beetle", "twilightforest:pinch_beetle", "twilightforest:mist_wolf", "twilightforest:winter_wolf",
+                        "twilightforest:king_spider", "twilightforest:wraith", "twilightforest:death_tome", "twilightforest:blockchain_goblin",
+                        "twilightforest:minotaur", "twilightforest:troll", "twilightforest:yeti", "twilightforest:carminite_golem"],
+    "bounty_otherside": ["deeperdarker:shattered", "deeperdarker:sculk_snapper", "deeperdarker:sculk_leech", "deeperdarker:sculk_centipede",
+                         "deeperdarker:stalker"],
+    "bounty_aether": ["aether:cockatrice", "aether:evil_whirlwind", "aether:zephyr", "aether:sentry", "aether:mimic", "aether:valkyrie",
+                      "aether:fire_minion"],
+    "bounty_end": ["minecraft:enderman", "minecraft:shulker", "minecraft:endermite", "cataclysm:endermaptera", "cataclysm:ender_golem"],
+}
+# Every monster any bounty counts: the vanilla overworld list plus each realm's
+BOUNTY_TAGS["monsters"] = ["#arpg:hostile"] + [e for t in ("bounty_nether", "bounty_twilight", "bounty_otherside", "bounty_aether", "bounty_end")
+                                               for e in BOUNTY_TAGS[t]]
+
+
+def write_bounty_tags():
+    d = os.path.join(HERE, "..", "kubejs", "data", "arpg", "tags", "entity_type")
+    for name, ids in BOUNTY_TAGS.items():
+        vals = [{"id": i, "required": False} for i in ids]
+        with open(os.path.join(d, name + ".json"), "w") as f:
+            json.dump({"replace": False, "values": vals}, f, indent=2)
+            f.write("\n")
+
+
+def bounty_extras(k):
+    """Quests added to the Bounty Board after the first four (keys and places of those are unchanged)."""
+    realm = [
+        # key, x, y, title, unlock, tag, count, desc, tier, gold
+        ("pit", 0, 4, "Pit Board: Fire and Bone", "cinderhold/board", "bounty_nether", 25,
+         "Ma Sorrel's daily: kill 25 Nether monsters (blazes, wither skeletons, hoglins, ghasts and the like).", 2, 400),
+        ("twilight", 2, 4, "Bounty: Dusk Patrol", "wilds/boss", "bounty_twilight", 30,
+         "Wren's daily: kill 30 Twilight Forest monsters. The forest is quieter when they're fewer.", 3, 700),
+        ("hush", 4, 4, "Bounty: Quiet Work", "otherside/enter", "bounty_otherside", 25,
+         "The Archivist's daily, on her slate: KILL 25 OF THE LOUD ONES. Otherside monsters.", 4, 1200),
+        ("sky", 6, 4, "Bounty: Clear Skies", "skyward/enter", "bounty_aether", 25,
+         "Ysolde's daily: kill 25 Aether monsters around the islands.", 5, 2000),
+        ("void", 8, 4, "Bounty: Edge of the World", "end/enter", "bounty_end", 30,
+         "The Cartographer's daily: kill 30 monsters in the End. Maps of the edge pay best.", 7, 3500),
+    ]
+    out = []
+    for key, x, y, title, unlock, tag, n, desc, tier, g in realm:
+        kk = f"{k}/{key}"
+        out.append(quest(kk, x, y, title, [desc, "Repeats 24 hours after you complete it."],
+                         [kill_task(f"{kk}/t", n, tag=f"arpg:{tag}")],
+                         [gold(kk, g), item_reward(f"{kk}/dust", "apotheosis:gem_dust", 4 + 2 * tier), quest_xp(kk, 10)],
+                         deps=[unlock], repeat=DAY))
+    out += [
+        quest(f"{k}/rare", 6, 0, "Bounty: Yellow Glow",
+              ["Daily bounty. Kill 5 Rare monsters (the yellow-outlined leaders of Rare packs), anywhere.",
+               "Opens at the early gate. Repeats 24 hours after you complete it."],
+              [kill_task(f"{k}/rare/t", 5, tag="arpg:monsters", nbt_filter=RARE_FILTER)],
+              [command_reward(f"{k}/rare/jewel", "/arpg jewel {p} 3", "A jewel"), gold(f"{k}/rare", 800), quest_xp(f"{k}/rare", 15)],
+              deps=["wilds/boss"], repeat=DAY),
+        quest(f"{k}/realms", 4, 2, "Weekly Bounty: Realm Sweep",
+              ["Weekly bounty. Kill 40 monsters in each of the Twilight Forest and the Nether, and 10 Rare monsters anywhere.",
+               "Opens after the mid gate. Repeats 7 days after you complete it."],
+              [kill_task(f"{k}/realms/tf", 40, tag="arpg:bounty_twilight"), kill_task(f"{k}/realms/nether", 40, tag="arpg:bounty_nether"),
+               kill_task(f"{k}/realms/rare", 10, tag="arpg:monsters", nbt_filter=RARE_FILTER)],
+              [gem(f"{k}/realms", 4, 1), support(f"{k}/realms", "random", 2), gold(f"{k}/realms", 5000), quest_xp(f"{k}/realms", FINALE_XP)],
+              deps=["twilight/urghast"], repeat=WEEK, shape="hexagon", size=1.25),
+        # One-off contract (Odile, chapter 3: "the Ghast weeps... I already have a buyer")
+        quest(f"{k}/tears", 0, -2, "Contract: Tears That Burn",
+              ["Odile has a buyer for the Ur-Ghast's tears. Bring her 4 Fiery Tears from the Dark Tower's peak.",
+               "One-time contract. The tears are taken when you submit."],
+              [dict(item_task(f"{k}/tears/t", "twilightforest:fiery_tears", 4), consume_items=True)],
+              [gold(f"{k}/tears", 4000), jewel(f"{k}/tears", 3), quest_xp(f"{k}/tears", XP)],
+              deps=["twilight/urghast"]),
+    ]
+    return out
+
+
+# Story quests from chapter 4 on used to pay only bonus XP (placeholders). These rewards pay into the RPG systems
+# instead: gold, skill and support gems, jewels and sigils, sized to the World Tier of each chapter.
+STORY_REWARDS = {
+    "otherside/ilse": lambda k: [gold(k, 1500)],
+    "otherside/escape": lambda k: [gold(k, 3000), gem(k, 4, 1), jewel(k, 4)],
+    "otherside/question": lambda k: [gold(k, 1500)],
+    # Talsin puts Corin's knife into something that cuts the right things
+    "otherside/knife": lambda k: [support(k, "culling", 2), jewel(k, 4), gold(k, 1500)],
+    "otherside/waited": lambda k: [gold(k, 2000), support(k, "random", 2)],
+    "otherside/archivist": lambda k: [gold(k, 1500), item_reward(k + "/echo", "minecraft:echo_shard", 2)],
+    "otherside/spec": lambda k: [gold(k, 2000), gem(k, 4)],
+    "skyward/envoy": lambda k: [gold(k, 2000)],
+    "skyward/dock": lambda k: [gold(k, 5000), sigil(k), jewel(k, 5)],
+    "skyward/ledger": lambda k: [gold(k, 4000)],
+    "skyward/answer": lambda k: [gold(k, 2500), gem(k, 5)],
+    "skyward/firstpage": lambda k: [gold(k, 2500), support(k, "random", 2)],
+    "wastes/gone": lambda k: [gold(k, 2500)],
+    "wastes/rang": lambda k: [gold(k, 2500)],
+    "wastes/siege": lambda k: [gold(k, 8000), sigil(k), jewel(k, 6), gem(k, 6, 1)],
+    "wastes/stranger": lambda k: [gold(k, 3000), support(k, "random", 2)],
+    "wastes/aftermath": lambda k: [gold(k, 3000)],
+    "wastes/lastlight": lambda k: [gold(k, 3000), jewel(k, 6)],
+    "wastes/wool": lambda k: [gold(k, 2500), item_reward(k + "/apple", "minecraft:golden_apple", 4)],
+    "end/oldbell": lambda k: [gold(k, 5000)],
+    "end/silence": lambda k: [gold(k, 15000), jewel(k, 7), support(k, "random", 3)],
+    "end/toll": lambda k: [gold(k, 15000), jewel(k, 7), support(k, "random", 3)],
+    "end/quiet": lambda k: [gold(k, 5000), gem(k, 7, 1)],
+    "end/home": lambda k: [gold(k, 5000), gem(k, 7, 1)],
+}
+
+
+def add_story_rewards(chapters):
+    by_id = {q["id"]: q for c in chapters for q in c["quests"]}
+    for key, fn in STORY_REWARDS.items():
+        q = by_id[qid(key)]
+        q["rewards"] = fn(key) + q["rewards"]
+
+
 def write(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
@@ -1013,7 +1381,10 @@ def main():
         "drop_loot_crates": False,
     })
     write(os.path.join(OUT, "chapter_groups.snbt"), {"chapter_groups": []})
-    chapters = [chapter_awakening(), chapter_wilds(), chapter_twilight(), chapter_otherside(), chapter_skyward(), chapter_wastes(), chapter_end(), chapter_trials(), chapter_bounties(), chapter_atlas()]
+    chapters = [chapter_awakening(), chapter_wilds(), chapter_twilight(), chapter_otherside(), chapter_skyward(), chapter_wastes(), chapter_end(), chapter_trials(), chapter_bounties(), chapter_atlas(),
+                chapter_cinderhold(), chapter_classes()]
+    add_story_rewards(chapters)
+    write_bounty_tags()
     n_adv = write_advancements()
     for ch in chapters:
         write(os.path.join(OUT, "chapters", ch["filename"] + ".snbt"), ch)

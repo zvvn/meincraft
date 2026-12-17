@@ -21,6 +21,13 @@ Catches the mistakes that otherwise only show up when the server boots or a play
   8. Every item made in startup_scripts with event.create('<id>') has kubejs/assets/kubejs/textures/item/<id>.png
      (or sets its own .texture/.model), so nothing shows the purple/black missing texture.
   9. Every `function <ns>:<name>` run by a skill-tree reward exists as kubejs/data/<ns>/function/<name>.mcfunction.
+ 10. Dedicated-server safety: server scripts never touch client-only classes (net.minecraft.client, blaze3d,
+     the Client global), startup scripts load client classes only behind Platform.isClientEnvironment(), and
+     client scripts register no server events. Any of these crashes or silently breaks a dedicated server.
+ 11. Commands the scripts run or put in chat links ([Buy], [Accept], ...) start with a command that exists
+     (vanilla, a mod in the pack, or one the scripts register), and their sub-commands are registered literals.
+ 12. Every persistent mob the scripts summon (PersistenceRequired:1b with a tag) has a cleanup for chunks that
+     were unloaded when its event ended: an EntityEvents.spawned handler that checks the tag.
 
 Usage: python3 tools/ci/check_pack.py [repo dir]     exit code 1 on any error
 """
@@ -400,6 +407,103 @@ def check_reward_functions() -> None:
                             err(f"{rel(f)}: '{did}' {key} runs function {ns}:{name} but {rel(fn)} does not exist")
 
 
+# ---------------------------------------------------------------- 10. dedicated-server safety
+CLIENT_CLASS = re.compile(r"Java\.loadClass\(\s*['\"](net\.minecraft\.client\.|com\.mojang\.blaze3d\.)")
+
+
+def check_sides() -> None:
+    sdir = ROOT / "kubejs"
+    for f in sorted((sdir / "server_scripts").glob("*.js")):
+        text = f.read_text(encoding="utf-8")
+        for n, line in enumerate(text.splitlines(), 1):
+            code = line.split("//", 1)[0]
+            if CLIENT_CLASS.search(code) or re.search(r"\bMinecraft\.getInstance\(|(?<![\w.])Client\.", code):
+                err(f"{rel(f)}:{n}: client-only code in a server script (crashes or fails on a dedicated server)")
+    for f in sorted((sdir / "startup_scripts").glob("*.js")):
+        for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            code = line.split("//", 1)[0]
+            if CLIENT_CLASS.search(code) and not re.search(r"isClientEnvironment\(\)|\b[A-Z_]*CLIENT\s*\?", code):
+                err(f"{rel(f)}:{n}: client class loaded without a Platform.isClientEnvironment() guard "
+                    "(a dedicated server has no client classes and stops at startup)")
+    for f in sorted((sdir / "client_scripts").glob("*.js")):
+        for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            if re.search(r"\b(ServerEvents|LootJS|PlayerEvents\.(loggedIn|loggedOut|respawned))\.", line.split("//", 1)[0]):
+                err(f"{rel(f)}:{n}: server event in a client script (it never fires there; move it to server_scripts)")
+
+
+# ---------------------------------------------------------------- 11. commands in arpgRun and chat links
+VANILLA_COMMANDS = set('''advancement attribute ban ban-ip banlist bossbar clear clone damage data datapack debug
+defaultgamemode deop difficulty effect enchant execute experience fill fillbiome forceload function gamemode
+gamerule give help item jfr kick kill list locate loot me msg op pardon pardon-ip particle perf place playsound
+publish random recipe reload return ride save-all save-off save-on say schedule scoreboard seed setblock
+setidletimeout setworldspawn spawnpoint spectate spreadplayers stop stopsound summon tag team teammsg teleport
+tell tellraw tick time title tm tp transfer trigger w weather whitelist worldborder xp'''.split())
+# Command roots added by mods in the pack (checked against each mod's command registration when added).
+MOD_COMMANDS = {"puffish_skills", "curios", "epicfight", "apoth", "simplebackups", "chunky", "spark",
+                "ftbquests", "ftbteams", "ftbchunks", "waystones", "easy_npc", "neoforge", "kubejs", "irons_spellbooks",
+                "createScroll"}   # Iron's Spells
+CMD_STR = re.compile(r"(?:arpgRun\([^,]+,\s*|click(?:Run|Suggest)Command\(\s*)(['\"`])(.*?)\1", re.S)
+
+
+def check_commands() -> None:
+    files = sorted((ROOT / "kubejs" / "server_scripts").glob("*.js"))
+    texts = {f: f.read_text(encoding="utf-8") for f in files}
+    literals = set()
+    for t in texts.values():
+        literals.update(re.findall(r"Commands\.literal\(\s*['\"]([\w-]+)['\"]", t))
+    roots = VANILLA_COMMANDS | MOD_COMMANDS | literals
+    for f, t in texts.items():
+        for m in CMD_STR.finditer(t):
+            line = t.count("\n", 0, m.start()) + 1
+            cmd = m.group(2).lstrip("/")
+            # Follow `execute ... run <cmd>` to the command it runs.
+            while True:
+                words = cmd.split()
+                if not words or "${" in words[0]:
+                    break
+                if words[0] == "execute" and " run " in cmd:
+                    cmd = cmd.split(" run ", 1)[1]
+                    continue
+                break
+            words = cmd.split()
+            if not words or "${" in words[0]:
+                continue
+            root = words[0]
+            if root not in roots:
+                err(f"{rel(f)}:{line}: runs '/{root}', which is not a vanilla, mod or script command")
+                continue
+            if root in literals and root not in VANILLA_COMMANDS | MOD_COMMANDS:
+                # Script commands: the static words after the root are sub-command literals or arguments.
+                # A lowercase word that is a literal nowhere is a typo (e.g. /stash bu).
+                for w in words[1:3]:
+                    if "$" in w or not re.fullmatch(r"[a-z]+", w):
+                        break
+                    if w not in literals:
+                        err(f"{rel(f)}:{line}: '/{root} {w}' is not a registered sub-command")
+                        break
+
+
+# ---------------------------------------------------------------- 12. cleanup of persistent summons
+def check_persistent_cleanup() -> None:
+    files = sorted((ROOT / "kubejs" / "server_scripts").glob("*.js"))
+    texts = {f: f.read_text(encoding="utf-8") for f in files}
+    spawned_handlers = []
+    for t in texts.values():
+        for m in re.finditer(r"EntityEvents\.spawned\(", t):
+            spawned_handlers.append(t[m.start():m.start() + 1200])
+    for f, t in texts.items():
+        for m in re.finditer(r"Tags:\[\s*\\?\"([a-z_]+)[^\]]*\][^`'\n]*PersistenceRequired:1b", t):
+            tag = m.group(1)
+            # A mob whose area is force-loaded while it is cleared (the trial arenas) can opt out with a
+            # comment naming this check on the line above the summon.
+            if "check_pack: cleared while force-loaded" in t[max(0, m.start() - 400):m.start()]:
+                continue
+            if not any(f"'{tag}'" in h or f"'{tag}_" in h or f"`{tag}_" in h for h in spawned_handlers):
+                line = t.count("\n", 0, m.start()) + 1
+                err(f"{rel(f)}:{line}: persistent mobs tagged '{tag}' have no EntityEvents.spawned cleanup; "
+                    "any left in unloaded chunks when their event ends stay in the world for good")
+
+
 def main() -> None:
     check_resource_paths()
     check_json_toml()
@@ -415,6 +519,9 @@ def main() -> None:
     check_selftest_ids()
     check_item_textures()
     check_reward_functions()
+    check_sides()
+    check_commands()
+    check_persistent_cleanup()
 
     gh = "GITHUB_ACTIONS" in __import__("os").environ
     for w in warnings:

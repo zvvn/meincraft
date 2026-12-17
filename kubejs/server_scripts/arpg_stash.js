@@ -6,7 +6,7 @@
 //                            (startup_scripts/arpg_stash_tabs_client.js)
 // Sneak + right-click        list the tabs in chat instead (click one to open it)
 // /stash <n>                 open tab n (only while you stand at a Stash)
-// /stash buy [confirm]       buy the next tab with gold (prices in ARPG_PS.TAB_COST)
+// /stash buy [confirm <tab>] buy the next tab with gold (prices in ARPG_PS.TAB_COST)
 // /stash rename <n> <name>   name a tab (one word, or "quoted words")
 // /hideout movestash         move your hideout's Stash to the block in front of you
 //
@@ -245,13 +245,15 @@ const arpgPsCmdInfo = (player) => {
   return 1
 }
 
+// confirm is the tab number the [Buy] link was made for. A double click or an old link from chat names a tab
+// that is already bought, so it asks again at the new price instead of paying for the next tab unseen.
 const arpgPsBuy = (player, confirm) => {
   const n = arpgPsTabs(player)
   if (n >= ARPG_PS.TAB_COST.length) { player.tell(Text.gray(`You have every stash tab there is (${n}).`)); return 0 }
   const cost = ARPG_PS.TAB_COST[n], have = arpgGold(player)
-  if (!confirm) {
+  if (Number(confirm) !== n + 1) {
     player.tell(Text.gold(`Stash tab ${n + 1} costs ${arpgPsNum(cost)} gold (you have ${arpgPsNum(have)}). `)
-      .append(Text.green('[Buy]').clickRunCommand('/stash buy confirm')))
+      .append(Text.green('[Buy]').clickRunCommand(`/stash buy confirm ${n + 1}`)))
     return 1
   }
   if (have < cost) { player.tell(Text.red(`You need ${arpgPsNum(cost)} gold and have ${arpgPsNum(have)}.`)); return 0 }
@@ -291,8 +293,11 @@ ServerEvents.commandRegistry(event => {
       .then(Commands.argument('tab', Arguments.INTEGER.create(event))
         .executes(ctx => arpgPsSafe('<tab>', ctx, p => arpgPsCmdOpen(p, Arguments.INTEGER.getResult(ctx, 'tab')))))
       .then(Commands.literal('buy')
-        .executes(ctx => arpgPsSafe('buy', ctx, p => arpgPsBuy(p, false)))
-        .then(Commands.literal('confirm').executes(ctx => arpgPsSafe('buy', ctx, p => arpgPsBuy(p, true)))))
+        .executes(ctx => arpgPsSafe('buy', ctx, p => arpgPsBuy(p, 0)))
+        .then(Commands.literal('confirm')
+          .executes(ctx => arpgPsSafe('buy', ctx, p => arpgPsBuy(p, 0)))
+          .then(Commands.argument('tab', Arguments.INTEGER.create(event))
+            .executes(ctx => arpgPsSafe('buy', ctx, p => arpgPsBuy(p, Arguments.INTEGER.getResult(ctx, 'tab')))))))
       .then(Commands.literal('rename')
         .then(Commands.argument('tab', Arguments.INTEGER.create(event))
           .then(Commands.argument('name', Arguments.STRING.create(event))
@@ -476,9 +481,13 @@ const arpgStashSelftest = (st, check) => {
   })
   step('buying', () => {
     arpgAddGold(fp, ARPG_PS.TAB_COST[ARPG_PS.FREE_TABS] - arpgGold(fp))
-    arpgPsBuy(fp, true)
+    arpgPsBuy(fp, ARPG_PS.FREE_TABS + 1)
     check('stash', 'buying a tab takes the gold', arpgPsTabs(fp) === ARPG_PS.FREE_TABS + 1 && arpgGold(fp) === 0)
-    arpgPsBuy(fp, true)
+    arpgAddGold(fp, ARPG_PS.TAB_COST[ARPG_PS.FREE_TABS + 1])
+    arpgPsBuy(fp, ARPG_PS.FREE_TABS + 1)
+    check('stash', 'an old [Buy] link does not buy the next tab', arpgPsTabs(fp) === ARPG_PS.FREE_TABS + 1)
+    arpgAddGold(fp, -arpgGold(fp))
+    arpgPsBuy(fp, ARPG_PS.FREE_TABS + 2)
     check('stash', 'no tab without the gold', arpgPsTabs(fp) === ARPG_PS.FREE_TABS + 1)
   })
   step('clean up', () => {

@@ -275,7 +275,9 @@ PlayerEvents.loggedOut(event => {
 // ---------------------------------------------------------------- story items
 // Quest items carried between NPCs: custom_data {arpg_story_item:"<id>"}.
 const ARPG_STORY_ITEMS = {
-  corin_knife: { item: 'minecraft:iron_sword', name: 'Corin\'s Knife', lore: 'A cook\'s knife. Kept sharp.', hint: 'For Talsin, at the forge in Lanternfall.' }
+  corin_knife: { item: 'minecraft:iron_sword', name: 'Corin\'s Knife', lore: 'A cook\'s knife. Kept sharp.', hint: 'For Talsin, at the forge in Lanternfall.' },
+  // Cinderhold side quest "Six in a Row" (Ma Sorrel to Ilse)
+  bet_slips: { item: 'minecraft:paper', name: 'Marrow\'s Bet Slips', lore: 'Six fights in the Pit, six wins. Paid out in full.', hint: 'For Ilse, in the Wake Yard in Lanternfall.' }
 }
 
 const arpgStoryItemSpec = (id) => {

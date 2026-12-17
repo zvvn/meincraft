@@ -1,0 +1,2758 @@
+{
+	id: "2B373BC1863F4EDD"
+	group: ""
+	order_index: 8
+	filename: "classes"
+	title: "Class Paths"
+	icon: {
+		id: "minecraft:armor_stand"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "75110734F92A8723"
+			x: 0.0d
+			y: 0.0d
+			title: "Path of the Warrior"
+			description: [
+				"You fight up close, in heavy armor, with whatever is heaviest. You win by still standing."
+				"Scales with Strength, Health, Armor and Melee Damage. The tree's Defense, Two-Handed and Command regions are yours (south-west)."
+				"Your starter greatsword carries Flaming Strike: hold it and press V."
+				""
+				"Only you can see this column: it belongs to your class. The quests below follow you to all four ascension trials."
+			]
+			dependencies: [ ]
+			tasks: [
+				{
+					id: "1ABD70B0545A40D1"
+					type: "advancement"
+					advancement: "arpg:class/warrior"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "0FC1B81A0B22767B"
+					type: "command"
+					command: "/arpg questsupport {p} brutality 1"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Brutality (Lesser)"
+				}
+				{
+					id: "7AF3ECE60A783BD0"
+					type: "command"
+					command: "/arpg questgold {p} 250"
+					permission_level: 2
+					silent: true
+					title: "250 gold"
+				}
+			]
+			shape: "gear"
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "1DEC0ECADDDFEC54"
+			x: 0.0d
+			y: 1.5d
+			title: "Warrior's Proving I"
+			description: [
+				"Your class challenge for the First Ascension (level 30):"
+				"Kill 3 elites while wearing no armor."
+				"It starts counting once you are level 30 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"75110734F92A8723"
+			]
+			tasks: [
+				{
+					id: "767A21EE5CFBDAD7"
+					type: "advancement"
+					advancement: "arpg:class/warrior"
+					criterion: "done"
+				}
+				{
+					id: "688B168547376A9F"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_1"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "427749EE46AD46B4"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+				{
+					id: "36AD19F21C8089F1"
+					type: "command"
+					command: "/arpg questgem {p} 3 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 3, +1 level), usually for your class"
+				}
+				{
+					id: "234403732138A6EC"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "673970E7B2F17DEF"
+			x: -1.0d
+			y: 3.0d
+			title: "Juggernaut"
+			description: [
+				"One of the three Warrior ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Juggernaut root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Unstoppable, Iron Reflexes, Stand Firm, Iron Bulwark."
+				"Capstones (pick one):"
+				"Living Fortress: Aura: you and allies within 8 blocks have Resistance 1. +1 level to Buff gems. Also +30% Knockback Resistance, +4 Armor Toughness."
+				"Endless Will: Survive a killing blow at 1 health and regenerate (once every 5 min). +1 level to Buff gems. Also +30% Knockback Resistance, +4 Armor Toughness."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "188D677A7E66BFED"
+					type: "advancement"
+					advancement: "arpg:class/warrior"
+					criterion: "done"
+				}
+				{
+					id: "6EC8E1C1DF86707B"
+					type: "advancement"
+					advancement: "arpg:asc/juggernaut"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "14D9B94E5225BB17"
+					type: "command"
+					command: "/arpg questsupport {p} leech 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Leech (normal)"
+				}
+				{
+					id: "4E6D6FBA15D22A38"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "6A546BD5802AE052"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "0102F95C4955CAF4"
+			x: 0.0d
+			y: 3.0d
+			title: "Berserker"
+			description: [
+				"One of the three Warrior ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Berserker root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Bloodlust, Rage, Frenzy, Blood Frenzy."
+				"Capstones (pick one):"
+				"Rampage: 15% more damage. On kill: Speed 2 for 4 s. +1 level to Attack gems. Also +12% Melee Damage, +3% Life Steal."
+				"Deathless Fury: 30% less damage taken while below 50% health. 30% more damage while you are below 50% health. +1 level to Attack gems. Also +12% Melee Damage, +3% Life Steal."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "510B49BCE013B178"
+					type: "advancement"
+					advancement: "arpg:class/warrior"
+					criterion: "done"
+				}
+				{
+					id: "1983F02B81A5C1E0"
+					type: "advancement"
+					advancement: "arpg:asc/berserker"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "4180DE9A638E320F"
+					type: "command"
+					command: "/arpg questsupport {p} brutality 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Brutality (normal)"
+				}
+				{
+					id: "3545EB0DD40A2515"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "51E1A881BA4F3AE0"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "028E303C45C5214C"
+			x: 1.0d
+			y: 3.0d
+			title: "Warlord"
+			description: [
+				"One of the three Warrior ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Warlord root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Battle Standard, Rally, Commanding Presence, Rallying Cry."
+				"Capstones (pick one):"
+				"War Banner: Aura: you and allies within 10 blocks have Strength 1. +1 level to Movement and Party gems. Also +6% Movement Speed, +3 Armor."
+				"Inspiring Leader: Aura: you and allies within 10 blocks have Resistance 1. Aura: you and allies within 10 blocks have Regeneration 1. +1 level to Movement and Party gems. Also +6% Movement Speed, +3 Armor."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "37A14C92A5FD1332"
+					type: "advancement"
+					advancement: "arpg:class/warrior"
+					criterion: "done"
+				}
+				{
+					id: "11AE960EE0DB9310"
+					type: "advancement"
+					advancement: "arpg:asc/warlord"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "41CE9B6E9FF983CB"
+					type: "command"
+					command: "/arpg questsupport {p} rallying 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Rallying (normal)"
+				}
+				{
+					id: "7D84291406AF0875"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "7342F21777A6FF20"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "2ECA2E089242C4AE"
+			x: 0.0d
+			y: 4.5d
+			title: "Warrior's Proving II"
+			description: [
+				"Your class challenge for the Second Ascension (level 45):"
+				"Kill 5 elites while wearing no armor."
+				"It starts counting once you are level 45 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"1DEC0ECADDDFEC54"
+			]
+			tasks: [
+				{
+					id: "0B53F59805EE7EBB"
+					type: "advancement"
+					advancement: "arpg:class/warrior"
+					criterion: "done"
+				}
+				{
+					id: "47BEF0809D3C044C"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_2"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "74221CA7C03E8312"
+					type: "command"
+					command: "/arpg questgold {p} 3000"
+					permission_level: 2
+					silent: true
+					title: "3,000 gold"
+				}
+				{
+					id: "0F2DA479AFEAB52B"
+					type: "command"
+					command: "/arpg questgem {p} 4 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 4, +1 level), usually for your class"
+				}
+				{
+					id: "4F1AE7B902C66352"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "2807FA2E720468DF"
+			x: 0.0d
+			y: 6.0d
+			title: "Warrior's Proving III"
+			description: [
+				"Your class challenge for the Third Ascension (level 60):"
+				"Kill 6 elites while wearing no armor."
+				"It starts counting once you are level 60 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"2ECA2E089242C4AE"
+			]
+			tasks: [
+				{
+					id: "187B64DE01A346C0"
+					type: "advancement"
+					advancement: "arpg:class/warrior"
+					criterion: "done"
+				}
+				{
+					id: "1CF14320AE1C729A"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_3"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "116A51245B46031F"
+					type: "command"
+					command: "/arpg questgold {p} 6000"
+					permission_level: 2
+					silent: true
+					title: "6,000 gold"
+				}
+				{
+					id: "4425E7D7A037700D"
+					type: "command"
+					command: "/arpg questgem {p} 5 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 5, +1 level), usually for your class"
+				}
+				{
+					id: "3A6F3C4F1FE4E31E"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "677AEBCDB5CF9C31"
+			x: 0.0d
+			y: 7.5d
+			title: "Warrior's Proving IV"
+			description: [
+				"Your class challenge for the Fourth Ascension (level 75):"
+				"Kill 9 elites while wearing no armor."
+				"It starts counting once you are level 75 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"2807FA2E720468DF"
+			]
+			tasks: [
+				{
+					id: "6C29CA937167F1F6"
+					type: "advancement"
+					advancement: "arpg:class/warrior"
+					criterion: "done"
+				}
+				{
+					id: "1F3D566CFAF2C130"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_4"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "171BF234AC27F23D"
+					type: "command"
+					command: "/arpg questgold {p} 10000"
+					permission_level: 2
+					silent: true
+					title: "10,000 gold"
+				}
+				{
+					id: "275737747EF7D03D"
+					type: "command"
+					command: "/arpg questgem {p} 7 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 7, +1 level), usually for your class"
+				}
+				{
+					id: "18FF3D0AF4D2269B"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "069A962139F0283A"
+			x: 4.0d
+			y: 0.0d
+			title: "Path of the Paladin"
+			description: [
+				"A sword in one hand and a prayer in the other. You heal the people next to you and smite what hurts them."
+				"Scales with Holy Spell Power, Melee Damage and Health. The Holy, Zeal and Bulwark regions are yours."
+				"Your longsword carries Divine Smite (V); your spellbook carries Heal."
+				""
+				"Only you can see this column: it belongs to your class. The quests below follow you to all four ascension trials."
+			]
+			dependencies: [ ]
+			tasks: [
+				{
+					id: "17784A51B7B67B2B"
+					type: "advancement"
+					advancement: "arpg:class/paladin"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "1F6C728CB5EDAE9A"
+					type: "command"
+					command: "/arpg questsupport {p} rallying 1"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Rallying (Lesser)"
+				}
+				{
+					id: "354DFC4DBD17E2CF"
+					type: "command"
+					command: "/arpg questgold {p} 250"
+					permission_level: 2
+					silent: true
+					title: "250 gold"
+				}
+			]
+			shape: "gear"
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "007695CE989590B2"
+			x: 4.0d
+			y: 1.5d
+			title: "Paladin's Proving I"
+			description: [
+				"Your class challenge for the First Ascension (level 30):"
+				"Kill 20 monsters with holy spells."
+				"It starts counting once you are level 30 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"069A962139F0283A"
+			]
+			tasks: [
+				{
+					id: "70DAD5ED4369A6AE"
+					type: "advancement"
+					advancement: "arpg:class/paladin"
+					criterion: "done"
+				}
+				{
+					id: "2FFB5D07CDBEB1B8"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_1"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "3BBC97F53FB7FBD6"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+				{
+					id: "09FAE11448ADB7F3"
+					type: "command"
+					command: "/arpg questgem {p} 3 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 3, +1 level), usually for your class"
+				}
+				{
+					id: "21361DE3FEA83637"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "0F32EF45DBD7043E"
+			x: 3.0d
+			y: 3.0d
+			title: "Crusader"
+			description: [
+				"One of the three Paladin ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Crusader root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Holy Strike, Rebuke, Divine Fire, Consecrated Blade."
+				"Capstones (pick one):"
+				"Divine Champion: 20% more damage with melee attacks and Attack skills. Heal 3% of max health on kill. +1 level to Holy Attack gems. Also +5% Crit Chance, +10% Holy Spell Power."
+				"Holy Avenger: 30% more damage with holy spells. +1 level to Holy Attack gems. Also +5% Crit Chance, +10% Holy Spell Power."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "7DE0D8C81EE3CC30"
+					type: "advancement"
+					advancement: "arpg:class/paladin"
+					criterion: "done"
+				}
+				{
+					id: "0AF6D205E947BD66"
+					type: "advancement"
+					advancement: "arpg:asc/crusader"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "2ECE83C281641B14"
+					type: "command"
+					command: "/arpg questsupport {p} brutality 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Brutality (normal)"
+				}
+				{
+					id: "286BE8AF6F74937F"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "3F9CCCBAD2D3FA4F"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "1826ABF9F3C173BF"
+			x: 4.0d
+			y: 3.0d
+			title: "Guardian"
+			description: [
+				"One of the three Paladin ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Guardian root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Sacred Shield, Blessed Ground, Spellward, Retribution."
+				"Capstones (pick one):"
+				"Sanctuary Aura: Aura: you and allies within 8 blocks have Resistance 1. +1 level to Heal gems. Also +10% Max Health, +15% Mana Regen."
+				"Martyrdom: 25% less damage taken while below 50% health. Heal 5% of max health on kill. +1 level to Heal gems. Also +10% Max Health, +15% Mana Regen."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "38C6260C22CB5C14"
+					type: "advancement"
+					advancement: "arpg:class/paladin"
+					criterion: "done"
+				}
+				{
+					id: "39635AE7650CF3F9"
+					type: "advancement"
+					advancement: "arpg:asc/guardian"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "44F591FB4F59923B"
+					type: "command"
+					command: "/arpg questsupport {p} rallying 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Rallying (normal)"
+				}
+				{
+					id: "6D94B1D914254E1F"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "238A75E6FC216888"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "6606418EF3AF015B"
+			x: 5.0d
+			y: 3.0d
+			title: "Inquisitor"
+			description: [
+				"One of the three Paladin ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Inquisitor root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Zealotry, Searing Word, Brand of Guilt, Sentence."
+				"Capstones (pick one):"
+				"Purge: 35% more damage against enemies below 35% health. +1 level to Holy Spell gems. Also +3 Armor Pierce, +8% Cooldown Reduction."
+				"Inquisition: 20% more damage with spells. 10% less damage taken from magic. +1 level to Holy Spell gems. Also +3 Armor Pierce, +8% Cooldown Reduction."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "69C32E58EB81E33B"
+					type: "advancement"
+					advancement: "arpg:class/paladin"
+					criterion: "done"
+				}
+				{
+					id: "39A5F94B00294552"
+					type: "advancement"
+					advancement: "arpg:asc/inquisitor"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "68382C96BA1B3DE3"
+					type: "command"
+					command: "/arpg questsupport {p} executioner 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Executioner (normal)"
+				}
+				{
+					id: "5C87CDD72CD37D4F"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "578B7205849A55DA"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "76AD827D7CA5D88A"
+			x: 4.0d
+			y: 4.5d
+			title: "Paladin's Proving II"
+			description: [
+				"Your class challenge for the Second Ascension (level 45):"
+				"Kill 30 monsters with holy spells."
+				"It starts counting once you are level 45 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"007695CE989590B2"
+			]
+			tasks: [
+				{
+					id: "74B65A79816F6416"
+					type: "advancement"
+					advancement: "arpg:class/paladin"
+					criterion: "done"
+				}
+				{
+					id: "11F50A3B9B2D9469"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_2"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "14682C56F9C6F028"
+					type: "command"
+					command: "/arpg questgold {p} 3000"
+					permission_level: 2
+					silent: true
+					title: "3,000 gold"
+				}
+				{
+					id: "11D23689E74911D5"
+					type: "command"
+					command: "/arpg questgem {p} 4 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 4, +1 level), usually for your class"
+				}
+				{
+					id: "1663199EB5F05D68"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "23F20C2D74585942"
+			x: 4.0d
+			y: 6.0d
+			title: "Paladin's Proving III"
+			description: [
+				"Your class challenge for the Third Ascension (level 60):"
+				"Kill 40 monsters with holy spells."
+				"It starts counting once you are level 60 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"76AD827D7CA5D88A"
+			]
+			tasks: [
+				{
+					id: "425A4B66294B9A60"
+					type: "advancement"
+					advancement: "arpg:class/paladin"
+					criterion: "done"
+				}
+				{
+					id: "4E9865DDAF0DD4B5"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_3"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "74648B05E1366FF5"
+					type: "command"
+					command: "/arpg questgold {p} 6000"
+					permission_level: 2
+					silent: true
+					title: "6,000 gold"
+				}
+				{
+					id: "6D063EDA9A8649CB"
+					type: "command"
+					command: "/arpg questgem {p} 5 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 5, +1 level), usually for your class"
+				}
+				{
+					id: "37708BD8995F906E"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "7F57926098C9C6BC"
+			x: 4.0d
+			y: 7.5d
+			title: "Paladin's Proving IV"
+			description: [
+				"Your class challenge for the Fourth Ascension (level 75):"
+				"Kill 60 monsters with holy spells."
+				"It starts counting once you are level 75 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"23F20C2D74585942"
+			]
+			tasks: [
+				{
+					id: "3C7EEBA1B9C8CCD1"
+					type: "advancement"
+					advancement: "arpg:class/paladin"
+					criterion: "done"
+				}
+				{
+					id: "55400E01499AB46E"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_4"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "79B7E2207366B175"
+					type: "command"
+					command: "/arpg questgold {p} 10000"
+					permission_level: 2
+					silent: true
+					title: "10,000 gold"
+				}
+				{
+					id: "3D8F0BEF4D0E8741"
+					type: "command"
+					command: "/arpg questgem {p} 7 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 7, +1 level), usually for your class"
+				}
+				{
+					id: "68787A60693758C9"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "01BDCF55A685D74C"
+			x: 8.0d
+			y: 0.0d
+			title: "Path of the Rogue"
+			description: [
+				"Fast, fragile and very hard to pin down. Crits, poison and getting out before the fight notices you."
+				"Scales with Dexterity, Attack Speed, Crit Chance and Crit Damage. The Blades, Shadow and Venom regions are yours (south-east)."
+				"Your dagger carries Shadow Slash: press V."
+				""
+				"Only you can see this column: it belongs to your class. The quests below follow you to all four ascension trials."
+			]
+			dependencies: [ ]
+			tasks: [
+				{
+					id: "7816386CDF357146"
+					type: "advancement"
+					advancement: "arpg:class/rogue"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "588ABE93A7496E23"
+					type: "command"
+					command: "/arpg questsupport {p} culling 1"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Culling Strike (Lesser)"
+				}
+				{
+					id: "676DE960104E3638"
+					type: "command"
+					command: "/arpg questgold {p} 250"
+					permission_level: 2
+					silent: true
+					title: "250 gold"
+				}
+			]
+			shape: "gear"
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "7806791F561AECED"
+			x: 8.0d
+			y: 1.5d
+			title: "Rogue's Proving I"
+			description: [
+				"Your class challenge for the First Ascension (level 30):"
+				"Kill 5 elites without taking damage from a mob in the 20 seconds before each kill."
+				"It starts counting once you are level 30 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"01BDCF55A685D74C"
+			]
+			tasks: [
+				{
+					id: "52DED9DD14398776"
+					type: "advancement"
+					advancement: "arpg:class/rogue"
+					criterion: "done"
+				}
+				{
+					id: "3651E27477FA62F8"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_1"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "235B08A47EAF26DC"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+				{
+					id: "35D9435F6EBB52B3"
+					type: "command"
+					command: "/arpg questgem {p} 3 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 3, +1 level), usually for your class"
+				}
+				{
+					id: "379D21C635B2F5F3"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "51F3B94BF49B5FC7"
+			x: 7.0d
+			y: 3.0d
+			title: "Assassin"
+			description: [
+				"One of the three Rogue ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Assassin root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Ambush, Exploit Weakness, Fade, Exposed Throat."
+				"Capstones (pick one):"
+				"Assassinate: 50% more damage against enemies below 35% health. +1 level to Shadow region gems. Also +25% Crit Damage."
+				"Shadow Strike: 40% more damage against enemies at full health. On kill: Invisibility 1 for 3 s. +1 level to Shadow region gems. Also +25% Crit Damage."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "1E5D90E88F2BB174"
+					type: "advancement"
+					advancement: "arpg:class/rogue"
+					criterion: "done"
+				}
+				{
+					id: "62AA93E86761E588"
+					type: "advancement"
+					advancement: "arpg:asc/assassin"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "0CCFE3D72FD31DDE"
+					type: "command"
+					command: "/arpg questsupport {p} culling 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Culling Strike (normal)"
+				}
+				{
+					id: "2B871BB29283EF0A"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "118F9FA782E1489B"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "5F4179BE89273919"
+			x: 8.0d
+			y: 3.0d
+			title: "Shadowdancer"
+			description: [
+				"One of the three Rogue ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Shadowdancer root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Evasion, Quickstep, Deflect, Dance of Blades."
+				"Capstones (pick one):"
+				"Vanish: On kill: Invisibility 1 for 3 s. On kill: Speed 3 for 3 s. +1 level to Movement gems. Also +6% Dodge Chance."
+				"Blur: Permanent Speed 1. 15% less damage taken. +1 level to Movement gems. Also +6% Dodge Chance."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "3086F70006630639"
+					type: "advancement"
+					advancement: "arpg:class/rogue"
+					criterion: "done"
+				}
+				{
+					id: "1FF91E89A2DFE9E0"
+					type: "advancement"
+					advancement: "arpg:asc/shadowdancer"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "07087EAAFD6A6CC7"
+					type: "command"
+					command: "/arpg questsupport {p} quickened 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Quickened (normal)"
+				}
+				{
+					id: "314B454E1E2C2DAF"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "2E7BACAFDFAFBC28"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "18DD7A67449E425C"
+			x: 9.0d
+			y: 3.0d
+			title: "Venomblade"
+			description: [
+				"One of the three Rogue ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Venomblade root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Serrated Edge, Crippling Toxin, Toxic Strike, Venom Burst."
+				"Capstones (pick one):"
+				"Virulence: 35% chance on hit to apply Wither 2 for 4 s. +1 level to Nature gems. Also +3 Armor Pierce, +8% Melee Damage."
+				"Toxic Bloom: 60% chance on hit to apply Poison 2 for 5 s. Heal 3% of max health on kill. +1 level to Nature gems. Also +3 Armor Pierce, +8% Melee Damage."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "2DFB699AD8BCD0A0"
+					type: "advancement"
+					advancement: "arpg:class/rogue"
+					criterion: "done"
+				}
+				{
+					id: "067A3F2EB0005D33"
+					type: "advancement"
+					advancement: "arpg:asc/venomblade"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "77546C0560FBD173"
+					type: "command"
+					command: "/arpg questsupport {p} venom 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Venom (normal)"
+				}
+				{
+					id: "4970E058F6CE8C33"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "7A3067E00EF2E8CC"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "5EA38B990975BDDE"
+			x: 8.0d
+			y: 4.5d
+			title: "Rogue's Proving II"
+			description: [
+				"Your class challenge for the Second Ascension (level 45):"
+				"Kill 8 elites without taking damage from a mob in the 20 seconds before each kill."
+				"It starts counting once you are level 45 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"7806791F561AECED"
+			]
+			tasks: [
+				{
+					id: "70ADEB3E7AF9067E"
+					type: "advancement"
+					advancement: "arpg:class/rogue"
+					criterion: "done"
+				}
+				{
+					id: "5EA04C64AA1A2FCA"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_2"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "62DF79006F3DE3FF"
+					type: "command"
+					command: "/arpg questgold {p} 3000"
+					permission_level: 2
+					silent: true
+					title: "3,000 gold"
+				}
+				{
+					id: "102CD500FE1D352E"
+					type: "command"
+					command: "/arpg questgem {p} 4 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 4, +1 level), usually for your class"
+				}
+				{
+					id: "7824C1360473D15C"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "2BF20FA0686DA073"
+			x: 8.0d
+			y: 6.0d
+			title: "Rogue's Proving III"
+			description: [
+				"Your class challenge for the Third Ascension (level 60):"
+				"Kill 10 elites without taking damage from a mob in the 20 seconds before each kill."
+				"It starts counting once you are level 60 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"5EA38B990975BDDE"
+			]
+			tasks: [
+				{
+					id: "6CAE083418A6D7FE"
+					type: "advancement"
+					advancement: "arpg:class/rogue"
+					criterion: "done"
+				}
+				{
+					id: "29489AFDEF52E08F"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_3"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "1E0804E3635FE1E1"
+					type: "command"
+					command: "/arpg questgold {p} 6000"
+					permission_level: 2
+					silent: true
+					title: "6,000 gold"
+				}
+				{
+					id: "498A819B131F25F7"
+					type: "command"
+					command: "/arpg questgem {p} 5 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 5, +1 level), usually for your class"
+				}
+				{
+					id: "69548B7777F85718"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "7A2A6DBDA05C8225"
+			x: 8.0d
+			y: 7.5d
+			title: "Rogue's Proving IV"
+			description: [
+				"Your class challenge for the Fourth Ascension (level 75):"
+				"Kill 15 elites without taking damage from a mob in the 20 seconds before each kill."
+				"It starts counting once you are level 75 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"2BF20FA0686DA073"
+			]
+			tasks: [
+				{
+					id: "030223F172B96398"
+					type: "advancement"
+					advancement: "arpg:class/rogue"
+					criterion: "done"
+				}
+				{
+					id: "4CAEA643950FE4C7"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_4"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "08A7262BFDED1E73"
+					type: "command"
+					command: "/arpg questgold {p} 10000"
+					permission_level: 2
+					silent: true
+					title: "10,000 gold"
+				}
+				{
+					id: "36610E68D1BCAE7B"
+					type: "command"
+					command: "/arpg questgem {p} 7 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 7, +1 level), usually for your class"
+				}
+				{
+					id: "3C132A47E3F87DC5"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "7C4AA7FB55F85285"
+			x: 12.0d
+			y: 0.0d
+			title: "Path of the Ranger"
+			description: [
+				"You kill things before they reach you, and keep moving so they never do."
+				"Scales with Dexterity, Arrow Damage and Draw Speed. The Hunter, Marksman and Survival regions are yours."
+				"Your bow carries Arrow Volley: hold it and press V."
+				""
+				"Only you can see this column: it belongs to your class. The quests below follow you to all four ascension trials."
+			]
+			dependencies: [ ]
+			tasks: [
+				{
+					id: "7184284F669B5C54"
+					type: "advancement"
+					advancement: "arpg:class/ranger"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "1A9E4FAEF95BB0EA"
+					type: "command"
+					command: "/arpg questsupport {p} concentrated 1"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Concentrated Power (Lesser)"
+				}
+				{
+					id: "3B89050373AAF3D2"
+					type: "command"
+					command: "/arpg questgold {p} 250"
+					permission_level: 2
+					silent: true
+					title: "250 gold"
+				}
+			]
+			shape: "gear"
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "36C94A80B17F0959"
+			x: 12.0d
+			y: 1.5d
+			title: "Ranger's Proving I"
+			description: [
+				"Your class challenge for the First Ascension (level 30):"
+				"Kill 15 monsters with arrows from 30 or more blocks away."
+				"It starts counting once you are level 30 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"7C4AA7FB55F85285"
+			]
+			tasks: [
+				{
+					id: "2924A37C87D8356A"
+					type: "advancement"
+					advancement: "arpg:class/ranger"
+					criterion: "done"
+				}
+				{
+					id: "53CB318FC62F6493"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_1"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "006D03BDCFACE62D"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+				{
+					id: "6A38BF10E0658A6D"
+					type: "command"
+					command: "/arpg questgem {p} 3 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 3, +1 level), usually for your class"
+				}
+				{
+					id: "703E891C06337EF0"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "43053D0E890D210A"
+			x: 11.0d
+			y: 3.0d
+			title: "Sharpshooter"
+			description: [
+				"One of the three Ranger ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Sharpshooter root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Steady Aim, Opening Shot, Pinning Shot, Far Shot."
+				"Capstones (pick one):"
+				"Deadeye: 35% more damage with arrows and Bow skills. +1 level to Bow gems. Also +5% Crit Chance, +20% Arrow Velocity."
+				"Headhunter: On kill: Strength 1 for 5 s. 10% more damage with arrows and Bow skills. +1 level to Bow gems. Also +5% Crit Chance, +20% Arrow Velocity."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "70FE547EBB93DD9F"
+					type: "advancement"
+					advancement: "arpg:class/ranger"
+					criterion: "done"
+				}
+				{
+					id: "6FE001C8968DE045"
+					type: "advancement"
+					advancement: "arpg:asc/sharpshooter"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "6FE389001B16198B"
+					type: "command"
+					command: "/arpg questsupport {p} concentrated 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Concentrated Power (normal)"
+				}
+				{
+					id: "4CB7EC5E76497C73"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "4CA8C7635E820894"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "408AD78ADD14A00A"
+			x: 12.0d
+			y: 3.0d
+			title: "Beastmaster"
+			description: [
+				"One of the three Ranger ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Beastmaster root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Pack Bond, Wild Mending, Thick Hide, Feral Bond."
+				"Capstones (pick one):"
+				"Pack Leader: 40% more damage from your summons. +1 level to Minion gems. Also +15% Summon Damage."
+				"Alpha Call: Aura: you and allies within 8 blocks have Strength 1. 15% more damage from your summons. +1 level to Minion gems. Also +15% Summon Damage."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "62BB47FEEE9EDB5E"
+					type: "advancement"
+					advancement: "arpg:class/ranger"
+					criterion: "done"
+				}
+				{
+					id: "75248640AE718582"
+					type: "advancement"
+					advancement: "arpg:asc/beastmaster"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "0D8BBA996B8C4CE4"
+					type: "command"
+					command: "/arpg questsupport {p} minion_might 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Minion Might (normal)"
+				}
+				{
+					id: "7A93E479DE9302C0"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "4F055DBD28A66DE4"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "767F1988E6BD032C"
+			x: 13.0d
+			y: 3.0d
+			title: "Warden"
+			description: [
+				"One of the three Ranger ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Warden root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Grove Ward, Thorns, Wild Growth, Thornwall."
+				"Capstones (pick one):"
+				"Wrath of the Wild: 35% more damage with nature spells. +1 level to Nature gems. Also +12% Nature Spell Power, +3% Dodge Chance."
+				"Verdant Ward: 20% less damage taken. +1 level to Nature gems. Also +12% Nature Spell Power, +3% Dodge Chance."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "6208B163B87E5D17"
+					type: "advancement"
+					advancement: "arpg:class/ranger"
+					criterion: "done"
+				}
+				{
+					id: "748FD5ED0E423B7D"
+					type: "advancement"
+					advancement: "arpg:asc/warden"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "2BF8E29F6C3FCE28"
+					type: "command"
+					command: "/arpg questsupport {p} efficiency 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Efficiency (normal)"
+				}
+				{
+					id: "2BEEFA66532B868E"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "396D5F399BAA91BC"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "685A3A948806B5EC"
+			x: 12.0d
+			y: 4.5d
+			title: "Ranger's Proving II"
+			description: [
+				"Your class challenge for the Second Ascension (level 45):"
+				"Kill 23 monsters with arrows from 30 or more blocks away."
+				"It starts counting once you are level 45 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"36C94A80B17F0959"
+			]
+			tasks: [
+				{
+					id: "4FC738876DB73BE1"
+					type: "advancement"
+					advancement: "arpg:class/ranger"
+					criterion: "done"
+				}
+				{
+					id: "5AE605F21785BFBD"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_2"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "5E51A7AC85B6F9E5"
+					type: "command"
+					command: "/arpg questgold {p} 3000"
+					permission_level: 2
+					silent: true
+					title: "3,000 gold"
+				}
+				{
+					id: "732F9926B9FBA075"
+					type: "command"
+					command: "/arpg questgem {p} 4 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 4, +1 level), usually for your class"
+				}
+				{
+					id: "5B5C806AAE57621F"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "31DFBFD1C74D2CF8"
+			x: 12.0d
+			y: 6.0d
+			title: "Ranger's Proving III"
+			description: [
+				"Your class challenge for the Third Ascension (level 60):"
+				"Kill 30 monsters with arrows from 30 or more blocks away."
+				"It starts counting once you are level 60 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"685A3A948806B5EC"
+			]
+			tasks: [
+				{
+					id: "21A97846499E8487"
+					type: "advancement"
+					advancement: "arpg:class/ranger"
+					criterion: "done"
+				}
+				{
+					id: "58932170D3A673E4"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_3"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "690BD972AC7E29C4"
+					type: "command"
+					command: "/arpg questgold {p} 6000"
+					permission_level: 2
+					silent: true
+					title: "6,000 gold"
+				}
+				{
+					id: "2051A8EE39F96454"
+					type: "command"
+					command: "/arpg questgem {p} 5 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 5, +1 level), usually for your class"
+				}
+				{
+					id: "39BD6E5C3C36D36F"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "1711709B51F94F6B"
+			x: 12.0d
+			y: 7.5d
+			title: "Ranger's Proving IV"
+			description: [
+				"Your class challenge for the Fourth Ascension (level 75):"
+				"Kill 45 monsters with arrows from 30 or more blocks away."
+				"It starts counting once you are level 75 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"31DFBFD1C74D2CF8"
+			]
+			tasks: [
+				{
+					id: "3DF55F80E2BC70FE"
+					type: "advancement"
+					advancement: "arpg:class/ranger"
+					criterion: "done"
+				}
+				{
+					id: "1D4FA3F16F0D1EED"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_4"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "4C4179E26415DEF5"
+					type: "command"
+					command: "/arpg questgold {p} 10000"
+					permission_level: 2
+					silent: true
+					title: "10,000 gold"
+				}
+				{
+					id: "25B76BAA2CF1097A"
+					type: "command"
+					command: "/arpg questgem {p} 7 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 7, +1 level), usually for your class"
+				}
+				{
+					id: "73DE1ADDD71B6397"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "45C43B8B7CB299FD"
+			x: 16.0d
+			y: 0.0d
+			title: "Path of the Sorcerer"
+			description: [
+				"Fire, ice and lightning, at range and in volume. Mana is your life bar as much as your health is."
+				"Scales with Intelligence, Spell Power for each school, Max Mana and Cooldown Reduction. The Storm, Ice and Fire regions are yours (north)."
+				"Your spellbook holds Firebolt and Icicle: hold R to pick a spell, V to cast."
+				""
+				"Only you can see this column: it belongs to your class. The quests below follow you to all four ascension trials."
+			]
+			dependencies: [ ]
+			tasks: [
+				{
+					id: "079DA96EB00F03F2"
+					type: "advancement"
+					advancement: "arpg:class/sorcerer"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "1F0E6D7F6EF95E55"
+					type: "command"
+					command: "/arpg questsupport {p} arc 1"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Arc (Lesser)"
+				}
+				{
+					id: "29544750F181900C"
+					type: "command"
+					command: "/arpg questgold {p} 250"
+					permission_level: 2
+					silent: true
+					title: "250 gold"
+				}
+			]
+			shape: "gear"
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "58B08819F0557430"
+			x: 16.0d
+			y: 1.5d
+			title: "Sorcerer's Proving I"
+			description: [
+				"Your class challenge for the First Ascension (level 30):"
+				"Kill 10 monsters each with fire, ice and lightning spells."
+				"It starts counting once you are level 30 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"45C43B8B7CB299FD"
+			]
+			tasks: [
+				{
+					id: "7B9467009538F898"
+					type: "advancement"
+					advancement: "arpg:class/sorcerer"
+					criterion: "done"
+				}
+				{
+					id: "78B8929EDA0BD537"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_1"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "4856B08A0FB73882"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+				{
+					id: "46140FD55E836C93"
+					type: "command"
+					command: "/arpg questgem {p} 3 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 3, +1 level), usually for your class"
+				}
+				{
+					id: "15DA417E3B0DA25D"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "2956D4F8C97882BB"
+			x: 15.0d
+			y: 3.0d
+			title: "Pyromancer"
+			description: [
+				"One of the three Sorcerer ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Pyromancer root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Kindle, Fireproof, Searing Touch, Fire Nova."
+				"Capstones (pick one):"
+				"Inferno: 35% more damage with fire spells. +1 level to Fire gems. Also +15% Fire Spell Power."
+				"Phoenix Heart: Heal 5% of max health on kill. 15% less damage taken. +1 level to Fire gems. Also +15% Fire Spell Power."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "2B8EBF9DE99CFFB8"
+					type: "advancement"
+					advancement: "arpg:class/sorcerer"
+					criterion: "done"
+				}
+				{
+					id: "450B5EE9E2435BC3"
+					type: "advancement"
+					advancement: "arpg:asc/pyromancer"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "5D6E644A4CBA57B9"
+					type: "command"
+					command: "/arpg questsupport {p} kindle 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Kindle (normal)"
+				}
+				{
+					id: "09A65E9BDAB41AE7"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "4A60B81076FD86FB"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "0A1466D3070358C9"
+			x: 16.0d
+			y: 3.0d
+			title: "Cryomancer"
+			description: [
+				"One of the three Sorcerer ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Cryomancer root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Chill, Frostbound, Ice Skin, Shatter."
+				"Capstones (pick one):"
+				"Glacial Prison: 50% chance on hit to apply Slowness 4 for 3 s. 20% more damage with ice spells. +1 level to Ice gems. Also +10% Ice Spell Power, +6% Spell Resistance."
+				"Winter Shell: 30% less damage taken while below 50% health. +1 level to Ice gems. Also +10% Ice Spell Power, +6% Spell Resistance."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "335B33B199C3ABEB"
+					type: "advancement"
+					advancement: "arpg:class/sorcerer"
+					criterion: "done"
+				}
+				{
+					id: "584CA201A7A2A84A"
+					type: "advancement"
+					advancement: "arpg:asc/cryomancer"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "530A43F73600F12B"
+					type: "command"
+					command: "/arpg questsupport {p} chill 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Chill (normal)"
+				}
+				{
+					id: "40EE5480F58E3195"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "0554B45D923F81D4"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "6BB33ADE9ABA59D6"
+			x: 17.0d
+			y: 3.0d
+			title: "Stormcaller"
+			description: [
+				"One of the three Sorcerer ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Stormcaller root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Static, Tailwind, Shock, Chain Lightning."
+				"Capstones (pick one):"
+				"Thunderlord: 35% more damage with lightning spells. +1 level to Lightning gems. Also +10% Cooldown Reduction, +15% Mana Regen."
+				"Storm Step: Permanent Speed 1. On kill: Haste 2 for 4 s. +1 level to Lightning gems. Also +10% Cooldown Reduction, +15% Mana Regen."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "01CC9608268B5428"
+					type: "advancement"
+					advancement: "arpg:class/sorcerer"
+					criterion: "done"
+				}
+				{
+					id: "039E40D39439E2CA"
+					type: "advancement"
+					advancement: "arpg:asc/stormcaller"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "2B916D747774C0C2"
+					type: "command"
+					command: "/arpg questsupport {p} arc 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Arc (normal)"
+				}
+				{
+					id: "2B97DAADCA8D1B70"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "1978BFBAB6691219"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "44259AA5162AEFBD"
+			x: 16.0d
+			y: 4.5d
+			title: "Sorcerer's Proving II"
+			description: [
+				"Your class challenge for the Second Ascension (level 45):"
+				"Kill 15 monsters each with fire, ice and lightning spells."
+				"It starts counting once you are level 45 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"58B08819F0557430"
+			]
+			tasks: [
+				{
+					id: "5D96B3C06231560B"
+					type: "advancement"
+					advancement: "arpg:class/sorcerer"
+					criterion: "done"
+				}
+				{
+					id: "4F06E96DCBA4B7ED"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_2"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "21CC55894935C7D6"
+					type: "command"
+					command: "/arpg questgold {p} 3000"
+					permission_level: 2
+					silent: true
+					title: "3,000 gold"
+				}
+				{
+					id: "6416CFCF4B02BCAB"
+					type: "command"
+					command: "/arpg questgem {p} 4 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 4, +1 level), usually for your class"
+				}
+				{
+					id: "170B7DFC9FFDC87D"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "5A0ECE9407985D8A"
+			x: 16.0d
+			y: 6.0d
+			title: "Sorcerer's Proving III"
+			description: [
+				"Your class challenge for the Third Ascension (level 60):"
+				"Kill 20 monsters each with fire, ice and lightning spells."
+				"It starts counting once you are level 60 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"44259AA5162AEFBD"
+			]
+			tasks: [
+				{
+					id: "6A9176069DA3D5EC"
+					type: "advancement"
+					advancement: "arpg:class/sorcerer"
+					criterion: "done"
+				}
+				{
+					id: "7DE4C888D0E7425E"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_3"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "53E08F653C84A8C8"
+					type: "command"
+					command: "/arpg questgold {p} 6000"
+					permission_level: 2
+					silent: true
+					title: "6,000 gold"
+				}
+				{
+					id: "36EE8248C6E3689D"
+					type: "command"
+					command: "/arpg questgem {p} 5 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 5, +1 level), usually for your class"
+				}
+				{
+					id: "7FDD2A5A07F4DC55"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "350ACD1BEC5F2AD9"
+			x: 16.0d
+			y: 7.5d
+			title: "Sorcerer's Proving IV"
+			description: [
+				"Your class challenge for the Fourth Ascension (level 75):"
+				"Kill 30 monsters each with fire, ice and lightning spells."
+				"It starts counting once you are level 75 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"5A0ECE9407985D8A"
+			]
+			tasks: [
+				{
+					id: "58AE87B824CBD5A0"
+					type: "advancement"
+					advancement: "arpg:class/sorcerer"
+					criterion: "done"
+				}
+				{
+					id: "44CAEEC5309C7DD1"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_4"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "7C137CE6B38357F2"
+					type: "command"
+					command: "/arpg questgold {p} 10000"
+					permission_level: 2
+					silent: true
+					title: "10,000 gold"
+				}
+				{
+					id: "50D88056857BD712"
+					type: "command"
+					command: "/arpg questgem {p} 7 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 7, +1 level), usually for your class"
+				}
+				{
+					id: "416C07607113165B"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "4E09DF95023AA6E9"
+			x: 20.0d
+			y: 0.0d
+			title: "Path of the Necromancer"
+			description: [
+				"The dead fight for you, and your blood pays for the spells that keep them standing."
+				"Scales with Intelligence, Summon Damage, Blood and Eldritch Spell Power. The Curse, Blood and Bone regions are yours."
+				"Your spellbook holds Raise Dead and Blood Needles."
+				""
+				"Only you can see this column: it belongs to your class. The quests below follow you to all four ascension trials."
+			]
+			dependencies: [ ]
+			tasks: [
+				{
+					id: "63C821A738C7F8F5"
+					type: "advancement"
+					advancement: "arpg:class/necromancer"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "33885DAAAEBAB3B9"
+					type: "command"
+					command: "/arpg questsupport {p} minion_might 1"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Minion Might (Lesser)"
+				}
+				{
+					id: "6A38ED82D6673E23"
+					type: "command"
+					command: "/arpg questgold {p} 250"
+					permission_level: 2
+					silent: true
+					title: "250 gold"
+				}
+			]
+			shape: "gear"
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "145A8C7E8DBCC9F2"
+			x: 20.0d
+			y: 1.5d
+			title: "Necromancer's Proving I"
+			description: [
+				"Your class challenge for the First Ascension (level 30):"
+				"Get 25 kills with your summons."
+				"It starts counting once you are level 30 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"4E09DF95023AA6E9"
+			]
+			tasks: [
+				{
+					id: "387811A86E3E79A9"
+					type: "advancement"
+					advancement: "arpg:class/necromancer"
+					criterion: "done"
+				}
+				{
+					id: "08887F5ADB8A6256"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_1"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "085EB056CDA3AC4A"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+				{
+					id: "1D16A09E02FBCCAD"
+					type: "command"
+					command: "/arpg questgem {p} 3 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 3, +1 level), usually for your class"
+				}
+				{
+					id: "04C70880C2EBC589"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "5470C5334E58B4F2"
+			x: 19.0d
+			y: 3.0d
+			title: "Bonelord"
+			description: [
+				"One of the three Necromancer ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Bonelord root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Raise the Fallen, Bone Plating, Bone Barrier, Death's Embrace."
+				"Capstones (pick one):"
+				"Lord of the Dead: 45% more damage from your summons. +1 level to Minion gems. Also +18% Summon Damage."
+				"Bone Fortress: 20% less damage taken. On kill: Absorption 2 for 6 s. +1 level to Minion gems. Also +18% Summon Damage."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "003AC035F7D1C13B"
+					type: "advancement"
+					advancement: "arpg:class/necromancer"
+					criterion: "done"
+				}
+				{
+					id: "3084B227B9E0A730"
+					type: "advancement"
+					advancement: "arpg:asc/bonelord"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "4A60655A9512DF4E"
+					type: "command"
+					command: "/arpg questsupport {p} minion_vigor 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Minion Vigor (normal)"
+				}
+				{
+					id: "13DA9B0B07FBF5D8"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "1B7FF0BB8B72EE50"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "2DB99FD1FFC4DD80"
+			x: 20.0d
+			y: 3.0d
+			title: "Lich"
+			description: [
+				"One of the three Necromancer ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Lich root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Soul Pool, Dark Power, Withering Touch, Curse of Ages."
+				"Capstones (pick one):"
+				"Phylactery: Survive a killing blow at 1 health and regenerate (once every 5 min). +1 level to Eldritch gems. Also +10% Spell Power, +4 Max Health."
+				"Soul Siphon: Heal 6% of max health on kill. 15% more damage with spells. +1 level to Eldritch gems. Also +10% Spell Power, +4 Max Health."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "038F7898AB2CD529"
+					type: "advancement"
+					advancement: "arpg:class/necromancer"
+					criterion: "done"
+				}
+				{
+					id: "3E1ADCDB870589FF"
+					type: "advancement"
+					advancement: "arpg:asc/lich"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "0ADDE50CEFF7B496"
+					type: "command"
+					command: "/arpg questsupport {p} lifetap 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Lifetap (normal)"
+				}
+				{
+					id: "4A60133801530530"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "6927E2C7E9AC54D7"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "4B33B3BFF12FD20A"
+			x: 21.0d
+			y: 3.0d
+			title: "Blood Witch"
+			description: [
+				"One of the three Necromancer ascendancies. Clear the First Ascension arena, press K, open your Ascendancy tab and take the Blood Witch root."
+				"Taking it locks the other two until a Tome of Rebirth."
+				""
+				"Major nodes: Blood Rite, Sanguine Feast, Hemorrhage, Blood Boil."
+				"Capstones (pick one):"
+				"Blood Moon: 35% more damage with blood spells. +1 level to Blood gems. Also +12% Blood Spell Power, +3% Life Steal."
+				"Crimson Feast: Heal 8% of max health on kill. +1 level to Blood gems. Also +12% Blood Spell Power, +3% Life Steal."
+			]
+			dependencies: [
+				"6228C882E5C34738"
+			]
+			tasks: [
+				{
+					id: "4159EF855A91D6B4"
+					type: "advancement"
+					advancement: "arpg:class/necromancer"
+					criterion: "done"
+				}
+				{
+					id: "4564FD53DABBEC25"
+					type: "advancement"
+					advancement: "arpg:asc/bloodwitch"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "1294940556F9C68F"
+					type: "command"
+					command: "/arpg questsupport {p} leech 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Leech (normal)"
+				}
+				{
+					id: "4881351B3FDADFE4"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "080EBFB98D146731"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+			]
+			shape: "diamond"
+			invisible: true
+			invisible_until_tasks: 1
+			optional: true
+		}
+		{
+			id: "16CC2F6026579857"
+			x: 20.0d
+			y: 4.5d
+			title: "Necromancer's Proving II"
+			description: [
+				"Your class challenge for the Second Ascension (level 45):"
+				"Get 38 kills with your summons."
+				"It starts counting once you are level 45 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"145A8C7E8DBCC9F2"
+			]
+			tasks: [
+				{
+					id: "5D24D7010E40FC99"
+					type: "advancement"
+					advancement: "arpg:class/necromancer"
+					criterion: "done"
+				}
+				{
+					id: "0FAF799D9C416B75"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_2"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "2FE684B9D0E8DE09"
+					type: "command"
+					command: "/arpg questgold {p} 3000"
+					permission_level: 2
+					silent: true
+					title: "3,000 gold"
+				}
+				{
+					id: "23017C68F813926A"
+					type: "command"
+					command: "/arpg questgem {p} 4 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 4, +1 level), usually for your class"
+				}
+				{
+					id: "19ACFF0D1D89E990"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "2BCD819FB4B26787"
+			x: 20.0d
+			y: 6.0d
+			title: "Necromancer's Proving III"
+			description: [
+				"Your class challenge for the Third Ascension (level 60):"
+				"Get 50 kills with your summons."
+				"It starts counting once you are level 60 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"16CC2F6026579857"
+			]
+			tasks: [
+				{
+					id: "12628D96E76C1ED0"
+					type: "advancement"
+					advancement: "arpg:class/necromancer"
+					criterion: "done"
+				}
+				{
+					id: "2C68B90123B640C9"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_3"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "632319F203126A01"
+					type: "command"
+					command: "/arpg questgold {p} 6000"
+					permission_level: 2
+					silent: true
+					title: "6,000 gold"
+				}
+				{
+					id: "3E4307EB0A5CAFB3"
+					type: "command"
+					command: "/arpg questgem {p} 5 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 5, +1 level), usually for your class"
+				}
+				{
+					id: "39C821803FE905F0"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+		{
+			id: "56638FBC62681152"
+			x: 20.0d
+			y: 7.5d
+			title: "Necromancer's Proving IV"
+			description: [
+				"Your class challenge for the Fourth Ascension (level 75):"
+				"Get 75 kills with your summons."
+				"It starts counting once you are level 75 and this tier's gate boss is down. Progress shows above your hotbar."
+				"Done, it gives you a Trial Key: see the Ascendancy Trials chapter."
+			]
+			dependencies: [
+				"2BCD819FB4B26787"
+			]
+			tasks: [
+				{
+					id: "336DE94D109E553B"
+					type: "advancement"
+					advancement: "arpg:class/necromancer"
+					criterion: "done"
+				}
+				{
+					id: "70E747E1E79ECDC9"
+					type: "advancement"
+					advancement: "arpg:trial/challenge_4"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "7D753D9BEE4B9210"
+					type: "command"
+					command: "/arpg questgold {p} 10000"
+					permission_level: 2
+					silent: true
+					title: "10,000 gold"
+				}
+				{
+					id: "75512F5A56504CA8"
+					type: "command"
+					command: "/arpg questgem {p} 7 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 7, +1 level), usually for your class"
+				}
+				{
+					id: "7496DE5823D4CBBC"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+			]
+			invisible: true
+			invisible_until_tasks: 1
+		}
+	]
+	quest_links: [ ]
+	images: [ ]
+}

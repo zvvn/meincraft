@@ -150,7 +150,7 @@ EntityEvents.beforeHurt(event => {
   event.setDamage(event.damage * ARPG.GEAR_LOCK_DAMAGE)
   const key = String(attacker.uuid)
   const now = attacker.tickCount
-  if (!ARPG_GL_WARNED[key] || now - ARPG_GL_WARNED[key] > 100) {
+  if (!ARPG_GL_WARNED[key] || now < ARPG_GL_WARNED[key] || now - ARPG_GL_WARNED[key] > 100) {   // tickCount restarts on respawn
     ARPG_GL_WARNED[key] = now
     var t = arpgGearTier(locked)
     attacker.setStatusMessage(Text.red(`Under level: ${Math.round((1 - ARPG.GEAR_LOCK_DAMAGE) * 100)}% less damage until level ${t.level} (${t.name} tier)`))

@@ -205,11 +205,23 @@ Lanternfall is the starter town and your respawn point. It is built at world spa
 | --- | --- | --- |
 | **Harrow**, the Bellwright | Bell tower, centre of town | The main story. Rings the bell that brings Stormborn back |
 | **Sabeline**, the Trialmaster | Wake Yard, north | Classes, the chapter 1 gate defense, ascendancy trials |
-| **Odile Venn** of the Ledger | Counting house, Ledger Row (east) | Gold, bounties (the board is next to her) |
-| **Brother Fen** of the Choir | Round tower, west | Spells and the Inscription Table |
-| **Talsin Kell**, the Smith | Forge, south-east | Gear and gems |
+| **Odile Venn** of the Ledger | Counting house, Ledger Row (east) | Gold, bounties (the board is next to her). **Shop:** food, torches, arrows, healing potions, warp scrolls, gem dust, golden apples, sigils, Scrolls of Unlearning, totems |
+| **Brother Fen** of the Choir | Round tower, west | Spells and the Inscription Table. **Shop:** lapis, arcane essence, inks (common to legendary), Iron's elixirs and healing potions |
+| **Talsin Kell**, the Smith | Forge, south-east | Gear and gems. **Shop:** iron, coal, diamonds, gem dust, netherite scrap and the upgrade template |
 | **Maren Quill**, the Cartographer | Market hall, south of Ledger Row (east) | Sells Normal Tier 1 maps for gold once you can run them (see [Maps](#maps-)) |
 | Gate guards | South gate | Local gossip |
+
+**Shops.** Townsfolk who sell things show a gold **> Trade** line under what they say. Click it for their list, then **[Buy]** next to what you want; it costs gold (see `/arpg info` for how much you have). Stock grows as the story moves on. A few people also buy goods from you with **[Sell]**. Every World Tier has somewhere to spend gold:
+
+| World Tier | Where | Merchants |
+| --- | --- | --- |
+| 1 | Lanternfall | Odile, Talsin, Brother Fen; the Cartographer (maps, endgame) |
+| 2 | Cinderhold | Wennet (buys and sells), Hesper Coil, Teodor Gant |
+| 3 | Marrow's camp, Twilight Forest | Wren |
+| 4 | The listening post, Otherside | The Archivist |
+| 5 | The sky-dock, Aether | Ysolde |
+| 6 | Last Light, the Wastes | Marshal Ardith (also buys white wool) |
+| 7 | Lanternfall | The Cartographer's maps, and the gem shop at every Gemcutter's Bench |
 
 The story so far is told in the quest book, in what the townsfolk say, and in lore books that quests give you. *Night Watch* (chapter 1) is a fight: stand in the south gate's arch and hold it against three waves.
 
@@ -229,11 +241,11 @@ It is about four times Lanternfall's size, walled, and busy: the Great Foundry a
 
 | Who | Where | What they do |
 | --- | --- | --- |
-| **Factor Brask** of the Ledger | The Exchange, top floor | Runs the town for Odile. Story, chapters 2 to 5 |
-| **Wennet**, Clerk of the Exchange | The Exchange, first floor | Keeps the books, and the town after chapter 5 |
-| **Hesper Coil**, Foundry Master | The Great Foundry | Gear and metal talk; taught Talsin |
-| **Teodor Gant**, the Broker | The Barter Yard | Speaks for the piglins |
-| **Ma Sorrel**, the Pit Boss | Booth above the Pit | Nether bounties |
+| **Factor Brask** of the Ledger | The Exchange, top floor | Runs the town for Odile. Story, chapters 2 to 5; the *Wood That Burns Slow* and *The Deep Forge* contracts |
+| **Wennet**, Clerk of the Exchange | The Exchange, first floor | Keeps the books, and the town after chapter 5. **The Ledger Exchange:** buys gold ingots, emeralds, diamonds, quartz, ancient debris and netherite scrap for gold; sells gold ingots, emeralds and fire resistance |
+| **Hesper Coil**, Foundry Master | The Great Foundry | Taught Talsin; *Too Proud* and *Something That Bends*. **Shop:** blaze rods, iron blocks, magma cream, netherite scrap, the upgrade template and netherite ingots |
+| **Teodor Gant**, the Broker | The Barter Yard | Speaks for the piglins; *Speaking Pig*. **Shop:** obsidian, crying obsidian, quartz, ender pearls, golden carrots, a gold helmet |
+| **Ma Sorrel**, the Pit Boss | Booth above the Pit | Her board's contracts, the daily *Pit Board* bounty, and Ilse's winnings (*Six in a Row*) |
 | Ledger guards, hired hands, Old Cutch at the tavern | About town | Local gossip |
 
 ![Cinderhold from above](images/cinderhold_map.png)
@@ -887,7 +899,9 @@ The quest book follows your whole journey and hands out XP, gear, gems and respe
 | 3. Twilight | ✅ | Marrow's camp and Wren, the Twilight bosses in order (Naga, Lich, Minoshroom, Hydra, Knight Phantoms), the Hollow Crew and *Up the Dark Tower*, the Ur-Ghast (mid gate), *Bring Them Home* |
 | 4. The Otherside | ✅ | Ancient City, the Warden, the Otherside (class reward), the Nether, the Netherite Monstrosity or The Harbinger (late gate). Story: find Ilse Marrow, *Out of the Quiet* (Warden escape), the Listening Post |
 | 5. Skyward | ✅ | The Aether's Slider, Valkyrie Queen and Sun Spirit, each with a class reward. Story: the sky-dock, *Hold the Dock* (the Ledger's raid), what the Queen said |
-| Ascendancy Trials | ✅ | Both trials: get ready, class challenge, arena (see [Ascendancies](#7-ascendancies)) |
+| Ascendancy Trials | ✅ | All four trials: get ready, class challenge, arena (see [Ascendancies](#7-ascendancies)) |
+| Cinderhold | ✅ | Side quests in the Nether town: meet Brask and Wennet, Ma Sorrel's board (blazes, wither skeletons, the soul sand valley), Hesper's message for Talsin, the Wroughtnaut's plate, ironwood for the foundry, Brask's timber and Deep Forge contracts, the black cloth and the price on your head, Gant's piglins, and Ilse's winnings from the Pit. Rewards are gold, gems, jewels and a Linking Sigil |
+| Class Paths | ✅ | Only your own class's column shows. *Path of the &lt;class&gt;* (what your class is about, a support gem), your class challenge for each of the four trials with its real count (gold and a skill gem), and the three ascendancies you can pick after the first trial, each listing its nodes and capstones (a support gem that suits it, a jewel, gold). Class Paths quests give no skill points |
 | 6. The Forsaken Wastes | ✅ | Elder Guardian, the Ancient Remnant (Cursed Pyramid, desert), Ignis (Burning Arena, Nether), then the Leviathan (Sunken City, deep ocean; endgame gate). Story: Ilse leaves, Fen rings, the siege of Lanternfall, Ilse comes back, Last Light |
 | 7. The End of All Things | ✅ | Enter the End, the Ender Dragon, the Ender Guardian (Ruined Citadel), then the Wither: class legendary reward and your name announced to the server. Story: Ilse at the first bell, then Silence or Toll (pick one) and the epilogue |
 | Bounty Board | ✅ | Repeatable bounties, below |
@@ -902,6 +916,18 @@ The quest book follows your whole journey and hands out XP, gear, gems and respe
 | Elite Hunt | Early gate | Kill 3 elites or named bosses yourself | Sigil of Socketing, 8 gem dust, 15% XP | Daily |
 | Giant Slayer | Mid gate | Kill any gate boss again | Random level 3 class scroll (fighters: sigils and gem dust), 25% Scroll of Unlearning | Daily |
 | Warlord's Contract | Mid gate | Kill a gate boss and 50 elites | Random level 3 class scroll (fighters: sigils and gem dust), a Scroll of Unlearning | Weekly |
+| Yellow Glow | Early gate | Kill 5 Rare (yellow) monsters anywhere | A jewel, 800 gold, 15% XP | Daily |
+| Pit Board: Fire and Bone | Ma Sorrel's board (Cinderhold) | Kill 25 Nether monsters | 400 gold, gem dust, 10% XP | Daily |
+| Dusk Patrol | Early gate | Kill 30 Twilight Forest monsters | 700 gold, gem dust, 10% XP | Daily |
+| Quiet Work | Otherside | Kill 25 Otherside monsters | 1,200 gold, gem dust, 10% XP | Daily |
+| Clear Skies | Aether | Kill 25 Aether monsters | 2,000 gold, gem dust, 10% XP | Daily |
+| Edge of the World | The End | Kill 30 End monsters | 3,500 gold, gem dust, 10% XP | Daily |
+| Realm Sweep | Mid gate | 40 Twilight and 40 Nether monsters, 10 Rare monsters | A skill gem, a support gem, 5,000 gold | Weekly |
+| Contract: Tears That Burn | Mid gate | Hand in 4 Fiery Tears (Ur-Ghast) | 4,000 gold and a jewel | Once |
+
+Elite bounties count elites from every realm, not only overworld monsters.
+
+**Story rewards.** From chapter 4 on, story quests pay gold, skill and support gems, jewels and Linking Sigils sized to their World Tier (for example *Hold the Dock*: 5,000 gold, a sigil and a Tier 5 jewel; *The Siege of Lanternfall*: 8,000 gold, a sigil, a jewel and a gem).
 
 - Rewards are claimed by each player, not shared automatically.
 - Boss and elite quests count for **everyone within 100 blocks** of the kill, so a party can do them together.
@@ -1086,7 +1112,7 @@ Like Path of Exile's stash: storage that belongs to you and follows you between 
 | --- | --- |
 | `/stash` | Lists your tabs and how full each one is |
 | `/stash <number>` | Opens that tab (stand at a Stash) |
-| `/stash buy` | Shows the price of your next tab; `/stash buy confirm` pays it |
+| `/stash buy` | Shows the price of your next tab; its [Buy] link pays it (`/stash buy confirm <tab>`) |
 | `/stash rename <number> <name>` | Names a tab |
 
 ### Maps ✅
@@ -1182,7 +1208,7 @@ The character sheet is a key, not a command: press **C**.
 | `/hideout movestash` | Move your hideout's Stash to the block in front of you (also replaces a missing one) |
 | `/stash` | Lists your stash tabs and how full each is |
 | `/stash <number>` | Opens that tab. Stand at a Stash block |
-| `/stash buy` / `/stash buy confirm` | Shows the price of your next tab / pays it |
+| `/stash buy` / `/stash buy confirm <tab>` | Shows the price of your next tab / pays it (the tab number must be the next tab, so an old link cannot buy a later one) |
 | `/stash rename <number> <name>` | Names a tab. Use quotes for spaces: `/stash rename 2 "Boss loot"` |
 
 ### Anyone: skill gems
@@ -1548,6 +1574,7 @@ Newest first. One line per pack update that changes how the game plays.
 
 - **2026-12-17:** **The Forsaken Wastes** are now a real zone: the overworld 1,500+ blocks from Lanternfall is World Tier 6, with its own loot and materials. **Boss ladder:** every boss has a level and a minimum life and damage for it, so late bosses (the Wither, Ignis, the Ender Guardian) are no longer pushovers (`/arpg ladder`). **The Listener**, a new optional Otherside boss (4 Echo Shards on a sculk shrieker), drops the unique helmet Hush. **Zone Champions**: 21 named elites, three per realm (`/arpg champions`).
 - **2026-12-17:** **Attributes do something now.** Every point of Strength gives +0.1 Max Health and +0.2% Melee Damage, Dexterity +0.2% Arrow Damage and +0.1% Attack Speed, Intelligence +1 Max Mana and +0.2% Spell Power (see [What attributes do](#what-attributes-do)). **Companions:** after the Night Watch, Sabeline lends you a hound (`/arpg companion`) that levels with you and scales with Summon Damage. **Summon and pet kills count as yours:** a Necromancer's minions (and your hound) now earn XP, gold, gems and the monster's loot, which they didn't before.
+- **2026-12-17:** Server stability fixes. Items on your cursor or in the crafting grid are no longer lost when you log out or respawn inside a town, and items left in a Gemcutter's Bench or Map Device button come back even if you disconnect that tick. Bosses placed by structures now scale their health to your party when you first hit them (before, most were stuck at solo health). You respawn with your full level-scaled health. An old or double-clicked stash **[Buy]** link no longer buys the next, pricier tab: it shows the new price instead. Leftover siege, sky-dock and gate-defense raiders from an interrupted fight are removed when their chunks load. Servers now make hourly world backups (Simple Backups); see the server guide.
 - **2026-12-17:** The skill tree no longer looks like rings. Each region is now a winding **trunk** out to its keystone with **spurs** branching off at 4 forks: a few small passives ending in a **notable**, some splitting in two before it or running on past it. Same notables, keystones, jewel sockets and links as before, a little fewer small and travel nodes (about 1,050 nodes in all). Talent points are refunded once (ascendancies stay as they are), and socketed jewels come back to your inventory.
 - **2026-12-14:** The skill tree is rebuilt on Path of Exile 2's structure. **Strength, Dexterity and Intelligence** sections with hybrids between them, class starts on a **central circle** that joins them all, **travel nodes** (+5 to an attribute, shown on the character sheet and `/arpg attributes`), links at the second and fourth clusters, 30 jewel sockets. **Masteries are gone**: their 10% region skill damage moved onto notables, and the Bone summon route now uses 15% notables and +2% Cooldown Reduction small passives (Raise Dead still gets under 20 s). **24 keystones** (one per region plus 6 hybrid ones), no points-spent rule or one-per-region limit. Every node costs 1 point. **Ascendancies** now come from **four trials** (levels 30, 45, 60, 75) of 2 points each, and each ascendancy has a fourth major node. Everyone's talent and ascendancy points are refunded once; if you had done the old level 60 trial, it counts as trials 2 and 3.
 - **2026-12-14:** Fix: *Learn Your Craft* now ticks itself the first time you use any class skill, a skill gem in your weapon (V) or a spell from your spellbook, so Sorcerers and Necromancers can finish it too. The old tick box is gone.
