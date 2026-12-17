@@ -239,6 +239,14 @@
 			]
 			rewards: [
 				{
+					id: "7409DFFCFBD7B5A9"
+					type: "command"
+					command: "/arpg questgold {p} 5000"
+					permission_level: 2
+					silent: true
+					title: "5,000 gold"
+				}
+				{
 					id: "1FD957EB2D9F7D96"
 					type: "command"
 					command: "/arpg questxp {p} 20"
@@ -277,6 +285,30 @@
 				}
 			]
 			rewards: [
+				{
+					id: "692BB499C3DFCCD0"
+					type: "command"
+					command: "/arpg questgold {p} 15000"
+					permission_level: 2
+					silent: true
+					title: "15,000 gold"
+				}
+				{
+					id: "5672BFEE50873C3C"
+					type: "command"
+					command: "/arpg jewel {p} 7"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 7)"
+				}
+				{
+					id: "3815D344E5496007"
+					type: "command"
+					command: "/arpg questsupport {p} random 3"
+					permission_level: 2
+					silent: true
+					title: "A random support gem (Greater)"
+				}
 				{
 					id: "5FEA640DF43A587D"
 					type: "command"
@@ -318,6 +350,30 @@
 				}
 			]
 			rewards: [
+				{
+					id: "153E3A816D94AAE4"
+					type: "command"
+					command: "/arpg questgold {p} 15000"
+					permission_level: 2
+					silent: true
+					title: "15,000 gold"
+				}
+				{
+					id: "41604594BE075668"
+					type: "command"
+					command: "/arpg jewel {p} 7"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 7)"
+				}
+				{
+					id: "1DE62700F49543AB"
+					type: "command"
+					command: "/arpg questsupport {p} random 3"
+					permission_level: 2
+					silent: true
+					title: "A random support gem (Greater)"
+				}
 				{
 					id: "302240719F33406B"
 					type: "command"
@@ -366,6 +422,22 @@
 			]
 			rewards: [
 				{
+					id: "758F50E868506D74"
+					type: "command"
+					command: "/arpg questgold {p} 5000"
+					permission_level: 2
+					silent: true
+					title: "5,000 gold"
+				}
+				{
+					id: "1D23E631A48F8A41"
+					type: "command"
+					command: "/arpg questgem {p} 7 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 7, +1 level), usually for your class"
+				}
+				{
 					id: "1065E97F846D5A0E"
 					type: "command"
 					command: "/arpg questxp {p} 20"
@@ -410,6 +482,22 @@
 				}
 			]
 			rewards: [
+				{
+					id: "23D8C2257D5DE7AC"
+					type: "command"
+					command: "/arpg questgold {p} 5000"
+					permission_level: 2
+					silent: true
+					title: "5,000 gold"
+				}
+				{
+					id: "2AB5B0AB19E8C86F"
+					type: "command"
+					command: "/arpg questgem {p} 7 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 7, +1 level), usually for your class"
+				}
 				{
 					id: "172FC1109E695E52"
 					type: "command"

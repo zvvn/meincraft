@@ -229,6 +229,14 @@
 			]
 			rewards: [
 				{
+					id: "286EED062C857B7C"
+					type: "command"
+					command: "/arpg questgold {p} 2000"
+					permission_level: 2
+					silent: true
+					title: "2,000 gold"
+				}
+				{
 					id: "1123C66E5D014164"
 					type: "command"
 					command: "/arpg questxp {p} 20"
@@ -269,6 +277,30 @@
 			]
 			rewards: [
 				{
+					id: "66E3068DDE6509FF"
+					type: "command"
+					command: "/arpg questgold {p} 5000"
+					permission_level: 2
+					silent: true
+					title: "5,000 gold"
+				}
+				{
+					id: "25E20313839B18A5"
+					type: "command"
+					command: "/arpg questsigil {p}"
+					permission_level: 2
+					silent: true
+					title: "A Linking Sigil (+1 support link)"
+				}
+				{
+					id: "6EE6580C6FAEBAB6"
+					type: "command"
+					command: "/arpg jewel {p} 5"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 5)"
+				}
+				{
 					id: "43E769C5048A0CCC"
 					type: "command"
 					command: "/arpg questxp {p} 35"
@@ -307,6 +339,14 @@
 				}
 			]
 			rewards: [
+				{
+					id: "0DC8B4B280D64437"
+					type: "command"
+					command: "/arpg questgold {p} 4000"
+					permission_level: 2
+					silent: true
+					title: "4,000 gold"
+				}
 				{
 					id: "7BD05ADFEC90244C"
 					type: "command"
@@ -352,6 +392,22 @@
 				}
 			]
 			rewards: [
+				{
+					id: "7A204DA25A979C04"
+					type: "command"
+					command: "/arpg questgold {p} 2500"
+					permission_level: 2
+					silent: true
+					title: "2,500 gold"
+				}
+				{
+					id: "0924E4C261CF1274"
+					type: "command"
+					command: "/arpg questgem {p} 5 0"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 5), usually for your class"
+				}
 				{
 					id: "03F3B27EE8B521D9"
 					type: "command"
@@ -402,6 +458,22 @@
 				}
 			]
 			rewards: [
+				{
+					id: "07CF919EA49DE702"
+					type: "command"
+					command: "/arpg questgold {p} 2500"
+					permission_level: 2
+					silent: true
+					title: "2,500 gold"
+				}
+				{
+					id: "60681E3428E78150"
+					type: "command"
+					command: "/arpg questsupport {p} random 2"
+					permission_level: 2
+					silent: true
+					title: "A random support gem (normal)"
+				}
 				{
 					id: "3B1206382C9FABE7"
 					type: "command"

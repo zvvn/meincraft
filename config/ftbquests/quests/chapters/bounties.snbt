@@ -62,7 +62,7 @@
 			y: 0.0d
 			title: "Bounty: Elite Hunt"
 			description: [
-				"Daily bounty. Kill 3 Apotheosis elites or named bosses yourself."
+				"Daily bounty. Kill 3 Apotheosis elites or named bosses yourself, in any realm."
 				"Opens after the early gate. Repeats 24 hours after you complete it."
 			]
 			dependencies: [
@@ -74,7 +74,7 @@
 					type: "kill"
 					entity: "minecraft:zombie"
 					value: 3
-					entityTypeTag: "arpg:hostile"
+					entityTypeTag: "arpg:monsters"
 					nbt_filter: "{Tags:[\"arpg_elite\"]}"
 				}
 			]
@@ -170,7 +170,7 @@
 					type: "kill"
 					entity: "minecraft:zombie"
 					value: 50
-					entityTypeTag: "arpg:hostile"
+					entityTypeTag: "arpg:monsters"
 					nbt_filter: "{Tags:[\"arpg_elite\"]}"
 				}
 			]
@@ -201,6 +201,428 @@
 			size: 1.5d
 			can_repeat: true
 			repeat_cooldown: 604800
+		}
+		{
+			id: "35E6641E15749483"
+			x: 0.0d
+			y: 4.0d
+			title: "Pit Board: Fire and Bone"
+			description: [
+				"Ma Sorrel's daily: kill 25 Nether monsters (blazes, wither skeletons, hoglins, ghasts and the like)."
+				"Repeats 24 hours after you complete it."
+			]
+			dependencies: [
+				"17D51D0024CFC1CF"
+			]
+			tasks: [
+				{
+					id: "55985ED625C8686B"
+					type: "kill"
+					entity: "minecraft:zombie"
+					value: 25
+					entityTypeTag: "arpg:bounty_nether"
+				}
+			]
+			rewards: [
+				{
+					id: "34C58DA13914BEDE"
+					type: "command"
+					command: "/arpg questgold {p} 400"
+					permission_level: 2
+					silent: true
+					title: "400 gold"
+				}
+				{
+					id: "3A86EB22DDF80585"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 8
+				}
+				{
+					id: "02227AFF4573ABBB"
+					type: "command"
+					command: "/arpg questxp {p} 10"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (10% of a level)"
+				}
+			]
+			can_repeat: true
+			repeat_cooldown: 86400
+		}
+		{
+			id: "4C26D8DE432CD793"
+			x: 2.0d
+			y: 4.0d
+			title: "Bounty: Dusk Patrol"
+			description: [
+				"Wren's daily: kill 30 Twilight Forest monsters. The forest is quieter when they're fewer."
+				"Repeats 24 hours after you complete it."
+			]
+			dependencies: [
+				"392DFE426FF15B68"
+			]
+			tasks: [
+				{
+					id: "56BC0A0B43FB1AA2"
+					type: "kill"
+					entity: "minecraft:zombie"
+					value: 30
+					entityTypeTag: "arpg:bounty_twilight"
+				}
+			]
+			rewards: [
+				{
+					id: "719592255217E6DB"
+					type: "command"
+					command: "/arpg questgold {p} 700"
+					permission_level: 2
+					silent: true
+					title: "700 gold"
+				}
+				{
+					id: "64D8549D9F664B80"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 10
+				}
+				{
+					id: "572BEA1F524546B5"
+					type: "command"
+					command: "/arpg questxp {p} 10"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (10% of a level)"
+				}
+			]
+			can_repeat: true
+			repeat_cooldown: 86400
+		}
+		{
+			id: "09EF3515F91EE8BD"
+			x: 4.0d
+			y: 4.0d
+			title: "Bounty: Quiet Work"
+			description: [
+				"The Archivist's daily, on her slate: KILL 25 OF THE LOUD ONES. Otherside monsters."
+				"Repeats 24 hours after you complete it."
+			]
+			dependencies: [
+				"4E49CB070903FC6A"
+			]
+			tasks: [
+				{
+					id: "12BA28DB920DB825"
+					type: "kill"
+					entity: "minecraft:zombie"
+					value: 25
+					entityTypeTag: "arpg:bounty_otherside"
+				}
+			]
+			rewards: [
+				{
+					id: "645DE73263389F48"
+					type: "command"
+					command: "/arpg questgold {p} 1200"
+					permission_level: 2
+					silent: true
+					title: "1,200 gold"
+				}
+				{
+					id: "3E5D5642DB3B95BC"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 12
+				}
+				{
+					id: "10EA949AC2DC73B9"
+					type: "command"
+					command: "/arpg questxp {p} 10"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (10% of a level)"
+				}
+			]
+			can_repeat: true
+			repeat_cooldown: 86400
+		}
+		{
+			id: "7DDAD34E0219BC71"
+			x: 6.0d
+			y: 4.0d
+			title: "Bounty: Clear Skies"
+			description: [
+				"Ysolde's daily: kill 25 Aether monsters around the islands."
+				"Repeats 24 hours after you complete it."
+			]
+			dependencies: [
+				"02DC68063FA92E14"
+			]
+			tasks: [
+				{
+					id: "0EE0D40131BD4C1E"
+					type: "kill"
+					entity: "minecraft:zombie"
+					value: 25
+					entityTypeTag: "arpg:bounty_aether"
+				}
+			]
+			rewards: [
+				{
+					id: "3B2D1AA9E79FB144"
+					type: "command"
+					command: "/arpg questgold {p} 2000"
+					permission_level: 2
+					silent: true
+					title: "2,000 gold"
+				}
+				{
+					id: "261B1346DE8255AC"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 14
+				}
+				{
+					id: "6CA46163DF41C1E5"
+					type: "command"
+					command: "/arpg questxp {p} 10"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (10% of a level)"
+				}
+			]
+			can_repeat: true
+			repeat_cooldown: 86400
+		}
+		{
+			id: "5B74E3580200337B"
+			x: 8.0d
+			y: 4.0d
+			title: "Bounty: Edge of the World"
+			description: [
+				"The Cartographer's daily: kill 30 monsters in the End. Maps of the edge pay best."
+				"Repeats 24 hours after you complete it."
+			]
+			dependencies: [
+				"545D434F1D7D8D61"
+			]
+			tasks: [
+				{
+					id: "05E665C027F7D575"
+					type: "kill"
+					entity: "minecraft:zombie"
+					value: 30
+					entityTypeTag: "arpg:bounty_end"
+				}
+			]
+			rewards: [
+				{
+					id: "7E7FC2D83CAB8077"
+					type: "command"
+					command: "/arpg questgold {p} 3500"
+					permission_level: 2
+					silent: true
+					title: "3,500 gold"
+				}
+				{
+					id: "0C930BCCBA9EE9FE"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 18
+				}
+				{
+					id: "25D7EA0CEC90957C"
+					type: "command"
+					command: "/arpg questxp {p} 10"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (10% of a level)"
+				}
+			]
+			can_repeat: true
+			repeat_cooldown: 86400
+		}
+		{
+			id: "640E95060D32A832"
+			x: 6.0d
+			y: 0.0d
+			title: "Bounty: Yellow Glow"
+			description: [
+				"Daily bounty. Kill 5 Rare monsters (the yellow-outlined leaders of Rare packs), anywhere."
+				"Opens at the early gate. Repeats 24 hours after you complete it."
+			]
+			dependencies: [
+				"392DFE426FF15B68"
+			]
+			tasks: [
+				{
+					id: "2F787E1D79D2B576"
+					type: "kill"
+					entity: "minecraft:zombie"
+					value: 5
+					entityTypeTag: "arpg:monsters"
+					nbt_filter: "{Tags:[\"arpg_pk_rare\"]}"
+				}
+			]
+			rewards: [
+				{
+					id: "2966B46422B22842"
+					type: "command"
+					command: "/arpg jewel {p} 3"
+					permission_level: 2
+					silent: true
+					title: "A jewel"
+				}
+				{
+					id: "5AE59DE68EC113D8"
+					type: "command"
+					command: "/arpg questgold {p} 800"
+					permission_level: 2
+					silent: true
+					title: "800 gold"
+				}
+				{
+					id: "28E5DC0DAD8A0634"
+					type: "command"
+					command: "/arpg questxp {p} 15"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (15% of a level)"
+				}
+			]
+			can_repeat: true
+			repeat_cooldown: 86400
+		}
+		{
+			id: "64E4B5B15DCBC277"
+			x: 4.0d
+			y: 2.0d
+			title: "Weekly Bounty: Realm Sweep"
+			description: [
+				"Weekly bounty. Kill 40 monsters in each of the Twilight Forest and the Nether, and 10 Rare monsters anywhere."
+				"Opens after the mid gate. Repeats 7 days after you complete it."
+			]
+			dependencies: [
+				"493C01348F1C1D75"
+			]
+			tasks: [
+				{
+					id: "2D1B2027ABABEE20"
+					type: "kill"
+					entity: "minecraft:zombie"
+					value: 40
+					entityTypeTag: "arpg:bounty_twilight"
+				}
+				{
+					id: "2163D4781D6E1335"
+					type: "kill"
+					entity: "minecraft:zombie"
+					value: 40
+					entityTypeTag: "arpg:bounty_nether"
+				}
+				{
+					id: "43943ED4D65D3D5B"
+					type: "kill"
+					entity: "minecraft:zombie"
+					value: 10
+					entityTypeTag: "arpg:monsters"
+					nbt_filter: "{Tags:[\"arpg_pk_rare\"]}"
+				}
+			]
+			rewards: [
+				{
+					id: "2C627A2E18259FEA"
+					type: "command"
+					command: "/arpg questgem {p} 4 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 4, +1 level), usually for your class"
+				}
+				{
+					id: "6AF915FBD4C26F07"
+					type: "command"
+					command: "/arpg questsupport {p} random 2"
+					permission_level: 2
+					silent: true
+					title: "A random support gem (normal)"
+				}
+				{
+					id: "671750DC5EDB0E02"
+					type: "command"
+					command: "/arpg questgold {p} 5000"
+					permission_level: 2
+					silent: true
+					title: "5,000 gold"
+				}
+				{
+					id: "26B3BE1EA2F3CAD1"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			can_repeat: true
+			repeat_cooldown: 604800
+		}
+		{
+			id: "640F3D3DFB359E31"
+			x: 0.0d
+			y: -2.0d
+			title: "Contract: Tears That Burn"
+			description: [
+				"Odile has a buyer for the Ur-Ghast's tears. Bring her 4 Fiery Tears from the Dark Tower's peak."
+				"One-time contract. The tears are taken when you submit."
+			]
+			dependencies: [
+				"493C01348F1C1D75"
+			]
+			tasks: [
+				{
+					id: "2E64148BEFFE60F5"
+					type: "item"
+					item: "twilightforest:fiery_tears"
+					count: 4
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "679F90CF741E1C37"
+					type: "command"
+					command: "/arpg questgold {p} 4000"
+					permission_level: 2
+					silent: true
+					title: "4,000 gold"
+				}
+				{
+					id: "2EAC09820AF46572"
+					type: "command"
+					command: "/arpg jewel {p} 3"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 3)"
+				}
+				{
+					id: "1BAF7109049FBC1B"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "26DA980F7C9ABD35"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
 		}
 	]
 	quest_links: [ ]

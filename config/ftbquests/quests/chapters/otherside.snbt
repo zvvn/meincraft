@@ -276,6 +276,14 @@
 			]
 			rewards: [
 				{
+					id: "124D0E6D31A9F2C2"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+				{
 					id: "4BEC4E96BD9234E2"
 					type: "command"
 					command: "/arpg questxp {p} 20"
@@ -315,6 +323,30 @@
 				}
 			]
 			rewards: [
+				{
+					id: "3EDB6FDAB86D8526"
+					type: "command"
+					command: "/arpg questgold {p} 3000"
+					permission_level: 2
+					silent: true
+					title: "3,000 gold"
+				}
+				{
+					id: "78DACBECFA0528AB"
+					type: "command"
+					command: "/arpg questgem {p} 4 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 4, +1 level), usually for your class"
+				}
+				{
+					id: "5C20976DADC79539"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
 				{
 					id: "1CCC133534C61913"
 					type: "command"
@@ -376,6 +408,14 @@
 			]
 			rewards: [
 				{
+					id: "6A2B811EFAB73DA8"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+				{
 					id: "16E0CEA0271588FA"
 					type: "command"
 					command: "/arpg questxp {p} 20"
@@ -414,6 +454,30 @@
 				}
 			]
 			rewards: [
+				{
+					id: "659E22324670C2AD"
+					type: "command"
+					command: "/arpg questsupport {p} culling 2"
+					permission_level: 2
+					silent: true
+					title: "Support gem: Culling Strike (normal)"
+				}
+				{
+					id: "2AAC2420FA429BCF"
+					type: "command"
+					command: "/arpg jewel {p} 4"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 4)"
+				}
+				{
+					id: "2A575125A9024B98"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
 				{
 					id: "64CC343B97818D2F"
 					type: "command"
@@ -460,6 +524,22 @@
 			]
 			rewards: [
 				{
+					id: "485EE9A881B407EA"
+					type: "command"
+					command: "/arpg questgold {p} 2000"
+					permission_level: 2
+					silent: true
+					title: "2,000 gold"
+				}
+				{
+					id: "6D8A137AEA929A48"
+					type: "command"
+					command: "/arpg questsupport {p} random 2"
+					permission_level: 2
+					silent: true
+					title: "A random support gem (normal)"
+				}
+				{
 					id: "3091A7815A8B5C47"
 					type: "command"
 					command: "/arpg questxp {p} 20"
@@ -499,6 +579,20 @@
 			]
 			rewards: [
 				{
+					id: "5CB5D34CF5EEFB2A"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+				{
+					id: "20B93FB11446EC46"
+					type: "item"
+					item: "minecraft:echo_shard"
+					count: 2
+				}
+				{
 					id: "3AF1977AFC34236C"
 					type: "command"
 					command: "/arpg questxp {p} 20"
@@ -536,6 +630,22 @@
 				}
 			]
 			rewards: [
+				{
+					id: "2EAB9E17E00992E9"
+					type: "command"
+					command: "/arpg questgold {p} 2000"
+					permission_level: 2
+					silent: true
+					title: "2,000 gold"
+				}
+				{
+					id: "474AD404F136BDAC"
+					type: "command"
+					command: "/arpg questgem {p} 4 0"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 4), usually for your class"
+				}
 				{
 					id: "33D92D941BA8D599"
 					type: "command"

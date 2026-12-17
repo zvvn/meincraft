@@ -241,6 +241,14 @@
 			]
 			rewards: [
 				{
+					id: "6DAC955D8F45C7F4"
+					type: "command"
+					command: "/arpg questgold {p} 2500"
+					permission_level: 2
+					silent: true
+					title: "2,500 gold"
+				}
+				{
 					id: "76A80B0BE9673918"
 					type: "command"
 					command: "/arpg questxp {p} 20"
@@ -278,6 +286,14 @@
 				}
 			]
 			rewards: [
+				{
+					id: "1D41E8C31D1404D3"
+					type: "command"
+					command: "/arpg questgold {p} 2500"
+					permission_level: 2
+					silent: true
+					title: "2,500 gold"
+				}
 				{
 					id: "2819B97D827D6E9F"
 					type: "command"
@@ -319,6 +335,38 @@
 				}
 			]
 			rewards: [
+				{
+					id: "3C6A6A097726952C"
+					type: "command"
+					command: "/arpg questgold {p} 8000"
+					permission_level: 2
+					silent: true
+					title: "8,000 gold"
+				}
+				{
+					id: "2889FAFAB20DC589"
+					type: "command"
+					command: "/arpg questsigil {p}"
+					permission_level: 2
+					silent: true
+					title: "A Linking Sigil (+1 support link)"
+				}
+				{
+					id: "4294FCDEF3BFCCCB"
+					type: "command"
+					command: "/arpg jewel {p} 6"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 6)"
+				}
+				{
+					id: "1C2CEC37D0A2F5B4"
+					type: "command"
+					command: "/arpg questgem {p} 6 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 6, +1 level), usually for your class"
+				}
 				{
 					id: "62B464185C90505C"
 					type: "command"
@@ -367,6 +415,22 @@
 			]
 			rewards: [
 				{
+					id: "2CB07C0E0CFC87EF"
+					type: "command"
+					command: "/arpg questgold {p} 3000"
+					permission_level: 2
+					silent: true
+					title: "3,000 gold"
+				}
+				{
+					id: "5B7EE442E724173E"
+					type: "command"
+					command: "/arpg questsupport {p} random 2"
+					permission_level: 2
+					silent: true
+					title: "A random support gem (normal)"
+				}
+				{
 					id: "4712D5BD0403F500"
 					type: "command"
 					command: "/arpg questxp {p} 20"
@@ -411,6 +475,14 @@
 			]
 			rewards: [
 				{
+					id: "343ACC41F38309D4"
+					type: "command"
+					command: "/arpg questgold {p} 3000"
+					permission_level: 2
+					silent: true
+					title: "3,000 gold"
+				}
+				{
 					id: "1E3B1122DBAC2786"
 					type: "command"
 					command: "/arpg questxp {p} 20"
@@ -450,6 +522,22 @@
 			]
 			rewards: [
 				{
+					id: "515CEB37280EB927"
+					type: "command"
+					command: "/arpg questgold {p} 3000"
+					permission_level: 2
+					silent: true
+					title: "3,000 gold"
+				}
+				{
+					id: "75573614C234EC23"
+					type: "command"
+					command: "/arpg jewel {p} 6"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 6)"
+				}
+				{
 					id: "40EA83FAFA7C22C2"
 					type: "command"
 					command: "/arpg questxp {p} 20"
@@ -488,6 +576,20 @@
 				}
 			]
 			rewards: [
+				{
+					id: "754FF5B12CB4586A"
+					type: "command"
+					command: "/arpg questgold {p} 2500"
+					permission_level: 2
+					silent: true
+					title: "2,500 gold"
+				}
+				{
+					id: "5E6A843BD234FB57"
+					type: "item"
+					item: "minecraft:golden_apple"
+					count: 4
+				}
 				{
 					id: "4DF68C89EF4AB876"
 					type: "command"
