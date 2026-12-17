@@ -31,7 +31,7 @@ function fixture() {
   }})
   const player = uuid => ({
     server, uuid, username: uuid, persistentData: new Tag(), tickCount: 40, lvl: 30,
-    tags: { contains: t => ['arpg_class_warrior', 'arpg_gate_mid'].includes(t), forEach() {} },
+    tags: { contains: t => ['arpg_class_warrior', 'arpg_gate_mid'].includes(t), forEach() {}, remove() {} },
     level: {dimension: 'minecraft:overworld', getBlock: () => ({id: 'kubejs:map_device'})},
     inventory: {getContainerSize: () => 0}, x: 0, y: 0, z: 0, tell() {},
     isRemoved: () => false, isAlive: () => true, getLastHurtByMob: () => null,
@@ -70,7 +70,7 @@ test('trial migration recalculates points once and keeps valid v7 builds', () =>
     p.persistentData.set('arpg_tree_version', version).set('arpg_asc_layers', layers).set('arpg_asc_class','warrior:' + layers)
     for (let i = 0; i < 2; i++) { fire('playerloggedIn', p); fire('playertick', p) }
     assert.deepEqual(commands.filter(c => c.includes('points set')), ['puffish_skills points set Alice arpg:asc_warrior ' + points])
-    if (version === 7) assert.equal(commands.filter(c => c.includes('skills reset')).length, majors > 1 ? 1 : 0)
+    if (version === 7) assert.equal(commands.filter(c => c.includes('skills reset') && c.includes('arpg:asc_')).length, majors > 1 ? 1 : 0)
   }
 })
 
