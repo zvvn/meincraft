@@ -3,6 +3,16 @@
 How to run the pack on a dedicated server for a group of about 4 to 10 players: memory, JVM flags,
 server settings, pre-generation, profiling, backups and crash triage.
 
+## Ready-made files
+
+`tools/server/` holds the three files this page describes, ready to copy next to NeoForge's `run.sh`:
+
+| File | What it is |
+| --- | --- |
+| `server.properties` | The settings in the table below, plus whitelist on. Change `motd` and add players with `whitelist add <name>`. |
+| `user_jvm_args.txt` | The JVM flags below with 8 GB. Change both memory values to match the table. |
+| `start.sh` | Starts the server and starts it again after a crash (15 s, 30 s, 45 s ... apart, giving up after 5 crashes in a row so a broken update does not loop). A clean `/stop` ends it. Run it inside `screen` or `tmux`, or from a systemd unit. |
+
 ## Memory
 
 | Machine | RAM to give Minecraft | Why |
@@ -102,7 +112,22 @@ and guard hit loops run every tick, but only while an NPC has an order or a targ
 
 ## Backups
 
-Nothing in the pack makes backups. Use the host's backup feature, or a scheduled script:
+The pack includes Simple Backups. On the server it zips the whole world every 60 minutes while players are
+online (and once more after the last one leaves) into `simplebackups/<world>/` next to the `world/` folder,
+and keeps the newest 24 or 40 GB, whichever is smaller. Settings are in `config/simplebackups-common.toml`.
+
+- **Map plots are left out** (`dimensions/arpg/maps`): they are throwaway and only grow (see Maps below).
+  Restoring a backup closes any map that was open.
+- **Copy backups off the machine.** A backup on the same disk does not survive a dead disk or a deleted
+  server. Copy the newest zip somewhere else at least daily (the host's file manager, `rsync`, `rclone`).
+- **Before every pack update**, run `/simplebackups backup start` and keep that zip until the update has run
+  fine for a few days.
+- **Restore:** stop the server, move `world/` aside, unzip the backup (it holds a `world/` folder), start.
+  Test this once before you need it.
+- A host's own backup feature works too; if you use it, set `enabled = false` in the config so the two do
+  not double the disk use.
+
+Without the mod (for example on a host that already backs up), the manual way is:
 
 ```
 # in the server console (or via RCON) before copying:
@@ -111,8 +136,6 @@ save-all flush
 # copy or archive the world/ folder, then:
 save-on
 ```
-
-Keep at least the last 3 daily copies and one from before every pack update. Test a restore once.
 
 ## Claims, parties and protection
 
@@ -130,6 +153,13 @@ grows (a map is roughly 50 to 250 chunks of rooms). To clear old maps, stop the 
 out inside one are sent home when they log in. At most 6 maps are open at once (`MAX_OPEN` in
 `kubejs/server_scripts/arpg_maps_data.js`). While a map is built, its plot (256 chunks) is force-loaded for
 about 3 seconds; `/arpg maps list` shows open maps and `/arpg maps close <plot|all>` closes them.
+
+## Restarts
+
+Restart the server once a day (a quiet hour, after a backup). Long uptimes let modded memory use creep up
+(`spark heapsummary` shows it), and a restart clears leftovers: the pack removes old siege and sky-dock
+raiders, stale self-test mobs and finished maps as their chunks load again. `tools/server/start.sh` brings
+the server back after a crash; with systemd, `Restart=on-failure` does the same.
 
 ## When the server crashes
 

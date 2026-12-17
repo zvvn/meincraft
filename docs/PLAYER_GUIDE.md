@@ -1018,7 +1018,7 @@ Like Path of Exile's stash: storage that belongs to you and follows you between 
 | --- | --- |
 | `/stash` | Lists your tabs and how full each one is |
 | `/stash <number>` | Opens that tab (stand at a Stash) |
-| `/stash buy` | Shows the price of your next tab; `/stash buy confirm` pays it |
+| `/stash buy` | Shows the price of your next tab; its [Buy] link pays it (`/stash buy confirm <tab>`) |
 | `/stash rename <number> <name>` | Names a tab |
 
 ### Maps ✅
@@ -1114,7 +1114,7 @@ The character sheet is a key, not a command: press **C**.
 | `/hideout movestash` | Move your hideout's Stash to the block in front of you (also replaces a missing one) |
 | `/stash` | Lists your stash tabs and how full each is |
 | `/stash <number>` | Opens that tab. Stand at a Stash block |
-| `/stash buy` / `/stash buy confirm` | Shows the price of your next tab / pays it |
+| `/stash buy` / `/stash buy confirm <tab>` | Shows the price of your next tab / pays it (the tab number must be the next tab, so an old link cannot buy a later one) |
 | `/stash rename <number> <name>` | Names a tab. Use quotes for spaces: `/stash rename 2 "Boss loot"` |
 
 ### Anyone: skill gems
@@ -1480,6 +1480,7 @@ Newest first. One line per pack update that changes how the game plays.
 
 - **2026-12-17:** **The Forsaken Wastes** are now a real zone: the overworld 1,500+ blocks from Lanternfall is World Tier 6, with its own loot and materials. **Boss ladder:** every boss has a level and a minimum life and damage for it, so late bosses (the Wither, Ignis, the Ender Guardian) are no longer pushovers (`/arpg ladder`). **The Listener**, a new optional Otherside boss (4 Echo Shards on a sculk shrieker), drops the unique helmet Hush. **Zone Champions**: 21 named elites, three per realm (`/arpg champions`).
 - **2026-12-17:** **Attributes do something now.** Every point of Strength gives +0.1 Max Health and +0.2% Melee Damage, Dexterity +0.2% Arrow Damage and +0.1% Attack Speed, Intelligence +1 Max Mana and +0.2% Spell Power (see [What attributes do](#what-attributes-do)). **Companions:** after the Night Watch, Sabeline lends you a hound (`/arpg companion`) that levels with you and scales with Summon Damage. **Summon and pet kills count as yours:** a Necromancer's minions (and your hound) now earn XP, gold, gems and the monster's loot, which they didn't before.
+- **2026-12-17:** Server stability fixes. Items on your cursor or in the crafting grid are no longer lost when you log out or respawn inside a town, and items left in a Gemcutter's Bench or Map Device button come back even if you disconnect that tick. Bosses placed by structures now scale their health to your party when you first hit them (before, most were stuck at solo health). You respawn with your full level-scaled health. An old or double-clicked stash **[Buy]** link no longer buys the next, pricier tab: it shows the new price instead. Leftover siege, sky-dock and gate-defense raiders from an interrupted fight are removed when their chunks load. Servers now make hourly world backups (Simple Backups); see the server guide.
 - **2026-12-17:** The skill tree no longer looks like rings. Each region is now a winding **trunk** out to its keystone with **spurs** branching off at 4 forks: a few small passives ending in a **notable**, some splitting in two before it or running on past it. Same notables, keystones, jewel sockets and links as before, a little fewer small and travel nodes (about 1,050 nodes in all). Talent points are refunded once (ascendancies stay as they are), and socketed jewels come back to your inventory.
 - **2026-12-14:** The skill tree is rebuilt on Path of Exile 2's structure. **Strength, Dexterity and Intelligence** sections with hybrids between them, class starts on a **central circle** that joins them all, **travel nodes** (+5 to an attribute, shown on the character sheet and `/arpg attributes`), links at the second and fourth clusters, 30 jewel sockets. **Masteries are gone**: their 10% region skill damage moved onto notables, and the Bone summon route now uses 15% notables and +2% Cooldown Reduction small passives (Raise Dead still gets under 20 s). **24 keystones** (one per region plus 6 hybrid ones), no points-spent rule or one-per-region limit. Every node costs 1 point. **Ascendancies** now come from **four trials** (levels 30, 45, 60, 75) of 2 points each, and each ascendancy has a fourth major node. Everyone's talent and ascendancy points are refunded once; if you had done the old level 60 trial, it counts as trials 2 and 3.
 - **2026-12-14:** Fix: *Learn Your Craft* now ticks itself the first time you use any class skill, a skill gem in your weapon (V) or a spell from your spellbook, so Sorcerers and Necromancers can finish it too. The old tick box is gone.

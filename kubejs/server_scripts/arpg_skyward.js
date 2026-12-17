@@ -139,6 +139,14 @@ ServerEvents.loaded(event => {
   arpgRun(event.server, 'execute in aether:the_aether run kill @e[tag=arpg_dock]')
 })
 
+// That kill (and the one when a raid ends) only reaches loaded chunks; the crew is persistent, so any left
+// in chunks that were unloaded at the time are removed when they load again.
+EntityEvents.spawned(event => {
+  const e = event.entity
+  if (ARPG_DOCK_RUN || !e.tags.contains('arpg_dock')) return
+  event.server.scheduleInTicks(1, () => { if (!ARPG_DOCK_RUN && !e.isRemoved()) e.discard() })
+})
+
 ServerEvents.commandRegistry(event => {
   const { commands: Commands } = event
   event.register(

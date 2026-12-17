@@ -1,0 +1,37 @@
+# Simple Backups (server world backups). Pack defaults, see docs/SERVER.md "Backups".
+# Backups go to simplebackups/<world name>/ next to the server's world folder. Copy them off the machine too.
+enabled = true
+backupType = "FULL_BACKUPS"
+saveAll = true
+captureLatestLog = true
+fullBackupTimer = 525960
+# 24 hourly backups = one day back; raise it if the disk allows.
+backupsToKeep = 24
+timer = 60
+compressionLevel = -1
+sendMessages = true
+# Oldest backups are deleted past this size. A pre-generated world is a few GB, so this holds about a day.
+maxDiskSize = "40 GB"
+outputPath = "simplebackups"
+noPlayerBackups = false
+noPlayerBackupCount = 1
+noPlayerBackupTimer = 0
+createSubDirs = true
+useTickCounter = false
+
+[error_handling]
+collectErrors = true
+deleteUnfinishedBackup = true
+
+[to_ignore]
+# Map plots (arpg:maps) are throwaway instances that only grow; docs/SERVER.md says they can be deleted
+# any time the server is off. Leaving them out keeps each backup small. Open maps are not restored.
+# A regex, not ignored_paths: in Simple Backups 1.21.1 ignored_paths only matches a file's direct parent
+# folder, so "dimensions/arpg/maps" would still back up maps/region/*.mca.
+ignored_paths = []
+ignored_files = []
+ignored_files_regex = "dimensions/arpg/maps/.*"
+
+[mod_compat]
+mc2discord = true
+onlyFavorites = false
