@@ -161,6 +161,7 @@ const arpgArenaBuild = (server, slot) => {
 
 const arpgArenaSpawn = (server, slot, layer) => {
   const p = arpgArenaPos(slot)
+  // check_pack: cleared while force-loaded (arpgArenaClear force-loads the arena before its kill)
   const tags = `Tags:["arpg_arena_${slot}"],PersistenceRequired:1b`
   const o = 'execute in minecraft:overworld run '
   const mobs = []

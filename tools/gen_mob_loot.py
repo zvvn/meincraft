@@ -107,7 +107,7 @@ RARE_FINDS = [
     ("minecraft:echo_shard", 0.005, [7]),
 ]
 
-# Zone materials: each zone's own gear tier. Tier 6 (Forsaken Wastes) is added when its zone is built.
+# Zone materials: each zone's own gear tier. Tier 6 is the Forsaken Wastes (overworld past ARPG.WASTES.dist).
 ZONE_MATS = {
     2: [("minecraft:quartz", 10, (1, 3)), ("minecraft:magma_cream", 6, 1), ("minecraft:blaze_powder", 6, 1)],
     3: [("twilightforest:raw_ironwood", 10, (1, 2)), ("twilightforest:steeleaf_ingot", 10, 1),
@@ -116,7 +116,8 @@ ZONE_MATS = {
         ("deeperdarker:crystallized_amber", 6, 1), ("deeperdarker:resonarium", 4, 1)],
     5: [("aether:zanite_gemstone", 10, (1, 2)), ("aether:ambrosium_shard", 10, (1, 3)),
         ("aether:golden_amber", 6, (1, 2)), ("aether:swet_ball", 6, (1, 2))],
-    6: [],
+    6: [("cataclysm:ancient_metal_nugget", 10, (1, 3)), ("cataclysm:koboleton_bone", 8, (1, 2)),
+        ("minecraft:phantom_membrane", 6, 1), ("cataclysm:ancient_metal_ingot", 3, 1)],
     7: [("minecraft:shulker_shell", 6, 1), ("minecraft:ender_pearl", 10, (1, 2)), ("minecraft:chorus_fruit", 8, (1, 3))],
 }
 
@@ -161,12 +162,32 @@ def chest_table(t):
     return {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": entries}]}
 
 
+REGIONS = {}                  # World Tier -> (dimension, monster tag), filled by read_config
+REGION_TAG = "arpg_wastes"    # set on monsters that spawn in the Wastes (kubejs/server_scripts/arpg_wastes.js)
+
+
+def region_terms(t, d):
+    """Extra conditions so a region zone and the rest of its dimension don't both drop: the region's tiers need
+    the tag, every other tier in that dimension needs it absent."""
+    out = []
+    for rt, (rdim, tag) in REGIONS.items():
+        if rt == t:
+            out.append(has_tag(tag))
+        elif rdim in d:
+            out.append({"condition": "minecraft:inverted", "term": has_tag(tag)})
+    return out
+
+
 def read_config():
     """World Tier dimensions and boss ids from 00_arpg_config.js (the single source for both)."""
     text = open(CONFIG, encoding="utf-8").read()
     dims = {}
     for m in re.finditer(r"\{\s*tier:\s*(\d+),[^}]*dims:\s*\[([^\]]*)\]", text):
         dims[int(m.group(1))] = re.findall(r"'([^']+)'", m.group(2))
+    # Region zones (the Forsaken Wastes): part of a dimension. arpg_wastes.js tags monsters that spawn there.
+    for m in re.finditer(r"\{\s*tier:\s*(\d+),[^\n]*region:\s*\{\s*dim:\s*'([^']+)'", text):
+        REGIONS[int(m.group(1))] = (m.group(2), REGION_TAG)
+        dims[int(m.group(1))] = [m.group(2)]
     bosses_block = re.search(r"BOSSES:\s*\{(.*?)\n\s*\}", text, re.S).group(1)
     bosses = re.findall(r"'([a-z0-9_]+:[a-z0-9_/]+)'\s*:", bosses_block)
     return dims, bosses
@@ -251,7 +272,7 @@ def main():
         d = dims.get(t, [])
         if not d:
             continue  # zone not built yet: nothing drops there
-        cond = conditions(d)
+        cond = conditions(d) + region_terms(t, d)
         not_pack = [{"condition": "minecraft:inverted", "term": has_tag("arpg_pk_" + r)} for r in PACK_RARITIES]
         write(f"arpg/loot_modifiers/mob_gear_t{t}.json", {
             "type": "apotheosis:affix_loot", "conditions": cond + not_pack,

@@ -188,14 +188,18 @@ const arpgRtPlan = (server, key, origin) => {
     })
   }
   // 4. clear what was living there, save, waystone, townsfolk, let the chunks go
+  // (the chunks are let go even if a line above them fails: a forced chunk stays forced across restarts)
   steps.push(() => {
-    arpgRun(server, `${o}kill @e[type=!minecraft:player,x=${ox},y=${oy - 8},z=${oz},dx=${d.size},dy=${H + 16},dz=${d.size}]`)
-    const tag = new ArpgCampTag()
-    tag.putInt('x', ox); tag.putInt('y', oy); tag.putInt('z', oz)
-    server.persistentData.put('arpg_rt_' + key, tag)
-    arpgRtWaystone(server, key)
-    arpgRtSpawnNpcs(server, key)
-    chunks.forEach(ch => level.setChunkForced(ch[0], ch[1], false))
+    try {
+      arpgRun(server, `${o}kill @e[type=!minecraft:player,x=${ox},y=${oy - 8},z=${oz},dx=${d.size},dy=${H + 16},dz=${d.size}]`)
+      var tag = new ArpgCampTag()
+      tag.putInt('x', ox); tag.putInt('y', oy); tag.putInt('z', oz)
+      server.persistentData.put('arpg_rt_' + key, tag)
+      arpgRtWaystone(server, key)
+      arpgRtSpawnNpcs(server, key)
+    } finally {
+      chunks.forEach(ch => level.setChunkForced(ch[0], ch[1], false))
+    }
     console.info(`[realm town] ${def.name} built at ${ox} ${oy} ${oz} in ${def.dim}`)
   })
   return steps

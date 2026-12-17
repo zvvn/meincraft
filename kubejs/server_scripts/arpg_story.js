@@ -420,6 +420,18 @@ PlayerEvents.loggedOut(event => {
   if (event.player.persistentData.contains('arpg_surge_wave')) arpgSurgeEnd(event.player, false)
 })
 
+// The kill in arpgSurgeEnd only reaches loaded chunks, and the mobs are persistent: one left in a chunk that
+// unloaded (or by a crash mid-defense) is removed when it loads again, unless its player's defense is on.
+EntityEvents.spawned(event => {
+  const e = event.entity
+  if (!e.tags.contains('arpg_surge')) return
+  let mine = false
+  event.server.players.forEach(p => {
+    if (e.tags.contains(arpgSurgeTag(p)) && p.persistentData.contains('arpg_surge_wave')) mine = true
+  })
+  if (!mine) event.server.scheduleInTicks(1, () => { if (!e.isRemoved()) e.discard() })
+})
+
 // ---------------------------------------------------------------- lore books
 const arpgSnbtStr = (s) => "'" + s.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"
 

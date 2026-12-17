@@ -198,7 +198,7 @@ const arpgGgChanged = (player, o) => {
         for (var i = 0; i < 27; i++) {
           var cur = o.box.getItem(i)
           if (ArpgGgItemStack.matches(cur, o.stacks[i])) continue
-          if (!cur.isEmpty() && !arpgGgIsButton(cur)) arpgGive(player, cur.copy())   // something the player put in
+          if (!cur.isEmpty() && !arpgGgIsButton(cur)) arpgGiveBack(player, cur.copy())   // something the player put in
           else if (pressed < 0) pressed = i
           o.box.setItem(i, o.stacks[i].copy())
         }

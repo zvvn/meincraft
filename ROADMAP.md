@@ -21,7 +21,8 @@ Story, towns, NPCs and the world itself. Story bible: [docs/STORY.md](docs/STORY
 | Creative build pass on Lanternfall (Player), then re-export | First pass in (0.4.1) |
 | Chapters 3 to 6: text, outposts, set pieces (Dark Tower, Warden escape, sky-dock, siege) | Done |
 | Chapter 7: text, the old bell, town rebuild, endings | Planned |
-| Tier 6 zone for the Forsaken Wastes | Planned (Last Light uses a 1,500-block distance for now) |
+| Tier 6 zone for the Forsaken Wastes | Done: the overworld past 1,500 blocks from Lanternfall's centre, with its own loot and materials |
+| Boss ladder (levels, life floors, damage), The Listener (Otherside boss), Zone Champions | Done, first-pass numbers: tune in playtesting ([docs/BOSSES_AND_REALMS.md](docs/BOSSES_AND_REALMS.md)) |
 | Realm towns (design: the "Realm towns" doc): Cinderhold (Nether) | Done (generated; Player's build pass later) |
 | Realm towns: Hush (Otherside), Duskmere Court (Twilight Forest), Halcyon (Aether, 512 x 512), Vespers (End) | Planned |
 | Cinderhold quests and vendors (Ledger exchange, foundry smith) | Done: the Cinderhold quest chapter, and shops for every town and outpost (`arpg_shops.js`) |
