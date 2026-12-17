@@ -1098,8 +1098,8 @@ const ARPG_SETS = {
  "bone_reptile": {
   "name": "Bone Reptile Hunter",
   "tier": 6,
-  "pattern": "cataclysm:bone_reptile_(helmet|chestplate|leggings|boots)",
-  "pieces": 4,
+  "pattern": "cataclysm:bone_reptile_(helmet|chestplate)",
+  "pieces": 2,
   "bonuses": {
    "2": {
     "stats": [
@@ -1107,23 +1107,16 @@ const ARPG_SETS = {
       "apothic_attributes:arrow_damage",
       0.08,
       "add_multiplied_total"
-     ]
-    ],
-    "tag": "",
-    "text": [
-     "+8% Arrow Damage"
-    ]
-   },
-   "4": {
-    "stats": [
+     ],
      [
       "apothic_attributes:draw_speed",
       0.08,
       "add_multiplied_total"
      ]
     ],
-    "tag": "arpg_set_bone_reptile_4",
+    "tag": "arpg_set_bone_reptile_2",
     "text": [
+     "+8% Arrow Damage",
      "+8% Draw Speed",
      "15% more damage with arrows and Bow skills against enemies 15 or more blocks away"
     ]

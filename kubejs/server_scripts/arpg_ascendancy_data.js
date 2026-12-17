@@ -2827,7 +2827,7 @@ const ARPG_ASC_FX = {
    4
   ]
  ],
- "arpg_set_bone_reptile_4": [
+ "arpg_set_bone_reptile_2": [
   [
    "dmg",
    1.15,

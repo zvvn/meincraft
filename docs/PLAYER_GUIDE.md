@@ -818,7 +818,7 @@ Bosses that come in groups (the Knight Phantoms, Elder Guardians) and the Warden
 | T6 | **Obsidian Bastion** | Obsidian, Aether (4 pieces) | +2 Armor Toughness | +20% Knockback Resistance; +6 Health; 12% less damage taken from melee hits |
 | T6 | **Neptune's Tide** | Neptune, Aether (4 pieces) | +5% Attack Speed | +3% Life Steal; 30% chance on hit to apply Slowness 1 for 2 s |
 | T6 | **Ignitium Forge-Plate** | Ignitium, Cataclysm (4 pieces) | +2 Armor Toughness; 30% chance on hit with melee attacks and Attack skills to set the target on fire for 3 s | +6 Health; 15% more damage against burning enemies; Killing a burning enemy sets enemies within 4 blocks on fire for 4 s |
-| T6 | **Bone Reptile Hunter** | Bone Reptile, Cataclysm (4 pieces) | +8% Arrow Damage | +8% Draw Speed; 15% more damage with arrows and Bow skills against enemies 15 or more blocks away |
+| T6 | **Bone Reptile Hunter** | Bone Reptile, Cataclysm (helmet and chestplate) | +8% Arrow Damage; +8% Draw Speed; 15% more damage with arrows and Bow skills against enemies 15 or more blocks away | (2-piece set) |
 | T8 | **Cursium Dread** | Cursium, Cataclysm (4 pieces) | +3 Armor Toughness; +6 Health | +8% Melee Damage; +8% Spell Power; 15% more damage against poisoned, withered, slowed or weakened enemies; Kills spread Wither 2 (4 s) to enemies within 5 blocks |
 
 - **Epic Fight weapons** (greatswords, longswords, daggers, tachis and more) give melee classes their movesets. Craft or loot better materials as you progress.

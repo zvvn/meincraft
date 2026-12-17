@@ -5,7 +5,7 @@
 // arpg_ascendancy_fx.js reads from ARPG_ASC_FX like keystone and unique tags.
 // Level-locked armor is taken off by arpg_gear_lock.js before it can count. Creative players keep their bonuses.
 // Vanilla 1.21.1: BuiltInRegistries.ATTRIBUTE.getHolder(ResourceLocation) -> Optional<Holder.Reference>,
-// LivingEntity.getAttribute(Holder), AttributeInstance.hasModifier / addPermanentModifier / removeModifier
+// LivingEntity.getAttribute(Holder), AttributeInstance.getModifier / addOrReplacePermanentModifier / removeModifier
 // (ResourceLocation ids since 1.21), new AttributeModifier(ResourceLocation, double, Operation).
 
 const ArpgSetBuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
@@ -69,9 +69,16 @@ const arpgSetApply = (player, sid, n, on) => {
     const inst = arpgSetAttr(player, st[0])
     if (!inst) return
     const rl = ArpgRL.parse(arpgSetModId(sid, n, i))
-    const has = inst.hasModifier(rl)
-    if (on && !has) inst.addPermanentModifier(new ArpgSetModifier(rl, st[1], ArpgSetOperation[ARPG_SET_OPS[st[2]]]))
-    else if (!on && has) inst.removeModifier(rl)
+    const op = ArpgSetOperation[ARPG_SET_OPS[st[2]]]
+    const have = inst.getModifier(rl)
+    const amount = have ? Number(have.amount()) : 0
+    if (on && amount !== st[1]) inst.addOrReplacePermanentModifier(new ArpgSetModifier(rl, st[1], op))
+    else if (!on && have) {
+      // Rhino finds removeModifier's two overloads ambiguous, so name the overload; failing that, zero it
+      // (a 0 modifier does nothing, as in arpg_level_health.js).
+      try { inst['removeModifier(net.minecraft.resources.ResourceLocation)'](rl) }
+      catch (e) { if (amount !== 0) inst.addOrReplacePermanentModifier(new ArpgSetModifier(rl, 0, op)) }
+    }
   })
   if (b.tag) {
     var tagged = player.tags.contains(b.tag)
@@ -126,8 +133,8 @@ const arpgSetsSelftest = (st, check) => {
   ArpgSetBuiltIn.ITEM.keySet().forEach(rl => items.push(String(rl)))
   const rx = arpgSetRx()
   Object.keys(ARPG_SETS).forEach(sid => {
-    const n = items.filter(id => rx[sid].test(id)).length
-    check('set_items', `${sid} (${ARPG_SETS[sid].pattern}) matches ${ARPG_SETS[sid].pieces} items, found ${n}`, n === ARPG_SETS[sid].pieces)
+    const found = items.filter(id => rx[sid].test(id))
+    check('set_items', `${sid} (${ARPG_SETS[sid].pattern}) should match ${ARPG_SETS[sid].pieces} items, found [${found.join(', ')}]`, found.length === ARPG_SETS[sid].pieces)
     Object.keys(ARPG_SETS[sid].bonuses).forEach(b => ARPG_SETS[sid].bonuses[b].stats.forEach(s =>
       check('set_attribute', `${sid} ${b}: ${s[0]}`, ArpgSetBuiltIn.ATTRIBUTE.containsKey(ArpgRL.parse(s[0])))))
   })
@@ -140,11 +147,11 @@ const arpgSetsSelftest = (st, check) => {
     check('sets', `fake player in full iron counts 4 Ironclad pieces (${counts.iron || 0})`, counts.iron === 4)
     arpgSetApply(fp, 'iron', '4', true)
     var hp = arpgSetAttr(fp, 'minecraft:generic.max_health')
-    check('sets', 'Ironclad (4) adds its health modifier', !!hp && hp.hasModifier(ArpgRL.parse(arpgSetModId('iron', '4', 0))))
+    var hpMod = () => { var m = hp ? hp.getModifier(ArpgRL.parse(arpgSetModId('iron', '4', 0))) : null; return m ? Number(m.amount()) : 0 }
+    check('sets', `Ironclad (4) adds its health modifier (${hpMod()})`, hpMod() === 2)
     check('sets', 'Ironclad (4) adds its tag', fp.tags.contains('arpg_set_iron_4'))
     arpgSetApply(fp, 'iron', '4', false)
-    check('sets', 'taking Ironclad off removes the modifier and tag',
-      !!hp && !hp.hasModifier(ArpgRL.parse(arpgSetModId('iron', '4', 0))) && !fp.tags.contains('arpg_set_iron_4'))
+    check('sets', `taking Ironclad off removes the modifier (${hpMod()}) and tag`, !!hp && hpMod() === 0 && !fp.tags.contains('arpg_set_iron_4'))
     slots.forEach(s => fp.setItemSlot(s, ArpgSetItemStack.EMPTY))
   } catch (e) {
     check('sets', `fake player set round trip (crashed: ${e})`, false)

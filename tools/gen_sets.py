@@ -131,9 +131,10 @@ SETS = dict([
     ("ignitium", {"name": "Ignitium Forge-Plate", "tier": 6, "pattern": f"cataclysm:ignitium_{A}",
                   2: {"stats": [s(MC + "armor_toughness", 2)], "fx": [("ignite", 3, 0.3, "melee")]},
                   4: {"stats": [s(MC + "max_health", 6)], "fx": [("dmg", 1.15, "burning"), ("kill_ignite", 4, 4)]}}),
-    ("bone_reptile", {"name": "Bone Reptile Hunter", "tier": 6, "pattern": f"cataclysm:bone_reptile_{A}",
-                      2: {"stats": [s(AA + "arrow_damage", 0.08, "add_multiplied_total")], "fx": []},
-                      4: {"stats": [s(AA + "draw_speed", 0.08, "add_multiplied_total")], "fx": [("dmg", 1.15, "arrow+far")]}}),
+    # Cataclysm makes only a Bone Reptile helmet and chestplate (the boot self-test found 2 items), so 2 pieces.
+    ("bone_reptile", {"name": "Bone Reptile Hunter", "tier": 6, "pattern": "cataclysm:bone_reptile_(helmet|chestplate)",
+                      2: {"stats": [s(AA + "arrow_damage", 0.08, "add_multiplied_total"), s(AA + "draw_speed", 0.08, "add_multiplied_total")],
+                          "fx": [("dmg", 1.15, "arrow+far")]}}),
     # ---- T8 Pinnacle (level 88)
     ("cursium", {"name": "Cursium Dread", "tier": 8, "pattern": f"cataclysm:cursium_{A}",
                  2: {"stats": [s(MC + "armor_toughness", 3), s(MC + "max_health", 6)], "fx": []},
