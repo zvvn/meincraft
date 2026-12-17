@@ -467,7 +467,7 @@ EntityEvents.death(event => {
   }
   // Item quantity: the whole loot table (vanilla drops, zone loot, affixed gear at this rank's rarity) rolls
   // again quantity - 1 more times, for real players only.
-  const killer = event.source.player
+  const killer = arpgKiller(event.source)
   if (!killer) return
   const extra = Math.round(arpgPkQuantity(e)) - 1
   for (var i = 0; i < extra; i++) at(`execute as ${killer.uuid} run loot spawn ${x} ${y} ${z} kill ${e.uuid}`)
