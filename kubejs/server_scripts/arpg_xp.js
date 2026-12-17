@@ -19,7 +19,7 @@ EntityEvents.death(event => {
   const isBoss = Object.prototype.hasOwnProperty.call(cfg.BOSSES, typeId)
   if (!isBoss && !entity.isMonster()) return
 
-  const dimMult = cfg.DIMENSION_XP[arpgDim(entity)] || 1.0
+  const dimMult = arpgZoneXp(entity)   // DIMENSION_XP, or the Forsaken Wastes' own (00_arpg_config.js)
   // Magic and Rare pack monsters (arpg_mobpacks.js) carry a coloured name but aren't elites: their XP is
   // their life before the rank bonus x the rank's XP multiplier (200% / 400% increased).
   const pack = isBoss ? null : arpgPkRank(entity)

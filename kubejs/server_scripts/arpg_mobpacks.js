@@ -56,9 +56,13 @@ const arpgPkMods = (e) => {
 // (the monster's life before its rank bonus, so the bonus isn't counted twice).
 const arpgPkXpMult = (e) => { const r = arpgPkRank(e); return r ? 1 + ARPG_PK.RANKS[r].xp : 1 }
 const arpgPkQuantity = (e) => { const r = arpgPkRank(e); return r ? 1 + ARPG_PK.RANKS[r].quantity : 1 }
+// Ladder bosses (arpg_ladder.js) count their life before the ladder's floor, so raising a boss's life doesn't
+// multiply its XP and gold too (party scaling still does, as before).
 const arpgPkBaseHealth = (e) => {
   const hp = arpgPkRank(e) ? e.persistentData.getFloat('arpg_pk_hp') : 0
-  return hp > 0 ? hp : e.maxHealth
+  if (hp > 0) return hp
+  const ratio = e.persistentData.getFloat('arpg_ladder_ratio')
+  return ratio > 0 ? e.maxHealth * ratio : e.maxHealth
 }
 // Chance that a gem from this kill rolls one level higher, and whether jewels roll at the full zone tier.
 const arpgPkGemBonus = (rank) => !rank ? 0 : (Math.random() < Math.min(1, ARPG_PK.RANKS[rank].rarity / 3) ? 1 : 0)
