@@ -114,6 +114,17 @@ const ARPG = {
 
   // Attributes (arpg_attributes.js): gold to move one travel node's 5 points to another attribute
   ATTR_MOVE_GOLD: 25,
+  // What each point of an attribute gives (PoE 2 style: Strength feeds melee and life, Dexterity bows and speed,
+  // Intelligence spells and mana). [attribute id, operation, amount per point, label, percent?]. A travel node
+  // (5 points) is worth about half a minor talent node. Applied as permanent modifiers arpg:attr_<s|d|i>_<n>.
+  ATTR_BONUS: {
+    s: [['minecraft:generic.max_health', 'add_value', 0.1, 'Max Health', false],
+        ['minecraft:generic.attack_damage', 'add_multiplied_base', 0.002, 'Melee Damage', true]],
+    d: [['apothic_attributes:arrow_damage', 'add_multiplied_base', 0.002, 'Arrow Damage', true],
+        ['minecraft:generic.attack_speed', 'add_multiplied_base', 0.001, 'Attack Speed', true]],
+    i: [['irons_spellbooks:max_mana', 'add_value', 1, 'Max Mana', false],
+        ['irons_spellbooks:spell_power', 'add_multiplied_base', 0.002, 'Spell Power', true]]
+  },
 
   // ---- Gear level locks (tiers and items: arpg_gear_tiers_data.js, from tools/gen_progression.py) ----
   // Armor, shields and spellbooks above your level can't be worn. Holding a weapon or staff above your level

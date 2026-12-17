@@ -431,7 +431,7 @@ That's about 150 points by level 100, enough for roughly a ninth of the tree, so
 
 | Node | Cost | What it gives |
 | --- | --- | --- |
-| **Travel nodes** (small red, green or blue dye, on every path and link) | 1 point | **+5 Strength, Dexterity or Intelligence**: the attribute of the section the node is in. Move points between attributes with `/arpg attributes` (25 gold per node). Attributes are tracked on the character sheet (C) but don't change other stats yet |
+| **Travel nodes** (small red, green or blue dye, on every path and link) | 1 point | **+5 Strength, Dexterity or Intelligence**: the attribute of the section the node is in. Move points between attributes with `/arpg attributes` (25 gold per node). See [what attributes do](#what-attributes-do) |
 | **Small passives** (white) | 1 point | Small bonuses. Each region mixes 3 kinds, so a cluster gives several different stats |
 | **Notables** (purple, 2 on each cluster) | 1 point | One of each pair is a small rule (for example Kindling: fire spells set the target on fire), the other two themed stats. The stat notables of the second and fourth cluster also give 10% more damage with the region's skills |
 | **Keystones** (orange, 24: one at the end of each region and 6 hybrid ones) | 1 point | A mechanic that changes how you play, with a real drawback. No other requirement |
@@ -447,6 +447,18 @@ That's about 150 points by level 100, enough for roughly a ninth of the tree, so
 **Respec.** Type `/arpg respec` to see the price, then `/arpg respec confirm` to pay **gold** and get all your talent points back (class and level stay). It costs 50 gold per level. A **Scroll of Unlearning** does the same for free: gate bosses drop them (25% chance for each player nearby), and some quests and bounties give one. Scrolls can no longer be crafted.
 
 **Gold.** Every monster you or your party kill gives gold to everyone in range: about a quarter of the monster's max health, ×5 for elites, ×50 for bosses, and +50% for each World Tier above 1. `/arpg info` shows your gold.
+
+### What attributes do
+
+Every point of an attribute raises two stats. A travel node is 5 points, worth about half a minor talent node, so attributes reward walking through the right part of the tree.
+
+| Attribute | Per point | Per travel node (5) | At 100 |
+| --- | --- | --- | --- |
+| **Strength** | +0.1 Max Health, +0.2% Melee Damage | +0.5 Max Health, +1% Melee Damage | +10 Max Health (5 hearts), +20% Melee Damage |
+| **Dexterity** | +0.2% Arrow Damage, +0.1% Attack Speed | +1% Arrow Damage, +0.5% Attack Speed | +20% Arrow Damage, +10% Attack Speed |
+| **Intelligence** | +1 Max Mana, +0.2% Spell Power | +5 Max Mana, +1% Spell Power | +100 Max Mana, +20% Spell Power |
+
+Max Health counts whole points only. The bonuses sit on the same stat sheet as talents, gear and jewels, show on the character sheet (C) and in `/arpg attributes`, and update within 5 seconds of allocating or moving a node.
 
 ### Regions, notables and keystones per class
 
@@ -1417,7 +1429,7 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 | Gear tiers | Iron 6, Sealbreaker 14, Diamond 22, Twilight-forged 32, Netherite 45, Mythic 60, Void 75, Pinnacle 88 |
 | Under-level gear | Armor, spellbooks and Aether gloves can't be worn; weapons deal 50% damage; tools mine 30% slower |
 | Talent points | 1 per level, +1 at start for your class, +1 per first-time quest (+2 for a chapter finale) |
-| Tree nodes | All cost 1 point; travel nodes give +5 Strength, Dexterity or Intelligence |
+| Tree nodes | All cost 1 point; travel nodes give +5 Strength (life, melee), Dexterity (arrows, attack speed) or Intelligence (mana, spell power) |
 | Ascendancy | 4 trials (levels 30, 45, 60, 75), 9 points |
 | Party / boss range | 100 blocks, same dimension |
 | Respec | 50 gold × your level, or a Scroll of Unlearning |

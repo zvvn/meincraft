@@ -1041,6 +1041,7 @@ const arpgStRun = (st, what) => {
   if (what === 'all' || what === 'maps') queue.push(['maps.build_complete_close', (done) => arpgMapsBuildTest(ctx, done), 300])
   if (what === 'all' || what === 'jewels') queue.push(['jewel.sockets', (done) => { var r = arpgStJewels(ctx); if (typeof r === 'function') r(done); else done(r) }])
   if (what === 'all' || what === 'jewels') queue.push(['tree.level_health', (done) => done(arpgLevelHealthSelftest(ctx.player))])
+  if (what === 'all' || what === 'jewels') queue.push(['tree.attribute_bonuses', (done) => done(arpgAttrBonusSelftest(ctx.player))])
   if (what === 'all' || what === 'sheet') queue.push(['sheet.page', (done) => done(arpgCharSheetSelftest(ctx.player))])
   if (what === 'all' || what === 'cross') {
     arpgStCrossCases().forEach(c => queue.push([`cross.${c[0].substring(8)}.${c[1][0]}.${c[2]}`, (done) => {

@@ -481,7 +481,7 @@ def character_category():
         TRAVEL["count"][a] += 1
         d = f"travel_{n}"
         defs[d] = {"title": f"+{ATTR_PER_NODE} {ATTR_NAME[a]}",
-                   "description": f"Travel node: +{ATTR_PER_NODE} to an attribute, {ATTR_NAME[a]} unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+                   "description": f"Travel node: +{ATTR_PER_NODE} to an attribute, {ATTR_NAME[a]} unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
                    "icon": {"type": "item", "data": {"item": ATTR_ICON[a]}},
                    "frame": frame("task"), "size": 0.75, "cost": MINOR_COST, "rewards": tag_reward(f"arpg_tv_{a}_{n}")}
         return d
