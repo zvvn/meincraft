@@ -1627,7 +1627,7 @@ const ARPG_NPCS = {
         text: ['*Ma Sorrel reaches under the booth and comes up with a fat purse and six slips of paper tied with string.',
                'Six fights, six wins, every one of them clean. The slips are hers; the purse is hers. Don\'t get ideas.',
                'If she doesn\'t remember winning them, tell her about the third one. Hauler twice her size, and she let him think he had her for a whole minute.'],
-        action: 'purse'
+        need: 'purse_offer', action: 'purse'
       },
       arrive: {
         text: ['*An old woman with a scar through both eyebrows sits in the booth above the Pit with a slate of odds.',
