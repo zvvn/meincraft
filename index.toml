@@ -18,19 +18,27 @@ hash = "ea0fadb3255801d8ba17daf3afd4459d251021c8eb8caea687c26b287541f606"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/bounties.snbt"
-hash = "5533e45c472ee14579737053ba7b77748eb864522838d46830a7153a14c65ea4"
+hash = "1864e76c5ff15caf57b3d54e11f76a1b897e760bd538dcd92966622cd76010f1"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/cinderhold.snbt"
+hash = "4a0f2455b7be4c0455cb0d98e336b48b8c9af30a71b522d1022c8ee255003d77"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/classes.snbt"
+hash = "ff12090c3cfa73f518711823a7d5bb39a0d967c2e2a087541212d23c78a5ef03"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/end.snbt"
-hash = "9e0f66e7f602e61458bbcc4547c17438328d9f4e4bdd06bb27afdc34229b7ea4"
+hash = "3faa84aa3f80dd51bf2b7b2eea057115da87d3a35a53be2f9f5a262422ad5734"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/otherside.snbt"
-hash = "3ec1687c7740090aed61f27b1d6d5ea10f6bc415c406463b4fc7cb6d7b4b17e1"
+hash = "c08d7c49191c30f6449042d33256e4decb81b48e212b78547b6c33ad7f3bb090"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/skyward.snbt"
-hash = "f02ea7096dbff01af9a5ac863aa11cca33879d284a660a99fa2aceeb6e874429"
+hash = "a997b48f154a22cc43a04c92c8d26a1a942e048b3f56b80c21ee65000de29002"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/trials.snbt"
@@ -42,7 +50,7 @@ hash = "bd8562bacaa2b4066a434b183bf026fe919a75761d854d1a10fdb125e844af79"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/wastes.snbt"
-hash = "6c33946f1331682752a07523dbe82249ad046f3b440c0a105386e631499974b9"
+hash = "6e7ea2b6260ceaaf3e3b167fcffb8fb45668580e4d9bf5dfdc449852449a2ee3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/wilds.snbt"
@@ -185,6 +193,78 @@ file = "kubejs/data/apotheosis/rarities/uncommon.json"
 hash = "853037b3203e0ebd0ae98781c2359bee8bd5d9360060be62320ae97f9a56d1d7"
 
 [[files]]
+file = "kubejs/data/arpg/advancement/asc/assassin.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/asc/beastmaster.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/asc/berserker.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/asc/bloodwitch.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/asc/bonelord.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/asc/crusader.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/asc/cryomancer.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/asc/guardian.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/asc/inquisitor.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/asc/juggernaut.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/asc/lich.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/asc/pyromancer.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/asc/shadowdancer.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/asc/sharpshooter.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/asc/stormcaller.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/asc/venomblade.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/asc/warden.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/asc/warlord.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
 file = "kubejs/data/arpg/advancement/boss/aether_slider.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
@@ -286,6 +366,30 @@ hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/boss/twilightforest_ur_ghast.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/class/necromancer.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/class/paladin.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/class/ranger.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/class/rogue.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/class/sorcerer.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/class/warrior.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
@@ -426,6 +530,14 @@ hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
 file = "kubejs/data/arpg/advancement/story/names.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/purse.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "kubejs/data/arpg/advancement/story/rivets.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
@@ -2469,12 +2581,36 @@ file = "kubejs/data/arpg/tags/entity_type/bosses.json"
 hash = "c4e422eccf34d5aa9487287f578488eb3363f5fb4eb132ea9970097096abd069"
 
 [[files]]
+file = "kubejs/data/arpg/tags/entity_type/bounty_aether.json"
+hash = "1068ef458cb16ed0b8fadde0ecf959a0b7aeb3a20084f8b417f420d251dbdca0"
+
+[[files]]
+file = "kubejs/data/arpg/tags/entity_type/bounty_end.json"
+hash = "fb7a46e001ead8a341439e74fcd51b8a83cd1b8c4aecd518b166092ab5260099"
+
+[[files]]
+file = "kubejs/data/arpg/tags/entity_type/bounty_nether.json"
+hash = "11db2ab555420f437ecc5bcc6cb15f74a827a2c65d72bdb1577985712c66c8b0"
+
+[[files]]
+file = "kubejs/data/arpg/tags/entity_type/bounty_otherside.json"
+hash = "fbb0cb221f3aa8d9d27d7c81603beeb6046f09f9133d2c1098e121183d2df1d7"
+
+[[files]]
+file = "kubejs/data/arpg/tags/entity_type/bounty_twilight.json"
+hash = "1577fbdd729bf4fee678a02a791fdd16000620dc86b1d5c91cec37e235d25404"
+
+[[files]]
 file = "kubejs/data/arpg/tags/entity_type/gate_bosses.json"
 hash = "ea4aade740ba45486f167d1e950828e7613803061d4b679bec3db657b983764b"
 
 [[files]]
 file = "kubejs/data/arpg/tags/entity_type/hostile.json"
 hash = "49427577ec74bcb4c993f3b1ac64f1cee297f16694708260216c68438880f108"
+
+[[files]]
+file = "kubejs/data/arpg/tags/entity_type/monsters.json"
+hash = "a55af37704ad69a05fdeb0c9980e7f5c6390208ad9b8c3c908c819ce81731d16"
 
 [[files]]
 file = "kubejs/data/arpg/tags/worldgen/structure/dungeons.json"
@@ -2762,7 +2898,7 @@ hash = "e75fa17dab09ba529ceb43c62e155c4c623799a96dbf31eb5bb5b0926efc99bc"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_otherside.js"
-hash = "50b9d4b6d85d6ded06d0026ba61324dfad07274b527fc7b12aeb3f5eea175b8e"
+hash = "a285872f3d9b5f3e290863ca598a15360d1dcdbcef2859791131da9a52c5925e"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_outposts.js"
@@ -2771,6 +2907,10 @@ hash = "5954dd1f14bd741106d984631c9e75e1b132792202213f9052cdea63e02722ed"
 [[files]]
 file = "kubejs/server_scripts/arpg_outposts_data.js"
 hash = "848fd54db26032757023a5e9d1b817e3ce08cd70d759a1368657387839d1f726"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_quest_rewards.js"
+hash = "8700975c9b3045b2eefcde076b286e4d921b6fcc7fbe05308a0e43c085f04f80"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_quests.js"
@@ -2790,11 +2930,15 @@ hash = "94c540940adeab5935cc18154fc3403f06bdc1471ae72c23821d3ae43bf5db56"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "3b65855080805d152d68cd9a53015eb89b6364855fc07933197cd200bb4e8186"
+hash = "f42e8ae252d228a5c66fc75f41988ad01831009b6cfaae8563801b1f0199cf54"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
-hash = "6fbb8ab9945cd09b854fe501d90e44bbc9c48f06fee4137adc7144251914a979"
+hash = "231d6289b6d93ed9b05e5be6f72c57f18083eec58835f9f9f8b9dd7d96586b53"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_shops.js"
+hash = "f19f0958d8db4661ee56d7685689b974bda21a3e61b4d6fd5e7292d9dc120514"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_siege.js"
@@ -2818,11 +2962,11 @@ hash = "85117a7c8d360fbbea8ae2d0f04c761e65b484f30798a8c15e87f9a905ac4c9d"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story.js"
-hash = "0b532eb94df5dc37edf4be0277e9a854f0e3bd951de6dbf0f7970a6d8c0aa94d"
+hash = "ed96ffec1e88169b7291350d6ab8d71798f588fe09df61570efd4e6ce59584af"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_story_data.js"
-hash = "cc61cb0a204d042d6512bf23f69149563c3ae0d29307ffe978a8dbcd5a6801d6"
+hash = "db4f32ebf807100729dd790ec496ae9f6196c70db547fc678b5d16441cc28d07"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_town.js"
