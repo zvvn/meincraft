@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "aether:cockatrice",
+      "required": false
+    },
+    {
+      "id": "aether:evil_whirlwind",
+      "required": false
+    },
+    {
+      "id": "aether:zephyr",
+      "required": false
+    },
+    {
+      "id": "aether:sentry",
+      "required": false
+    },
+    {
+      "id": "aether:mimic",
+      "required": false
+    },
+    {
+      "id": "aether:valkyrie",
+      "required": false
+    },
+    {
+      "id": "aether:fire_minion",
+      "required": false
+    }
+  ]
+}

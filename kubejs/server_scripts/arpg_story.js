@@ -15,8 +15,8 @@ const ARPG_NPC_ENTITY = 'easy_npc:humanoid'
 const ARPG_NPC_FALLBACK = 'minecraft:villager'
 const ARPG_STORY_STAGES = ['arrive', 'ch1', 'ch2', 'ch3', 'ch3_end', 'later', 'ch4_ilse', 'ch5', 'ch5_truth', 'ch6', 'ch6_after', 'ch7', 'ch7_bell', 'end_silence', 'end_toll']
 const ARPG_TALK_RANGE = 8
-const ARPG_STORY_CHECKS = ['has_roster', 'has_tags', 'has_murals', 'has_knife', 'told_wren', 'escape_ready', 'dock_done', 'siege_ready', 'siege_retry', 'siege_drill', 'siege_past', 'has_wool', 'can_choose', 'maps_open', 'brask_here', 'brask_gone']
-const ARPG_STORY_ACTIONS = ['surge_ready', 'roster', 'names', 'crew_home', 'murals', 'escape', 'waited', 'knife', 'knife_home', 'harbinger_spec', 'lifeboat', 'dock_ready', 'ledger_price', 'harrow_truth', 'ilse_note', 'fen_rings', 'fen_rang', 'siege_start', 'siege_drill', 'ilse_told', 'hallowmere', 'wool', 'old_choir', 'last_ringer', 'end_silence', 'end_toll', 'buy_map', 'ledger_pass']
+const ARPG_STORY_CHECKS = ['has_roster', 'has_tags', 'has_murals', 'has_knife', 'told_wren', 'escape_ready', 'dock_done', 'siege_ready', 'siege_retry', 'siege_drill', 'siege_past', 'has_wool', 'can_choose', 'maps_open', 'brask_here', 'brask_gone', 'purse_offer', 'has_purse', 'has_rivets']
+const ARPG_STORY_ACTIONS = ['surge_ready', 'roster', 'names', 'crew_home', 'murals', 'escape', 'waited', 'knife', 'knife_home', 'harbinger_spec', 'lifeboat', 'dock_ready', 'ledger_price', 'harrow_truth', 'ilse_note', 'fen_rings', 'fen_rang', 'siege_start', 'siege_drill', 'ilse_told', 'hallowmere', 'wool', 'old_choir', 'last_ringer', 'end_silence', 'end_toll', 'buy_map', 'ledger_pass', 'purse', 'purse_home', 'rivets_msg', 'rivets']
 const ArpgStoryBuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 
 // Which NPC stands on which town spot (spots come from tools/gen_town.py)
@@ -92,6 +92,9 @@ const arpgTownSpawnNpcs = (server) => {
 //   maps_open   may run Tier 1 maps (level 75 and the endgame gate; arpg_maps.js)
 //   escape_ready  next to city Ilse, not out yet and not already running (arpg_otherside.js)
 //   brask_here / brask_gone  Factor Brask still runs Cinderhold / died on the sky-dock (arpg_realm_towns.js)
+//   purse_offer out of the Ancient City with Ilse, and Ma Sorrel hasn't handed over her winnings yet (side quest)
+//   has_purse   carries Ilse's bet slips from Ma Sorrel, not delivered yet
+//   has_rivets  carries Hesper's message for Talsin ("your rivets are still too proud"), not delivered yet
 const arpgStoryCheck = (player, check) => {
   if (!check) return true
   if (check === 'has_roster') return player.tags.contains('arpg_roster') && !arpgAdvDone(player, 'arpg:story/names')
@@ -110,6 +113,9 @@ const arpgStoryCheck = (player, check) => {
   if (check === 'dock_done') return arpgAdvDone(player, 'arpg:story/dock') && !arpgAdvDone(player, 'arpg:story/ledger')
   if (check === 'brask_here') return !arpgRtBraskGone(player.server)
   if (check === 'brask_gone') return arpgRtBraskGone(player.server)
+  if (check === 'purse_offer') return arpgAdvDone(player, 'arpg:story/escape') && !arpgAdvDone(player, 'arpg:story/purse') && arpgStoryItemSlot(player, 'bet_slips') < 0
+  if (check === 'has_purse') return !arpgAdvDone(player, 'arpg:story/purse') && arpgStoryItemSlot(player, 'bet_slips') >= 0
+  if (check === 'has_rivets') return player.tags.contains('arpg_hesper_msg') && !arpgAdvDone(player, 'arpg:story/rivets')
   return false
 }
 
@@ -207,6 +213,21 @@ const arpgTalkAction = (player, action) => {
     arpgEndChoose(player, 'toll', false)
   } else if (action === 'buy_map') {
     arpgMpShopBuy(player)
+  } else if (action === 'purse') {
+    // Cinderhold side quest "Six in a Row": Ma Sorrel's slips for Ilse, again if lost, until delivered
+    if (!arpgAdvDone(player, 'arpg:story/purse') && arpgStoryItemSlot(player, 'bet_slips') < 0) {
+      arpgGive(player, arpgStoryItemSpec('bet_slips'))
+      player.tell(Text.yellow('Quest: take the bet slips to Ilse in the Wake Yard.'))
+    }
+  } else if (action === 'purse_home') {
+    if (arpgStoryItemTake(player, 'bet_slips')) grant('purse')
+  } else if (action === 'rivets_msg') {
+    if (!arpgAdvDone(player, 'arpg:story/rivets')) {
+      player.tags.add('arpg_hesper_msg')
+      player.tell(Text.yellow('Quest: take Hesper\'s message to Talsin at the forge in Lanternfall.'))
+    }
+  } else if (action === 'rivets') {
+    grant('rivets')
   } else if (action === 'hallowmere') {
     if (!player.tags.contains('arpg_hallowmere')) {
       arpgGiveLore(player, 'hallowmere')
@@ -269,12 +290,15 @@ const arpgTalk = (player, key, nodeId) => {
     else if (npc.whisper) player.tell(Text.gray(`"${line}"`))
     else player.tell(Text.white(`"${line}"`))
   })
-  ;(node.opts || []).forEach(o => {
+  // A greeting also shows the NPC's `extra` replies (side quests that run across every stage) and, for merchants,
+  // a Trade line (arpg_shops.js).
+  ;(node.opts || []).concat(id === stage ? (npc.extra || []) : []).forEach(o => {
     if (!arpgStoryCheck(player, o[2])) return
     player.tell(Text.of(`  > ${o[0]}`)[npc.color]()
       .clickRunCommand(`/arpg talk ${key} ${o[1]}`)
       .hover(Text.gray('Click to ask')))
   })
+  if (id === stage) arpgShopTalkLine(player, key)
   // Talking at a stage also counts for every earlier stage, so a quest that wanted an earlier talk
   // can't get stuck when the player moved on first. The two endings don't count for each other.
   if (!nodeId) ARPG_STORY_STAGES.slice(0, ARPG_STORY_STAGES.indexOf(stage) + 1)
@@ -482,6 +506,10 @@ const arpgStorySelftest = (st, check) => {
       ;((n && n.opts) || []).forEach(o => { if (o[2]) check('dialogue', `${key}.${id} check ${o[2]}`, ARPG_STORY_CHECKS.indexOf(o[2]) >= 0) })
       if (n && n.need) check('dialogue', `${key}.${id} need ${n.need}`, ARPG_STORY_CHECKS.indexOf(n.need) >= 0)
       if (n && n.action) check('dialogue', `${key}.${id} action ${n.action}`, ARPG_STORY_ACTIONS.indexOf(n.action) >= 0)
+    })
+    ;(npc.extra || []).forEach(o => {
+      check('dialogue', `${key} extra -> ${o[1]}`, npc.nodes[o[1]] != null)
+      check('dialogue', `${key} extra check ${o[2]}`, !o[2] || ARPG_STORY_CHECKS.indexOf(o[2]) >= 0)
     })
     var colorOk = false
     try { colorOk = Text.of('x')[npc.color]() != null } catch (e) { colorOk = false }

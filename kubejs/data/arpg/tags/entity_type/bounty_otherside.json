@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "deeperdarker:shattered",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:sculk_snapper",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:sculk_leech",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:sculk_centipede",
+      "required": false
+    },
+    {
+      "id": "deeperdarker:stalker",
+      "required": false
+    }
+  ]
+}

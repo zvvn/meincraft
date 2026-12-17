@@ -2,7 +2,7 @@
 
 The story bible for Meincraft. Players see it through quest text, NPC dialogue and lore books; this file is for whoever writes the next chapter.
 
-**Status:** all seven chapters, the town of Lanternfall and both endings are in the pack. Still to come: the town's epilogue looks (a build pass), the wounded Sealkeeper (chapter 2). Story quest rewards from chapter 4 on are placeholders (bonus XP) until the RPG systems are balanced.
+**Status:** all seven chapters, the town of Lanternfall and both endings are in the pack. Still to come: the town's epilogue looks (a build pass), the wounded Sealkeeper (chapter 2). Story quests from chapter 4 on pay gold, gems, jewels and sigils (`STORY_REWARDS` in `tools/gen_quests.py`); tune them with the economy.
 
 ## Premise
 
@@ -81,7 +81,8 @@ Design draft with Player's answers: the "Realm towns: design proposal" doc. One 
 - **The Ledger Gate** (`arpg_ledger_gate.js`): Odile's pass in chapter 2 ("How do I reach the Nether?") and an obsidian arch on Lanternfall's south lane, paired with one in Cinderhold's Gate Square. Quests: The Ledger's Road, Cinderhold, Ledger Business.
 - **The town turns cold** after Brask dies: Ma Sorrel mentions a small price on your head, which nobody collects once you've held Lanternfall.
 - **Endings:** Silence, the town shrinks to gold and piglins; Toll, three shifts at the foundry and a smith from a thousand years ago.
-- **Not yet:** quests for the town, and the Ledger exchange and foundry smith as real shops (there is no shop system yet).
+- **Quests (the Cinderhold chapter).** A Number in the Book (Brask and Wennet); Ma Sorrel's Board and its three contracts (blazes, wither skeletons, the soul sand valley); Too Proud (Hesper's message, carried to Talsin: "your rivets are still too proud", `has_rivets`); Older Than Any Forge (the Wroughtnaut, for Hesper); Something That Bends (ironwood); Wood That Burns Slow and The Deep Forge (Brask's contracts: the Netherite Monstrosity); Black Cloth on the Balcony and Nobody's Collecting (after the dock and the siege); Speaking Pig (Gant); Six in a Row (Ma Sorrel's purse of Ilse's winnings, the *Marrow's Bet Slips* story item, taken to Ilse in the Wake Yard: `purse_offer` / `has_purse`). The cross-stage replies use the NPC's `extra` list in `arpg_story_data.js`.
+- **Shops** (`arpg_shops.js`): Wennet's Ledger Exchange buys and sells, Hesper sells foundry goods, Gant sells piglin goods. Every merchant shows a Trade line under their dialogue.
 
 ## Chapter 3: Twilight (as built)
 
@@ -92,7 +93,8 @@ Design draft with Player's answers: the "Chapter 3: Twilight (story draft)" doc.
 - **Wren** keeps the camp. She explains the Hollow Crew, points at the tower, and gives you *The Roster* for Fen ("Names for the Choir": Regeneration for 10 minutes).
 - **The Hollow Crew**: Ash, Brannagh, Quell, Tobiah, Maren, Sefa (Sabeline gives their call signs). Corin is dead properly (his half-map is the Naga's lore reward); Wren is alive. Two crew stand with the Minoshroom; the whole crew comes down the Dark Tower stairs in three waves; after the chapter, missing ones roam the forest as rare elites with a jewel. Dog tags drop to everyone nearby; six to Fen gives the Oath of the Ninth Crew.
 - **The tower run** is optional and untested for difficulty: tune `ARPG_HOLLOW` (HP, DAMAGE, TOWER.WAVES, TOWER.ENABLED) in `arpg_hollow.js`. Crew health scales up by half per extra player in the run.
-- **Not yet:** Sabeline's Wake trial built from the crew's styles, Talsin's gift from Corin's ink, Odile's Ur-Ghast tears contract as a real bounty. These are dialogue-only for now.
+- **Odile's tears contract** is a one-time Bounty Board quest: 4 Fiery Tears for 4,000 gold and a jewel.
+- **Not yet:** Sabeline's Wake trial built from the crew's styles, Talsin's gift from Corin's ink. These are dialogue-only for now.
 
 ## Chapter 4: The Otherside (as built)
 
@@ -101,7 +103,8 @@ Design draft with Player's answers: the "Chapter 3: Twilight (story draft)" doc.
 - **Ilse in the Wake Yard.** After the first escape in a world she sits in the Wake Yard (spot in `ARPG_ILSE_TOWN_SPOT`, open floor east of Sabeline). Her question for Harrow: why does a bell bring the dead back, and who taught a trade town to ring it? Harrow tells you, twice, what a bell is for. Fen won't go near her (seed for chapter 6). She gives you Corin's knife for Talsin, and Wren's "tell her I waited" closes a loop from chapter 3.
 - **The listening post.** Placed once per world in the Otherside near the first player there past the Ur-Ghast: a deepslate hut lined with wool inside a ring of wool (wool swallows vibrations), a copied bell mural, a sculk sensor by the gate as an alarm, a waystone. The Archivist writes on a slate. She gives *The Hunter's Specification*: the Choir of the old bell ordered the Harbinger to hunt Stormborn, cast at the Netherite Monstrosity's forge.
 - **Quests.** The boss chain keeps its keys. Story quests sit beside it and never block it: The Quiet Woman, Out of the Quiet (hexagon), A Question for Harrow, Kept Sharp, She Waited, The Listening Post, Built for Us.
-- **Not yet:** Ilse's crew tents in the Wake Yard (a town build change, for Player's next build pass), what Talsin makes from Corin's knife (a reward, wired in with the balancing pass).
+- **Kept Sharp.** Talsin puts Corin's knife into a Culling Strike support gem (with a jewel and gold).
+- **Not yet:** Ilse's crew tents in the Wake Yard (a town build change, for Player's next build pass).
 
 ## Chapter 5: Skyward (as built)
 

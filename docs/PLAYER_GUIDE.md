@@ -197,11 +197,23 @@ Lanternfall is the starter town and your respawn point. It is built at world spa
 | --- | --- | --- |
 | **Harrow**, the Bellwright | Bell tower, centre of town | The main story. Rings the bell that brings Stormborn back |
 | **Sabeline**, the Trialmaster | Wake Yard, north | Classes, the chapter 1 gate defense, ascendancy trials |
-| **Odile Venn** of the Ledger | Counting house, Ledger Row (east) | Gold, bounties (the board is next to her) |
-| **Brother Fen** of the Choir | Round tower, west | Spells and the Inscription Table |
-| **Talsin Kell**, the Smith | Forge, south-east | Gear and gems |
+| **Odile Venn** of the Ledger | Counting house, Ledger Row (east) | Gold, bounties (the board is next to her). **Shop:** food, torches, arrows, healing potions, warp scrolls, gem dust, golden apples, sigils, Scrolls of Unlearning, totems |
+| **Brother Fen** of the Choir | Round tower, west | Spells and the Inscription Table. **Shop:** lapis, arcane essence, inks (common to legendary), Iron's elixirs and healing potions |
+| **Talsin Kell**, the Smith | Forge, south-east | Gear and gems. **Shop:** iron, coal, diamonds, gem dust, netherite scrap and the upgrade template |
 | **Maren Quill**, the Cartographer | Market hall, south of Ledger Row (east) | Sells Normal Tier 1 maps for gold once you can run them (see [Maps](#maps-)) |
 | Gate guards | South gate | Local gossip |
+
+**Shops.** Townsfolk who sell things show a gold **> Trade** line under what they say. Click it for their list, then **[Buy]** next to what you want; it costs gold (see `/arpg info` for how much you have). Stock grows as the story moves on. A few people also buy goods from you with **[Sell]**. Every World Tier has somewhere to spend gold:
+
+| World Tier | Where | Merchants |
+| --- | --- | --- |
+| 1 | Lanternfall | Odile, Talsin, Brother Fen; the Cartographer (maps, endgame) |
+| 2 | Cinderhold | Wennet (buys and sells), Hesper Coil, Teodor Gant |
+| 3 | Marrow's camp, Twilight Forest | Wren |
+| 4 | The listening post, Otherside | The Archivist |
+| 5 | The sky-dock, Aether | Ysolde |
+| 6 | Last Light, the Wastes | Marshal Ardith (also buys white wool) |
+| 7 | Lanternfall | The Cartographer's maps, and the gem shop at every Gemcutter's Bench |
 
 The story so far is told in the quest book, in what the townsfolk say, and in lore books that quests give you. *Night Watch* (chapter 1) is a fight: stand in the south gate's arch and hold it against three waves.
 
@@ -221,11 +233,11 @@ It is about four times Lanternfall's size, walled, and busy: the Great Foundry a
 
 | Who | Where | What they do |
 | --- | --- | --- |
-| **Factor Brask** of the Ledger | The Exchange, top floor | Runs the town for Odile. Story, chapters 2 to 5 |
-| **Wennet**, Clerk of the Exchange | The Exchange, first floor | Keeps the books, and the town after chapter 5 |
-| **Hesper Coil**, Foundry Master | The Great Foundry | Gear and metal talk; taught Talsin |
-| **Teodor Gant**, the Broker | The Barter Yard | Speaks for the piglins |
-| **Ma Sorrel**, the Pit Boss | Booth above the Pit | Nether bounties |
+| **Factor Brask** of the Ledger | The Exchange, top floor | Runs the town for Odile. Story, chapters 2 to 5; the *Wood That Burns Slow* and *The Deep Forge* contracts |
+| **Wennet**, Clerk of the Exchange | The Exchange, first floor | Keeps the books, and the town after chapter 5. **The Ledger Exchange:** buys gold ingots, emeralds, diamonds, quartz, ancient debris and netherite scrap for gold; sells gold ingots, emeralds and fire resistance |
+| **Hesper Coil**, Foundry Master | The Great Foundry | Taught Talsin; *Too Proud* and *Something That Bends*. **Shop:** blaze rods, iron blocks, magma cream, netherite scrap, the upgrade template and netherite ingots |
+| **Teodor Gant**, the Broker | The Barter Yard | Speaks for the piglins; *Speaking Pig*. **Shop:** obsidian, crying obsidian, quartz, ender pearls, golden carrots, a gold helmet |
+| **Ma Sorrel**, the Pit Boss | Booth above the Pit | Her board's contracts, the daily *Pit Board* bounty, and Ilse's winnings (*Six in a Row*) |
 | Ledger guards, hired hands, Old Cutch at the tavern | About town | Local gossip |
 
 ![Cinderhold from above](images/cinderhold_map.png)
@@ -793,7 +805,9 @@ The quest book follows your whole journey and hands out XP, gear, gems and respe
 | 3. Twilight | ✅ | Marrow's camp and Wren, the Twilight bosses in order (Naga, Lich, Minoshroom, Hydra, Knight Phantoms), the Hollow Crew and *Up the Dark Tower*, the Ur-Ghast (mid gate), *Bring Them Home* |
 | 4. The Otherside | ✅ | Ancient City, the Warden, the Otherside (class reward), the Nether, the Netherite Monstrosity or The Harbinger (late gate). Story: find Ilse Marrow, *Out of the Quiet* (Warden escape), the Listening Post |
 | 5. Skyward | ✅ | The Aether's Slider, Valkyrie Queen and Sun Spirit, each with a class reward. Story: the sky-dock, *Hold the Dock* (the Ledger's raid), what the Queen said |
-| Ascendancy Trials | ✅ | Both trials: get ready, class challenge, arena (see [Ascendancies](#7-ascendancies)) |
+| Ascendancy Trials | ✅ | All four trials: get ready, class challenge, arena (see [Ascendancies](#7-ascendancies)) |
+| Cinderhold | ✅ | Side quests in the Nether town: meet Brask and Wennet, Ma Sorrel's board (blazes, wither skeletons, the soul sand valley), Hesper's message for Talsin, the Wroughtnaut's plate, ironwood for the foundry, Brask's timber and Deep Forge contracts, the black cloth and the price on your head, Gant's piglins, and Ilse's winnings from the Pit. Rewards are gold, gems, jewels and a Linking Sigil |
+| Class Paths | ✅ | Only your own class's column shows. *Path of the &lt;class&gt;* (what your class is about, a support gem), your class challenge for each of the four trials with its real count (gold and a skill gem), and the three ascendancies you can pick after the first trial, each listing its nodes and capstones (a support gem that suits it, a jewel, gold). Class Paths quests give no skill points |
 | 6. The Forsaken Wastes | ✅ | Elder Guardian, the Ancient Remnant (Cursed Pyramid, desert), Ignis (Burning Arena, Nether), then the Leviathan (Sunken City, deep ocean; endgame gate). Story: Ilse leaves, Fen rings, the siege of Lanternfall, Ilse comes back, Last Light |
 | 7. The End of All Things | ✅ | Enter the End, the Ender Dragon, the Ender Guardian (Ruined Citadel), then the Wither: class legendary reward and your name announced to the server. Story: Ilse at the first bell, then Silence or Toll (pick one) and the epilogue |
 | Bounty Board | ✅ | Repeatable bounties, below |
@@ -808,6 +822,18 @@ The quest book follows your whole journey and hands out XP, gear, gems and respe
 | Elite Hunt | Early gate | Kill 3 elites or named bosses yourself | Sigil of Socketing, 8 gem dust, 15% XP | Daily |
 | Giant Slayer | Mid gate | Kill any gate boss again | Random level 3 class scroll (fighters: sigils and gem dust), 25% Scroll of Unlearning | Daily |
 | Warlord's Contract | Mid gate | Kill a gate boss and 50 elites | Random level 3 class scroll (fighters: sigils and gem dust), a Scroll of Unlearning | Weekly |
+| Yellow Glow | Early gate | Kill 5 Rare (yellow) monsters anywhere | A jewel, 800 gold, 15% XP | Daily |
+| Pit Board: Fire and Bone | Ma Sorrel's board (Cinderhold) | Kill 25 Nether monsters | 400 gold, gem dust, 10% XP | Daily |
+| Dusk Patrol | Early gate | Kill 30 Twilight Forest monsters | 700 gold, gem dust, 10% XP | Daily |
+| Quiet Work | Otherside | Kill 25 Otherside monsters | 1,200 gold, gem dust, 10% XP | Daily |
+| Clear Skies | Aether | Kill 25 Aether monsters | 2,000 gold, gem dust, 10% XP | Daily |
+| Edge of the World | The End | Kill 30 End monsters | 3,500 gold, gem dust, 10% XP | Daily |
+| Realm Sweep | Mid gate | 40 Twilight and 40 Nether monsters, 10 Rare monsters | A skill gem, a support gem, 5,000 gold | Weekly |
+| Contract: Tears That Burn | Mid gate | Hand in 4 Fiery Tears (Ur-Ghast) | 4,000 gold and a jewel | Once |
+
+Elite bounties count elites from every realm, not only overworld monsters.
+
+**Story rewards.** From chapter 4 on, story quests pay gold, skill and support gems, jewels and Linking Sigils sized to their World Tier (for example *Hold the Dock*: 5,000 gold, a sigil and a Tier 5 jewel; *The Siege of Lanternfall*: 8,000 gold, a sigil, a jewel and a gem).
 
 - Rewards are claimed by each player, not shared automatically.
 - Boss and elite quests count for **everyone within 100 blocks** of the kill, so a party can do them together.

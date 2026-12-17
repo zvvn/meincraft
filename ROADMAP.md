@@ -5,7 +5,7 @@
 | 1. Core design doc | Done |
 | 2. Mod selection | Done |
 | 3. Integration (KubeJS, skill trees, configs) | Done, waiting on first-boot checks |
-| 4. Quest book | Next |
+| 4. Quest book | In progress: story, trials, bounties (realm dailies), Atlas, Cinderhold and Class Paths chapters in; exploration quests next |
 | 5. Server setup, testing and launch | Planned |
 | 6. Balancing and updates | Planned |
 
@@ -24,7 +24,7 @@ Story, towns, NPCs and the world itself. Story bible: [docs/STORY.md](docs/STORY
 | Tier 6 zone for the Forsaken Wastes | Planned (Last Light uses a 1,500-block distance for now) |
 | Realm towns (design: the "Realm towns" doc): Cinderhold (Nether) | Done (generated; Player's build pass later) |
 | Realm towns: Hush (Otherside), Duskmere Court (Twilight Forest), Halcyon (Aether, 512 x 512), Vespers (End) | Planned |
-| Cinderhold quests and vendors (Ledger exchange, foundry smith) | Planned (dialogue only for now; there is no shop system yet) |
+| Cinderhold quests and vendors (Ledger exchange, foundry smith) | Done: the Cinderhold quest chapter, and shops for every town and outpost (`arpg_shops.js`) |
 
 ## In progress: maps (Path of Exile style)
 

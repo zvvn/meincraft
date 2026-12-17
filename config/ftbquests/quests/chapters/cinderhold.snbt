@@ -1,0 +1,784 @@
+{
+	id: "60606FDA151E214B"
+	group: ""
+	order_index: 7
+	filename: "cinderhold"
+	title: "Cinderhold"
+	icon: {
+		id: "minecraft:gold_block"
+	}
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "18FE90297D4DF3CA"
+			x: 0.0d
+			y: 0.0d
+			title: "A Number in the Book"
+			description: [
+				"Wennet has written you into the Ledger. Factor Brask wants a look at you."
+				"Talk to Brask in his office over the Exchange door, then to Wennet on the first floor."
+				""
+				"Wennet buys gold, gems, quartz and netherite for gold coin, and sells what the Ledger has spare: click Trade under his words."
+			]
+			dependencies: [
+				"60D9D73DD0EB9142"
+			]
+			tasks: [
+				{
+					id: "3AC52874BC3F9CD0"
+					type: "advancement"
+					advancement: "arpg:story/talk_brask_ch2"
+					criterion: "done"
+				}
+				{
+					id: "42951B303567DB75"
+					type: "advancement"
+					advancement: "arpg:story/talk_wennet_ch2"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "324C82B77B9DC685"
+					type: "command"
+					command: "/arpg questgold {p} 300"
+					permission_level: 2
+					silent: true
+					title: "300 gold"
+				}
+				{
+					id: "291917B74D4CDF47"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "215919BDFB6F9702"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+		}
+		{
+			id: "17D51D0024CFC1CF"
+			x: 2.0d
+			y: -2.0d
+			title: "Ma Sorrel's Board"
+			description: [
+				"Ma Sorrel keeps the work board in the booth over the Pit. \"You come back from everything. That makes you a very good investment.\""
+				"Talk to her."
+			]
+			dependencies: [
+				"18FE90297D4DF3CA"
+			]
+			tasks: [
+				{
+					id: "7C98EE4D442362D9"
+					type: "advancement"
+					advancement: "arpg:story/talk_sorrel_ch2"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "1CF41830F54ACA62"
+					type: "command"
+					command: "/arpg questgold {p} 200"
+					permission_level: 2
+					silent: true
+					title: "200 gold"
+				}
+				{
+					id: "3DF7F183900A2BA9"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "6C2D5AAF5113B685"
+			x: 4.0d
+			y: -3.0d
+			title: "Rods for the Foundry"
+			description: [
+				"The foundry burns through blaze rods faster than the haulers can bring them."
+				"Kill 20 blazes (Nether fortresses)."
+			]
+			dependencies: [
+				"17D51D0024CFC1CF"
+			]
+			tasks: [
+				{
+					id: "69067E92FE0F6038"
+					type: "kill"
+					entity: "minecraft:blaze"
+					value: 20
+				}
+			]
+			rewards: [
+				{
+					id: "5D0F4CA3D9145189"
+					type: "command"
+					command: "/arpg questgold {p} 800"
+					permission_level: 2
+					silent: true
+					title: "800 gold"
+				}
+				{
+					id: "43077E8C1717D8FC"
+					type: "item"
+					item: "minecraft:blaze_rod"
+					count: 8
+				}
+				{
+					id: "31A5CCC7425CE400"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "0F7287AFEB9942EE"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "2DB956A998ECC7AF"
+			x: 4.0d
+			y: -2.0d
+			title: "The Fortress Run"
+			description: [
+				"The haulers won't go near the fortress while the black skeletons walk it. Thin them out."
+				"Kill 15 wither skeletons."
+			]
+			dependencies: [
+				"17D51D0024CFC1CF"
+			]
+			tasks: [
+				{
+					id: "63FA79E3C2D50F3C"
+					type: "kill"
+					entity: "minecraft:wither_skeleton"
+					value: 15
+				}
+			]
+			rewards: [
+				{
+					id: "6F0C05729251D087"
+					type: "command"
+					command: "/arpg questgold {p} 1000"
+					permission_level: 2
+					silent: true
+					title: "1,000 gold"
+				}
+				{
+					id: "55EF0298FD80BA80"
+					type: "command"
+					command: "/arpg questgem {p} 2 0"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 2), usually for your class"
+				}
+				{
+					id: "63AE7CF597574511"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "1855919DBBD57AAF"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "3C3A09366228F2E3"
+			x: 4.0d
+			y: -1.0d
+			title: "Whatever Is in the Valley"
+			description: [
+				"Nobody who went into the soul sand valley came back to say what's there. Go and look."
+				"Kill 5 ghasts and 20 skeletons."
+			]
+			dependencies: [
+				"17D51D0024CFC1CF"
+			]
+			tasks: [
+				{
+					id: "539599F7D2E73DB3"
+					type: "kill"
+					entity: "minecraft:ghast"
+					value: 5
+				}
+				{
+					id: "3280BD8D8ED859CA"
+					type: "kill"
+					entity: "minecraft:skeleton"
+					value: 20
+				}
+			]
+			rewards: [
+				{
+					id: "77C2B5FE32B8C5E6"
+					type: "command"
+					command: "/arpg questgold {p} 1000"
+					permission_level: 2
+					silent: true
+					title: "1,000 gold"
+				}
+				{
+					id: "0FDF233B1BB7C966"
+					type: "command"
+					command: "/arpg jewel {p} 2"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 2)"
+				}
+				{
+					id: "6A73E7E3FD1363C2"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "0A8AF58A2AA4488C"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "72DFB7636E2B2756"
+			x: 2.0d
+			y: 2.0d
+			title: "Too Proud"
+			description: [
+				"Hesper Coil runs the Great Foundry. She taught Talsin to pour, and they haven't spoken in eleven years."
+				"Ask Hesper if she knows Talsin Kell. Then carry her message to the forge in Lanternfall."
+			]
+			dependencies: [
+				"18FE90297D4DF3CA"
+			]
+			tasks: [
+				{
+					id: "5B5246730C38672B"
+					type: "advancement"
+					advancement: "arpg:story/rivets"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "428CFA441F8D6E01"
+					type: "command"
+					command: "/arpg questgold {p} 600"
+					permission_level: 2
+					silent: true
+					title: "600 gold"
+				}
+				{
+					id: "0C0BA5AC2A7233B4"
+					type: "item"
+					item: "apotheosis:gem_dust"
+					count: 16
+				}
+				{
+					id: "5DEDC1744A7BB738"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "55F551A059C14859"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "18670F75302F9B5E"
+			x: 4.0d
+			y: 2.0d
+			title: "Older Than Any Forge"
+			description: [
+				"Hesper wants to know who could build an iron thing that never rusts in a thousand years."
+				"Break the Ferrous Wroughtnaut, then tell Hesper what it was like inside the plate."
+			]
+			dependencies: [
+				"72DFB7636E2B2756"
+			]
+			tasks: [
+				{
+					id: "09D4502886EC69C1"
+					type: "advancement"
+					advancement: "arpg:boss/mowziesmobs_ferrous_wroughtnaut"
+					criterion: "done"
+				}
+				{
+					id: "18494DE56C9C8B5C"
+					type: "advancement"
+					advancement: "arpg:story/talk_hesper_ch3"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "166712D3FBF038AC"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+				{
+					id: "4B0AEDB70F09AAA6"
+					type: "command"
+					command: "/arpg questsupport {p} random 1"
+					permission_level: 2
+					silent: true
+					title: "A random support gem (Lesser)"
+				}
+				{
+					id: "59345C511A69A4D7"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "247506A02282A449"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "209049041605910A"
+			x: 6.0d
+			y: 2.0d
+			title: "Something That Bends"
+			description: [
+				"Twilight wood burns too cool for Hesper's fire. \"Bring me something from past the seal that bends before it breaks.\""
+				"Hand in 8 ironwood ingots (smelted from raw ironwood, Twilight Forest)."
+			]
+			dependencies: [
+				"18670F75302F9B5E"
+			]
+			tasks: [
+				{
+					id: "50C8683B0C94AD61"
+					type: "item"
+					item: "twilightforest:ironwood_ingot"
+					count: 8
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "1695619EB16A9590"
+					type: "command"
+					command: "/arpg questgold {p} 2000"
+					permission_level: 2
+					silent: true
+					title: "2,000 gold"
+				}
+				{
+					id: "77F5E4A44ADD0C18"
+					type: "command"
+					command: "/arpg questgem {p} 3 0"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 3), usually for your class"
+				}
+				{
+					id: "16669B8C14FAB0BD"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "6110FC8647A87821"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "4ABBC4CDF86DE463"
+			x: 2.0d
+			y: 4.0d
+			title: "Wood That Burns Slow"
+			description: [
+				"\"Bring me anything from the forest that burns slow. The foundry eats wood faster than the piglins eat gold.\""
+				"Hand Brask's haulers 64 dark logs from the Twilight Forest's Dark Forest. The Exchange pays on delivery."
+			]
+			dependencies: [
+				"18FE90297D4DF3CA"
+				"392DFE426FF15B68"
+			]
+			tasks: [
+				{
+					id: "43005C8930523303"
+					type: "item"
+					item: "twilightforest:dark_log"
+					count: 64
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "50DFC138F8EF4F4F"
+					type: "command"
+					command: "/arpg questgold {p} 1500"
+					permission_level: 2
+					silent: true
+					title: "1,500 gold"
+				}
+				{
+					id: "15026DF0E01A7DBB"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "575DCE2A4E933C8B"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "05E653803E4B7604"
+			x: 4.0d
+			y: 4.0d
+			title: "The Deep Forge"
+			description: [
+				"Brask has made three offers for the Soul Black Smith's forge and got back two messengers."
+				"\"Kill what keeps it and the Ledger will pay you more than the forge is worth.\""
+				"Defeat the Netherite Monstrosity in the soul sand valleys."
+			]
+			dependencies: [
+				"4ABBC4CDF86DE463"
+			]
+			tasks: [
+				{
+					id: "51C2B3A9C936F5CD"
+					type: "advancement"
+					advancement: "arpg:boss/cataclysm_netherite_monstrosity"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "17C0234A6F942159"
+					type: "command"
+					command: "/arpg questgold {p} 6000"
+					permission_level: 2
+					silent: true
+					title: "6,000 gold"
+				}
+				{
+					id: "2A129AA9ECC5B013"
+					type: "command"
+					command: "/arpg questsigil {p}"
+					permission_level: 2
+					silent: true
+					title: "A Linking Sigil (+1 support link)"
+				}
+				{
+					id: "745CE6D72C280BF1"
+					type: "command"
+					command: "/arpg questxp {p} 35"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (35% of a level)"
+				}
+				{
+					id: "54D9321509CDE143"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 2"
+					permission_level: 2
+					silent: true
+					title: "+2 skill points"
+				}
+			]
+			shape: "hexagon"
+		}
+		{
+			id: "6F05E7046B72D161"
+			x: 6.0d
+			y: 4.0d
+			title: "Black Cloth on the Balcony"
+			description: [
+				"After the sky-dock, the Factor's balcony is hung with black. Wennet runs the Exchange now."
+				"Talk to Wennet, and ask Ma Sorrel whether anyone wants you dead for it."
+			]
+			dependencies: [
+				"05E653803E4B7604"
+			]
+			tasks: [
+				{
+					id: "7E5F34215E7F099A"
+					type: "advancement"
+					advancement: "arpg:story/dock"
+					criterion: "done"
+				}
+				{
+					id: "16A9768A8DB493A7"
+					type: "advancement"
+					advancement: "arpg:story/talk_wennet_ch5_truth"
+					criterion: "done"
+				}
+				{
+					id: "56DBA2A48145ABF9"
+					type: "advancement"
+					advancement: "arpg:story/talk_sorrel_ch5_truth"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "3A69AB53A952D195"
+					type: "command"
+					command: "/arpg questgold {p} 2500"
+					permission_level: 2
+					silent: true
+					title: "2,500 gold"
+				}
+				{
+					id: "6DF167F923E660B9"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "11C1125194B0CA67"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "1D6C9653ED221079"
+			x: 8.0d
+			y: 4.0d
+			title: "Nobody's Collecting"
+			description: [
+				"You held Lanternfall. Half the haulers have brothers on those walls. Go and see Ma Sorrel."
+			]
+			dependencies: [
+				"6F05E7046B72D161"
+			]
+			tasks: [
+				{
+					id: "654A8F2A87E49723"
+					type: "advancement"
+					advancement: "arpg:story/talk_sorrel_ch6_after"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "22BA20AAA9B52022"
+					type: "command"
+					command: "/arpg questgold {p} 4000"
+					permission_level: 2
+					silent: true
+					title: "4,000 gold"
+				}
+				{
+					id: "2B4E3DB14939B553"
+					type: "command"
+					command: "/arpg jewel {p} 6"
+					permission_level: 2
+					silent: true
+					title: "A jewel (World Tier 6)"
+				}
+				{
+					id: "7C8A5339444705E7"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "0489AA16303EAF4C"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "4F98C9C24DF3E348"
+			x: 2.0d
+			y: -5.0d
+			title: "Speaking Pig"
+			description: [
+				"Teodor Gant brokers the piglin truce in the Barter Yard. Ask him how to trade."
+				"Then drop gold at a piglin's feet out in the wild while wearing something gold."
+			]
+			dependencies: [
+				"18FE90297D4DF3CA"
+			]
+			tasks: [
+				{
+					id: "78BDCF6D7182BFD1"
+					type: "advancement"
+					advancement: "arpg:story/talk_gant_ch2"
+					criterion: "done"
+				}
+				{
+					id: "44B36856B542FD91"
+					type: "advancement"
+					advancement: "minecraft:nether/distract_piglin"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "0E9ADB3199D3C090"
+					type: "command"
+					command: "/arpg questgold {p} 500"
+					permission_level: 2
+					silent: true
+					title: "500 gold"
+				}
+				{
+					id: "10FB35E23BE92343"
+					type: "item"
+					item: "minecraft:golden_helmet"
+				}
+				{
+					id: "6E372F3AFA5120BC"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "44244F30501BFA43"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "55CAB811FB4EE2DC"
+			x: 6.0d
+			y: -5.0d
+			title: "Six in a Row"
+			description: [
+				"Ma Sorrel still has Captain Marrow's winnings: six fights in the Pit, six wins. She doesn't keep money that isn't hers."
+				"Once Ilse is out of the Ancient City, ask Sorrel for the purse and take it to Ilse in the Wake Yard."
+			]
+			dependencies: [
+				"17D51D0024CFC1CF"
+				"3C229A1C39E6C4A1"
+			]
+			tasks: [
+				{
+					id: "17D45F12900135C9"
+					type: "advancement"
+					advancement: "arpg:story/purse"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "4C3E84C964336811"
+					type: "command"
+					command: "/arpg questgold {p} 2500"
+					permission_level: 2
+					silent: true
+					title: "2,500 gold"
+				}
+				{
+					id: "1F329D1CE072F569"
+					type: "command"
+					command: "/arpg questgem {p} 4 1"
+					permission_level: 2
+					silent: true
+					title: "A skill gem (World Tier 4, +1 level), usually for your class"
+				}
+				{
+					id: "6C14966574CCBFCD"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "3B50B56D10926577"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+	]
+	quest_links: [ ]
+	images: [ ]
+}
