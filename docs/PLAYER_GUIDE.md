@@ -142,6 +142,8 @@ At level 60 with the late gate, the Ascendancy Trials chapter opens trial 3. The
 
 ### Stage 6: The Forsaken Wastes
 
+**The Wastes are a place now:** the overworld from 1,500 blocks out from Lanternfall's centre is World Tier 6. A title tells you when you cross the line (made for level 58 and up), and `/arpg wastes` tells you how far it is and which way home is. Monsters there are Tier 6 packs and drop Tier 6 loot, including ancient metal and koboleton bones.
+
 1. Kill an **Elder Guardian** in an ocean monument. Bring water breathing and an Efficiency pickaxe.
 2. Kill the **Ancient Remnant** in the Cursed Pyramid (desert).
 3. Kill **Ignis** in the Burning Arena (Nether).
@@ -153,7 +155,7 @@ The story (*the siege*), alongside it:
 2. ***Ring Once for the Lost:*** talk to Brother Fen in the Choir tower. He has something to tell you, and then he rings the great bell.
 3. ***The Siege of Lanternfall:*** the Storm follows the sound. Five waves come out of the east and south fields for Bell Hill; everyone in town fights, and dying just sends you back to the bell. If the town empties, the grey waits: Harrow's "Man the walls" brings it on again. If the town already fell before you got there, Harrow lets you hold the breach yourself. The first siege won leaves the east wall broken and Ledger Row burned until chapter 7.
 4. ***A Stranger Who Knows Me:*** Ilse comes back without her memory. Tell her what she knew. ***Ash on Ledger Row:*** talk to Fen and Odile.
-5. ***Last Light:*** far out in the Wastes (well over a thousand blocks from Lanternfall), living refugees keep a fort around a bell they will never ring. Find Marshal Ardith. ***Muffled:*** bring her 32 wool.
+5. ***Last Light:*** far out in the Wastes (past the 1,500-block line from Lanternfall), living refugees keep a fort around a bell they will never ring. Find Marshal Ardith. ***Muffled:*** bring her 32 wool.
 
 **Uniques:** Penance of Ignis (Ignis), Maw of the Leviathan (Leviathan).
 
@@ -826,7 +828,7 @@ Every zone has a **World Tier** from 1 to 7, one for each quest chapter. Your ti
 | 3 | Twilight | Twilight Forest | Frontier |
 | 4 | The Otherside | Otherside | Ascent |
 | 5 | Skyward | Aether | Summit |
-| 6 | The Forsaken Wastes | No zone yet: it arrives with the world building update | Summit |
+| 6 | The Forsaken Wastes | The overworld 1,500+ blocks from Lanternfall's centre | Summit |
 | 7 | The End of All Things | The End | Pinnacle |
 
 
@@ -851,6 +853,18 @@ Progress is gated by bosses. Killing a **gate boss** opens the next dimension fo
 - **The End:** vanilla End portal.
 
 **Other bosses.** These count for quests and give big XP, but don't open gates: Twilight's Naga, Lich, Minoshroom, Hydra, Knight Phantoms, Alpha Yeti and Snow Queen; Cataclysm's Ignis, Ender Guardian and Ancient Remnant; the Aether's Slider, Valkyrie Queen and Sun Spirit; and the Wither, Ender Dragon, Elder Guardian and Warden.
+
+### The boss ladder
+
+Every boss now sits on one **ladder** of nine rungs, from the Sealkeepers (level 15) to Scylla (level 92). Each boss is made for a level: below that, it has at least its rung's life (a Wither has about 2,000, not 300) and hits harder (up to 75% more after the story). The first time you hit a boss more than 5 levels above you, the action bar warns you. `/arpg ladder` lists every boss with its level, where it lives and whether you've killed it. XP and gold still come from the boss's own life, and party scaling still multiplies on top. Full table: [Bosses and realms](BOSSES_AND_REALMS.md#the-boss-ladder).
+
+### The Listener (the Otherside's boss)
+
+An optional boss for chapter 4 (level 44). In the Otherside, past the mid gate, **right-click a sculk shrieker holding 4 Echo Shards**. The Listener rises nearby. Every few seconds it **draws breath** (the action bar says *crouch!*): crouch and it can't hear you; stay standing within 24 blocks and you take a sonic hit through your armour. At two thirds and one third of its life the city's monsters climb out to help it. Your first kill always gives **Hush**, a unique helmet (then 35%), plus Echo Shards and Warden Carapace.
+
+### Zone Champions
+
+Every realm has **three named Champions** (orange names, a boss bar, a retinue). From chapter 2 and level 8 one turns up now and then near you, 40 to 64 blocks away, and chat names it. A Champion is a Rare monster with its two signature modifiers, 150% more life and 25% more damage on top. Everyone within 100 blocks gets gold, extra XP and a jewel when it dies. `/arpg champions` shows all 21 and which you've slain.
 
 ### Monster packs: Magic and Rare
 
@@ -901,7 +915,7 @@ Attack speed only applies to monsters whose attacks use an attack speed or cast 
 
 **Where they don't spawn:** inside and within 64 blocks of Lanternfall, Marrow's camp and the outposts, in hideouts, trial arenas and claimed chunks. Packs keep at least 40 blocks apart, never appear within 24 blocks of a player, and despawn like ordinary monsters when nobody is near. `/arpg packs info` shows how many are around you.
 
-**Boss scaling.** A boss gets +60% health for each extra player within 100 blocks when it spawns. Three players means about 2.2× health.
+**Boss scaling.** A boss first gets its ladder rung's minimum life (see [The boss ladder](#the-boss-ladder)), then +60% health for each extra player within 100 blocks when it spawns. Three players means about 2.2× health.
 
 **Boss drops (gate bosses):** 25% chance per nearby player for a Scroll of Unlearning. Late and endgame gate bosses and anything killed in the End have a 10% chance per player for a Tome of Rebirth.
 
@@ -1051,6 +1065,9 @@ Running the server itself (memory, JVM flags, `server.properties`, pre-generatio
 | `/arpg hardcore accept` | Turns on hardcore. Only up to level 5, once per character |
 | `/arpg fxdebug` | Toggles a readout above the hotbar on every hit: damage type, what hit, and which keystone or ascendancy mechanics fired. Run again to turn off |
 | `/arpg packs info` | How many Magic, Rare and Normal pack monsters are within 96 blocks, your World Tier and chapter |
+| `/arpg ladder` | The boss ladder: every boss with its level, where it lives and whether you've killed it |
+| `/arpg champions` | The 21 Zone Champions, with the ones you've slain ticked |
+| `/arpg wastes` | How far the Forsaken Wastes' line is, and which way Lanternfall is |
 
 The character sheet is a key, not a command: press **C**.
 
@@ -1227,6 +1244,8 @@ Other tags the pack uses:
 | `/arpg maps complete <plot>` | Marks a map complete (exit pad and the 10-minute timer) without killing the boss |
 | `/arpg packs spawn magic` / `rare` | Places a Magic or Rare pack 32 to 56 blocks from you now (ignores the caps and chance) |
 | `/arpg packs clear` | Removes every loaded Magic, Rare and escort pack monster |
+| `/arpg champions spawn [key]` | Places a Zone Champion of your zone (or that one, keys in `arpg_champions_data.js`) near you now |
+| `/arpg listener` / `listener clear` | Summons The Listener at your feet (any dimension), or removes it |
 
 ### Op: self-test
 
@@ -1432,6 +1451,7 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-17:** **The Forsaken Wastes** are now a real zone: the overworld 1,500+ blocks from Lanternfall is World Tier 6, with its own loot and materials. **Boss ladder:** every boss has a level and a minimum life and damage for it, so late bosses (the Wither, Ignis, the Ender Guardian) are no longer pushovers (`/arpg ladder`). **The Listener**, a new optional Otherside boss (4 Echo Shards on a sculk shrieker), drops the unique helmet Hush. **Zone Champions**: 21 named elites, three per realm (`/arpg champions`).
 - **2026-12-14:** The skill tree is rebuilt on Path of Exile 2's structure. **Strength, Dexterity and Intelligence** sections with hybrids between them, class starts on a **central circle** that joins them all, **travel nodes** (+5 to an attribute, shown on the character sheet and `/arpg attributes`; no stat effects yet), links at the second and fourth clusters, 30 jewel sockets. **Masteries are gone**: their 10% region skill damage moved onto notables, and the Bone summon route now uses 15% notables and +2% Cooldown Reduction small passives (Raise Dead still gets under 20 s). **24 keystones** (one per region plus 6 hybrid ones), no points-spent rule or one-per-region limit. Every node costs 1 point. **Ascendancies** now come from **four trials** (levels 30, 45, 60, 75) of 2 points each, and each ascendancy has a fourth major node. Everyone's talent and ascendancy points are refunded once; if you had done the old level 60 trial, it counts as trials 2 and 3.
 - **2026-12-14:** Fix: *Learn Your Craft* now ticks itself the first time you use any class skill, a skill gem in your weapon (V) or a spell from your spellbook, so Sorcerers and Necromancers can finish it too. The old tick box is gone.
 - **2026-12-14:** The **Ledger Gate**: a portal arch on Lanternfall's south lane carries you to Cinderhold and back. New chapter 2 quests lead there: *The Ledger's Road* (Odile's pass), *Cinderhold* and *Ledger Business*.

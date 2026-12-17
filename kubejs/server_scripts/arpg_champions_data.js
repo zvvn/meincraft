@@ -5,7 +5,7 @@
 
 const ARPG_CHAMP = {
   EVERY: 1200,         // ticks between Champion checks per player (staggered)
-  CHANCE: [0, 0.05, 0.05, 0.06, 0.06, 0.07, 0.08],   // per check, by World Tier 1-7: roughly one every 15-20 min
+  CHANCE: [0.03, 0.05, 0.05, 0.06, 0.06, 0.07, 0.08],   // per check, by World Tier 1-7: roughly one every 15-30 min
   MIN_CHAPTER: 2,      // Champions start after the chapter 1 gate defense
   MIN_LEVEL: 8,
   MAX_ALIVE: 4,        // on the whole server
