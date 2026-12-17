@@ -1150,10 +1150,10 @@ def chapter_cinderhold():
     start = "wilds/cinderhold"
     q = []
     q.append(quest(f"{k}/number", 0, 0, "A Number in the Book",
-                   ["Wennet has written you into the Ledger. Factor Brask wants a look at you.",
-                    "Talk to Brask in his office over the Exchange door, then to Wennet on the first floor.",
+                   ["Wennet has written you into the Ledger.",
+                    "Talk to Wennet on the first floor of the Exchange. (Factor Brask has the office over the door, while he still runs the town.)",
                     "", "Wennet buys gold, gems, quartz and netherite for gold coin, and sells what the Ledger has spare: click Trade under his words."],
-                   [talk_task(f"{k}/number/brask", "brask", "ch2"), talk_task(f"{k}/number/wennet", "wennet", "ch2")],
+                   [talk_task(f"{k}/number/wennet", "wennet", "ch2")],
                    [gold(f"{k}/number", 300), quest_xp(f"{k}/number", XP)],
                    deps=[start], shape="gear", size=1.25))
     # Ma Sorrel's board: one-off contracts for the foundry and the haulers

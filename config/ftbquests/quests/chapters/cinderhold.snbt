@@ -16,8 +16,8 @@
 			y: 0.0d
 			title: "A Number in the Book"
 			description: [
-				"Wennet has written you into the Ledger. Factor Brask wants a look at you."
-				"Talk to Brask in his office over the Exchange door, then to Wennet on the first floor."
+				"Wennet has written you into the Ledger."
+				"Talk to Wennet on the first floor of the Exchange. (Factor Brask has the office over the door, while he still runs the town.)"
 				""
 				"Wennet buys gold, gems, quartz and netherite for gold coin, and sells what the Ledger has spare: click Trade under his words."
 			]
@@ -25,12 +25,6 @@
 				"60D9D73DD0EB9142"
 			]
 			tasks: [
-				{
-					id: "3AC52874BC3F9CD0"
-					type: "advancement"
-					advancement: "arpg:story/talk_brask_ch2"
-					criterion: "done"
-				}
 				{
 					id: "42951B303567DB75"
 					type: "advancement"

@@ -308,7 +308,6 @@ const ARPG_SELFTEST_IDS = {
   "arpg:story/siege",
   "arpg:story/surge",
   "arpg:story/talk_archivist_later",
-  "arpg:story/talk_brask_ch2",
   "arpg:story/talk_cartographer_ch7",
   "arpg:story/talk_envoy_ch5",
   "arpg:story/talk_fen_ch1",
