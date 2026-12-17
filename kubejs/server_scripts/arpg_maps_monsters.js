@@ -299,7 +299,7 @@ const arpgMmGiveMap = (player, tier) => arpgGive(player, arpgMapSpec(arpgMpRoll(
 EntityEvents.death(event => {
   const e = event.entity
   if (e.isPlayer()) return
-  const server = event.server, killer = event.source.player
+  const server = event.server, killer = arpgKiller(event.source)
   if (!arpgMmIsMob(e)) {
     // Tier 1 maps from World Tier 6-7 monsters outside maps, for players who can run them
     if (!killer || !e.isMonster() || arpgMpIn(e)) return

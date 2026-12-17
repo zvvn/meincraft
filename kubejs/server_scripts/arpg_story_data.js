@@ -244,7 +244,14 @@ const ARPG_NPCS = {
       },
       ch2: {
         text: ['Ilse used to stand right where you\'re standing and ask the same questions, in a worse accent.',
-               'She broke her first seal inside a week. You have no reason to be faster. Do it anyway.']
+               'She broke her first seal inside a week. You have no reason to be faster. Do it anyway.'],
+        opts: [['The hounds in the yard?', 's_hound']]
+      },
+      s_hound: {
+        text: ['The Wake keeps hounds. They can smell the Storm on a thing before it moves, and they don\'t care how many times you\'ve died.',
+               'You held the wall. That buys you one. Take the grey one. It bites the right people.',
+               '*Whistle for it anywhere with /arpg companion. It gets stronger as you do, and anything that makes your summons hit harder works on it too.'],
+        action: 'companion'
       },
       ch3: {
         text: ['Trials, then. When you have the levels and the seals behind you, a Trial Key will find its way to you.',
