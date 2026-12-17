@@ -67,7 +67,7 @@ PlayerEvents.tick(event => {
 // slots (the old Jewel Socket nodes are gone, so their refund can't take the slots back; socketed jewels come
 // back to the inventory), and moves finished trials to the four-trial numbering (old trial 2 at level 60 is now
 // trial 3; trial 2 at level 45 counts as done for them).
-const ARPG_TREE_VERSION = 7   // 2: web tree, 3: ascendancy mechanics, 4: jewel sockets, 5: notable rules, 2-point keystones, masteries, 6: fourth ring, links only at ring 2, 7: PoE 2 structure
+const ARPG_TREE_VERSION = 8   // 2: web tree, 3: ascendancy mechanics, 4: jewel sockets, 5: notable rules, 2-point keystones, masteries, 6: fourth ring, links only at ring 2, 7: PoE 2 structure, 8: sprawling trunks and spurs
 const ARPG_TREE_TAGS = ['arpg_ks_', 'arpg_nt_', 'arpg_ms_', 'arpg_tv_', 'arpg_ax_']
 PlayerEvents.loggedIn(event => {
   const player = event.player
@@ -86,7 +86,8 @@ PlayerEvents.loggedIn(event => {
   arpgRun(s, `${ARPG_SKILLS} skills reset ${n} ${cat}`)
   arpgRun(s, `${ARPG_SKILLS} skills unlock ${n} ${cat} ${cls}_root`)
   arpgRun(s, `${ARPG_SKILLS} skills reset ${n} arpg:asc_${cls}`)
-  if (was < 7) {
+  if (was < 8) {
+    // skill ids changed, so a reset may not run the old nodes' lock commands: clear their tags and jewel slots here
     var stale = []
     player.tags.forEach(t => { const x = String(t); if (ARPG_TREE_TAGS.some(p => x.startsWith(p))) stale.push(x) })
     stale.forEach(t => player.tags.remove(t))
