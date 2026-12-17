@@ -58,6 +58,13 @@ UNIQUES = {
    "flavor": "Six names, beaten into one plate.",
    "stats": [(MC + "armor", 8, "add_value"), (MC + "armor_toughness", 2, "add_value"), (MC + "max_health", 4, "add_value")],
    "fx": [("aura", "minecraft:resistance", 0, 8), ("kill_heal", 0.02)]},
+ "listener_hush": {
+   # Not on a boss type: the Listener is a Warden, so arpg_listener.js gives it (first kill per player, then a chance).
+   "name": "Hush", "item": "minecraft:netherite_helmet", "slot": "head", "boss": None,
+   "flavor": "It heard everything. Now it hears for you.",
+   "stats": [(MC + "armor", 3, "add_value"), (MC + "armor_toughness", 3, "add_value"), (MC + "max_health", 4, "add_value"),
+             (IS + "eldritch_spell_power", 0.15, "add_multiplied_base")],
+   "fx": [("taken", 0.85, "magic"), ("hit_effect", "minecraft:darkness", 3, 0, 0.3, "melee")]},
  "leviathan_maw": {
    "name": "Maw of the Leviathan", "item": "minecraft:bow", "slot": "mainhand", "boss": "cataclysm:the_leviathan",
    "flavor": "What it catches, it does not let go.",
@@ -153,13 +160,14 @@ UNIQUES = {
 }
 
 # Level needed to wear or wield each unique (arpg_gear_lock.js reads it instead of the base item's tier).
-# Boss uniques use the boss's recommended level; Oath of the Ninth Crew is a chapter 3 quest reward.
+# Boss uniques use the boss's level on the ladder (ARPG_LADDER.BOSSES in kubejs/server_scripts/arpg_ladder_data.js);
+# Oath of the Ninth Crew is a chapter 3 quest reward.
 LEVELS = {
-    "wrought_bulwark": 16, "frostmaw_mantle": 17, "sunblessed_mask": 18, "naga_girdle": 19, "lich_crown": 22,
-    "crew_oath": 25, "minoshroom_charge": 25, "hydra_heart": 27, "ghastflame_crown": 31, "alpha_hide": 31,
-    "snow_diadem": 33, "heartforge_plate": 46, "harbinger_overclock": 46, "slider_greaves": 50, "valkyrie_edge": 55,
-    "sun_corona": 60, "remnant_sandstride": 66, "ignis_penance": 70, "leviathan_maw": 75, "dragonbreath": 78,
-    "guardian_aegis": 82, "witherbound": 86, "maledictus_cowl": 90, "scylla_tidebreaker": 92,
+    "wrought_bulwark": 15, "frostmaw_mantle": 16, "sunblessed_mask": 17, "naga_girdle": 20, "lich_crown": 22,
+    "minoshroom_charge": 24, "crew_oath": 25, "hydra_heart": 26, "alpha_hide": 27, "snow_diadem": 29,
+    "ghastflame_crown": 30, "listener_hush": 44, "heartforge_plate": 47, "harbinger_overclock": 48, "slider_greaves": 50,
+    "valkyrie_edge": 54, "sun_corona": 57, "remnant_sandstride": 63, "ignis_penance": 66, "leviathan_maw": 72,
+    "dragonbreath": 78, "guardian_aegis": 80, "witherbound": 85, "maledictus_cowl": 88, "scylla_tidebreaker": 92,
 }
 # A unique missing from LEVELS keeps its base item's tier.
 

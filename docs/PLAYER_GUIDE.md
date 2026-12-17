@@ -146,6 +146,8 @@ At level 60 with the late gate, the Ascendancy Trials chapter opens trial 3. The
 
 ### Stage 6: The Forsaken Wastes
 
+**The Wastes are a place now:** the overworld from 1,500 blocks out from Lanternfall's centre is World Tier 6. A title tells you when you cross the line (made for level 58 and up), and `/arpg wastes` tells you how far it is and which way home is. Monsters there are Tier 6 packs and drop Tier 6 loot, including ancient metal and koboleton bones.
+
 1. Kill an **Elder Guardian** in an ocean monument. Bring water breathing and an Efficiency pickaxe.
 2. Kill the **Ancient Remnant** in the Cursed Pyramid (desert).
 3. Kill **Ignis** in the Burning Arena (Nether).
@@ -157,7 +159,7 @@ The story (*the siege*), alongside it:
 2. ***Ring Once for the Lost:*** talk to Brother Fen in the Choir tower. He has something to tell you, and then he rings the great bell.
 3. ***The Siege of Lanternfall:*** the Storm follows the sound. Five waves come out of the east and south fields for Bell Hill; everyone in town fights, and dying just sends you back to the bell. If the town empties, the grey waits: Harrow's "Man the walls" brings it on again. If the town already fell before you got there, Harrow lets you hold the breach yourself. The first siege won leaves the east wall broken and Ledger Row burned until chapter 7.
 4. ***A Stranger Who Knows Me:*** Ilse comes back without her memory. Tell her what she knew. ***Ash on Ledger Row:*** talk to Fen and Odile.
-5. ***Last Light:*** far out in the Wastes (well over a thousand blocks from Lanternfall), living refugees keep a fort around a bell they will never ring. Find Marshal Ardith. ***Muffled:*** bring her 32 wool.
+5. ***Last Light:*** far out in the Wastes (past the 1,500-block line from Lanternfall), living refugees keep a fort around a bell they will never ring. Find Marshal Ardith. ***Muffled:*** bring her 32 wool.
 
 **Uniques:** Sandstride of the Remnant (Ancient Remnant), Penance of Ignis (Ignis), Maw of the Leviathan (Leviathan).
 
@@ -785,25 +787,25 @@ The ranges go from Common (low end) to Legendary (high end).
 | **Harbinger Overclock** | Boots (netherite boots) | The Harbinger | +3 Armor, +3 Armor Toughness, +20% Movement Speed | Hits while sprinting also deal 40% of their damage to other enemies within 3 blocks. |
 | **Maw of the Leviathan** | Weapon (bow) | The Leviathan | +25% Arrow Damage, +10% Draw Speed | Every arrow applies Slowness 3 for 3 s. Every arrow applies Glowing 1 for 5 s. 30% more damage against slowed enemies. |
 
-The first eight ask for their boss's level: Naga Scale Girdle 19, Crown of the Twilight Lich 22, Oath of the Ninth Crew 25, Ghastflame Crown 31, Heartforge Plate and Harbinger Overclock 46, Penance of Ignis 70, Maw of the Leviathan 75. Every other boss on the ladder has one too:
+Each unique asks for its boss's level on the ladder: Naga Scale Girdle 20, Crown of the Twilight Lich 22, Oath of the Ninth Crew 25, Ghastflame Crown 30, Hush 44, Heartforge Plate 47, Harbinger Overclock 48, Penance of Ignis 66, Maw of the Leviathan 72. Every other boss on the ladder has one too:
 
 | Unique | Slot | Drops from | Level | Stats | Mechanic |
 | --- | --- | --- | --- | --- | --- |
-| **Bulwark of the Wroughtnaut** | Chestplate (iron chestplate) | Ferrous Wroughtnaut | 16 | +7 Armor, +1 Armor Toughness, +20% Knockback Resistance | 10% less damage taken from melee hits. Enemies that hit you in melee get Slowness 1 for 2 s. |
-| **Mantle of Frostmaw** | Helmet (iron helmet) | Frostmaw | 17 | +3 Armor, +2 Max Health, +15% Ice Spell Power | 20% less damage taken from ice and freezing. 30% chance on hit to apply Slowness 1 for 2 s. |
-| **Sunblessed Mask** | Helmet (golden helmet) | Umvuthi | 18 | +3 Armor, +15% Holy Spell Power, +30 Max Mana | On kill: Regeneration 1 for 3 s. Heal 3% of damage dealt with holy spells. |
-| **Charge of the Minoshroom** | Weapon (diamond axe) | Minoshroom | 25 | +9 Melee Damage, -3 Attack Speed | 25% more damage with melee attacks and Attack skills while sprinting. Hits with melee attacks and Attack skills also deal 30% of their damage to other enemies within 2 blocks. |
-| **Hydra Heart** | Chestplate (diamond chestplate) | Hydra | 27 | +8 Armor, +2 Armor Toughness, +4 Max Health | Heal 3% of max health on kill. 30% chance on hit with melee attacks and Attack skills to set the target on fire for 3 s. |
-| **Hide of the Alpha Yeti** | Leggings (diamond leggings) | Alpha Yeti | 31 | +6 Armor, +2 Armor Toughness, +20% Knockback Resistance | 20% less damage taken from ice and freezing. Enemies that hit you in melee get Slowness 2 for 3 s. |
-| **Diadem of the Snow Queen** | Helmet (diamond helmet) | Snow Queen | 33 | +3 Armor, +25% Ice Spell Power, +60 Max Mana, +5% Cooldown Reduction | Hits with ice spells apply Slowness 2 for 3 s. 20% more damage against slowed enemies. |
+| **Bulwark of the Wroughtnaut** | Chestplate (iron chestplate) | Ferrous Wroughtnaut | 15 | +7 Armor, +1 Armor Toughness, +20% Knockback Resistance | 10% less damage taken from melee hits. Enemies that hit you in melee get Slowness 1 for 2 s. |
+| **Mantle of Frostmaw** | Helmet (iron helmet) | Frostmaw | 16 | +3 Armor, +2 Max Health, +15% Ice Spell Power | 20% less damage taken from ice and freezing. 30% chance on hit to apply Slowness 1 for 2 s. |
+| **Sunblessed Mask** | Helmet (golden helmet) | Umvuthi | 17 | +3 Armor, +15% Holy Spell Power, +30 Max Mana | On kill: Regeneration 1 for 3 s. Heal 3% of damage dealt with holy spells. |
+| **Charge of the Minoshroom** | Weapon (diamond axe) | Minoshroom | 24 | +9 Melee Damage, -3 Attack Speed | 25% more damage with melee attacks and Attack skills while sprinting. Hits with melee attacks and Attack skills also deal 30% of their damage to other enemies within 2 blocks. |
+| **Hydra Heart** | Chestplate (diamond chestplate) | Hydra | 26 | +8 Armor, +2 Armor Toughness, +4 Max Health | Heal 3% of max health on kill. 30% chance on hit with melee attacks and Attack skills to set the target on fire for 3 s. |
+| **Hide of the Alpha Yeti** | Leggings (diamond leggings) | Alpha Yeti | 27 | +6 Armor, +2 Armor Toughness, +20% Knockback Resistance | 20% less damage taken from ice and freezing. Enemies that hit you in melee get Slowness 2 for 3 s. |
+| **Diadem of the Snow Queen** | Helmet (diamond helmet) | Snow Queen | 29 | +3 Armor, +25% Ice Spell Power, +60 Max Mana, +5% Cooldown Reduction | Hits with ice spells apply Slowness 2 for 3 s. 20% more damage against slowed enemies. |
 | **Unmoving Greaves of the Slider** | Boots (netherite boots) | Slider | 50 | +3 Armor, +3 Armor Toughness, +30% Knockback Resistance | 20% chance when hit to gain Resistance 2 for 3 s. 15% less damage taken while standing still. |
-| **Edge of the Valkyrie Queen** | Weapon (netherite sword) | Valkyrie Queen | 55 | +9 Melee Damage, -2.4 Attack Speed, +5% Crit Chance | 25% more damage with melee attacks and Attack skills while you are in the air. 30% chance on hit with melee attacks and Attack skills to gain Speed 1 for 3 s. |
-| **Corona of the Sun Spirit** | Helmet (netherite helmet) | Sun Spirit | 60 | +3 Armor, +3 Armor Toughness, +25% Fire Spell Power, +15% Holy Spell Power, +80 Max Mana | Hits with spells set the target on fire for 4 s. Killing a burning enemy sets enemies within 4 blocks on fire for 4 s. |
-| **Sandstride of the Remnant** | Leggings (netherite leggings) | Ancient Remnant | 66 | +6 Armor, +3 Armor Toughness, +6 Max Health | 30% chance on hit to apply Slowness 2 for 2 s. 15% more damage against slowed enemies. |
+| **Edge of the Valkyrie Queen** | Weapon (netherite sword) | Valkyrie Queen | 54 | +9 Melee Damage, -2.4 Attack Speed, +5% Crit Chance | 25% more damage with melee attacks and Attack skills while you are in the air. 30% chance on hit with melee attacks and Attack skills to gain Speed 1 for 3 s. |
+| **Corona of the Sun Spirit** | Helmet (netherite helmet) | Sun Spirit | 57 | +3 Armor, +3 Armor Toughness, +25% Fire Spell Power, +15% Holy Spell Power, +80 Max Mana | Hits with spells set the target on fire for 4 s. Killing a burning enemy sets enemies within 4 blocks on fire for 4 s. |
+| **Sandstride of the Remnant** | Leggings (netherite leggings) | Ancient Remnant | 63 | +6 Armor, +3 Armor Toughness, +6 Max Health | 30% chance on hit to apply Slowness 2 for 2 s. 15% more damage against slowed enemies. |
 | **Dragonbreath Longbow** | Weapon (bow) | Ender Dragon | 78 | +35% Arrow Damage, +10% Draw Speed, +5% Crit Chance | Hits with arrows and Bow skills apply Wither 2 for 4 s. 20% more damage with arrows and Bow skills against enemies 15 or more blocks away. |
-| **Aegis of the Ender Guardian** | Chestplate (netherite chestplate) | Ender Guardian | 82 | +9 Armor, +4 Armor Toughness, +20% Knockback Resistance, +8 Max Health | 15% less damage taken from magic. Aura: you and allies within 8 blocks have Resistance 1. |
-| **Witherbound Blade** | Weapon (netherite sword) | Wither | 86 | +11 Melee Damage, -2.4 Attack Speed, +5% Life Steal | Hits with melee attacks and Attack skills apply Wither 2 for 4 s. 20% more damage against poisoned, withered, slowed or weakened enemies. |
-| **Cowl of Maledictus** | Helmet (netherite helmet) | Maledictus | 90 | +4 Armor, +4 Armor Toughness, +20% Spell Power, +20% Summon Damage, +100 Max Mana | Kills spread Wither 2 (4 s) to enemies within 5 blocks. Heal 3% of damage dealt with spells. |
+| **Aegis of the Ender Guardian** | Chestplate (netherite chestplate) | Ender Guardian | 80 | +9 Armor, +4 Armor Toughness, +20% Knockback Resistance, +8 Max Health | 15% less damage taken from magic. Aura: you and allies within 8 blocks have Resistance 1. |
+| **Witherbound Blade** | Weapon (netherite sword) | Wither | 85 | +11 Melee Damage, -2.4 Attack Speed, +5% Life Steal | Hits with melee attacks and Attack skills apply Wither 2 for 4 s. 20% more damage against poisoned, withered, slowed or weakened enemies. |
+| **Cowl of Maledictus** | Helmet (netherite helmet) | Maledictus | 88 | +4 Armor, +4 Armor Toughness, +20% Spell Power, +20% Summon Damage, +100 Max Mana | Kills spread Wither 2 (4 s) to enemies within 5 blocks. Heal 3% of damage dealt with spells. |
 | **Tidebreaker of Scylla** | Weapon (trident) | Scylla | 92 | +12 Melee Damage, -2.6 Attack Speed | Hits with melee attacks and Attack skills also deal 50% of their damage to other enemies within 3 blocks. Hits with melee attacks and Attack skills apply Slowness 3 for 3 s. |
 
 Bosses that come in groups (the Knight Phantoms, Elder Guardians) and the Warden have no unique, since every one of them would roll it.
@@ -918,7 +920,7 @@ Every zone has a **World Tier** from 1 to 7, one for each quest chapter. Your ti
 | 3 | Twilight | Twilight Forest | Frontier |
 | 4 | The Otherside | Otherside | Ascent |
 | 5 | Skyward | Aether | Summit |
-| 6 | The Forsaken Wastes | No zone yet: it arrives with the world building update | Summit |
+| 6 | The Forsaken Wastes | The overworld 1,500+ blocks from Lanternfall's centre | Summit |
 | 7 | The End of All Things | The End | Pinnacle |
 
 
@@ -943,6 +945,18 @@ Progress is gated by bosses. Killing a **gate boss** opens the next dimension fo
 - **The End:** vanilla End portal.
 
 **Other bosses.** These count for quests and give big XP, but don't open gates: Twilight's Naga, Lich, Minoshroom, Hydra, Knight Phantoms, Alpha Yeti and Snow Queen; Cataclysm's Ignis, Ender Guardian and Ancient Remnant; the Aether's Slider, Valkyrie Queen and Sun Spirit; and the Wither, Ender Dragon, Elder Guardian and Warden.
+
+### The boss ladder
+
+Every boss now sits on one **ladder** of nine rungs, from the Sealkeepers (level 15) to Scylla (level 92). Each boss is made for a level: below that, it has at least its rung's life (a Wither has about 2,000, not 300) and hits harder (up to 75% more after the story). The first time you hit a boss more than 5 levels above you, the action bar warns you. `/arpg ladder` lists every boss with its level, where it lives and whether you've killed it. XP and gold still come from the boss's own life, and party scaling still multiplies on top. Full table: [Bosses and realms](BOSSES_AND_REALMS.md#the-boss-ladder).
+
+### The Listener (the Otherside's boss)
+
+An optional boss for chapter 4 (level 44). In the Otherside, past the mid gate, **right-click a sculk shrieker holding 4 Echo Shards**. The Listener rises nearby. Every few seconds it **draws breath** (the action bar says *crouch!*): crouch and it can't hear you; stay standing within 24 blocks and you take a sonic hit through your armour. At two thirds and one third of its life the city's monsters climb out to help it. Your first kill always gives **Hush**, a unique helmet (then 35%), plus Echo Shards and Warden Carapace.
+
+### Zone Champions
+
+Every realm has **three named Champions** (orange names, a boss bar, a retinue). From chapter 2 and level 8 one turns up now and then near you, 40 to 64 blocks away, and chat names it. A Champion is a Rare monster with its two signature modifiers, 150% more life and 25% more damage on top. Everyone within 100 blocks gets gold, extra XP and a jewel when it dies. `/arpg champions` shows all 21 and which you've slain.
 
 ### Monster packs: Magic and Rare
 
@@ -993,7 +1007,7 @@ Attack speed only applies to monsters whose attacks use an attack speed or cast 
 
 **Where they don't spawn:** inside and within 64 blocks of Lanternfall, Marrow's camp and the outposts, in hideouts, trial arenas and claimed chunks. Packs keep at least 40 blocks apart, never appear within 24 blocks of a player, and despawn like ordinary monsters when nobody is near. `/arpg packs info` shows how many are around you.
 
-**Boss scaling.** A boss gets +60% health for each extra player within 100 blocks when it spawns. Three players means about 2.2× health.
+**Boss scaling.** A boss first gets its ladder rung's minimum life (see [The boss ladder](#the-boss-ladder)), then +60% health for each extra player within 100 blocks when it spawns. Three players means about 2.2× health.
 
 **Boss drops (gate bosses):** 25% chance per nearby player for a Scroll of Unlearning. Late and endgame gate bosses and anything killed in the End have a 10% chance per player for a Tome of Rebirth.
 
@@ -1144,6 +1158,9 @@ Running the server itself (memory, JVM flags, `server.properties`, pre-generatio
 | `/arpg hardcore accept` | Turns on hardcore. Only up to level 5, once per character |
 | `/arpg fxdebug` | Toggles a readout above the hotbar on every hit: damage type, what hit, and which keystone or ascendancy mechanics fired. Run again to turn off |
 | `/arpg packs info` | How many Magic, Rare and Normal pack monsters are within 96 blocks, your World Tier and chapter |
+| `/arpg ladder` | The boss ladder: every boss with its level, where it lives and whether you've killed it |
+| `/arpg champions` | The 21 Zone Champions, with the ones you've slain ticked |
+| `/arpg wastes` | How far the Forsaken Wastes' line is, and which way Lanternfall is |
 
 The character sheet is a key, not a command: press **C**.
 
@@ -1320,6 +1337,8 @@ Other tags the pack uses:
 | `/arpg maps complete <plot>` | Marks a map complete (exit pad and the 10-minute timer) without killing the boss |
 | `/arpg packs spawn magic` / `rare` | Places a Magic or Rare pack 32 to 56 blocks from you now (ignores the caps and chance) |
 | `/arpg packs clear` | Removes every loaded Magic, Rare and escort pack monster |
+| `/arpg champions spawn [key]` | Places a Zone Champion of your zone (or that one, keys in `arpg_champions_data.js`) near you now |
+| `/arpg listener` / `listener clear` | Summons The Listener at your feet (any dimension), or removes it |
 
 ### Op: self-test
 
@@ -1527,6 +1546,7 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-17:** **The Forsaken Wastes** are now a real zone: the overworld 1,500+ blocks from Lanternfall is World Tier 6, with its own loot and materials. **Boss ladder:** every boss has a level and a minimum life and damage for it, so late bosses (the Wither, Ignis, the Ender Guardian) are no longer pushovers (`/arpg ladder`). **The Listener**, a new optional Otherside boss (4 Echo Shards on a sculk shrieker), drops the unique helmet Hush. **Zone Champions**: 21 named elites, three per realm (`/arpg champions`).
 - **2026-12-17:** **Attributes do something now.** Every point of Strength gives +0.1 Max Health and +0.2% Melee Damage, Dexterity +0.2% Arrow Damage and +0.1% Attack Speed, Intelligence +1 Max Mana and +0.2% Spell Power (see [What attributes do](#what-attributes-do)). **Companions:** after the Night Watch, Sabeline lends you a hound (`/arpg companion`) that levels with you and scales with Summon Damage. **Summon and pet kills count as yours:** a Necromancer's minions (and your hound) now earn XP, gold, gems and the monster's loot, which they didn't before.
 - **2026-12-17:** The skill tree no longer looks like rings. Each region is now a winding **trunk** out to its keystone with **spurs** branching off at 4 forks: a few small passives ending in a **notable**, some splitting in two before it or running on past it. Same notables, keystones, jewel sockets and links as before, a little fewer small and travel nodes (about 1,050 nodes in all). Talent points are refunded once (ascendancies stay as they are), and socketed jewels come back to your inventory.
 - **2026-12-14:** The skill tree is rebuilt on Path of Exile 2's structure. **Strength, Dexterity and Intelligence** sections with hybrids between them, class starts on a **central circle** that joins them all, **travel nodes** (+5 to an attribute, shown on the character sheet and `/arpg attributes`), links at the second and fourth clusters, 30 jewel sockets. **Masteries are gone**: their 10% region skill damage moved onto notables, and the Bone summon route now uses 15% notables and +2% Cooldown Reduction small passives (Raise Dead still gets under 20 s). **24 keystones** (one per region plus 6 hybrid ones), no points-spent rule or one-per-region limit. Every node costs 1 point. **Ascendancies** now come from **four trials** (levels 30, 45, 60, 75) of 2 points each, and each ascendancy has a fourth major node. Everyone's talent and ascendancy points are refunded once; if you had done the old level 60 trial, it counts as trials 2 and 3.

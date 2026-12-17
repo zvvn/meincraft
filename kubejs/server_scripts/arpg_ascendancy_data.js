@@ -2270,6 +2270,21 @@ const ARPG_ASC_FX = {
    0.02
   ]
  ],
+ "arpg_un_listener_hush": [
+  [
+   "taken",
+   0.85,
+   "magic"
+  ],
+  [
+   "hit_effect",
+   "minecraft:darkness",
+   3,
+   0,
+   0.3,
+   "melee"
+  ]
+ ],
  "arpg_un_leviathan_maw": [
   [
    "hit_effect",
