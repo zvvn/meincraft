@@ -43,6 +43,16 @@
       }
     },
     {
+      "condition": "minecraft:inverted",
+      "term": {
+        "condition": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {
+          "nbt": "{Tags:[\"arpg_wastes\"]}"
+        }
+      }
+    },
+    {
       "condition": "apotheosis:loot_table_pattern_matcher",
       "path_regex": "entities/.*"
     }

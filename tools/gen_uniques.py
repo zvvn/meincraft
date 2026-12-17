@@ -57,6 +57,13 @@ UNIQUES = {
    "flavor": "Six names, beaten into one plate.",
    "stats": [(MC + "armor", 8, "add_value"), (MC + "armor_toughness", 2, "add_value"), (MC + "max_health", 4, "add_value")],
    "fx": [("aura", "minecraft:resistance", 0, 8), ("kill_heal", 0.02)]},
+ "listener_hush": {
+   # Not on a boss type: the Listener is a Warden, so arpg_listener.js gives it (first kill per player, then a chance).
+   "name": "Hush", "item": "minecraft:netherite_helmet", "slot": "head", "boss": None,
+   "flavor": "It heard everything. Now it hears for you.",
+   "stats": [(MC + "armor", 3, "add_value"), (MC + "armor_toughness", 3, "add_value"), (MC + "max_health", 4, "add_value"),
+             (IS + "eldritch_spell_power", 0.15, "add_multiplied_base")],
+   "fx": [("taken", 0.85, "magic"), ("hit_effect", "minecraft:darkness", 3, 0, 0.3, "melee")]},
  "leviathan_maw": {
    "name": "Maw of the Leviathan", "item": "minecraft:bow", "slot": "mainhand", "boss": "cataclysm:the_leviathan",
    "flavor": "What it catches, it does not let go.",
