@@ -91,7 +91,9 @@ const arpgCoApplyStats = (wolf, player) => {
 const arpgCoBuild = (level, player, x, y, z) => {
   const wolf = level.createEntity('minecraft:wolf')
   wolf.setPos(x, y, z)
-  wolf.tame(player)
+  // Tamed without TamableAnimal.tame(player), which also fires the vanilla taming advancement and needs a real player.
+  wolf.setTame(true, true)
+  wolf.setOwnerUUID(player.uuid)
   wolf.addTag('arpg_companion')
   wolf.persistentData.putString('arpg_owner', String(player.uuid))
   wolf.setCustomName(Text.gold(`${player.username}'s Hound`))
