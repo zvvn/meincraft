@@ -80,6 +80,8 @@ Ascendancy trials (level 30 and 60) and bounties run alongside the chapters.
 5. ***The Old Roads:*** activate 3 waystones.
 6. ***Break a Seal:*** kill one Sealkeeper: the **Ferrous Wroughtnaut** (deep underground, in a stone hall), **Frostmaw** (snowy biomes) or **Umvuthi** (savanna, sun temple). This is the **early gate**. It opens the Twilight Forest for everyone within 100 blocks.
 
+**Uniques:** each Sealkeeper drops its own: Bulwark of the Wroughtnaut, Mantle of Frostmaw, Sunblessed Mask (25% chance per player).
+
 **Now open:** the **Bounty Board** chapter (daily and weekly bounties). The Sealkeeper also dropped your first **jewel**: every boss drops one for the killer and each party member within 100 blocks. Spend 1 point on a green **Jewel Socket** node in the tree to socket one, and press **G** to see your jewel slots. Your gold pays for respecs (`/arpg respec`).
 
 ### Stage 3: Twilight
@@ -91,7 +93,7 @@ Ascendancy trials (level 30 and 60) and bounties run alongside the chapters.
 5. Climb the Dark Tower and kill the **Ur-Ghast**. This is the **mid gate**. It opens the Otherside and the First Ascension.
 6. Give all six dog tags to Fen for *Bring Them Home*: Talsin makes the **Oath of the Ninth Crew** out of them, a unique chestplate whose Resistance aura covers your party. After the chapter, crew members you missed sometimes hunt the forest as elites carrying a jewel.
 
-**Uniques to hunt here:** Naga Scale Girdle (Naga), Crown of the Twilight Lich (Lich), Ghastflame Crown (Ur-Ghast). Each has a 25% chance per player.
+**Uniques to hunt here:** Naga Scale Girdle (Naga), Crown of the Twilight Lich (Lich), Charge of the Minoshroom (Minoshroom), Hydra Heart (Hydra), Ghastflame Crown (Ur-Ghast), and from the optional bosses Hide of the Alpha Yeti and Diadem of the Snow Queen. Each has a 25% chance per player.
 
 ### First and Second Ascension (levels 30 and 45)
 
@@ -136,6 +138,8 @@ The story (*the sky-dock*), alongside it:
 
 Don't stand on the envoy's pier when you fight the Sun Spirit.
 
+**Uniques:** Unmoving Greaves of the Slider (Slider), Edge of the Valkyrie Queen (Valkyrie Queen), Corona of the Sun Spirit (Sun Spirit).
+
 ### Third Ascension (level 60)
 
 At level 60 with the late gate, the Ascendancy Trials chapter opens trial 3. The challenge is doubled, and the arena boss is **Ignis**. Spend the 2 new points on one of your two capstones. The Fourth Ascension follows at level 75, after the endgame gate (the Leviathan).
@@ -155,7 +159,7 @@ The story (*the siege*), alongside it:
 4. ***A Stranger Who Knows Me:*** Ilse comes back without her memory. Tell her what she knew. ***Ash on Ledger Row:*** talk to Fen and Odile.
 5. ***Last Light:*** far out in the Wastes (well over a thousand blocks from Lanternfall), living refugees keep a fort around a bell they will never ring. Find Marshal Ardith. ***Muffled:*** bring her 32 wool.
 
-**Uniques:** Penance of Ignis (Ignis), Maw of the Leviathan (Leviathan).
+**Uniques:** Sandstride of the Remnant (Ancient Remnant), Penance of Ignis (Ignis), Maw of the Leviathan (Leviathan).
 
 ### Stage 7: The End of All Things
 
@@ -169,6 +173,8 @@ The story (*the first bell*), alongside it:
 2. When the Ender Dragon dies (the first time, for anyone on the server), the grey leaves Lanternfall's fields and the town is rebuilt: the siege damage is gone.
 3. After the Wither, go back to Ilse and choose: ***Silence*** (crack the bell: the Storm stops, nobody comes back out of it) or ***Toll*** (ring it all the way: everyone in the Storm comes home). **You only get one, and it can't be undone.** Both give the same rewards.
 4. ***A Quiet Town*** or ***Homecoming:*** go home. Everyone in Lanternfall, and the people you met in the realms, has something to say about what you chose.
+
+**Uniques:** Dragonbreath Longbow (Ender Dragon), Aegis of the Ender Guardian (Ender Guardian), Witherbound Blade (Wither). After the story, Maledictus and Scylla drop the Cowl of Maledictus and the Tidebreaker of Scylla.
 
 ### After the story
 
@@ -621,7 +627,7 @@ Keystones cost 1 point and have no other requirement: the drawback is the price.
 
 ### One stat sheet
 
-Talents, ascendancies, Apotheosis affixes, gems and spellbook bonuses all add to the same stats (health, armor, crit, life steal, dodge, draw speed, spell power per school, mana and so on). Anything that says "+X% Fire Spell Power" stacks with everything else that does.
+Talents, ascendancies, Apotheosis affixes, armor set bonuses, gems and spellbook bonuses all add to the same stats (health, armor, crit, life steal, dodge, draw speed, spell power per school, mana and so on). Anything that says "+X% Fire Spell Power" stacks with everything else that does.
 
 ### Your character sheet (press C)
 
@@ -696,6 +702,8 @@ Every major node also gives the ascendancy's major-node stats, and each capstone
 
 - **Affixed loot (Apotheosis).** Weapons and armor drop with a rarity and random affixes (extra stats). Gear is meant to be your biggest source of power, more than the talent tree. Elites, bosses and dungeon chests drop the best of it, and normal monsters drop it now and then (1.5% of kills in World Tier 1, up to 5% in Tier 7, never Mythic), and better rarities show up at higher Apotheosis World Tiers (Haven, Frontier, Ascent, Summit, Pinnacle), which Apotheosis unlocks through its own progression.
 
+  **Which bases drop where.** An affixed drop's base item matches the levels of the zone it drops in, so most of what drops is gear you can wear now or soon: Awakening (Haven) drops starter and iron gear, The Wilds and Twilight (Frontier) iron, Ironwood, Arctic, Naga, diamond, Steeleaf, Knightmetal and school robes, The Otherside (Ascent) diamond-tier and Twilight-forged gear with a little netherite, Skyward and the Wastes (Summit) netherite, Zanite, Gravitite, Battlemage and the mythic metals, and the End (Pinnacle) netherite and mythic metals only. Mod armor from Deeper and Darker, the Aether and Iron's Spells drops too. A small share is one tier ahead and waits for your level.
+
 | Rarity | Colour | What it rolls | Shows up from |
 | --- | --- | --- | --- |
 | **Common** | #FFFFFF | 1 stat affix, 25% chance of a second | Haven to Ascent |
@@ -753,6 +761,66 @@ The ranges go from Common (low end) to Legendary (high end).
 | **Harbinger Overclock** | Boots (netherite boots) | The Harbinger | +3 Armor, +3 Armor Toughness, +20% Movement Speed | Hits while sprinting also deal 40% of their damage to other enemies within 3 blocks. |
 | **Maw of the Leviathan** | Weapon (bow) | The Leviathan | +25% Arrow Damage, +10% Draw Speed | Every arrow applies Slowness 3 for 3 s. Every arrow applies Glowing 1 for 5 s. 30% more damage against slowed enemies. |
 
+The first eight ask for their boss's level: Naga Scale Girdle 19, Crown of the Twilight Lich 22, Oath of the Ninth Crew 25, Ghastflame Crown 31, Heartforge Plate and Harbinger Overclock 46, Penance of Ignis 70, Maw of the Leviathan 75. Every other boss on the ladder has one too:
+
+| Unique | Slot | Drops from | Level | Stats | Mechanic |
+| --- | --- | --- | --- | --- | --- |
+| **Bulwark of the Wroughtnaut** | Chestplate (iron chestplate) | Ferrous Wroughtnaut | 16 | +7 Armor, +1 Armor Toughness, +20% Knockback Resistance | 10% less damage taken from melee hits. Enemies that hit you in melee get Slowness 1 for 2 s. |
+| **Mantle of Frostmaw** | Helmet (iron helmet) | Frostmaw | 17 | +3 Armor, +2 Max Health, +15% Ice Spell Power | 20% less damage taken from ice and freezing. 30% chance on hit to apply Slowness 1 for 2 s. |
+| **Sunblessed Mask** | Helmet (golden helmet) | Umvuthi | 18 | +3 Armor, +15% Holy Spell Power, +30 Max Mana | On kill: Regeneration 1 for 3 s. Heal 3% of damage dealt with holy spells. |
+| **Charge of the Minoshroom** | Weapon (diamond axe) | Minoshroom | 25 | +9 Melee Damage, -3 Attack Speed | 25% more damage with melee attacks and Attack skills while sprinting. Hits with melee attacks and Attack skills also deal 30% of their damage to other enemies within 2 blocks. |
+| **Hydra Heart** | Chestplate (diamond chestplate) | Hydra | 27 | +8 Armor, +2 Armor Toughness, +4 Max Health | Heal 3% of max health on kill. 30% chance on hit with melee attacks and Attack skills to set the target on fire for 3 s. |
+| **Hide of the Alpha Yeti** | Leggings (diamond leggings) | Alpha Yeti | 31 | +6 Armor, +2 Armor Toughness, +20% Knockback Resistance | 20% less damage taken from ice and freezing. Enemies that hit you in melee get Slowness 2 for 3 s. |
+| **Diadem of the Snow Queen** | Helmet (diamond helmet) | Snow Queen | 33 | +3 Armor, +25% Ice Spell Power, +60 Max Mana, +5% Cooldown Reduction | Hits with ice spells apply Slowness 2 for 3 s. 20% more damage against slowed enemies. |
+| **Unmoving Greaves of the Slider** | Boots (netherite boots) | Slider | 50 | +3 Armor, +3 Armor Toughness, +30% Knockback Resistance | 20% chance when hit to gain Resistance 2 for 3 s. 15% less damage taken while standing still. |
+| **Edge of the Valkyrie Queen** | Weapon (netherite sword) | Valkyrie Queen | 55 | +9 Melee Damage, -2.4 Attack Speed, +5% Crit Chance | 25% more damage with melee attacks and Attack skills while you are in the air. 30% chance on hit with melee attacks and Attack skills to gain Speed 1 for 3 s. |
+| **Corona of the Sun Spirit** | Helmet (netherite helmet) | Sun Spirit | 60 | +3 Armor, +3 Armor Toughness, +25% Fire Spell Power, +15% Holy Spell Power, +80 Max Mana | Hits with spells set the target on fire for 4 s. Killing a burning enemy sets enemies within 4 blocks on fire for 4 s. |
+| **Sandstride of the Remnant** | Leggings (netherite leggings) | Ancient Remnant | 66 | +6 Armor, +3 Armor Toughness, +6 Max Health | 30% chance on hit to apply Slowness 2 for 2 s. 15% more damage against slowed enemies. |
+| **Dragonbreath Longbow** | Weapon (bow) | Ender Dragon | 78 | +35% Arrow Damage, +10% Draw Speed, +5% Crit Chance | Hits with arrows and Bow skills apply Wither 2 for 4 s. 20% more damage with arrows and Bow skills against enemies 15 or more blocks away. |
+| **Aegis of the Ender Guardian** | Chestplate (netherite chestplate) | Ender Guardian | 82 | +9 Armor, +4 Armor Toughness, +20% Knockback Resistance, +8 Max Health | 15% less damage taken from magic. Aura: you and allies within 8 blocks have Resistance 1. |
+| **Witherbound Blade** | Weapon (netherite sword) | Wither | 86 | +11 Melee Damage, -2.4 Attack Speed, +5% Life Steal | Hits with melee attacks and Attack skills apply Wither 2 for 4 s. 20% more damage against poisoned, withered, slowed or weakened enemies. |
+| **Cowl of Maledictus** | Helmet (netherite helmet) | Maledictus | 90 | +4 Armor, +4 Armor Toughness, +20% Spell Power, +20% Summon Damage, +100 Max Mana | Kills spread Wither 2 (4 s) to enemies within 5 blocks. Heal 3% of damage dealt with spells. |
+| **Tidebreaker of Scylla** | Weapon (trident) | Scylla | 92 | +12 Melee Damage, -2.6 Attack Speed | Hits with melee attacks and Attack skills also deal 50% of their damage to other enemies within 3 blocks. Hits with melee attacks and Attack skills apply Slowness 3 for 3 s. |
+
+Bosses that come in groups (the Knight Phantoms, Elder Guardians) and the Warden have no unique, since every one of them would roll it.
+
+- **Armor sets.** Wearing 2 or 4 pieces of the same armor family adds a set bonus on top of the armor's own stats and affixes. Hover a piece to see its set and both bonuses; a message tells you when a bonus turns on, and `/arpg info` lists the ones you have. A full set is worth about one extra notable for its tier, so swapping families is a real choice: the Ironclad set suits a tank, the school robes a caster of that school, Gravitite and Valkyrie a fighter who jumps in. Under-level armor can't be worn, so it never counts.
+
+| Tier | Set | Armor | 2 pieces | 4 pieces |
+| --- | --- | --- | --- | --- |
+| T1 | **Ironclad** | Iron, vanilla (4 pieces) | +1 Armor Toughness | +2 Health; 5% less damage taken from melee hits |
+| T1 | **Wanderer's Regalia** | Wandering Magician, Iron's Spells (4 pieces) | +25 Max Mana | +5% Mana Regen; +3% Spell Power |
+| T2 | **Ironwood Bark** | Ironwood, Twilight Forest (4 pieces) | +1 Armor Toughness | +10% Mining Speed; Heal 1% of max health on kill |
+| T2 | **Arctic Furs** | Arctic, Twilight Forest (4 pieces) | 15% less damage taken from ice and freezing | +2 Health; 30% chance on hit with melee attacks and Attack skills to apply Slowness 1 for 2 s |
+| T2 | **Naga Scales** | Naga, Twilight Forest (chestplate and leggings) | +15% Knockback Resistance; 8% less damage taken from melee hits | (2-piece set) |
+| T3 | **Diamond Bulwark** | Diamond, vanilla (4 pieces) | +1 Armor Toughness | +4 Health; 8% less damage taken while below 50% health |
+| T3 | **Steeleaf Thicket** | Steeleaf, Twilight Forest (4 pieces) | +5% Melee Damage | +4% Attack Speed; Heal 2% of damage dealt with melee attacks and Attack skills |
+| T3 | **Knight's Oath** | Knightmetal, Twilight Forest (4 pieces) | +2 Armor Toughness | +10% Knockback Resistance; Reflect 15% of melee damage taken back at the attacker |
+| T3 | **Pyromancer's Vestments** | Pyromancer, Iron's Spells (4 pieces) | +6% Fire Spell Power | +40 Max Mana; +4% Cooldown Reduction; 10% more damage with fire spells; 25% chance on hit with fire spells to set the target on fire for 3 s |
+| T3 | **Cryomancer's Vestments** | Cryomancer, Iron's Spells (4 pieces) | +6% Ice Spell Power | +40 Max Mana; +4% Cooldown Reduction; 10% more damage with ice spells; 30% chance on hit with ice spells to apply Slowness 2 for 3 s |
+| T3 | **Electromancer's Vestments** | Electromancer, Iron's Spells (4 pieces) | +6% Lightning Spell Power | +40 Max Mana; +4% Cooldown Reduction; 10% more damage with lightning spells; 25% chance on hit with lightning spells to gain Speed 1 for 3 s |
+| T3 | **Archevoker's Vestments** | Archevoker, Iron's Spells (4 pieces) | +6% Evocation Spell Power | +40 Max Mana; +4% Cooldown Reduction; 10% more damage with evocation spells; 30% chance on hit with evocation spells to apply Weakness 1 for 3 s |
+| T3 | **Cultist's Vestments** | Cultist, Iron's Spells (4 pieces) | +6% Blood Spell Power | +40 Max Mana; +4% Cooldown Reduction; 10% more damage with blood spells; Heal 4% of damage dealt with blood spells |
+| T3 | **Priest's Vestments** | Priest, Iron's Spells (4 pieces) | +6% Holy Spell Power | +40 Max Mana; +4% Cooldown Reduction; 10% more damage with holy spells; Heal 3% of damage dealt with holy spells |
+| T3 | **Plagued Vestments** | Plagued, Iron's Spells (4 pieces) | +6% Nature Spell Power | +40 Max Mana; +4% Cooldown Reduction; 10% more damage with nature spells; 30% chance on hit with nature spells to apply Poison 1 for 3 s |
+| T3 | **Shadowwalker's Vestments** | Shadowwalker, Iron's Spells (4 pieces) | +6% Ender Spell Power | +40 Max Mana; +4% Cooldown Reduction; 10% more damage with ender spells; 15% chance when hit to gain Invisibility 1 for 3 s |
+| T4 | **Fiery Ensemble** | Fiery, Twilight Forest (4 pieces) | +1 Armor Toughness; 25% chance on hit with melee attacks and Attack skills to set the target on fire for 3 s | +5% Melee Damage; Killing a burning enemy sets enemies within 3 blocks on fire for 4 s |
+| T4 | **Alpha's Hide** | Yeti, Twilight Forest (4 pieces) | 15% less damage taken from ice and freezing | +20% Knockback Resistance; +4 Health; 15% chance when hit to gain Resistance 1 for 3 s |
+| T4 | **Phantom Regalia** | Phantom, Twilight Forest (helmet and chestplate) | +2 Armor Toughness; 10% more damage with melee attacks and Attack skills | (2-piece set) |
+| T4 | **Resonant Shell** | Resonarium, Deeper and Darker (4 pieces) | +5% Spell Resistance | +4 Health; Enemies that hit you in melee get Slowness 2 for 3 s |
+| T5 | **Netherforged** | Netherite, vanilla (4 pieces) | +1 Armor Toughness | +6 Health; +10% Knockback Resistance; 10% less damage taken while below 50% health |
+| T5 | **Battlemage's Plate** | Netherite Mage, Iron's Spells (4 pieces) | +50 Max Mana | +8% Spell Power; +5% Cooldown Reduction |
+| T5 | **Zanite Facets** | Zanite, Aether (4 pieces) | +5% Attack Speed | +3% Crit Chance; 15% more damage with melee attacks and Attack skills against enemies at full health |
+| T5 | **Gravitite Shell** | Gravitite, Aether (4 pieces) | +4% Movement Speed | +8% Arrow Damage; 15% more damage with your own hits (not summons) while you are in the air |
+| T6 | **Warden's Carapace** | Warden, Deeper and Darker (4 pieces) | +2 Armor Toughness | +6 Health; 25% chance on hit with melee attacks and Attack skills to apply Darkness 1 for 3 s; 25% chance on hit with melee attacks and Attack skills to apply Weakness 1 for 3 s |
+| T6 | **Valkyrie's Raiment** | Valkyrie, Aether (4 pieces) | +3% Crit Chance | +6% Melee Damage; 20% more damage with your own hits (not summons) while you are in the air |
+| T6 | **Phoenix Plumage** | Phoenix, Aether (4 pieces) | +8% Fire Spell Power | Hits set the target on fire for 4 s; 12% more damage against burning enemies |
+| T6 | **Obsidian Bastion** | Obsidian, Aether (4 pieces) | +2 Armor Toughness | +20% Knockback Resistance; +6 Health; 12% less damage taken from melee hits |
+| T6 | **Neptune's Tide** | Neptune, Aether (4 pieces) | +5% Attack Speed | +3% Life Steal; 30% chance on hit to apply Slowness 1 for 2 s |
+| T6 | **Ignitium Forge-Plate** | Ignitium, Cataclysm (4 pieces) | +2 Armor Toughness; 30% chance on hit with melee attacks and Attack skills to set the target on fire for 3 s | +6 Health; 15% more damage against burning enemies; Killing a burning enemy sets enemies within 4 blocks on fire for 4 s |
+| T6 | **Bone Reptile Hunter** | Bone Reptile, Cataclysm (4 pieces) | +8% Arrow Damage | +8% Draw Speed; 15% more damage with arrows and Bow skills against enemies 15 or more blocks away |
+| T8 | **Cursium Dread** | Cursium, Cataclysm (4 pieces) | +3 Armor Toughness; +6 Health | +8% Melee Damage; +8% Spell Power; 15% more damage against poisoned, withered, slowed or weakened enemies; Kills spread Wither 2 (4 s) to enemies within 5 blocks |
+
 - **Epic Fight weapons** (greatswords, longswords, daggers, tachis and more) give melee classes their movesets. Craft or loot better materials as you progress.
 
 ### Gear tiers and level locks
@@ -776,7 +844,7 @@ Every weapon, armor piece, tool and spellbook belongs to a **gear tier**, and ea
 - **Weapons and staves still work, at half damage.** Holding an under-level item in either hand halves all damage you deal. Your summons aren't affected.
 - **Tools still work, 30% slower.** An under-level pickaxe, axe, shovel or hoe in your main hand mines 30% slower.
 
-So hold on to gear that drops early: it's yours to use once you reach its level. Uniques follow their base item's tier. Items not in any tier (food, building blocks, curios) are never locked. Creative mode ignores the locks.
+So hold on to gear that drops early: it's yours to use once you reach its level. Uniques ask for their boss's level (see the tables above), which is never lower than their base item's tier. Items not in any tier (food, building blocks, curios) are never locked. Creative mode ignores the locks.
 
 **Aether gear is boosted to its tier.** Zanite and Gravitite armor have netherite stats (3/8/6/3 armor, 3 toughness), and Valkyrie, Phoenix, Obsidian and Neptune armor have 3/9/7/4 armor and 4 toughness. Aether swords hit like netherite (T5) or a bit harder (T6). Their special effects are unchanged.
 
@@ -1167,7 +1235,7 @@ Other tags the pack uses:
 | --- | --- |
 | `/arpg gold <player> <amount>` | Adds gold. A negative amount takes it away |
 | `/arpg jewel <player> <tier>` | A random jewel rolled at that World Tier |
-| `/arpg unique <player> <id>` | A unique: `lich_crown`, `naga_girdle`, `ghastflame_crown`, `heartforge_plate`, `ignis_penance`, `harbinger_overclock`, `crew_oath`, `leviathan_maw` |
+| `/arpg unique <player> <id>` | A unique: `lich_crown`, `naga_girdle`, `ghastflame_crown`, `heartforge_plate`, `ignis_penance`, `harbinger_overclock`, `crew_oath`, `leviathan_maw`, `wrought_bulwark`, `frostmaw_mantle`, `sunblessed_mask`, `minoshroom_charge`, `hydra_heart`, `alpha_hide`, `snow_diadem`, `slider_greaves`, `valkyrie_edge`, `sun_corona`, `remnant_sandstride`, `dragonbreath`, `guardian_aegis`, `witherbound`, `maledictus_cowl`, `scylla_tidebreaker` |
 | `/arpg lore <player> <id>` | A lore book: `marrow_map`, `sealkeeper`, `roster`, `corin_map`, `last_library`, `ilse_twilight`, `quiet_murals`, `ilse_deep`, `harbinger_spec`, `lifeboat_log`, `queen_words`, `ilse_note`, `hallowmere`, `tomb_marks`, `old_choir`, `last_ringer` |
 | `/arpg maps give <tier> <rarity> [theme]` | A new map to yourself. Tier `1` to `3`; rarity `normal`, `magic` or `rare`; theme `crypt` or `fortress` (random if left out) |
 | `/arpg maps reward <player> <tier> <rarity>` | A random-theme map to another player |
