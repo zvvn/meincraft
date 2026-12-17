@@ -33,6 +33,7 @@ sodium                       mc1.21.1-0.8.12-neoforge   # stable release, not be
 entityculling
 lithium                      # server tick optimisations (official NeoForge build); remove first if a mod misbehaves
 immediatelyfast              # client: faster HUD, text and entity rendering, less memory churn
+simple-backups               # timed world backups (zip) on the server; config/simplebackups-common.toml. Server-side only in effect (accepts clients without it)
 
 # Quality of life (picked by Player)
 jei                          # recipe and item viewer
