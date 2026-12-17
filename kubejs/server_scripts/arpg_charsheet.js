@@ -286,7 +286,7 @@ const arpgCsMisc = (player, mech) => {
   try {
     var at = arpgAttributes(player)
     ;[['s', 'Strength'], ['d', 'Dexterity'], ['i', 'Intelligence']].forEach(a => rows.push(arpgCsRow(a[1], String(at[a[0]]),
-      `From travel nodes in your talent tree, +5 each (${at.nodes[a[0]]} node${at.nodes[a[0]] === 1 ? '' : 's'}). /arpg attributes moves points between attributes. Attributes don't change your other stats yet.`, 0)))
+      `${arpgAttrBonusText(a[0], at[a[0]])}. From travel nodes in your talent tree, +5 each (${at.nodes[a[0]]} node${at.nodes[a[0]] === 1 ? '' : 's'}). /arpg attributes moves points between attributes.`, 0)))
   } catch (e) { /* attributes script missing */ }
   rows.push(arpgCsHead('Character'))
   var zt = arpgZoneTier(player)
