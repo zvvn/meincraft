@@ -82,7 +82,7 @@
   },
   "travel_1": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -109,7 +109,7 @@
   },
   "travel_2": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -136,7 +136,7 @@
   },
   "travel_3": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -163,7 +163,7 @@
   },
   "travel_4": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -190,7 +190,7 @@
   },
   "travel_5": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -217,7 +217,7 @@
   },
   "travel_6": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -244,7 +244,7 @@
   },
   "travel_7": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -271,7 +271,7 @@
   },
   "travel_8": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -298,7 +298,7 @@
   },
   "travel_9": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -325,7 +325,7 @@
   },
   "travel_10": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -352,7 +352,7 @@
   },
   "travel_11": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -379,7 +379,7 @@
   },
   "travel_12": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -530,7 +530,7 @@
   },
   "travel_13": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -557,7 +557,7 @@
   },
   "travel_14": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -584,7 +584,7 @@
   },
   "travel_15": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -611,7 +611,7 @@
   },
   "travel_16": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -638,7 +638,7 @@
   },
   "travel_17": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -665,7 +665,7 @@
   },
   "travel_18": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -692,7 +692,7 @@
   },
   "travel_19": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -719,7 +719,7 @@
   },
   "travel_20": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -746,7 +746,7 @@
   },
   "travel_21": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -1188,7 +1188,7 @@
   },
   "travel_22": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -1215,7 +1215,7 @@
   },
   "travel_23": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -1242,7 +1242,7 @@
   },
   "travel_24": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -1269,7 +1269,7 @@
   },
   "travel_25": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -1296,7 +1296,7 @@
   },
   "travel_26": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -1323,7 +1323,7 @@
   },
   "travel_27": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -1350,7 +1350,7 @@
   },
   "travel_28": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -1377,7 +1377,7 @@
   },
   "travel_29": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -1404,7 +1404,7 @@
   },
   "travel_30": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -1846,7 +1846,7 @@
   },
   "travel_31": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -1873,7 +1873,7 @@
   },
   "travel_32": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -1900,7 +1900,7 @@
   },
   "travel_33": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -1927,7 +1927,7 @@
   },
   "travel_34": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -1954,7 +1954,7 @@
   },
   "travel_35": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -1981,7 +1981,7 @@
   },
   "travel_36": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -2008,7 +2008,7 @@
   },
   "travel_37": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -2035,7 +2035,7 @@
   },
   "travel_38": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -2062,7 +2062,7 @@
   },
   "travel_39": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -2507,7 +2507,7 @@
   },
   "travel_40": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -2534,7 +2534,7 @@
   },
   "travel_41": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -2561,7 +2561,7 @@
   },
   "travel_42": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -2588,7 +2588,7 @@
   },
   "travel_43": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -2615,7 +2615,7 @@
   },
   "travel_44": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -2642,7 +2642,7 @@
   },
   "travel_45": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -2669,7 +2669,7 @@
   },
   "travel_46": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -2696,7 +2696,7 @@
   },
   "travel_47": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -2723,7 +2723,7 @@
   },
   "travel_48": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -3165,7 +3165,7 @@
   },
   "travel_49": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -3192,7 +3192,7 @@
   },
   "travel_50": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -3219,7 +3219,7 @@
   },
   "travel_51": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -3246,7 +3246,7 @@
   },
   "travel_52": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -3273,7 +3273,7 @@
   },
   "travel_53": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -3300,7 +3300,7 @@
   },
   "travel_54": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -3327,7 +3327,7 @@
   },
   "travel_55": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -3354,7 +3354,7 @@
   },
   "travel_56": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -3381,7 +3381,7 @@
   },
   "travel_57": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -3831,7 +3831,7 @@
   },
   "travel_58": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -3858,7 +3858,7 @@
   },
   "travel_59": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -3885,7 +3885,7 @@
   },
   "travel_60": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -3912,7 +3912,7 @@
   },
   "travel_61": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -3939,7 +3939,7 @@
   },
   "travel_62": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -3966,7 +3966,7 @@
   },
   "travel_63": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -3993,7 +3993,7 @@
   },
   "travel_64": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -4020,7 +4020,7 @@
   },
   "travel_65": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -4047,7 +4047,7 @@
   },
   "travel_66": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -4508,7 +4508,7 @@
   },
   "travel_67": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -4535,7 +4535,7 @@
   },
   "travel_68": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -4562,7 +4562,7 @@
   },
   "travel_69": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -4589,7 +4589,7 @@
   },
   "travel_70": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -4616,7 +4616,7 @@
   },
   "travel_71": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -4643,7 +4643,7 @@
   },
   "travel_72": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -4670,7 +4670,7 @@
   },
   "travel_73": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -4697,7 +4697,7 @@
   },
   "travel_74": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -4724,7 +4724,7 @@
   },
   "travel_75": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -5150,7 +5150,7 @@
   },
   "travel_76": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -5177,7 +5177,7 @@
   },
   "travel_77": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -5204,7 +5204,7 @@
   },
   "travel_78": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -5231,7 +5231,7 @@
   },
   "travel_79": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -5258,7 +5258,7 @@
   },
   "travel_80": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -5285,7 +5285,7 @@
   },
   "travel_81": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -5312,7 +5312,7 @@
   },
   "travel_82": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -5339,7 +5339,7 @@
   },
   "travel_83": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -5366,7 +5366,7 @@
   },
   "travel_84": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -5800,7 +5800,7 @@
   },
   "travel_85": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -5827,7 +5827,7 @@
   },
   "travel_86": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -5854,7 +5854,7 @@
   },
   "travel_87": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -5881,7 +5881,7 @@
   },
   "travel_88": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -5908,7 +5908,7 @@
   },
   "travel_89": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -5935,7 +5935,7 @@
   },
   "travel_90": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -5962,7 +5962,7 @@
   },
   "travel_91": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -5989,7 +5989,7 @@
   },
   "travel_92": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -6016,7 +6016,7 @@
   },
   "travel_93": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -6461,7 +6461,7 @@
   },
   "travel_94": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -6488,7 +6488,7 @@
   },
   "travel_95": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -6515,7 +6515,7 @@
   },
   "travel_96": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -6542,7 +6542,7 @@
   },
   "travel_97": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -6569,7 +6569,7 @@
   },
   "travel_98": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -6596,7 +6596,7 @@
   },
   "travel_99": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -6623,7 +6623,7 @@
   },
   "travel_100": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -6650,7 +6650,7 @@
   },
   "travel_101": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -6677,7 +6677,7 @@
   },
   "travel_102": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7119,7 +7119,7 @@
   },
   "travel_103": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7146,7 +7146,7 @@
   },
   "travel_104": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7173,7 +7173,7 @@
   },
   "travel_105": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7200,7 +7200,7 @@
   },
   "travel_106": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7227,7 +7227,7 @@
   },
   "travel_107": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7254,7 +7254,7 @@
   },
   "travel_108": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7281,7 +7281,7 @@
   },
   "travel_109": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7308,7 +7308,7 @@
   },
   "travel_110": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7335,7 +7335,7 @@
   },
   "travel_111": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7761,7 +7761,7 @@
   },
   "travel_112": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7788,7 +7788,7 @@
   },
   "travel_113": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7815,7 +7815,7 @@
   },
   "travel_114": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7842,7 +7842,7 @@
   },
   "travel_115": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7869,7 +7869,7 @@
   },
   "travel_116": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7896,7 +7896,7 @@
   },
   "travel_117": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7923,7 +7923,7 @@
   },
   "travel_118": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7950,7 +7950,7 @@
   },
   "travel_119": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -7977,7 +7977,7 @@
   },
   "travel_120": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -8438,7 +8438,7 @@
   },
   "travel_121": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -8465,7 +8465,7 @@
   },
   "travel_122": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -8492,7 +8492,7 @@
   },
   "travel_123": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -8519,7 +8519,7 @@
   },
   "travel_124": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -8546,7 +8546,7 @@
   },
   "travel_125": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -8573,7 +8573,7 @@
   },
   "travel_126": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -8600,7 +8600,7 @@
   },
   "travel_127": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -8627,7 +8627,7 @@
   },
   "travel_128": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -8654,7 +8654,7 @@
   },
   "travel_129": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9080,7 +9080,7 @@
   },
   "travel_130": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9107,7 +9107,7 @@
   },
   "travel_131": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9134,7 +9134,7 @@
   },
   "travel_132": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9161,7 +9161,7 @@
   },
   "travel_133": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9188,7 +9188,7 @@
   },
   "travel_134": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9215,7 +9215,7 @@
   },
   "travel_135": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9242,7 +9242,7 @@
   },
   "travel_136": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9269,7 +9269,7 @@
   },
   "travel_137": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9296,7 +9296,7 @@
   },
   "travel_138": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9722,7 +9722,7 @@
   },
   "travel_139": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9749,7 +9749,7 @@
   },
   "travel_140": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9776,7 +9776,7 @@
   },
   "travel_141": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9803,7 +9803,7 @@
   },
   "travel_142": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9830,7 +9830,7 @@
   },
   "travel_143": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9857,7 +9857,7 @@
   },
   "travel_144": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9884,7 +9884,7 @@
   },
   "travel_145": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9911,7 +9911,7 @@
   },
   "travel_146": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -9938,7 +9938,7 @@
   },
   "travel_147": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -10383,7 +10383,7 @@
   },
   "travel_148": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -10410,7 +10410,7 @@
   },
   "travel_149": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -10437,7 +10437,7 @@
   },
   "travel_150": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -10464,7 +10464,7 @@
   },
   "travel_151": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -10491,7 +10491,7 @@
   },
   "travel_152": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -10518,7 +10518,7 @@
   },
   "travel_153": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -10545,7 +10545,7 @@
   },
   "travel_154": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -10572,7 +10572,7 @@
   },
   "travel_155": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -10599,7 +10599,7 @@
   },
   "travel_156": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11025,7 +11025,7 @@
   },
   "travel_157": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11052,7 +11052,7 @@
   },
   "travel_158": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11079,7 +11079,7 @@
   },
   "travel_159": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11106,7 +11106,7 @@
   },
   "travel_160": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11133,7 +11133,7 @@
   },
   "travel_161": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11160,7 +11160,7 @@
   },
   "travel_162": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11187,7 +11187,7 @@
   },
   "travel_163": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11214,7 +11214,7 @@
   },
   "travel_164": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11241,7 +11241,7 @@
   },
   "travel_165": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11667,7 +11667,7 @@
   },
   "travel_166": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11694,7 +11694,7 @@
   },
   "travel_167": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11721,7 +11721,7 @@
   },
   "travel_168": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11748,7 +11748,7 @@
   },
   "travel_169": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11775,7 +11775,7 @@
   },
   "travel_170": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11802,7 +11802,7 @@
   },
   "travel_171": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11829,7 +11829,7 @@
   },
   "travel_172": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11856,7 +11856,7 @@
   },
   "travel_173": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -11883,7 +11883,7 @@
   },
   "travel_174": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12269,7 +12269,7 @@
   },
   "travel_175": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12296,7 +12296,7 @@
   },
   "travel_176": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12323,7 +12323,7 @@
   },
   "travel_177": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12350,7 +12350,7 @@
   },
   "travel_178": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12412,7 +12412,7 @@
   },
   "travel_179": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12439,7 +12439,7 @@
   },
   "travel_180": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12466,7 +12466,7 @@
   },
   "travel_181": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12493,7 +12493,7 @@
   },
   "travel_182": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12520,7 +12520,7 @@
   },
   "travel_183": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12547,7 +12547,7 @@
   },
   "travel_184": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12574,7 +12574,7 @@
   },
   "travel_185": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12601,7 +12601,7 @@
   },
   "travel_186": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12664,7 +12664,7 @@
   },
   "travel_187": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12691,7 +12691,7 @@
   },
   "travel_188": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12788,7 +12788,7 @@
   },
   "travel_189": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12815,7 +12815,7 @@
   },
   "travel_190": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12842,7 +12842,7 @@
   },
   "travel_191": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12869,7 +12869,7 @@
   },
   "travel_192": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12896,7 +12896,7 @@
   },
   "travel_193": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12923,7 +12923,7 @@
   },
   "travel_194": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12950,7 +12950,7 @@
   },
   "travel_195": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -12977,7 +12977,7 @@
   },
   "travel_196": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13004,7 +13004,7 @@
   },
   "travel_197": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13031,7 +13031,7 @@
   },
   "travel_198": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13129,7 +13129,7 @@
   },
   "travel_199": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13156,7 +13156,7 @@
   },
   "travel_200": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13183,7 +13183,7 @@
   },
   "travel_201": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13210,7 +13210,7 @@
   },
   "travel_202": {
     "title": "+5 Intelligence",
-    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Intelligence unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13237,7 +13237,7 @@
   },
   "travel_203": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13264,7 +13264,7 @@
   },
   "travel_204": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13334,7 +13334,7 @@
   },
   "travel_205": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13361,7 +13361,7 @@
   },
   "travel_206": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13388,7 +13388,7 @@
   },
   "travel_207": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13415,7 +13415,7 @@
   },
   "travel_208": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13442,7 +13442,7 @@
   },
   "travel_209": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13469,7 +13469,7 @@
   },
   "travel_210": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13524,7 +13524,7 @@
   },
   "travel_211": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13551,7 +13551,7 @@
   },
   "travel_212": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13629,7 +13629,7 @@
   },
   "travel_213": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13656,7 +13656,7 @@
   },
   "travel_214": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13683,7 +13683,7 @@
   },
   "travel_215": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13710,7 +13710,7 @@
   },
   "travel_216": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13780,7 +13780,7 @@
   },
   "travel_217": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13807,7 +13807,7 @@
   },
   "travel_218": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13834,7 +13834,7 @@
   },
   "travel_219": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13861,7 +13861,7 @@
   },
   "travel_220": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13888,7 +13888,7 @@
   },
   "travel_221": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -13915,7 +13915,7 @@
   },
   "travel_222": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14005,7 +14005,7 @@
   },
   "travel_223": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14032,7 +14032,7 @@
   },
   "travel_224": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14059,7 +14059,7 @@
   },
   "travel_225": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14086,7 +14086,7 @@
   },
   "travel_226": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14113,7 +14113,7 @@
   },
   "travel_227": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14140,7 +14140,7 @@
   },
   "travel_228": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14167,7 +14167,7 @@
   },
   "travel_229": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14194,7 +14194,7 @@
   },
   "travel_230": {
     "title": "+5 Strength",
-    "description": "Travel node: +5 to an attribute, Strength unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Strength unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14221,7 +14221,7 @@
   },
   "travel_231": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14248,7 +14248,7 @@
   },
   "travel_232": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14310,7 +14310,7 @@
   },
   "travel_233": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14337,7 +14337,7 @@
   },
   "travel_234": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14364,7 +14364,7 @@
   },
   "travel_235": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14391,7 +14391,7 @@
   },
   "travel_236": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14418,7 +14418,7 @@
   },
   "travel_237": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14445,7 +14445,7 @@
   },
   "travel_238": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14543,7 +14543,7 @@
   },
   "travel_239": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14570,7 +14570,7 @@
   },
   "travel_240": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14597,7 +14597,7 @@
   },
   "travel_241": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14624,7 +14624,7 @@
   },
   "travel_242": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14651,7 +14651,7 @@
   },
   "travel_243": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14678,7 +14678,7 @@
   },
   "travel_244": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14740,7 +14740,7 @@
   },
   "travel_245": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14767,7 +14767,7 @@
   },
   "travel_246": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14794,7 +14794,7 @@
   },
   "travel_247": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
@@ -14821,7 +14821,7 @@
   },
   "travel_248": {
     "title": "+5 Dexterity",
-    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. /arpg attributes shows your attributes and lets you move points between them.",
+    "description": "Travel node: +5 to an attribute, Dexterity unless you change it. Strength gives life and melee damage, Dexterity arrow damage and attack speed, Intelligence mana and spell power. /arpg attributes shows yours and moves points between them.",
     "icon": {
       "type": "item",
       "data": {
