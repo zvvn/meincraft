@@ -4,7 +4,8 @@ Re-run after editing (tools/gen_skill_trees.py also reads UNIQUES for the shared
     python3 -I tools/gen_uniques.py
 
 Writes kubejs/server_scripts/arpg_uniques_data.js:
-  ARPG_UNIQUES = { id: { name, boss, give } }   give = the item argument for /give (1.21 component syntax)
+  ARPG_UNIQUES = { id: { name, boss, slot, level, give } }   give = the item argument for /give (1.21 component syntax);
+  level = the level arpg_gear_lock.js asks for (LEVELS below; 0 = the base item's gear tier)
 The mechanics go into ARPG_ASC_FX (arpg_ascendancy_data.js) under the tag arpg_un_<id>; kubejs/server_scripts/
 arpg_uniques.js adds that tag while the item is worn (armor) or held in the main hand (weapons).
 Effect tuples are the same as the keystone ones (see ASC_FX in gen_skill_trees.py).
@@ -62,7 +63,105 @@ UNIQUES = {
    "flavor": "What it catches, it does not let go.",
    "stats": [(AA + "arrow_damage", 0.25, "add_multiplied_total"), (AA + "draw_speed", 0.10, "add_multiplied_total")],
    "fx": [("hit_effect", "minecraft:slowness", 3, 2, 1.0, "arrow"), ("hit_effect", "minecraft:glowing", 5, 0, 1.0, "arrow"), ("dmg", 1.3, "slowed")]},
+ # ---- Bosses of the ladder that had no unique (level = the boss's recommended level in the progression plan).
+ # Bosses that come in groups (Knight Phantoms, Elder Guardians) and the Warden (also The Listener and the
+ # chapter 4 escape) are left out, because every one of them would roll the drop.
+ "wrought_bulwark": {
+   "name": "Bulwark of the Wroughtnaut", "item": "minecraft:iron_chestplate", "slot": "chest", "boss": "mowziesmobs:ferrous_wroughtnaut",
+   "flavor": "The hall remembers every blow it took.",
+   "stats": [(MC + "armor", 7, "add_value"), (MC + "armor_toughness", 1, "add_value"), (MC + "knockback_resistance", 0.2, "add_value")],
+   "fx": [("taken", 0.9, "melee"), ("retaliate", "minecraft:slowness", 2, 0)]},
+ "frostmaw_mantle": {
+   "name": "Mantle of Frostmaw", "item": "minecraft:iron_helmet", "slot": "head", "boss": "mowziesmobs:frostmaw",
+   "flavor": "Still cold enough to crack stone.",
+   "stats": [(MC + "armor", 3, "add_value"), (MC + "max_health", 2, "add_value"), (IS + "ice_spell_power", 0.15, "add_multiplied_base")],
+   "fx": [("taken", 0.8, "ice"), ("hit_effect", "minecraft:slowness", 2, 0, 0.3, "direct")]},
+ "sunblessed_mask": {
+   "name": "Sunblessed Mask", "item": "minecraft:golden_helmet", "slot": "head", "boss": "mowziesmobs:umvuthi",
+   "flavor": "The sun does not set on the faithful.",
+   "stats": [(MC + "armor", 3, "add_value"), (IS + "holy_spell_power", 0.15, "add_multiplied_base"), (IS + "max_mana", 30, "add_value")],
+   "fx": [("kill_effect", "minecraft:regeneration", 3, 0), ("leech", 0.03, "spell:holy")]},
+ "minoshroom_charge": {
+   "name": "Charge of the Minoshroom", "item": "minecraft:diamond_axe", "slot": "mainhand", "boss": "twilightforest:minoshroom",
+   "flavor": "Lower the head. Do not stop.",
+   "stats": [(MC + "attack_damage", 9, "add_value"), (MC + "attack_speed", -3.0, "add_value")],
+   "fx": [("dmg", 1.25, "melee+sprinting"), ("splash", 0.3, 2, "melee")]},
+ "hydra_heart": {
+   "name": "Hydra Heart", "item": "minecraft:diamond_chestplate", "slot": "chest", "boss": "twilightforest:hydra",
+   "flavor": "Cut one away and two grow back.",
+   "stats": [(MC + "armor", 8, "add_value"), (MC + "armor_toughness", 2, "add_value"), (MC + "max_health", 4, "add_value")],
+   "fx": [("kill_heal", 0.03), ("ignite", 3, 0.3, "melee")]},
+ "alpha_hide": {
+   "name": "Hide of the Alpha Yeti", "item": "minecraft:diamond_leggings", "slot": "legs", "boss": "twilightforest:alpha_yeti",
+   "flavor": "The cave was his. Now the cold is yours.",
+   "stats": [(MC + "armor", 6, "add_value"), (MC + "armor_toughness", 2, "add_value"), (MC + "knockback_resistance", 0.2, "add_value")],
+   "fx": [("taken", 0.8, "ice"), ("retaliate", "minecraft:slowness", 3, 1)]},
+ "snow_diadem": {
+   "name": "Diadem of the Snow Queen", "item": "minecraft:diamond_helmet", "slot": "head", "boss": "twilightforest:snow_queen",
+   "flavor": "Every winter kneels to her.",
+   "stats": [(MC + "armor", 3, "add_value"), (IS + "ice_spell_power", 0.25, "add_multiplied_base"), (IS + "max_mana", 60, "add_value"),
+             (IS + "cooldown_reduction", 0.05, "add_multiplied_base")],
+   "fx": [("hit_effect", "minecraft:slowness", 3, 1, 1.0, "spell:ice"), ("dmg", 1.2, "slowed")]},
+ "slider_greaves": {
+   "name": "Unmoving Greaves of the Slider", "item": "minecraft:netherite_boots", "slot": "feet", "boss": "aether:slider",
+   "flavor": "It moved only when it chose to.",
+   "stats": [(MC + "armor", 3, "add_value"), (MC + "armor_toughness", 3, "add_value"), (MC + "knockback_resistance", 0.3, "add_value")],
+   "fx": [("hurt_effect", "minecraft:resistance", 3, 1, 0.2), ("taken", 0.85, "still")]},
+ "valkyrie_edge": {
+   "name": "Edge of the Valkyrie Queen", "item": "minecraft:netherite_sword", "slot": "mainhand", "boss": "aether:valkyrie_queen",
+   "flavor": "Strike from above, and never land.",
+   "stats": [(MC + "attack_damage", 9, "add_value"), (MC + "attack_speed", -2.4, "add_value"), (AA + "crit_chance", 0.05, "add_value")],
+   "fx": [("dmg", 1.25, "melee+airborne"), ("hit_buff", "minecraft:speed", 3, 0, 0.3, "melee")]},
+ "sun_corona": {
+   "name": "Corona of the Sun Spirit", "item": "minecraft:netherite_helmet", "slot": "head", "boss": "aether:sun_spirit",
+   "flavor": "A small sun, kept on a short leash.",
+   "stats": [(MC + "armor", 3, "add_value"), (MC + "armor_toughness", 3, "add_value"), (IS + "fire_spell_power", 0.25, "add_multiplied_base"),
+             (IS + "holy_spell_power", 0.15, "add_multiplied_base"), (IS + "max_mana", 80, "add_value")],
+   "fx": [("ignite", 4, 1.0, "spell"), ("kill_ignite", 4, 4)]},
+ "remnant_sandstride": {
+   "name": "Sandstride of the Remnant", "item": "minecraft:netherite_leggings", "slot": "legs", "boss": "cataclysm:ancient_remnant",
+   "flavor": "The desert walks where it pleases.",
+   "stats": [(MC + "armor", 6, "add_value"), (MC + "armor_toughness", 3, "add_value"), (MC + "max_health", 6, "add_value")],
+   "fx": [("hit_effect", "minecraft:slowness", 2, 1, 0.3, "direct"), ("dmg", 1.15, "slowed")]},
+ "dragonbreath": {
+   "name": "Dragonbreath Longbow", "item": "minecraft:bow", "slot": "mainhand", "boss": "minecraft:ender_dragon",
+   "flavor": "Strung with a sinew that never cooled.",
+   "stats": [(AA + "arrow_damage", 0.35, "add_multiplied_total"), (AA + "draw_speed", 0.10, "add_multiplied_total"), (AA + "crit_chance", 0.05, "add_value")],
+   "fx": [("hit_effect", "minecraft:wither", 4, 1, 1.0, "arrow"), ("dmg", 1.2, "arrow+far")]},
+ "guardian_aegis": {
+   "name": "Aegis of the Ender Guardian", "item": "minecraft:netherite_chestplate", "slot": "chest", "boss": "cataclysm:ender_guardian",
+   "flavor": "It kept the gate for an age. Now it keeps you.",
+   "stats": [(MC + "armor", 9, "add_value"), (MC + "armor_toughness", 4, "add_value"), (MC + "knockback_resistance", 0.2, "add_value"),
+             (MC + "max_health", 8, "add_value")],
+   "fx": [("taken", 0.85, "magic"), ("aura", "minecraft:resistance", 0, 8)]},
+ "witherbound": {
+   "name": "Witherbound Blade", "item": "minecraft:netherite_sword", "slot": "mainhand", "boss": "minecraft:wither",
+   "flavor": "Three heads, one hunger.",
+   "stats": [(MC + "attack_damage", 11, "add_value"), (MC + "attack_speed", -2.4, "add_value"), (AA + "life_steal", 0.05, "add_value")],
+   "fx": [("hit_effect", "minecraft:wither", 4, 1, 1.0, "melee"), ("dmg", 1.2, "cursed")]},
+ "maledictus_cowl": {
+   "name": "Cowl of Maledictus", "item": "minecraft:netherite_helmet", "slot": "head", "boss": "cataclysm:maledictus",
+   "flavor": "The curse outlived the cursed.",
+   "stats": [(MC + "armor", 4, "add_value"), (MC + "armor_toughness", 4, "add_value"), (IS + "spell_power", 0.20, "add_multiplied_base"),
+             (IS + "summon_damage", 0.20, "add_multiplied_base"), (IS + "max_mana", 100, "add_value")],
+   "fx": [("kill_spread", "minecraft:wither", 4, 1, 5), ("leech", 0.03, "spell")]},
+ "scylla_tidebreaker": {
+   "name": "Tidebreaker of Scylla", "item": "minecraft:trident", "slot": "mainhand", "boss": "cataclysm:scylla",
+   "flavor": "The sea does not forgive. It drowns.",
+   "stats": [(MC + "attack_damage", 12, "add_value"), (MC + "attack_speed", -2.6, "add_value")],
+   "fx": [("splash", 0.5, 3, "melee"), ("hit_effect", "minecraft:slowness", 3, 2, 1.0, "melee")]},
 }
+
+# Level needed to wear or wield each unique (arpg_gear_lock.js reads it instead of the base item's tier).
+# Boss uniques use the boss's recommended level; Oath of the Ninth Crew is a chapter 3 quest reward.
+LEVELS = {
+    "wrought_bulwark": 16, "frostmaw_mantle": 17, "sunblessed_mask": 18, "naga_girdle": 19, "lich_crown": 22,
+    "crew_oath": 25, "minoshroom_charge": 25, "hydra_heart": 27, "ghastflame_crown": 31, "alpha_hide": 31,
+    "snow_diadem": 33, "heartforge_plate": 46, "harbinger_overclock": 46, "slider_greaves": 50, "valkyrie_edge": 55,
+    "sun_corona": 60, "remnant_sandstride": 66, "ignis_penance": 70, "leviathan_maw": 75, "dragonbreath": 78,
+    "guardian_aegis": 82, "witherbound": 86, "maledictus_cowl": 90, "scylla_tidebreaker": 92,
+}
+# A unique missing from LEVELS keeps its base item's tier.
 
 
 def text(t, color="gray", italic=False):
@@ -71,11 +170,13 @@ def text(t, color="gray", italic=False):
     return "'" + s + "'"
 
 
-def give_arg(uid, u, fx_lines):
+def give_arg(uid, u, fx_lines, level=0):
     mods = ",".join(
         f'{{type:"{a}",id:"arpg:unique_{uid}_{i}",amount:{v}d,operation:"{op}",slot:"{u["slot"]}"}}'
         for i, (a, v, op) in enumerate(u["stats"]))
     lore = [text(u["flavor"], "dark_gray", True)] + [text(line, "gold") for line in fx_lines]
+    if level:
+        lore.append(text(f"Unique: requires level {level}", "yellow"))
     return (f'{u["item"]}[minecraft:custom_name={text(u["name"], COLOR)},'
             f'minecraft:lore=[{",".join(lore)}],'
             f'minecraft:attribute_modifiers={{modifiers:[{mods}]}},'
@@ -90,7 +191,9 @@ def main():
     out = {}
     for uid, u in UNIQUES.items():
         lines = [x.strip().rstrip(".") + "." for x in gst.fx_text(u["fx"]).split(". ") if x.strip(" .")]
-        out[uid] = {"name": u["name"], "boss": u["boss"], "slot": u["slot"], "give": give_arg(uid, u, lines)}
+        level = LEVELS.get(uid, 0)
+        out[uid] = {"name": u["name"], "boss": u["boss"], "slot": u["slot"], "level": level,
+                    "give": give_arg(uid, u, lines, level)}
     path = os.path.join(ROOT, "kubejs", "server_scripts", "arpg_uniques_data.js")
     with open(path, "w") as f:
         f.write("// Generated by tools/gen_uniques.py. Do not edit by hand.\n")
