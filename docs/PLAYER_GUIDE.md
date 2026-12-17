@@ -997,8 +997,8 @@ Like Path of Exile's maps: an endgame item that opens a private layout of random
 - **Loot chests:** every map has a chest in one of its rooms, often two (Rare maps always two). The first player to open one fills it for everyone: materials from every realm's mods, potions and elixirs, inks, Apotheosis materials, spell scrolls, a chance of a sigil, affixed gear (Mythic possible), and sometimes a jewel and a skill gem. Item quantity adds more of everything, item rarity makes the gear better, and higher map tiers give more.
 - **Completing a map:** kill the boss. Everyone inside gets gold, 1 to 3 skill gems, a jewel, XP, maps and a chance at a Scroll of Unlearning, and an exit pad appears by the boss.
 - **The Map Device:** your hideout has one (a dark stone altar with a purple ring) near the Stash. Right-click it for its screen: the top row shows the open maps you can enter (yours and your party's), the bottom row shows the maps in your bags, and the middle row has help and **Close your map**. Sneak and right-click for the same in chat.
-- **Opening a map:** click a map in the Device's bottom row (or hold it and use `/map open` at the Device). The map is used up.
-- **Going in:** click the map in the Device's top row (or **[Enter]** in chat). Each entry uses one of the map's **6 portals**, including coming back after a death. Your FTB Teams party can enter your map from the Map Device in their own hideout.
+- **Opening a map:** click a map in the Device's bottom row (or hold it and use `/map open` at the Device). The map is used up. If generation fails or a restart interrupts it, the map returns to your inventory or Lost & Found. Offline players receive it on their next login.
+- **Going in:** click the map in the Device's top row (or **[Enter]** in chat). Each entry uses one of the map's **6 portals**, including coming back after a death. Only the player opening the map needs to meet its level and story requirements. FTB Teams party members of any level can join from the Map Device in their own hideout.
 - **Going home:** step back onto the crying obsidian pad at the entrance, or type `/map leave`.
 - **Closing a map:** click **Close your map** on the Device twice, or type `/map close`. It ends the map at once and sends anyone inside home.
 - **One map at a time** per player. Opening a new map closes your old one by itself when it's complete or out of portals and nobody is inside; otherwise close it first. A map also closes 60 minutes after it opens, 10 minutes after it's complete, or 10 seconds after it's empty with no portals left. Anyone still inside goes home.
@@ -1058,6 +1058,7 @@ The character sheet is a key, not a command: press **C**.
 
 | Command | What it does |
 | --- | --- |
+| `/arpg trialkey` | Replace a lost key after completing the active challenge for your class. Check your inventory and Lost & Found first. Replacements are personal and limited to one per minute. |
 | `/arpg lostfound` | Your Lost & Found: lists items that didn't fit in your inventory and claims what fits now. `/arpg stash` is the old name and still works |
 | `/arpg compass` | A new Marrow's Compass, if you lost yours |
 | `/arpg realmtown info` | Where each realm town is (Cinderhold so far) and whether it's built |

@@ -406,6 +406,10 @@ def main() -> None:
     rewards = js_keys(ROOT / "kubejs" / "server_scripts" / "arpg_quests.js", "ARPG_QUEST_REWARDS")
     check_quests(rewards)
     check_scripts()
+    recovery = ROOT / "tools" / "ci" / "test_recovery.mjs"
+    result = subprocess.run(["node", "--test", str(recovery)], capture_output=True, text=True)
+    if result.returncode:
+        err(f"{rel(recovery)}: trial and map recovery tests failed:\n{result.stdout}{result.stderr}")
     tags = check_skill_trees()
     check_fx(tags)
     check_selftest_ids()

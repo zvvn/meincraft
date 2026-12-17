@@ -378,6 +378,53 @@ const arpgMpPutSpot = (rec, key, m) => {
 }
 const arpgMpSpot = (rec, key) => ({ x: rec.getInt(key + 'x'), y: rec.getInt(key + 'y'), z: rec.getInt(key + 'z') })
 
+// Keep the exact consumed stack with the build until it opens. Failed builds move it
+// to an owner queue indexed by plot, so a late callback cannot refund the same map twice.
+const ArpgMpStack = Java.loadClass('net.minecraft.world.item.ItemStack')
+const arpgMpDeliverRefunds = (player) => {
+  const server = player.server, pd = server.persistentData
+  const key = 'arpg_map_refunds_' + String(player.uuid)
+  if (!pd.contains(key) || !player.isAlive() || player.isRemoved()) return
+  const queue = pd.getCompound(key)
+  const ids = []
+  queue.getAllKeys().forEach(k => ids.push(String(k)))
+  ids.forEach(id => {
+    var stack = ArpgMpStack.parse(server.registryAccess(), queue.getCompound(id)).orElse(ArpgMpStack.EMPTY)
+    if (stack.isEmpty() || !arpgGive(player, stack)) {
+      console.error(`[maps] could not deliver refund for plot ${id}, kept for next login`)
+      return
+    }
+    queue.remove(id)
+    player.tell(Text.gold('Your interrupted map was returned to your inventory or Lost & Found.'))
+  })
+  if (queue.isEmpty()) pd.remove(key)
+}
+
+PlayerEvents.loggedIn(event => arpgMpDeliverRefunds(event.player))
+PlayerEvents.respawned(event => arpgMpDeliverRefunds(event.player))
+
+const arpgMpAbort = (server, slot) => {
+  const rec = arpgMpGet(server, slot)
+  if (!rec || String(rec.getString('state')) !== 'gen') return false
+  arpgMpForceload(server, slot, false)
+  const owner = String(rec.getString('owner'))
+  const pd = server.persistentData, key = 'arpg_map_refunds_' + owner
+  if (rec.contains('refund')) {
+    if (!pd.contains(key)) pd.put(key, new ArpgMpCompound())
+    pd.getCompound(key).put(String(slot), rec.getCompound('refund'))
+  }
+  arpgMpAll(server).remove(String(slot))
+  const player = arpgHoOnline(server, owner)
+  if (player) arpgMpDeliverRefunds(player)
+  return true
+}
+
+// Scheduled generation never carries across a server restart.
+ServerEvents.loaded(event => {
+  const server = event.server
+  arpgMpSlots(server).forEach(slot => arpgMpAbort(server, slot))
+})
+
 // Builds a map in a new plot. owner: { uuid, name } (or a made-up one for the self-test). done(slot, why):
 // slot >= 0 when the map is open, -1 with a reason when it failed (the record is then removed).
 const arpgMpBuild = (server, d, owner, done) => {
@@ -394,21 +441,28 @@ const arpgMpBuild = (server, d, owner, done) => {
   rec.putString('mods', d.mods.join(',')); rec.putString('title', arpgMpTitle(d)); rec.putString('color', ARPG_MAPS.RARITIES[d.rarity].color)
   rec.putInt('iiq', st.iiq); rec.putInt('iir', st.iir); rec.putInt('portals', st.portals)
   rec.putLong('opened', arpgMpNow(server))
+  if (owner.held) {
+    var one = owner.held.copy()
+    one.setCount(1)
+    rec.put('refund', one.save(server.registryAccess()))
+    owner.held.shrink(1)
+  }
   arpgMpAll(server).put(String(slot), rec)
   const c = arpgMpCentre(slot)
   const fail = (why) => {
-    arpgMpAll(server).remove(String(slot))
-    try { arpgMpForceload(server, slot, false) } catch (e) { /* nothing loaded */ }
+    arpgMpAbort(server, slot)
     console.error(`[maps] plot ${slot} (${d.theme}) failed: ${why}`)
     done(-1, why)
   }
-  arpgMpForceload(server, slot, true)
+  try { arpgMpForceload(server, slot, true) } catch (e) { fail(String(e)); return }
   server.scheduleInTicks(ARPG_MAPS.GEN_WAIT, () => {
+    if (!arpgMpGet(server, slot)) return
     try {
       arpgRun(server, `${arpgMpExec(ARPG_MAPS.DIM)}place jigsaw arpg:maps/${d.theme}/start arpg:anchor ${ARPG_MAPS.DEPTH} ${c.x} ${ARPG_MAPS.FLOOR_Y} ${c.z}`)
     } catch (e) { fail(`place jigsaw: ${e}`); return }
     var tries = 0
     var scan = () => {
+      if (!arpgMpGet(server, slot)) return
       try {
         var marks = arpgMpMarkers(level, slot, false)
         var plan = arpgMpPlan(marks)
@@ -434,10 +488,11 @@ const arpgMpBuild = (server, d, owner, done) => {
         arpgMmPopulate(server, slot, d, plan, (count) => {
           var r2 = arpgMpGet(server, slot)
           if (!r2) { done(-1, 'closed while it was being built'); return }
+          arpgMpForceload(server, slot, false)
+          r2.remove('refund')
           r2.putString('state', 'open')
           r2.putLong('opened', arpgMpNow(server))
           r2.putInt('monsters', count)
-          arpgMpForceload(server, slot, false)
           console.info(`[maps] plot ${slot} open: ${d.theme} tier ${d.tier} ${d.rarity} for ${owner.name}, ${marks.length} markers, ` +
             `${plan.packs.length} monster spots, ${count} monsters, boss at ${plan.boss.x} ${plan.boss.y} ${plan.boss.z}`)
           done(slot, null)
@@ -533,16 +588,11 @@ const arpgMpOpenStack = (player, held) => {
     console.error(`[maps] dimension ${ARPG_MAPS.DIM} is missing: is kubejs/data/arpg/dimension/maps.json on the server?`)
     return 0
   }
-  const spec = held.copy()
-  held.shrink(1)
   player.tell(Text.gold('The Map Device draws the map in. The way is opening...'))
-  arpgMpBuild(server, d, { uuid: me, name: String(player.username) }, (slot, err) => {
+  arpgMpBuild(server, d, { uuid: me, name: String(player.username), held: held }, (slot, err) => {
     var p = arpgHoOnline(server, me)
     if (slot < 0) {
-      if (p) {
-        arpgGive(p, spec)
-        p.tell(Text.red(`The map could not open (${err}). It is back in your bags; please report this.`))
-      }
+      if (p) p.tell(Text.red(`The map could not open (${err}). Please report this.`))
       return
     }
     if (!p) return
@@ -568,6 +618,7 @@ const arpgMpEnter = (player, want) => {
   const server = player.server
   if (arpgMpIn(player)) { player.tell(Text.red('You are already in a map.')); return 0 }
   if (!arpgMpAtDevice(player)) { player.tell(Text.red('Stand at the Map Device in your hideout to enter a map.')); return 0 }
+  // Tier checks apply only to opening a map. Friends of any level may join.
   const list = arpgMpEnterable(player)
   const slot = want != null ? (list.indexOf(want) >= 0 ? want : -1) : (list.length ? list[0] : -1)
   if (slot < 0) { player.tell(Text.red(want != null ? 'That map is closed, or it is not yours or your party\'s.' : 'You have no open map to enter.')); return 0 }
@@ -630,6 +681,7 @@ const arpgMpPlayersIn = (server, slot) => {
 const arpgMpClose = (server, slot, why) => {
   const rec = arpgMpGet(server, slot)
   if (!rec) return false
+  if (String(rec.getString('state')) === 'gen') return arpgMpAbort(server, slot)
   arpgMpAll(server).remove(String(slot))
   arpgRun(server, `bossbar remove arpg:map_${slot}`)
   arpgMpPlayersIn(server, slot).forEach(p => arpgMpSendBack(p, Text.gray(why || 'The map collapses around you.')))
@@ -655,8 +707,8 @@ ServerEvents.tick(event => {
     var state = String(rec.getString('state'))
     var opened = Number(rec.getLong('opened'))
     if (state === 'gen') {
-      // built maps leave this state within a few seconds; one stuck here was cut off by a restart
-      if (now - opened > 20 * 60) { arpgMpAll(server).remove(String(slot)); console.warn(`[maps] plot ${slot}: dropped, never finished building`) }
+      // Catch stalled builds and callbacks lost to a script reload.
+      if (now - opened > 20 * 60) { arpgMpAbort(server, slot); console.warn(`[maps] plot ${slot}: dropped, never finished building`) }
       return
     }
     if (now - opened > ARPG_MAPS.LIFETIME) { arpgMpClose(server, slot, 'Time is up: the map collapses.'); return }

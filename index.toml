@@ -2582,7 +2582,7 @@ hash = "f3e92ab0694e501e18df94f731abf2d7cd472240837c17568e2d5d04b36d241d"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_classes.js"
-hash = "1aec741eb157e8f5a97a6b373a522adb5650c8f01779c34804f600f29c808574"
+hash = "c58c3bf8d8fb152aef33f19160db8ab87b609c07c8155b7260cd799899293c64"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_combat_mode.js"
@@ -2590,7 +2590,7 @@ hash = "986025ccc8d4a40ba87f048fd37be6d9bc41e68d2ae0252f2b288a365981976f"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_commands.js"
-hash = "310bbccf512c5cad36c3f5c8ce466be70efae06f73c43c33a8706e1cdf5ed72c"
+hash = "20ffd85eb0045ba975074b3ca6c1be0cf21abca7de0a6b74f96d9eb6f3519d27"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_compass.js"
@@ -2662,7 +2662,7 @@ hash = "cbd4884dfe41dd8055b43ba8f5d89602e38432405b11f204b0de79bcf45a14d7"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_maps.js"
-hash = "ceeca7c81d6c62b0395cbf94e03292755d13f86e9f9ea8e96c018c29d7c66a4c"
+hash = "3ffa2d5c50c0c1ece6bc5150d20e1b61fa5d026574b298b8f85e903a58b4fed3"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_maps_chests.js"
@@ -2678,7 +2678,7 @@ hash = "472383f99d1ef40f71042dc0d881fd3fb5c1ea4280f9ad33b485c7305e5d3d16"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_maps_monsters.js"
-hash = "0ddba1550a5474b80050fca360864720b9d9cb3ee289aaafff335e93606d6e93"
+hash = "6849acfa8079621f2ccbc445155e70706e4236430971f87df9b93dc03c5ef3c6"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_maps_shop.js"
@@ -2774,7 +2774,7 @@ hash = "b699bc64a17477c22932d058c6f2a188f6749ebe4327e98f35ce037d144ad5f5"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_trials.js"
-hash = "101ee8eb42cc8df63f48dac21001c548bb0134030018ddbeaca0dcc40f64ff37"
+hash = "24ee3dd6010b8b614948fb963e573aa5025d69dc3f2ade4462c02f819b25f537"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_uniques.js"

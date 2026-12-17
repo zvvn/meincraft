@@ -73,6 +73,20 @@ PlayerEvents.loggedIn(event => {
   const player = event.player
   const pd = player.persistentData
   const was = pd.getInt('arpg_tree_version')
+  // Version 7 used the old class:1 cache even though trial 1 changed from 5 to 3 points.
+  // Repair already migrated characters too, without running the full tree refund again.
+  if (pd.getInt('arpg_asc_layers') === 1 && !pd.getBoolean('arpg_trial1_repriced')) {
+    // A root plus two already-spent majors costs 5. Refund only over-budget builds.
+    var oldClass = arpgClassOf(player)
+    var majors = 0
+    player.tags.forEach(t => { if (String(t).startsWith('arpg_ax_')) majors++ })
+    if (was === 7 && oldClass && majors > 1) {
+      arpgRun(player.server, `${ARPG_SKILLS} skills reset ${player.username} arpg:asc_${oldClass}`)
+      player.tell(Text.gold('Trial 1 grants three points. Your overspent Ascendancy has been refunded.'))
+    }
+    pd.remove('arpg_asc_class')
+    pd.putBoolean('arpg_trial1_repriced', true)
+  }
   if (was >= ARPG_TREE_VERSION) return
   pd.putInt('arpg_tree_version', ARPG_TREE_VERSION)
   const s = player.server, n = player.username, cat = ARPG.CATEGORY
