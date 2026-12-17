@@ -82,6 +82,19 @@ const arpgStData = (st) => {
 
   // Bosses and dimensions in 00_arpg_config.js
   Object.keys(ARPG.BOSSES).forEach(id => check('boss', id, arpgStHasIn(ents, id)))
+  // Boss ladder (arpg_ladder_data.js), the Listener (arpg_listener.js) and Zone Champions (arpg_champions_data.js)
+  Object.keys(ARPG_LADDER.BOSSES).filter(k => k.indexOf('tag:') !== 0).forEach(id => check('ladder_boss', id, arpgStHasIn(ents, id)))
+  Object.keys(ARPG_LADDER.BOSSES).forEach(k => check('ladder_rung', k, !!ARPG_LADDER.RUNGS[ARPG_LADDER.BOSSES[k].rung - 1]))
+  ARPG_LISTENER.LOOT.forEach(l => check('listener_loot', l[0], arpgStHasIn(items, l[0])))
+  ARPG_LISTENER.ADDS.forEach(a => check('listener_add', a[0], arpgStHasIn(ents, a[0])))
+  check('listener_unique', ARPG_LISTENER.UNIQUE, !!ARPG_UNIQUES[ARPG_LISTENER.UNIQUE])
+  Object.keys(ARPG_CHAMPIONS).forEach(t => ARPG_CHAMPIONS[t].forEach(c => {
+    check('champion', `${c[0]} ${c[2]}`, arpgStHasIn(ents, c[2]))
+    if (c[4]) check('champion_retinue', `${c[0]} ${c[4][0]}`, arpgStHasIn(ents, c[4][0]))
+    c[3].forEach(k => check('champion_mod', `${c[0]} ${k}`, !!ARPG_PK_MODS[k]))
+  }))
+  ;['wastes', 'the_listener', 'champion_first', 'champion_ten', 'champion_all_zones']
+    .forEach(a => check('advancement', 'arpg:realm/' + a, server.getAdvancements().get(ArpgRL.parse('arpg:realm/' + a)) != null))
   var dims = []
   server.levelKeys().forEach(k => dims.push(String(k.location())))
   Object.keys(ARPG.DIMENSION_XP).concat(Object.keys(ARPG.DIMENSION_GATES))

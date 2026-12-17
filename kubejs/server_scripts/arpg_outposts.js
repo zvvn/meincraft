@@ -31,12 +31,13 @@ const ARPG_OUTPOST_CFG = {
   MAX_SLOPE: 3,                 // highest minus lowest ground across the footprint
   FILL_DEPTH: 6,                // how far down holes under the ground layer get filled
   SCAN_UP: 6, SCAN_DOWN: 20,    // ground search around the player's height
-  WASTES_DIST: 1500             // Last Light is placed at least this far (blocks) from Lanternfall
+  WASTES_DIST: ARPG.WASTES.dist // Last Light is placed in the Forsaken Wastes (00_arpg_config.js)
 }
 
+// Measured from the town's centre, the same as the Forsaken Wastes' line (arpgWastesDist, 00_arpg_config.js).
 const arpgOutpostFarFromTown = (p, dist) => {
   const t = arpgTownState(p.server)
-  return !t || Math.hypot(p.x - t.x, p.z - t.z) >= dist
+  return !t || Math.hypot(p.x - (t.x + ARPG_TOWN.size / 2), p.z - (t.z + ARPG_TOWN.size / 2)) >= dist
 }
 
 const arpgOutpostState = (server, key) => {

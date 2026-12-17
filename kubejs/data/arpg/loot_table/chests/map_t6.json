@@ -7,7 +7,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:quartz",
-          "weight": 20,
+          "weight": 17,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -22,7 +22,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:magma_cream",
-          "weight": 12,
+          "weight": 10,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -37,7 +37,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:blaze_powder",
-          "weight": 12,
+          "weight": 10,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -52,7 +52,7 @@
         {
           "type": "minecraft:item",
           "name": "twilightforest:raw_ironwood",
-          "weight": 20,
+          "weight": 17,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -67,7 +67,7 @@
         {
           "type": "minecraft:item",
           "name": "twilightforest:steeleaf_ingot",
-          "weight": 20,
+          "weight": 17,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -82,7 +82,7 @@
         {
           "type": "minecraft:item",
           "name": "twilightforest:armor_shard",
-          "weight": 16,
+          "weight": 14,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -97,7 +97,7 @@
         {
           "type": "minecraft:item",
           "name": "twilightforest:liveroot",
-          "weight": 12,
+          "weight": 10,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -112,7 +112,7 @@
         {
           "type": "minecraft:item",
           "name": "twilightforest:torchberries",
-          "weight": 12,
+          "weight": 10,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -127,7 +127,7 @@
         {
           "type": "minecraft:item",
           "name": "deeperdarker:soul_dust",
-          "weight": 20,
+          "weight": 17,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -142,7 +142,7 @@
         {
           "type": "minecraft:item",
           "name": "deeperdarker:sculk_bone",
-          "weight": 20,
+          "weight": 17,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -157,7 +157,7 @@
         {
           "type": "minecraft:item",
           "name": "deeperdarker:crystallized_amber",
-          "weight": 12,
+          "weight": 10,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -172,7 +172,7 @@
         {
           "type": "minecraft:item",
           "name": "deeperdarker:resonarium",
-          "weight": 8,
+          "weight": 7,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -187,7 +187,7 @@
         {
           "type": "minecraft:item",
           "name": "aether:zanite_gemstone",
-          "weight": 20,
+          "weight": 17,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -202,7 +202,7 @@
         {
           "type": "minecraft:item",
           "name": "aether:ambrosium_shard",
-          "weight": 20,
+          "weight": 17,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -217,7 +217,7 @@
         {
           "type": "minecraft:item",
           "name": "aether:golden_amber",
-          "weight": 12,
+          "weight": 10,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -232,7 +232,7 @@
         {
           "type": "minecraft:item",
           "name": "aether:swet_ball",
-          "weight": 12,
+          "weight": 10,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -246,8 +246,68 @@
         },
         {
           "type": "minecraft:item",
+          "name": "cataclysm:ancient_metal_nugget",
+          "weight": 17,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cataclysm:koboleton_bone",
+          "weight": 14,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:phantom_membrane",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cataclysm:ancient_metal_ingot",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:shulker_shell",
-          "weight": 12,
+          "weight": 10,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -262,7 +322,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:ender_pearl",
-          "weight": 20,
+          "weight": 17,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -277,7 +337,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:chorus_fruit",
-          "weight": 16,
+          "weight": 14,
           "functions": [
             {
               "function": "minecraft:set_count",

@@ -74,16 +74,27 @@ const ARPG = {
 
   // ---- ARPG World Tiers: one per quest chapter, set by the zone (dimension) you are in ----
   // apoth = the Apotheosis world tier (loot rarity and monster augments) applied while you are in the zone.
-  // Tier 6 has no zone yet: the world building phase adds one. Unlisted dimensions count as tier 1.
+  // region = a zone that is part of a dimension instead of all of it: the Forsaken Wastes are the overworld
+  // from WASTES.dist blocks out from Lanternfall's centre (arpgZoneTier below); xp = its kill XP multiplier in place
+  // of DIMENSION_XP. Unlisted dimensions count as tier 1.
   WORLD_TIERS: [
     { tier: 1, name: 'Awakening', apoth: 'haven', dims: ['minecraft:overworld'] },
     { tier: 2, name: 'The Wilds', apoth: 'frontier', dims: ['minecraft:the_nether'] },
     { tier: 3, name: 'Twilight', apoth: 'frontier', dims: ['twilightforest:twilight_forest'] },
     { tier: 4, name: 'The Otherside', apoth: 'ascent', dims: ['deeperdarker:otherside'] },
     { tier: 5, name: 'Skyward', apoth: 'summit', dims: ['aether:the_aether'] },
-    { tier: 6, name: 'The Forsaken Wastes', apoth: 'summit', dims: [] },
+    { tier: 6, name: 'The Forsaken Wastes', apoth: 'summit', dims: [], region: { dim: 'minecraft:overworld' }, xp: 6.0 },
     { tier: 7, name: 'The End of All Things', apoth: 'pinnacle', dims: ['minecraft:the_end'] }
   ],
+
+  // ---- The Forsaken Wastes: the grey the Storm left behind (World Tier 6, arpg_wastes.js) ----
+  // The overworld this far (blocks, flat distance) from Lanternfall's centre and beyond is World Tier 6.
+  // Last Light (arpg_outposts.js) is placed past the same line. Pre-generate past it (docs/SERVER.md).
+  WASTES: {
+    dist: 1500,
+    LEVEL: 58,          // recommended level, shown when you cross into the Wastes below it
+    EDGE_WARN: 100      // blocks before the line: a warning the first time you come this close
+  },
 
   // ---- Gold: earned per kill, spent on respecs ----
   GOLD_PER_HEALTH: 0.25,     // gold per point of the monster's max health
@@ -191,8 +202,34 @@ const arpgZoneTier = (entity) => {
   if (dim === 'arpg:maps') {   // a map counts as its own World Tier (arpg_maps_monsters.js)
     try { var mt = arpgMpZoneTier(entity); if (mt) return mt } catch (e) { console.warn(`[maps] zone tier lookup failed: ${e}`) }
   }
+  // Region zones first (the Wastes are part of the overworld), then whole dimensions.
+  for (const t of ARPG.WORLD_TIERS) {
+    if (t.region && t.region.dim === dim && arpgWastesDist(entity) >= ARPG.WASTES.dist) return t
+  }
   for (const t of ARPG.WORLD_TIERS) { if (t.dims.indexOf(dim) >= 0) return t }
   return ARPG.WORLD_TIERS[0]
+}
+
+// Kill XP multiplier for where an entity stands: a region zone's own xp (the Wastes), else DIMENSION_XP.
+const arpgZoneXp = (entity) => {
+  const z = arpgZoneTier(entity)
+  if (z.region && z.xp) return z.xp
+  return ARPG.DIMENSION_XP[arpgDim(entity)] || 1.0
+}
+
+// Flat distance from Lanternfall's centre (arpg_town.js), or -1 before the town exists / outside the overworld.
+// Cached per server for the town's position (it never moves once built).
+let ARPG_WASTES_CENTRE = null
+const arpgWastesDist = (entity) => {
+  if (arpgDim(entity) !== 'minecraft:overworld') return -1
+  if (!ARPG_WASTES_CENTRE) {
+    try {
+      var t = arpgTownState(entity.server)
+      if (!t) return -1
+      ARPG_WASTES_CENTRE = { x: t.x + ARPG_TOWN.size / 2, z: t.z + ARPG_TOWN.size / 2 }
+    } catch (e) { return -1 }
+  }
+  return Math.hypot(entity.x - ARPG_WASTES_CENTRE.x, entity.z - ARPG_WASTES_CENTRE.z)
 }
 
 // Registry id of an entity's type, e.g. 'minecraft:arrow'. Vanilla getEncodeId() gives the id for every saved
