@@ -1,0 +1,19 @@
+{
+  "type": "apotheosis:affix_loot_entry",
+  "stack": {
+    "count": 1,
+    "id": "minecraft:netherite_helmet"
+  },
+  "weights": {
+    "ascent": {
+      "weight": 3
+    },
+    "summit": {
+      "weight": 12,
+      "quality": 1.5
+    },
+    "pinnacle": {
+      "weight": 8
+    }
+  }
+}

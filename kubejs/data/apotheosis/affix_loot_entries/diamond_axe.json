@@ -1,0 +1,19 @@
+{
+  "type": "apotheosis:affix_loot_entry",
+  "stack": {
+    "count": 1,
+    "id": "minecraft:diamond_axe"
+  },
+  "weights": {
+    "frontier": {
+      "weight": 5
+    },
+    "ascent": {
+      "weight": 6,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 1
+    }
+  }
+}

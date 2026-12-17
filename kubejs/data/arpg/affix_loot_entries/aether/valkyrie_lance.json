@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "type": "apotheosis:affix_loot_entry",
+  "stack": {
+    "count": 1,
+    "id": "aether:valkyrie_lance"
+  },
+  "weights": {
+    "summit": {
+      "weight": 4
+    },
+    "pinnacle": {
+      "weight": 9,
+      "quality": 2.0
+    }
+  }
+}

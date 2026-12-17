@@ -1,0 +1,15 @@
+{
+  "type": "apotheosis:affix_loot_entry",
+  "stack": {
+    "count": 1,
+    "id": "minecraft:stone_shovel"
+  },
+  "weights": {
+    "haven": {
+      "weight": 5
+    },
+    "frontier": {
+      "weight": 1
+    }
+  }
+}

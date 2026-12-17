@@ -1,0 +1,19 @@
+{
+  "type": "apotheosis:affix_loot_entry",
+  "stack": {
+    "count": 1,
+    "id": "minecraft:diamond_leggings"
+  },
+  "weights": {
+    "frontier": {
+      "weight": 7
+    },
+    "ascent": {
+      "weight": 8,
+      "quality": 1.0
+    },
+    "summit": {
+      "weight": 1
+    }
+  }
+}

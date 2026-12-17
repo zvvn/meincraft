@@ -2307,5 +2307,560 @@ const ARPG_ASC_FX = {
    1.3,
    "slowed"
   ]
+ ],
+ "arpg_un_wrought_bulwark": [
+  [
+   "taken",
+   0.9,
+   "melee"
+  ],
+  [
+   "retaliate",
+   "minecraft:slowness",
+   2,
+   0
+  ]
+ ],
+ "arpg_un_frostmaw_mantle": [
+  [
+   "taken",
+   0.8,
+   "ice"
+  ],
+  [
+   "hit_effect",
+   "minecraft:slowness",
+   2,
+   0,
+   0.3,
+   "direct"
+  ]
+ ],
+ "arpg_un_sunblessed_mask": [
+  [
+   "kill_effect",
+   "minecraft:regeneration",
+   3,
+   0
+  ],
+  [
+   "leech",
+   0.03,
+   "spell:holy"
+  ]
+ ],
+ "arpg_un_minoshroom_charge": [
+  [
+   "dmg",
+   1.25,
+   "melee+sprinting"
+  ],
+  [
+   "splash",
+   0.3,
+   2,
+   "melee"
+  ]
+ ],
+ "arpg_un_hydra_heart": [
+  [
+   "kill_heal",
+   0.03
+  ],
+  [
+   "ignite",
+   3,
+   0.3,
+   "melee"
+  ]
+ ],
+ "arpg_un_alpha_hide": [
+  [
+   "taken",
+   0.8,
+   "ice"
+  ],
+  [
+   "retaliate",
+   "minecraft:slowness",
+   3,
+   1
+  ]
+ ],
+ "arpg_un_snow_diadem": [
+  [
+   "hit_effect",
+   "minecraft:slowness",
+   3,
+   1,
+   1.0,
+   "spell:ice"
+  ],
+  [
+   "dmg",
+   1.2,
+   "slowed"
+  ]
+ ],
+ "arpg_un_slider_greaves": [
+  [
+   "hurt_effect",
+   "minecraft:resistance",
+   3,
+   1,
+   0.2
+  ],
+  [
+   "taken",
+   0.85,
+   "still"
+  ]
+ ],
+ "arpg_un_valkyrie_edge": [
+  [
+   "dmg",
+   1.25,
+   "melee+airborne"
+  ],
+  [
+   "hit_buff",
+   "minecraft:speed",
+   3,
+   0,
+   0.3,
+   "melee"
+  ]
+ ],
+ "arpg_un_sun_corona": [
+  [
+   "ignite",
+   4,
+   1.0,
+   "spell"
+  ],
+  [
+   "kill_ignite",
+   4,
+   4
+  ]
+ ],
+ "arpg_un_remnant_sandstride": [
+  [
+   "hit_effect",
+   "minecraft:slowness",
+   2,
+   1,
+   0.3,
+   "direct"
+  ],
+  [
+   "dmg",
+   1.15,
+   "slowed"
+  ]
+ ],
+ "arpg_un_dragonbreath": [
+  [
+   "hit_effect",
+   "minecraft:wither",
+   4,
+   1,
+   1.0,
+   "arrow"
+  ],
+  [
+   "dmg",
+   1.2,
+   "arrow+far"
+  ]
+ ],
+ "arpg_un_guardian_aegis": [
+  [
+   "taken",
+   0.85,
+   "magic"
+  ],
+  [
+   "aura",
+   "minecraft:resistance",
+   0,
+   8
+  ]
+ ],
+ "arpg_un_witherbound": [
+  [
+   "hit_effect",
+   "minecraft:wither",
+   4,
+   1,
+   1.0,
+   "melee"
+  ],
+  [
+   "dmg",
+   1.2,
+   "cursed"
+  ]
+ ],
+ "arpg_un_maledictus_cowl": [
+  [
+   "kill_spread",
+   "minecraft:wither",
+   4,
+   1,
+   5
+  ],
+  [
+   "leech",
+   0.03,
+   "spell"
+  ]
+ ],
+ "arpg_un_scylla_tidebreaker": [
+  [
+   "splash",
+   0.5,
+   3,
+   "melee"
+  ],
+  [
+   "hit_effect",
+   "minecraft:slowness",
+   3,
+   2,
+   1.0,
+   "melee"
+  ]
+ ],
+ "arpg_set_iron_4": [
+  [
+   "taken",
+   0.95,
+   "melee"
+  ]
+ ],
+ "arpg_set_ironwood_4": [
+  [
+   "kill_heal",
+   0.01
+  ]
+ ],
+ "arpg_set_arctic_2": [
+  [
+   "taken",
+   0.85,
+   "ice"
+  ]
+ ],
+ "arpg_set_arctic_4": [
+  [
+   "hit_effect",
+   "minecraft:slowness",
+   2,
+   0,
+   0.3,
+   "melee"
+  ]
+ ],
+ "arpg_set_naga_2": [
+  [
+   "taken",
+   0.92,
+   "melee"
+  ]
+ ],
+ "arpg_set_diamond_4": [
+  [
+   "taken",
+   0.92,
+   "low_hp"
+  ]
+ ],
+ "arpg_set_steeleaf_4": [
+  [
+   "leech",
+   0.02,
+   "melee"
+  ]
+ ],
+ "arpg_set_knightmetal_4": [
+  [
+   "thorns",
+   0.15
+  ]
+ ],
+ "arpg_set_pyromancer_4": [
+  [
+   "dmg",
+   1.1,
+   "spell:fire"
+  ],
+  [
+   "ignite",
+   3,
+   0.25,
+   "spell:fire"
+  ]
+ ],
+ "arpg_set_cryomancer_4": [
+  [
+   "dmg",
+   1.1,
+   "spell:ice"
+  ],
+  [
+   "hit_effect",
+   "minecraft:slowness",
+   3,
+   1,
+   0.3,
+   "spell:ice"
+  ]
+ ],
+ "arpg_set_electromancer_4": [
+  [
+   "dmg",
+   1.1,
+   "spell:lightning"
+  ],
+  [
+   "hit_buff",
+   "minecraft:speed",
+   3,
+   0,
+   0.25,
+   "spell:lightning"
+  ]
+ ],
+ "arpg_set_archevoker_4": [
+  [
+   "dmg",
+   1.1,
+   "spell:evocation"
+  ],
+  [
+   "hit_effect",
+   "minecraft:weakness",
+   3,
+   0,
+   0.3,
+   "spell:evocation"
+  ]
+ ],
+ "arpg_set_cultist_4": [
+  [
+   "dmg",
+   1.1,
+   "spell:blood"
+  ],
+  [
+   "leech",
+   0.04,
+   "spell:blood"
+  ]
+ ],
+ "arpg_set_priest_4": [
+  [
+   "dmg",
+   1.1,
+   "spell:holy"
+  ],
+  [
+   "leech",
+   0.03,
+   "spell:holy"
+  ]
+ ],
+ "arpg_set_plagued_4": [
+  [
+   "dmg",
+   1.1,
+   "spell:nature"
+  ],
+  [
+   "hit_effect",
+   "minecraft:poison",
+   3,
+   0,
+   0.3,
+   "spell:nature"
+  ]
+ ],
+ "arpg_set_shadowwalker_4": [
+  [
+   "dmg",
+   1.1,
+   "spell:ender"
+  ],
+  [
+   "hurt_effect",
+   "minecraft:invisibility",
+   3,
+   0,
+   0.15
+  ]
+ ],
+ "arpg_set_fiery_2": [
+  [
+   "ignite",
+   3,
+   0.25,
+   "melee"
+  ]
+ ],
+ "arpg_set_fiery_4": [
+  [
+   "kill_ignite",
+   4,
+   3
+  ]
+ ],
+ "arpg_set_yeti_2": [
+  [
+   "taken",
+   0.85,
+   "ice"
+  ]
+ ],
+ "arpg_set_yeti_4": [
+  [
+   "hurt_effect",
+   "minecraft:resistance",
+   3,
+   0,
+   0.15
+  ]
+ ],
+ "arpg_set_phantom_2": [
+  [
+   "dmg",
+   1.1,
+   "melee"
+  ]
+ ],
+ "arpg_set_resonarium_4": [
+  [
+   "retaliate",
+   "minecraft:slowness",
+   3,
+   1
+  ]
+ ],
+ "arpg_set_netherite_4": [
+  [
+   "taken",
+   0.9,
+   "low_hp"
+  ]
+ ],
+ "arpg_set_zanite_4": [
+  [
+   "dmg",
+   1.15,
+   "melee+target_full"
+  ]
+ ],
+ "arpg_set_gravitite_4": [
+  [
+   "dmg",
+   1.15,
+   "direct+airborne"
+  ]
+ ],
+ "arpg_set_warden_4": [
+  [
+   "hit_effect",
+   "minecraft:darkness",
+   3,
+   0,
+   0.25,
+   "melee"
+  ],
+  [
+   "hit_effect",
+   "minecraft:weakness",
+   3,
+   0,
+   0.25,
+   "melee"
+  ]
+ ],
+ "arpg_set_valkyrie_4": [
+  [
+   "dmg",
+   1.2,
+   "direct+airborne"
+  ]
+ ],
+ "arpg_set_phoenix_4": [
+  [
+   "ignite",
+   4,
+   1.0,
+   "direct"
+  ],
+  [
+   "dmg",
+   1.12,
+   "burning"
+  ]
+ ],
+ "arpg_set_obsidian_4": [
+  [
+   "taken",
+   0.88,
+   "melee"
+  ]
+ ],
+ "arpg_set_neptune_4": [
+  [
+   "hit_effect",
+   "minecraft:slowness",
+   2,
+   0,
+   0.3,
+   "direct"
+  ]
+ ],
+ "arpg_set_ignitium_2": [
+  [
+   "ignite",
+   3,
+   0.3,
+   "melee"
+  ]
+ ],
+ "arpg_set_ignitium_4": [
+  [
+   "dmg",
+   1.15,
+   "burning"
+  ],
+  [
+   "kill_ignite",
+   4,
+   4
+  ]
+ ],
+ "arpg_set_bone_reptile_2": [
+  [
+   "dmg",
+   1.15,
+   "arrow+far"
+  ]
+ ],
+ "arpg_set_cursium_4": [
+  [
+   "dmg",
+   1.15,
+   "cursed"
+  ],
+  [
+   "kill_spread",
+   "minecraft:wither",
+   4,
+   1,
+   5
+  ]
  ]
 }

@@ -37,6 +37,8 @@ def main() -> None:
         j = json.loads(f.read_text(encoding="utf-8"))
         walk(j, {"item"}, ids["item"])
         walk(j, {"attribute"}, ids["attribute"])
+        if "/affix_loot_entries/" in f.as_posix():
+            walk(j, {"id"}, ids["item"])
         if "/loot_table/" in f.as_posix():
             walk(j, {"name"}, ids["item"])
         if "/tags/entity_type/" in f.as_posix():

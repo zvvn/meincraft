@@ -1,0 +1,19 @@
+{
+  "type": "apotheosis:affix_loot_entry",
+  "stack": {
+    "count": 1,
+    "id": "minecraft:netherite_shovel"
+  },
+  "weights": {
+    "ascent": {
+      "weight": 1
+    },
+    "summit": {
+      "weight": 3,
+      "quality": 1.5
+    },
+    "pinnacle": {
+      "weight": 2
+    }
+  }
+}
