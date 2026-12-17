@@ -2,7 +2,7 @@
 
 How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge). Read it top to bottom on your first day, then use the [Quick reference](#quick-reference) as a cheat sheet.
 
-> **Pack version:** 0.4.10 · **Guide last updated:** 2026-12-14
+> **Pack version:** 0.4.10 · **Guide last updated:** 2026-12-17
 >
 > **Status markers:** ✅ in the pack now · 🚧 being built, not playable yet · 💭 idea under discussion, may change
 
@@ -265,6 +265,17 @@ The pack sets your combat mode from your class and checks it every second. The E
 
 You fight with vanilla controls: bows, crossbows and spells. Rangers scale with draw speed, arrow damage and crits from their talents.
 
+### Your hound (companion) ✅
+
+Once you have stood the Night Watch (chapter 1), the Wake lends you a hound. Ask **Sabeline** about the hounds in the yard, or type `/arpg companion` anywhere.
+
+- It is a tame wolf: it follows you, attacks what you attack and what attacks you, and sits or stands when you right-click it.
+- **Health** 30 + 1.5 per level (180 at level 100). **Damage** 4 + 0.16 per level (20 at level 100), multiplied by your **Summon Damage**, so summon talents, jewels and gear make it hit harder. It slowly heals when it hasn't been hurt for 5 seconds. Meat still heals it too.
+- **Its kills are yours:** XP, gold, gems and loot, shared with your party as usual.
+- It goes everywhere with you. Change dimension or teleport and it rejoins you within a few seconds. It is put away when you log out and comes back when you log in.
+- It stays out of hideouts and ascendancy trial arenas (trials are fought alone), and rejoins you when you leave them.
+- If it dies, call it again after 2 minutes. `/arpg companion dismiss` sends it home until you call it.
+
 ## 5. Magic (Iron's Spells)
 
 Spells come from **Iron's Spells 'n Spellbooks**. Sorcerers and Necromancers live on spells. Paladins get *Heal*, and quest rewards give them more holy spells.
@@ -412,6 +423,7 @@ All XP is pack XP shown in the *Character* tab of the skill screen (K). Vanilla 
 | Boss | ×20 |
 
 - **Quests** give bonus XP as a percentage of your current level (20% for most quests, 35% for chapter finales), so quest rewards stay useful at every level.
+- **Summons and pets:** a kill by your Iron's summons or your hound counts as yours: XP, gold, gems, map drops and the monster's loot.
 - **Party sharing:** see [Playing with friends](#11-playing-with-friends).
 - **Hardcore** characters get +25% XP.
 
@@ -1058,6 +1070,7 @@ Running the server itself (memory, JVM flags, `server.properties`, pre-generatio
 | --- | --- |
 | `/arpg info` | Your level, class, hardcore status, opened gates, active keystone and ascendancy mechanics, attributes, World Tier, gold and respec cost |
 | `/arpg attributes` | Your Strength, Dexterity and Intelligence, with buttons to move one travel node's 5 points to another attribute for 25 gold (`/arpg attributes move <str|dex|int> <str|dex|int>`) |
+| `/arpg companion` | Calls your hound to you (after the Night Watch). `/arpg companion dismiss` sends it home |
 | `/arpg respec` | Shows the gold price of a talent reset (50 gold × your level) |
 | `/arpg respec confirm` | Pays it and refunds all your talent points. Class and level stay |
 | `/arpg hardcore accept` | Turns on hardcore. Only up to level 5, once per character |
@@ -1245,7 +1258,7 @@ Other tags the pack uses:
 | Command | What it does |
 | --- | --- |
 | `/arpg selftest` or `/arpg selftest all` | Runs every check. Stand in a flat, open spot in survival |
-| `/arpg selftest <part>` | One part: `data`, `story`, `hideout`, `maps`, `safety`, `guards`, `npc`, `compass`, `fire`, `fx`, `cross`, `scaling`, `uniques`, `jewels`, `sheet` |
+| `/arpg selftest <part>` | One part: `data`, `story`, `hideout`, `maps`, `safety`, `guards`, `npc`, `compass`, `fire`, `fx`, `cross`, `scaling`, `uniques`, `jewels`, `sheet`, `companion` |
 | `/arpg selftest cleanup` | Removes leftover test mobs in loaded chunks |
 
 What each part checks is in [Admin and testing](#16-admin-and-testing).
@@ -1339,6 +1352,7 @@ Three layers, from cheapest to most thorough. The first two run on GitHub by the
 | `/arpg selftest cross` | Cross-class keystones and notables: every damage, fire, on-hit and leech mechanic is tried with a melee hit, an arrow, a fire spell, a holy spell, Iron's Magic Arrow and Firebolt projectiles, a Bow skill (Arrow Volley), an Attack skill (Stomp) and a pet hit, while the test player is a different class than the node's. It must fire for exactly the hits its text covers (e.g. a Sorcerer with Sniper gets the distance bonus on Firebolt but not on a fire spell cast at the target) |
 | `/arpg selftest scaling` | Skill-tree stats on real skill gem hits (through Iron's own damage path): Arrow Damage on every Bow skill, Attack Damage on Attack skills (their weapon share, Earthquake included), crit chance and crit damage on skill hits, and spell power and each school's power. Each stat is put on the test player as a modifier and the hit is compared with the same hit without it. School power checks are skipped until a player has joined (Iron's builds its spell config then) |
 | `/arpg selftest uniques` | Each unique item is put on a test armor stand; wearing or holding it must add its mechanic, taking it off must remove it |
+| `/arpg selftest companion` | The companion hound: one is built next to the test player with health and damage from its level and Summon Damage; in game, also that it is tamed to you and its hits count as yours |
 | `/arpg selftest sheet` | The character sheet: every attribute it reads exists, and the page builds for the test player with three filled tabs, the right level and no broken numbers |
 | `/arpg selftest jewels` | Jewels can go in Curios jewel slots; the Jewel Socket node's function adds a slot, right-click socketing fills it, and the refund removes it |
 | `/arpg selftest cleanup` | Not a test: removes every test entity (anything tagged `arpg_selftest`) in loaded chunks of every dimension. A full run ends with this sweep by itself and fails `cleanup.leftovers` if it found anything; test mobs in chunks that weren't loaded are removed when those chunks load |
@@ -1399,6 +1413,7 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 | --- | --- |
 | `/arpg info` | Shows your level, class, hardcore status, opened gates, active keystone and ascendancy mechanics, attributes, World Tier, gold and respec cost |
 | `/arpg attributes` | Your Strength, Dexterity and Intelligence; move a travel node's points to another attribute for 25 gold |
+| `/arpg companion` | Calls your hound (after the Night Watch); `dismiss` sends it home |
 | `/arpg lostfound` | Lost & Found: shows and claims items that didn't fit in your inventory |
 | `/stash` | Your stash tabs. Open them at a Stash in your hideout or in Lanternfall (see [Your Stash](#your-stash-)) |
 | `/gems` | How skill gems work. `/gems take <n>` takes gem n out of the held weapon or spellbook, `/gems unlink <n>` takes support n off the held weapon, `/gems shop` buys gems and Linking Sigils with gold (stand at a Gemcutter's Bench; see [Skill gems](#skill-gems)) |
@@ -1444,7 +1459,8 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 
 Newest first. One line per pack update that changes how the game plays.
 
-- **2026-12-14:** The skill tree is rebuilt on Path of Exile 2's structure. **Strength, Dexterity and Intelligence** sections with hybrids between them, class starts on a **central circle** that joins them all, **travel nodes** (+5 to an attribute, shown on the character sheet and `/arpg attributes`; no stat effects yet), links at the second and fourth clusters, 30 jewel sockets. **Masteries are gone**: their 10% region skill damage moved onto notables, and the Bone summon route now uses 15% notables and +2% Cooldown Reduction small passives (Raise Dead still gets under 20 s). **24 keystones** (one per region plus 6 hybrid ones), no points-spent rule or one-per-region limit. Every node costs 1 point. **Ascendancies** now come from **four trials** (levels 30, 45, 60, 75) of 2 points each, and each ascendancy has a fourth major node. Everyone's talent and ascendancy points are refunded once; if you had done the old level 60 trial, it counts as trials 2 and 3.
+- **2026-12-17:** **Attributes do something now.** Every point of Strength gives +0.1 Max Health and +0.2% Melee Damage, Dexterity +0.2% Arrow Damage and +0.1% Attack Speed, Intelligence +1 Max Mana and +0.2% Spell Power (see [What attributes do](#what-attributes-do)). **Companions:** after the Night Watch, Sabeline lends you a hound (`/arpg companion`) that levels with you and scales with Summon Damage. **Summon and pet kills count as yours:** a Necromancer's minions (and your hound) now earn XP, gold, gems and the monster's loot, which they didn't before.
+- **2026-12-14:** The skill tree is rebuilt on Path of Exile 2's structure. **Strength, Dexterity and Intelligence** sections with hybrids between them, class starts on a **central circle** that joins them all, **travel nodes** (+5 to an attribute, shown on the character sheet and `/arpg attributes`), links at the second and fourth clusters, 30 jewel sockets. **Masteries are gone**: their 10% region skill damage moved onto notables, and the Bone summon route now uses 15% notables and +2% Cooldown Reduction small passives (Raise Dead still gets under 20 s). **24 keystones** (one per region plus 6 hybrid ones), no points-spent rule or one-per-region limit. Every node costs 1 point. **Ascendancies** now come from **four trials** (levels 30, 45, 60, 75) of 2 points each, and each ascendancy has a fourth major node. Everyone's talent and ascendancy points are refunded once; if you had done the old level 60 trial, it counts as trials 2 and 3.
 - **2026-12-14:** Fix: *Learn Your Craft* now ticks itself the first time you use any class skill, a skill gem in your weapon (V) or a spell from your spellbook, so Sorcerers and Necromancers can finish it too. The old tick box is gone.
 - **2026-12-14:** The **Ledger Gate**: a portal arch on Lanternfall's south lane carries you to Cinderhold and back. New chapter 2 quests lead there: *The Ledger's Road* (Odile's pass), *Cinderhold* and *Ledger Business*.
 - **2026-12-14:** Cinderhold is busier: market stalls round the plaza and along the main streets, small houses, sheds, forges, cranes and carts between the big buildings, paved yards and 48 more townsfolk. Existing worlds keep the old layout until an op runs `/arpg realmtown build cinderhold`.

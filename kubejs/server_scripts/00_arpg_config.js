@@ -174,6 +174,17 @@ ServerEvents.tick(event => {
   if (event.server.tickCount % 20 === 0) event.server.persistentData.putLong('arpg_clock', arpgNow(event.server))
 })
 
+// The player who gets credit for a kill or hit: the player themself, or the owner of the Iron's summon or tamed
+// pet (a companion hound, arpg_companion.js) that dealt it. Kill XP, gold, gems, map drops and pack loot all use
+// this, so a Necromancer's minions and a hound earn for their owner. arpgAttacker is in arpg_ascendancy_fx.js.
+const arpgKiller = (source) => {
+  if (!source) return null
+  let p = null
+  try { p = source.player } catch (e) { p = null }
+  if (p) return p
+  try { return arpgAttacker(source.getActual())[0] } catch (e) { return null }
+}
+
 // World Tier (1-7) of the zone an entity is in.
 const arpgZoneTier = (entity) => {
   const dim = arpgDim(entity)

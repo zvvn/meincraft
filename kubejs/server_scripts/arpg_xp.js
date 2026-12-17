@@ -11,7 +11,7 @@ const arpgFtbTeams = () => {
 EntityEvents.death(event => {
   const entity = event.entity
   if (entity.isPlayer()) return
-  const killer = event.source.player
+  const killer = arpgKiller(event.source)   // a summon's or pet's kill counts as its owner's
   if (!killer) return
 
   const cfg = ARPG
@@ -78,4 +78,17 @@ EntityEvents.death(event => {
     arpgGemDrops(p, p === killer, isBoss, isElite, fromSpawner, tier, pack)
     arpgGemXp(p, xp)
   })
+})
+
+// Loot tables only drop player-kill loot (affixed gear, zone materials, the rare drops) when the victim was
+// last hurt by a player. Vanilla counts tamed pets for their owner but not Iron's summons, so a Necromancer whose
+// minions got the kill lost that loot. A summon's hit now marks its summoner as the last player to hurt the victim.
+EntityEvents.beforeHurt(event => {
+  const victim = event.entity
+  if (victim.isPlayer()) return
+  const att = event.source.getActual()
+  if (!att || att.isPlayer()) return
+  const owner = arpgKiller(event.source)
+  if (!owner) return
+  try { victim.setLastHurtByPlayer(owner) } catch (e) { /* method missing: loot stays as before */ }
 })
