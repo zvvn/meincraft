@@ -6,7 +6,7 @@ KubeJS loads kubejs/data/ as a datapack, so no world datapack is needed.
 Edit the CLASSES / ASCENDANCIES tables below, then re-run:
     python3 -I tools/gen_skill_trees.py
 """
-import json, math, os
+import json, math, os, random
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "kubejs", "data", "arpg", "puffish_skills")
@@ -405,15 +405,31 @@ CIRCLE_R = 200                     # central circle
 CIRCLE_STEP = 10                   # degrees between central circle nodes (5 between two class starts)
 START_R = 250                      # first node of each region
 REGION_SPREAD = 20                 # degrees between neighbouring regions (18 regions = 360)
-WHEELS = [(340, 34, 8), (515, 44, 10), (705, 54, 12), (905, 54, 12)]   # (centre radius, ring radius, nodes)
-# Links between neighbouring regions exist at these rings (0-based). Each link is BRIDGE_NODES long:
-# travel node, middle node, travel node. The middle is a Jewel Socket on ring 2 links and on fourth-ring
-# links between two classes, and a Crossing node (half of each region's small passive) on the others.
-BRIDGE_WHEELS = (1, 3)
-BRIDGE_NODES = 3
-STEP = 32                          # target spacing for path nodes
+# Each region: a winding trunk of travel nodes from the central circle out to its keystone, forking at 4 tiers.
+# At each fork one spur bends toward each neighbouring region: a few small passives that end in a notable
+# (a straight spur, a "diamond" with two ways into the notable, or one with a dead-end small past it).
+# Spur lengths, bends and patterns are seeded per region (LAYOUT_SEED), so the tree has PoE's sprawl but
+# regenerates the same every time.
+LAYOUT_SEED = 7
+TIER_R = [370, 560, 760, 950]          # trunk radius of each fork
+KEYSTONE_R = 1160                      # the region's keystone, at the end of its trunk
+TRUNK_WOBBLE = 4.5                     # most the trunk swings sideways, in degrees
+BRANCH_LEN = [(1, 2), (2, 3), (2, 3, 4), (3, 4)]          # small passives before the notable, per tier
+BRANCH_PATTERNS = [("line", "line", "leaf"), ("line", "diamond", "leaf"), ("line", "diamond", "leaf"), ("diamond", "line", "leaf")]
+BRANCH_TURN = (68, 84)                 # degrees a spur leaves the trunk at
+BRANCH_BEND = (12, 20)                 # degrees it bends back outward at each step
+BRANCH_REACH = (0.42, 0.65, 0.7, 0.8)  # share of the half gap to the next region a spur may cover sideways, per tier
+DIAMOND_W = 20                         # half width of a diamond
+# Neighbouring regions are linked at these tiers (0-based), from one region's spur notable to the facing one:
+# travel nodes with a middle node that is a Jewel Socket on tier 2 links and on tier 4 links between two
+# classes, and a Crossing node (half of each region's small passive) on the others.
+LINK_TIERS = (1, 3)
+LEAF_TIERS = (2,)                  # tiers whose spurs may run on past the notable to a dead-end small passive
+STEP = 32                          # spacing between nodes on spurs and links
+TRUNK_STEP = 40                    # spacing on trunks (travel nodes and small passives in turn)
+LINK_BOW = 25                      # links between regions bow outward this much in the middle
 SCALE = 1.6                        # spreads the whole web out on screen
-KEYSTONE_GAP = 50                  # keystones sit this far past the last ring
+HYBRID_GAP = 70                    # hybrid keystones sit this far outward from their link's Jewel Socket
 # Central circle: between two class starts, travel / small / Jewel Socket / small / travel.
 CENTER_SMALLS = [("Vigor: +2 Health", [attr(MC+"max_health", 2)]), ("Insight: +10 Max Mana", [attr(IS+"max_mana", 10)])]
 # Small-node icons by stat: the first reward whose stat is listed here picks the icon.
@@ -559,63 +575,136 @@ def character_category():
                             "frame": frame("task"), "cost": MINOR_COST, "rewards": mr}
                 minor_defs.append(md)
             all_notables = NOTABLES[(cid, bid)]
+            rng = random.Random(f"{cid}:{bid}:{LAYOUT_SEED}")
+            phase = rng.uniform(0, 2 * math.pi)
+            wob = rng.uniform(2.0, TRUNK_WOBBLE)
+            trunk_ang = lambda r: ang + wob * math.sin(r / 110 + phase)
+
+            def notable_def(idx):
+                title, rew, nfx = all_notables[idx]
+                nd = f"{cid}_{bid}_notable_{idx + 1}"
+                desc = " ".join(x for x in (fx_text(nfx) if nfx else "", (describe(rew) + ".") if rew else "") if x)
+                defs[nd] = {"title": title, "description": desc,
+                            "icon": {"type": "item", "data": {"item": "minecraft:amethyst_shard"}},
+                            "frame": frame("goal"), "size": 1.25, "cost": NOTABLE_COST,
+                            "rewards": rew + (tag_reward(f"arpg_nt_{nd}") if nfx else [])}
+                return nd
+
             # first node of the region: the region's small passive, joined to the central circle
             fx_, fy_ = pt(START_R, ang)
             first = f"{cid}_{bid}_start"
             add(first, fx_, fy_, minor_defs[0])
             conns.append([circle[ang % 360], first])
-            prev, px, py = first, fx_, fy_
-            rings = []
+            # the trunk: a winding path of travel nodes outward, with a small passive at each tier's fork
+            hub_r = [r + rng.uniform(-14, 14) for r in TIER_R]
+            kr = KEYSTONE_R + rng.uniform(-10, 10)
+            trunk = [(first, START_R)]
+            r, prev, hub_sid, k = START_R, first, {}, 0
             cost = 3   # class start, its circle node, the region's first node
-            for wi, (wr, rr, n) in enumerate(WHEELS):
-                cx, cy = pt(wr, ang)
-                inward = ang + 180
-                ring = []
-                for k in range(n):
-                    ox, oy = pt(rr, inward + 360 * k / n)
-                    ring.append((f"{cid}_{bid}_w{wi + 1}_{k}", cx + ox, cy + oy))
-                notable_idx = {round(3 * n / 8): all_notables[2 * wi], round(5 * n / 8): all_notables[2 * wi + 1]}
-                for k, (sid, x, y) in enumerate(ring):
-                    if k in notable_idx:
-                        title, rew, nfx = notable_idx[k]
-                        nd = f"{cid}_{bid}_notable_{2 * wi + (1 if k == round(3 * n / 8) else 2)}"
-                        desc = " ".join(x for x in (fx_text(nfx) if nfx else "", (describe(rew) + ".") if rew else "") if x)
-                        defs[nd] = {"title": title, "description": desc,
-                                    "icon": {"type": "item", "data": {"item": "minecraft:amethyst_shard"}},
-                                    "frame": frame("goal"), "size": 1.25, "cost": NOTABLE_COST,
-                                    "rewards": rew + (tag_reward(f"arpg_nt_{nd}") if nfx else [])}
-                        add(sid, x, y, nd)
-                    else:
-                        add(sid, x, y, minor_defs[k % 3])
-                for k in range(n):
-                    conns.append([ring[k][0], ring[(k + 1) % n][0]])
-                # path of travel nodes from the previous node to this ring's inner node
-                e_sid, e_x, e_y = ring[0]
-                cost += len(line(prev, e_sid, px, py, e_x, e_y, f"{cid}_{bid}_p{wi + 1}", lambda i, n_, x, y: travel_def(x, y))) + 1 + n // 2
-                prev, px, py = ring[n // 2]
-                rings.append(ring)
-            # the region's keystone past the last ring
-            kr = WHEELS[-1][0] + WHEELS[-1][1] + KEYSTONE_GAP
+            hubs_left = list(range(len(TIER_R)))
+            while True:
+                nxt = r + TRUNK_STEP
+                if hubs_left and nxt >= hub_r[hubs_left[0]] - TRUNK_STEP / 2:
+                    t = hubs_left.pop(0)
+                    r = hub_r[t]
+                    sid = f"{cid}_{bid}_hub{t + 1}"
+                    x, y = pt(r, trunk_ang(r))
+                    add(sid, x, y, minor_defs[t % 3])
+                    hub_sid[t] = (sid, r)
+                elif not hubs_left and nxt >= kr - TRUNK_STEP / 2:
+                    break
+                else:
+                    r = nxt
+                    k += 1
+                    sid = f"{cid}_{bid}_t{k}"
+                    x, y = pt(r, trunk_ang(r))
+                    add(sid, x, y, travel_def(x, y) if k % 2 else minor_defs[(k // 2) % 3])
+                conns.append([prev, sid]); prev = sid; cost += 1
             ktitle, krew, kfx = KEYSTONES[(cid, bid)][0]
             kdef = f"{cid}_{bid}_keystone"
             defs[kdef] = keystone_def(kdef, ktitle, krew, kfx)
-            kx, ky = pt(kr, ang)
+            kx, ky = pt(kr, trunk_ang(kr))
             add(kdef, kx, ky, kdef)
             conns.append([prev, kdef])
+            # branches: at each fork one spur bends toward each neighbour and ends in a notable
+            ends = {}
+            for t, (hsid, hr) in hub_sid.items():
+                hx, hy = pt(hr, trunk_ang(hr))
+                for side_i, side in enumerate((-1, 1)):
+                    idx = 2 * t + (0 if side < 0 else 1)
+                    n_small = rng.choice(BRANCH_LEN[t])
+                    pattern = rng.choice(BRANCH_PATTERNS[t])
+                    turn = rng.uniform(*BRANCH_TURN)
+                    bends = [rng.uniform(*BRANCH_BEND) for _ in range(6)]
+                    half_gap = math.radians(REGION_SPREAD / 2) * hr
+                    base_ang = trunk_ang(hr)
+
+                    def walk(n, turn_):
+                        # spur points: leave the trunk steeply, then bend back outward step by step
+                        out, x, y, hd = [], hx, hy, base_ang + side * turn_
+                        for j in range(n + 1):
+                            x, y = x + STEP * math.cos(math.radians(hd)), y + STEP * math.sin(math.radians(hd))
+                            out.append((x, y))
+                            hd -= side * bends[j]
+                        return out, hd + side * bends[n]
+
+                    def sideways(ps):
+                        # how far the spur strays from the trunk's line, toward the neighbour
+                        return max(abs(math.sin(math.atan2(py, px) - math.radians(base_ang)) * math.hypot(px, py)) for px, py in ps)
+
+                    pts_, hd = walk(n_small, turn)
+                    while sideways(pts_) > BRANCH_REACH[t] * half_gap and (n_small > 1 or turn > 44):
+                        if n_small > 1:
+                            n_small -= 1
+                        else:
+                            turn -= 4
+                        pts_, hd = walk(n_small, turn)
+                    pre = f"{cid}_{bid}_b{t + 1}{'lr'[side_i]}"
+                    last = hsid
+                    rot = rng.randrange(3)
+                    smalls = pts_[:-1]
+                    if pattern == "diamond" and n_small >= 2:
+                        # a line of smalls, then two side by side before the notable: two ways in, like PoE's notable clusters
+                        for j, (sx, sy) in enumerate(smalls[:-1]):
+                            add(f"{pre}_{j + 1}", sx, sy, minor_defs[(rot + j) % 3])
+                            conns.append([last, f"{pre}_{j + 1}"]); last = f"{pre}_{j + 1}"
+                        (ax, ay) = smalls[-2]
+                        mx, my = smalls[-1]
+                        dx, dy = mx - ax, my - ay
+                        dl = math.hypot(dx, dy) or 1
+                        ox, oy = -dy / dl * DIAMOND_W, dx / dl * DIAMOND_W
+                        j = len(smalls) - 1
+                        tails = [f"{pre}_{j + 1}", f"{pre}_{j + 2}"]
+                        add(tails[0], mx + ox, my + oy, minor_defs[(rot + j) % 3])
+                        add(tails[1], mx - ox, my - oy, minor_defs[(rot + j + 1) % 3])
+                        conns += [[last, tails[0]], [last, tails[1]]]
+                    else:
+                        for j, (sx, sy) in enumerate(smalls):
+                            add(f"{pre}_{j + 1}", sx, sy, minor_defs[(rot + j) % 3])
+                            conns.append([last, f"{pre}_{j + 1}"]); last = f"{pre}_{j + 1}"
+                        tails = [last]
+                    nd = notable_def(idx)
+                    nx_, ny_ = pts_[-1]
+                    add(nd, nx_, ny_, nd)
+                    for tl in tails:
+                        conns.append([tl, nd])
+                    if pattern == "leaf" and t in LEAF_TIERS:
+                        # a small passive past the notable (not where a link to the next region leaves it), a dead end like PoE's
+                        lx, ly = nx_ + STEP * 0.9 * math.cos(math.radians(hd + side * 25)), ny_ + STEP * 0.9 * math.sin(math.radians(hd + side * 25))
+                        add(pre + "_leaf", lx, ly, minor_defs[(rot + n_small) % 3]); conns.append([nd, pre + "_leaf"])
+                    ends[(t, side)] = (nd, nx_, ny_)
             path_cost = max(path_cost, cost)
-            regions.append((ang % 360, cid, bid, rings))
-    # links between neighbouring regions
+            regions.append((ang % 360, cid, bid, ends))
+    # links between neighbouring regions: from one region's spur notable to the facing spur of the next
     regions.sort()
     for i in range(len(regions)):
-        a0, c0, b0, r0 = regions[i]
-        a1, c1, b1, r1 = regions[(i + 1) % len(regions)]
-        for wi, (_, _, n) in enumerate(WHEELS):
-            if wi not in BRIDGE_WHEELS:
-                continue
-            s0, x0, y0 = r0[wi][(3 * n) // 4]   # side facing the higher angle
-            s1, x1, y1 = r1[wi][n // 4]         # side facing the lower angle
+        a0, c0, b0, e0 = regions[i]
+        a1, c1, b1, e1 = regions[(i + 1) % len(regions)]
+        for t in LINK_TIERS:
+            s0, x0, y0 = e0[(t, 1)]    # spur toward the higher angle
+            s1, x1, y1 = e1[(t, -1)]   # spur toward the lower angle
             between = c0 != c1
-            if wi == 1 or between:
+            if t == 1 or between:
                 mid = "jewel_socket"
             else:
                 mid = f"bridge_{c0}_{b0}"
@@ -627,17 +716,35 @@ def character_category():
                 defs[mid] = {"title": f"Crossing: {describe(m0 + m1)}", "description": f"Links {n0} and {n1}: half of each region's small passive.",
                              "icon": {"type": "item", "data": {"item": minor_icon(m0 + m1, "minecraft:string")}},
                              "frame": frame("task"), "cost": MINOR_COST, "rewards": m0 + m1}
-            sids = line(s0, s1, x0, y0, x1, y1, f"bridge_{c0}_{b0}_{wi + 1}",
-                        lambda i, n_, x, y: mid if i == n_ // 2 else travel_def(x, y), count=BRIDGE_NODES)
-            if between and wi == len(WHEELS) - 1:
+            # along an arc around the centre (radius and angle interpolated), bowed outward a little
+            r0_, r1_ = math.hypot(x0, y0), math.hypot(x1, y1)
+            g0, g1 = math.atan2(y0, x0), math.atan2(y1, x1)
+            if g1 < g0 - math.pi: g1 += 2 * math.pi
+            if g1 > g0 + math.pi: g1 -= 2 * math.pi
+            arc = lambda f_: ((r0_ + (r1_ - r0_) * f_ + LINK_BOW * math.sin(math.pi * f_)) * math.cos(g0 + (g1 - g0) * f_),
+                              (r0_ + (r1_ - r0_) * f_ + LINK_BOW * math.sin(math.pi * f_)) * math.sin(g0 + (g1 - g0) * f_))
+            length = sum(math.dist(arc(k / 40), arc((k + 1) / 40)) for k in range(40))
+            n = max(1, round(length / STEP) - 1)
+            if n % 2 == 0:
+                n -= 1   # an odd count puts a node in the middle
+            sids, prev_ = [], s0
+            for i_ in range(1, n + 1):
+                f_ = i_ / (n + 1)
+                x_, y_ = arc(f_)
+                sid_ = f"bridge_{c0}_{b0}_{t + 1}_{i_}"
+                add(sid_, x_, y_, mid if i_ - 1 == n // 2 else travel_def(x_, y_))
+                conns.append([prev_, sid_]); prev_ = sid_; sids.append(sid_)
+            conns.append([prev_, s1])
+            if between and t == LINK_TIERS[-1]:
                 # hybrid keystone outward from the link's Jewel Socket
                 ktitle, krew, kfx = HYBRID_KEYSTONES[(c0, c1)]
                 kdef = f"hybrid_{c0}_{c1}_keystone"
                 defs[kdef] = keystone_def(kdef, ktitle, krew, kfx, f"{CLASSES[c0]['name']} and {CLASSES[c1]['name']}")
-                kang = a0 + REGION_SPREAD / 2
-                kx, ky = pt(WHEELS[-1][0] + WHEELS[-1][1] + KEYSTONE_GAP, kang)
+                jx, jy = skills[sids[n // 2]]["x"] / SCALE, -skills[sids[n // 2]]["y"] / SCALE
+                jr = math.hypot(jx, jy)
+                kx, ky = jx * (jr + HYBRID_GAP) / jr, jy * (jr + HYBRID_GAP) / jr
                 add(kdef, kx, ky, kdef)
-                conns.append([sids[BRIDGE_NODES // 2], kdef])
+                conns.append([sids[n // 2], kdef])
     base = os.path.join(OUT, "categories", "character")
     write(os.path.join(base, "category.json"), {
         "title": "Character", "description": "Your level, class and talent tree.",
