@@ -48,8 +48,11 @@ ServerEvents.commandRegistry(event => {
           const gates = ['early', 'mid', 'late', 'endgame'].filter(g => p.tags.contains('arpg_gate_' + g)).join(', ') || 'none'
           p.tell(`Level ${arpgLevel(p)} | Class: ${arpgClassOf(p) || 'none'} | Hardcore: ${p.tags.contains('arpg_hardcore')} | Gates: ${gates}`)
           const fx = []
-          p.tags.forEach(t => { if (ARPG_ASC_FX[String(t)]) fx.push(String(t).replace(/^arpg_(ks|ax|nt)_/, '')) })
+          p.tags.forEach(t => { if (ARPG_ASC_FX[String(t)] && !String(t).startsWith('arpg_set_')) fx.push(String(t).replace(/^arpg_(ks|ax|nt)_/, '')) })
           p.tell(`Active keystone and ascendancy mechanics: ${fx.join(', ') || 'none'}`)
+          const sets = arpgSetLines(p)
+          p.tell(`Set bonuses: ${sets.length ? '' : 'none'}`)
+          sets.forEach(l => p.tell(Text.green('  ' + l)))
           const at = arpgAttributes(p)
           p.tell(`Strength ${at.s} | Dexterity ${at.d} | Intelligence ${at.i} (/arpg attributes)`)
           const zt = arpgZoneTier(p)

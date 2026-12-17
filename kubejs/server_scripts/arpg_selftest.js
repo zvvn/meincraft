@@ -46,7 +46,7 @@ const ARPG_ST_STATE = arpgShared('selftest', { run: '', spawned: [] })
 // Test target: a monster that is not undead (undead ignore poison and wither) and doesn't burn in daylight.
 const ARPG_ST_MOB = 'minecraft:vindicator'
 const arpgStType = (e) => arpgTypeId(e)
-const arpgStFxTag = (t) => t.startsWith('arpg_ks_') || t.startsWith('arpg_ax_') || t.startsWith('arpg_un_') || t.startsWith('arpg_nt_')
+const arpgStFxTag = (t) => t.startsWith('arpg_ks_') || t.startsWith('arpg_ax_') || t.startsWith('arpg_un_') || t.startsWith('arpg_nt_') || t.startsWith('arpg_set_')
 
 // ---------------------------------------------------------------- reporting
 const arpgStNew = (server, source) => ({ server: server, source: source, pass: 0, fail: 0, skip: 0, failed: [] })
@@ -179,6 +179,7 @@ const arpgStData = (st) => {
   arpgSiegeSelftest(st, check)
   arpgEndSelftest(st, check)
   arpgAccessoriesSelftest(st, check)
+  arpgSetsSelftest(st, check)
   arpgStSay(st, `data: ${st.pass - before} ids found`, 'green')
 }
 
