@@ -373,6 +373,16 @@ const arpgStHit = (victim, source, amount) => {
   return before - victim.health
 }
 
+// Apothic Attributes rolls a crit (x1.5) on every hit from anything with crit chance (players start at 5%),
+// with the target's own random. Damage ratio checks switch crits off for the attacker while they hit: keeping
+// the smallest of 3 hits was not enough, since one side landing 3 crits in a row (1 in 8000) across the ~700
+// ratio checks of a run failed about one run in six (e.g. x0.93 for a x1.4 node, x1.5 for a x1 one).
+// Returns a function that puts crit chance back. An attacker without the attribute is left as it is.
+const arpgStNoCrit = (attacker) => {
+  if (!attacker || !attacker.getAttribute) return () => {}
+  try { return arpgStMods(attacker, [ARPG_ST_NO_CRIT]) } catch (e) { return () => {} }
+}
+
 const arpgStNear = (a, b, tol) => Math.abs(a - b) <= Math.max(0.05, Math.abs(b) * (tol || 0.03))
 const arpgStCondOf = (e) => {
   switch (e[0]) {
@@ -414,9 +424,9 @@ const arpgStFxCheck = (ctx, tag, e) => {
       var chance = type === 'ignite' ? e[2] : (type === 'hit_effect' || type === 'hit_buff') ? e[4] : 1
       var tries = chance >= 1 ? 1 : 40
       if (type === 'dmg') {
-        // Compare with the same hit on a twin mob without the tag. Each side is hit 3 times from the same
-        // health and the smallest result is kept, so a random critical hit (Apothic Attributes gives
-        // players crit chance) can't skew the ratio. The expected multiplier is worked out before the hit.
+        // Compare with the same hit on a twin mob without the tag, with crits off for the attacker (arpgStNoCrit).
+        // Each side is hit 3 times from the same health and the smallest result is kept, in case anything else
+        // varies per hit. The expected multiplier is worked out before the hit.
         var want = 1
         ARPG_ASC_FX[tag].forEach(x => { if (x[0] === 'dmg' && arpgDealCond(x[2], p, victim, typeId, src.getImmediate(), viaSummon, spellId)) want *= x[1] })
         p.removeTag(tag)
@@ -429,9 +439,12 @@ const arpgStFxCheck = (ctx, tag, e) => {
           for (var n = 0; n < 3; n++) { mob.setHealth(h0); best = Math.min(best, arpgStHit(mob, src, 4)) }
           return best
         }
-        var base = minHit(twin)
-        p.addTag(tag)
-        var got = minHit(victim)
+        var undoCrit = arpgStNoCrit(src.getActual())
+        try {
+          var base = minHit(twin)
+          p.addTag(tag)
+          var got = minHit(victim)
+        } finally { undoCrit() }
         if (base <= 0) return ['FAIL', `baseline hit did no damage`]
         return arpgStNear(got / base, want) ? ['PASS', `x${(got / base).toFixed(2)}`] : ['FAIL', `damage x${(got / base).toFixed(2)}, expected x${want}`]
       }
@@ -497,8 +510,8 @@ const arpgStFxCheck = (ctx, tag, e) => {
       else src = arpgStDamageSource(s, 'minecraft:mob_attack', husk, husk)
       p.setAbsorptionAmount(0)
       if (type === 'taken') {
-        // Mobs can land random critical hits (x1.5, Apothic Attributes), so each side takes 3 hits from the
-        // same health and the smallest non-zero hit is kept. The expected multiplier is worked out first.
+        // Crits are off for the attacking mob (arpgStNoCrit). Each side takes 3 hits from the same health and
+        // the smallest non-zero hit is kept (a dodge does no damage). The expected multiplier is worked out first.
         var want = 1
         var typeName = String(src.typeHolder().getRegisteredName())
         ARPG_ASC_FX[tag].forEach(x => { if (x[0] === 'taken' && arpgTakeCond(x[2], p, typeName, src.getImmediate(), husk)) want *= x[1] })
@@ -512,10 +525,13 @@ const arpgStFxCheck = (ctx, tag, e) => {
           p.setHealth(h0)
           return best
         }
-        p.removeTag(tag)
-        var base = minTaken()
-        p.addTag(tag)
-        var got = minTaken()
+        var undoCrit = arpgStNoCrit(husk)
+        try {
+          p.removeTag(tag)
+          var base = minTaken()
+          p.addTag(tag)
+          var got = minTaken()
+        } finally { undoCrit() }
         if (base <= 0) return ['SKIP', 'you took no damage (peaceful, or invulnerable)']
         return arpgStNear(got / base, want) ? ['PASS', `x${(got / base).toFixed(2)}`] : ['FAIL', `damage taken x${(got / base).toFixed(2)}, expected x${want}`]
       }
@@ -713,9 +729,12 @@ const arpgStCross = (ctx, tag, e, kind) => {
       var twin = arpgStSpawn(ctx, ARPG_ST_MOB, 0, 2, 100)
       arpgStPrepare(ctx, cond, twin)
       if (cond === 'target_low') twin.setHealth(victim.health)
-      var base = minHit(twin)
-      p.addTag(tag)
-      var got = minHit(victim)
+      var undoCrit = arpgStNoCrit(src.getActual())   // a random crit would skew the ratio (see arpgStNoCrit)
+      try {
+        var base = minHit(twin)
+        p.addTag(tag)
+        var got = minHit(victim)
+      } finally { undoCrit() }
       if (base <= 0) return ['FAIL', as + 'baseline hit did no damage']
       return arpgStNear(got / base, want) ? ['PASS', as + `x${(got / base).toFixed(2)}`]
         : ['FAIL', as + `damage x${(got / base).toFixed(2)}, the text promises x${want}`]
