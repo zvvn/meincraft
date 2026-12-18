@@ -439,11 +439,12 @@ const arpgStFxCheck = (ctx, tag, e) => {
           for (var n = 0; n < 3; n++) { mob.setHealth(h0); best = Math.min(best, arpgStHit(mob, src, 4)) }
           return best
         }
+        var base = 0, got = 0
         var undoCrit = arpgStNoCrit(src.getActual())
         try {
-          var base = minHit(twin)
+          base = minHit(twin)
           p.addTag(tag)
-          var got = minHit(victim)
+          got = minHit(victim)
         } finally { undoCrit() }
         if (base <= 0) return ['FAIL', `baseline hit did no damage`]
         return arpgStNear(got / base, want) ? ['PASS', `x${(got / base).toFixed(2)}`] : ['FAIL', `damage x${(got / base).toFixed(2)}, expected x${want}`]
@@ -525,12 +526,13 @@ const arpgStFxCheck = (ctx, tag, e) => {
           p.setHealth(h0)
           return best
         }
+        var base = 0, got = 0
         var undoCrit = arpgStNoCrit(husk)
         try {
           p.removeTag(tag)
-          var base = minTaken()
+          base = minTaken()
           p.addTag(tag)
-          var got = minTaken()
+          got = minTaken()
         } finally { undoCrit() }
         if (base <= 0) return ['SKIP', 'you took no damage (peaceful, or invulnerable)']
         return arpgStNear(got / base, want) ? ['PASS', `x${(got / base).toFixed(2)}`] : ['FAIL', `damage taken x${(got / base).toFixed(2)}, expected x${want}`]
@@ -729,11 +731,12 @@ const arpgStCross = (ctx, tag, e, kind) => {
       var twin = arpgStSpawn(ctx, ARPG_ST_MOB, 0, 2, 100)
       arpgStPrepare(ctx, cond, twin)
       if (cond === 'target_low') twin.setHealth(victim.health)
+      var base = 0, got = 0
       var undoCrit = arpgStNoCrit(src.getActual())   // a random crit would skew the ratio (see arpgStNoCrit)
       try {
-        var base = minHit(twin)
+        base = minHit(twin)
         p.addTag(tag)
-        var got = minHit(victim)
+        got = minHit(victim)
       } finally { undoCrit() }
       if (base <= 0) return ['FAIL', as + 'baseline hit did no damage']
       return arpgStNear(got / base, want) ? ['PASS', as + `x${(got / base).toFixed(2)}`]
