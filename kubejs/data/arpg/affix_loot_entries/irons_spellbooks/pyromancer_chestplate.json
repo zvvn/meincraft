@@ -12,7 +12,7 @@
   },
   "weights": {
     "frontier": {
-      "weight": 3
+      "weight": 2
     },
     "ascent": {
       "weight": 3,

@@ -2,7 +2,7 @@
 
 How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge). Read it top to bottom on your first day, then use the [Quick reference](#quick-reference) as a cheat sheet.
 
-> **Pack version:** 0.4.10 · **Guide last updated:** 2026-12-17
+> **Pack version:** 0.4.10 · **Guide last updated:** 2026-12-19
 >
 > **Status markers:** ✅ in the pack now · 🚧 being built, not playable yet · 💭 idea under discussion, may change
 
@@ -317,6 +317,7 @@ Every active skill is a gem, like in Path of Exile. A gem is one spell at one le
 - **Weapons** (swords, axes, Epic Fight weapons, bows, crossbows, tridents, shields, staves) hold **1 skill**, cast while you hold the weapon in either hand. A new gem pushes the old one back into your inventory.
 - **Spellbooks** hold one skill per slot (copper 5, gold 8, netherite 12). Equip the book in its slot to use them.
 - **Level requirement:** a gem needs your character to be at least the level on its tooltip: level 1 gems at 1, level 2 at 8, then 16, 24, 34, 45, 56, 68, 80 and 92.
+- **Attribute requirement (Path of Exile 2 style):** from level 2, a gem also needs the attribute of the part of the tree its skill belongs to: **0, 6, 13, 19, 27, 36, 45, 54, 64, 74** for gem levels 1 to 10. Sorcerer gems need Intelligence, Warrior gems Strength, Ranger gems Dexterity, and so on per region (Necromancer *Curse* gems need Dexterity, *Bone* gems Intelligence). A region on the border of two sections asks for half of each, rounded up (a level 5 *Zeal* gem needs 14 Strength and 14 Intelligence). A gem that belongs to two classes' regions is usable when you meet either one. The tooltip shows it, the Bench marks gems you can't socket yet in red, and a socketed gem stops gaining levels at the highest level your attributes allow. Gems you already have socketed keep their level.
 - **Gem XP:** socketed gems in the weapons or books you hold and in your equipped spellbook get 10% of the XP you earn from kills, and level up on their own. A gem stops at the level your character allows (see the level requirement) and waits there, with up to one level's worth of XP saved, until you level. Progress is kept per skill, so moving a gem to another item keeps it. A gem socketed from the start reaches each new level at about the character level that unlocks it.
 - **Combining gems:** at the Bench, hold two identical gems (same skill, same level), one in each hand, and right-click: they combine into one gem a level higher, up to the skill's maximum.
 - **Class gems:** each gem's tooltip names the class it belongs to and its tags (Attack, Projectile, Area, Minion and so on). Any class can socket any gem. Teleport, Recall, Counterspell, Summon Horse, Planar Sight and Cleanse belong to every class.
@@ -490,7 +491,7 @@ Every point of an attribute raises two stats. A travel node is 5 points, worth a
 | **Dexterity** | +0.2% Arrow Damage, +0.1% Attack Speed | +1% Arrow Damage, +0.5% Attack Speed | +20% Arrow Damage, +10% Attack Speed |
 | **Intelligence** | +1 Max Mana, +0.2% Spell Power | +5 Max Mana, +1% Spell Power | +100 Max Mana, +20% Spell Power |
 
-Max Health counts whole points only. The bonuses sit on the same stat sheet as talents, gear and jewels, show on the character sheet (C) and in `/arpg attributes`, and update within 5 seconds of allocating or moving a node.
+Attributes also unlock higher [skill gem levels](#skill-gems): each gem from level 2 up asks for the attribute of its region. Max Health counts whole points only. The bonuses sit on the same stat sheet as talents, gear and jewels, show on the character sheet (C) and in `/arpg attributes`, and update within 5 seconds of allocating or moving a node.
 
 ### Regions, notables and keystones per class
 
@@ -675,7 +676,7 @@ Press **C** to see every stat at once, like Path of Exile's character panel. The
 | --- | --- |
 | **Offence** | Melee: attack damage, attacks per second, crit chance and multiplier, average hit and a DPS estimate, life leech, added fire and cold damage, armor piercing, reach. Ranged: arrow and projectile damage, arrow speed, draw speed. Spells: spell damage and the total for each school, cast time, cooldowns, minion damage. Your always-on keystone and ascendancy damage bonus |
 | **Defence** | Life, absorption, healing received, mana and mana per second, armor and how much it cuts a 10, 30 and 60 damage hit, evasion (dodge chance), damage taken reductions, knockback resistance, Epic Fight stamina, and your resistance to each spell school |
-| **Misc** | Movement, casting, sneaking and mining speed, reach, luck, your Strength, Dexterity and Intelligence, the World Tier you're in, boss gates, hardcore, gold, respec cost, and your active keystones and unique-item mechanics |
+| **Misc** | Movement, casting, sneaking and mining speed, reach, luck, your Strength, Dexterity and Intelligence, the World Tier you're in, boss gates, hardcore, gold, respec cost, your active keystones and unique-item mechanics, and your armor set bonuses |
 
 **Blue** numbers are better than your base, **red** ones worse. Hover a line for what it means and how it's worked out. Scroll the list with the mouse wheel. **C** or **Esc** closes it. The numbers come from the server, so they include everything: gear, talents, ascendancy, gems, jewels, potions and the under-level weapon penalty. On a server they update twice a second while the sheet is open. In single player the game pauses, so the sheet shows the values from when you opened it.
 
@@ -740,7 +741,7 @@ Every major node also gives the ascendancy's major-node stats, and each capstone
 
 - **Affixed loot (Apotheosis).** Weapons and armor drop with a rarity and random affixes (extra stats). Gear is meant to be your biggest source of power, more than the talent tree. Elites, bosses and dungeon chests drop the best of it, and normal monsters drop it now and then (1.5% of kills in World Tier 1, up to 5% in Tier 7, never Mythic), and better rarities show up at higher Apotheosis World Tiers (Haven, Frontier, Ascent, Summit, Pinnacle), which Apotheosis unlocks through its own progression.
 
-  **Which bases drop where.** An affixed drop's base item matches the levels of the zone it drops in, so most of what drops is gear you can wear now or soon: Awakening (Haven) drops starter and iron gear, The Wilds and Twilight (Frontier) iron, Ironwood, Arctic, Naga, diamond, Steeleaf, Knightmetal and school robes, The Otherside (Ascent) diamond-tier and Twilight-forged gear with a little netherite, Skyward and the Wastes (Summit) netherite, Zanite, Gravitite, Battlemage and the mythic metals, and the End (Pinnacle) netherite and mythic metals only. Mod armor from Deeper and Darker, the Aether and Iron's Spells drops too. A small share is one tier ahead and waits for your level.
+  **Which bases drop where.** An affixed drop's base item matches the levels of the zone it drops in, so most of what drops is gear you can wear now or soon: Awakening (Haven) drops starter and iron gear, The Wilds and Twilight (Frontier) iron, Ironwood, Arctic, Naga, diamond, Steeleaf, Knightmetal and school robes, The Otherside (Ascent) diamond-tier and Twilight-forged gear with a little netherite, Skyward and the Wastes (Summit) netherite, Zanite, Gravitite, Battlemage and the mythic metals, and the End (Pinnacle) netherite and mythic metals only. Mod armor from Deeper and Darker, the Aether and Iron's Spells drops too, and so do Epic Fight weapons (stone, iron, diamond and netherite daggers, greatswords, longswords, spears and tachis), so melee classes find affixed weapons with their own movesets. A small share is one tier ahead and waits for your level.
 
 | Rarity | Colour | What it rolls | Shows up from |
 | --- | --- | --- | --- |
@@ -820,9 +821,9 @@ Each unique asks for its boss's level on the ladder: Naga Scale Girdle 20, Crown
 | **Cowl of Maledictus** | Helmet (netherite helmet) | Maledictus | 88 | +4 Armor, +4 Armor Toughness, +20% Spell Power, +20% Summon Damage, +100 Max Mana | Kills spread Wither 2 (4 s) to enemies within 5 blocks. Heal 3% of damage dealt with spells. |
 | **Tidebreaker of Scylla** | Weapon (trident) | Scylla | 92 | +12 Melee Damage, -2.6 Attack Speed | Hits with melee attacks and Attack skills also deal 50% of their damage to other enemies within 3 blocks. Hits with melee attacks and Attack skills apply Slowness 3 for 3 s. |
 
-Bosses that come in groups (the Knight Phantoms, Elder Guardians) and the Warden have no unique, since every one of them would roll it.
+Bosses that come in groups (the Knight Phantoms, Elder Guardians) and the Warden have no unique, since every one of them would roll it. **Maps** are the endgame way to farm them: finishing a map has a 5% (Tier 1), 8% (Tier 2) or 12% (Tier 3) chance per player of a random boss unique up to the map's level, raised by the map's item rarity.
 
-- **Armor sets.** Wearing 2 or 4 pieces of the same armor family adds a set bonus on top of the armor's own stats and affixes. Hover a piece to see its set and both bonuses; a message tells you when a bonus turns on, and `/arpg info` lists the ones you have. A full set is worth about one extra notable for its tier, so swapping families is a real choice: the Ironclad set suits a tank, the school robes a caster of that school, Gravitite and Valkyrie a fighter who jumps in. Under-level armor can't be worn, so it never counts.
+- **Armor sets.** Wearing 2 or 4 pieces of the same armor family adds a set bonus on top of the armor's own stats and affixes. Hover a piece to see its set and both bonuses; a message tells you when a bonus turns on, and `/arpg info` and the character sheet (C) list the ones you have. A full set is worth about one extra notable for its tier, so swapping families is a real choice: the Ironclad set suits a tank, the school robes a caster of that school, Gravitite and Valkyrie a fighter who jumps in. Under-level armor can't be worn, so it never counts.
 
 | Tier | Set | Armor | 2 pieces | 4 pieces |
 | --- | --- | --- | --- | --- |
@@ -1579,6 +1580,7 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 Newest first. One line per pack update that changes how the game plays.
 
 - **2026-12-19:** **Storm Surges** in the Forsaken Wastes: from level 45 the grey sometimes gathers around you, with three waves and the **Herald of the Grey** (a new ladder boss, level 62) at the end. `/arpg storm`.
+- **2026-12-19:** **Skill gems need attributes** from level 2 up, like in Path of Exile 2: the attribute of the tree region the skill belongs to (6 at gem level 2 up to 74 at level 10; half of each for a hybrid region). Gems you already have socketed keep their level, but stop levelling past what your attributes allow. See [Skill gems](#skill-gems).
 - **2026-12-17:** **The Forsaken Wastes** are now a real zone: the overworld 1,500+ blocks from Lanternfall is World Tier 6, with its own loot and materials. **Boss ladder:** every boss has a level and a minimum life and damage for it, so late bosses (the Wither, Ignis, the Ender Guardian) are no longer pushovers (`/arpg ladder`). **The Listener**, a new optional Otherside boss (4 Echo Shards on a sculk shrieker), drops the unique helmet Hush. **Zone Champions**: 21 named elites, three per realm (`/arpg champions`).
 - **2026-12-17:** **Attributes do something now.** Every point of Strength gives +0.1 Max Health and +0.2% Melee Damage, Dexterity +0.2% Arrow Damage and +0.1% Attack Speed, Intelligence +1 Max Mana and +0.2% Spell Power (see [What attributes do](#what-attributes-do)). **Companions:** after the Night Watch, Sabeline lends you a hound (`/arpg companion`) that levels with you and scales with Summon Damage. **Summon and pet kills count as yours:** a Necromancer's minions (and your hound) now earn XP, gold, gems and the monster's loot, which they didn't before.
 - **2026-12-17:** Server stability fixes. Items on your cursor or in the crafting grid are no longer lost when you log out or respawn inside a town, and items left in a Gemcutter's Bench or Map Device button come back even if you disconnect that tick. Bosses placed by structures now scale their health to your party when you first hit them (before, most were stuck at solo health). You respawn with your full level-scaled health. An old or double-clicked stash **[Buy]** link no longer buys the next, pricier tab: it shows the new price instead. Leftover siege, sky-dock and gate-defense raiders from an interrupted fight are removed when their chunks load. Servers now make hourly world backups (Simple Backups); see the server guide.

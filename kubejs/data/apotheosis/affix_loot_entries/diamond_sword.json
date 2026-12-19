@@ -6,10 +6,10 @@
   },
   "weights": {
     "frontier": {
-      "weight": 7
+      "weight": 6
     },
     "ascent": {
-      "weight": 8,
+      "weight": 7,
       "quality": 1.0
     },
     "summit": {

@@ -143,8 +143,9 @@ const arpgGgLayout = (player, o) => {
     var cnt = st2.count > 1 ? ` x${st2.count}` : ''
     if (gem) {
       var need = arpgGmReq(gem.level), low = arpgLevel(player) < need && !player.isCreative()
+      var shortAttr = low ? null : arpgGmAttrShort(player, gem.spell, gem.level)
       specs[18 + n2] = arpgGgSpec(ARPG_GM.ITEM, arpgGgSpellName(gem.spell, ` ${gem.level}${cnt}`), null,
-        [low ? [`Needs character level ${need}`, 'red'] : ['Click to socket it into the picked item', 'green']])
+        [low ? [`Needs character level ${need}`, 'red'] : shortAttr ? [`Needs ${shortAttr}`, 'red'] : ['Click to socket it into the picked item', 'green']])
     } else if (sup) {
       specs[18 + n2] = arpgGgSpec(ARPG_GM.SUPPORT, `${arpgSupName(sup.id, sup.grade)} Support${cnt}`, 'white',
         [[arpgGmCap(arpgSupText(sup.id, sup.grade)) + '.', 'gray'], ['Click to link it to the picked weapon', 'green']])

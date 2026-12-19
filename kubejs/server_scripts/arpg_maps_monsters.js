@@ -361,6 +361,11 @@ const arpgMmBossDied = (server, slot, rec) => {
       for (var g = arpgPkBetween(rw.gems); g > 0; g--) arpgGlGiveGem(p, wt, 1)
       if (Math.random() < rw.jewel) arpgGiveJewel(p, wt)
       if (Math.random() < rw.respec) arpgGive(p, 'kubejs:respec_scroll')
+      var uq = rw.unique ? rw.unique[tier - 1] * (1 + rec.getInt('iir') / 100) : 0
+      if (Math.random() < uq) {
+        var got = arpgGiveRandomUnique(p, ARPG_MAPS.TIERS[tier].level)
+        if (got) server.tell(Text.gold(`${p.username} found ${ARPG_UNIQUES[got].name} in a map!`))
+      }
       arpgSkills().addExperience(p, arpgCat(ARPG.CATEGORY), rw.xp[tier - 1])
       var up = Math.random() < ARPG_MAPS.BOSS_UP
       arpgMmGiveMap(p, tier)
