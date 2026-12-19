@@ -46,6 +46,15 @@ const arpgGiveUnique = (player, id) => {
   return arpgGive(player, u.give)
 }
 
+// A random boss unique whose level is at most maxLevel (map completion rewards, arpg_maps_monsters.js).
+// Quest-only uniques (boss null) are left out. Returns the unique's id, or '' when nothing was given.
+const arpgGiveRandomUnique = (player, maxLevel) => {
+  var ids = Object.keys(ARPG_UNIQUES).filter(id => ARPG_UNIQUES[id].boss && (ARPG_UNIQUES[id].level || 0) <= maxLevel)
+  if (!ids.length) return ''
+  var id = ids[Math.floor(Math.random() * ids.length)]
+  return arpgGiveUnique(player, id) ? id : ''
+}
+
 // Boss drops: each player in range has a chance at the boss's unique.
 EntityEvents.death(event => {
   var entity = event.entity

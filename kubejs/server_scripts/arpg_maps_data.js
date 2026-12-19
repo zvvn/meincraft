@@ -121,7 +121,10 @@ const ARPG_MAPS = {
   CHEST_JEWEL: 0.3,
   CHEST_GEM: 0.3,
   SHOP_PRICE: 1000,   // gold for a Normal Tier 1 map from the Cartographer (arpg_maps_shop.js)
-  REWARD: { gold: 300, goldMult: [1.5, 2, 3], gems: [1, 3], jewel: 1.0, respec: 0.1, xp: [20000, 40000, 70000] },
+  REWARD: { gold: 300, goldMult: [1.5, 2, 3], gems: [1, 3], jewel: 1.0, respec: 0.1, xp: [20000, 40000, 70000],
+    // Chance per player, by map tier, of a random boss unique up to the map's level (arpgGiveRandomUnique in
+    // arpg_uniques.js); item rarity in the map raises it (x (1 + IIR/100)). The endgame way to farm uniques.
+    unique: [0.05, 0.08, 0.12] },
 
   // Rare map names: one word from each list ("Gloom Maw").
   NAMES: [
