@@ -655,6 +655,104 @@
 			]
 			shape: "hexagon"
 		}
+		{
+			id: "14CF2D63DDE87082"
+			x: 1.0d
+			y: -3.0d
+			title: "Duskmere Court"
+			description: [
+				"Somewhere in the forest the lanterns never go out. Duskmere Court, the old world's royal court, stopped at the moment the sun set, stands a short walk north of where a Twilight portal from Lanternfall comes out. The first time you enter the forest you're told how far and which way."
+				"Forty courtiers stand mid-step, mid-bow, mid-laugh. A few people are still awake. Don't touch the guests."
+				"Touch the town's waystone, and you can warp back from anywhere."
+			]
+			dependencies: [
+				"143B7D493AC849EE"
+			]
+			tasks: [
+				{
+					id: "42867032BE21A901"
+					type: "advancement"
+					advancement: "arpg:story/duskmere"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "3ACD5AF7ECE1743D"
+					type: "command"
+					command: "/give {p} minecraft:potion[potion_contents={potion:\"minecraft:long_night_vision\"}] 2"
+					permission_level: 2
+					silent: true
+					title: "2 Potions of Night Vision"
+				}
+				{
+					id: "29F1B77AAD76855A"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "4D3E58850B337C0E"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
+		{
+			id: "7186CEF1C6B2D7E2"
+			x: 3.0d
+			y: -3.0d
+			title: "The Seneschal's Court"
+			description: [
+				"The court is in session. Her Majesty is momentarily absent."
+				"Talk to the Seneschal, Ambrose Hale, in the palace by the long pool. Ask him why nobody is moving."
+			]
+			dependencies: [
+				"14CF2D63DDE87082"
+			]
+			tasks: [
+				{
+					id: "7C1C20668E4E7345"
+					type: "advancement"
+					advancement: "arpg:story/talk_seneschal_ch3"
+					criterion: "done"
+				}
+			]
+			rewards: [
+				{
+					id: "65A7732E240229DF"
+					type: "item"
+					item: "minecraft:clock"
+				}
+				{
+					id: "68C7E560277E62AA"
+					type: "item"
+					item: "minecraft:lantern"
+					count: 4
+				}
+				{
+					id: "7C5BC1D89F0CD04A"
+					type: "command"
+					command: "/arpg questxp {p} 20"
+					permission_level: 2
+					silent: true
+					title: "Bonus XP (20% of a level)"
+				}
+				{
+					id: "07D291D068EB32B1"
+					type: "command"
+					command: "/puffish_skills points add {p} arpg:character 1"
+					permission_level: 2
+					silent: true
+					title: "+1 skill point"
+				}
+			]
+		}
 	]
 	quest_links: [ ]
 	images: [ ]

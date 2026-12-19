@@ -250,6 +250,30 @@ It is about four times Lanternfall's size, walled, and busy: the Great Foundry a
 
 ![Cinderhold from above](images/cinderhold_map.png)
 
+### Duskmere Court (the Twilight Forest)
+
+Duskmere Court is the old world's royal court, stopped at the moment the sun set: the second realm town. It is built once per world a few seconds after the server starts, in the Twilight Forest, a short walk north of where a Twilight portal from Lanternfall comes out. The first time you enter the forest you're told how far it is and which way. Its waystone stands in Gate Court, so after one visit you can warp there.
+
+It is Lanternfall's size, walled in mossy stone, with every lamp lit: the palace with its empty throne at the north end, a long reflecting pool down the middle, the lantern gardens and the enchanter's tower to the east, the servants' lane and the kitchens to the west, the courtiers' townhouses and the Arcade along Court Walk, the Night Garden behind the palace, the laundry yard, and a small chapel with a bell in a circle carved over its door.
+
+**The frozen court.** About forty courtiers stand in the streets mid-bow, mid-step, mid-laugh. They can't be hurt, moved or undressed. The first time anyone on the server kills the Ur-Ghast, every one of them turns its head toward the Dark Tower.
+
+**Gate Court**, just inside the south gate, has a waystone, a Stash and a Gemcutter's Bench.
+
+| Who | Where | What they do |
+| --- | --- | --- |
+| **Ambrose Hale**, Seneschal of the Court | The throne hall | Keeps the court running and won't admit anything is wrong. Story; *The Seneschal's Court* |
+| **Pell** the lamplighter | Behind the palace, by the Night Garden | Has lit the same lamps for a thousand years |
+| **Mistress Lisle**, tailor to the court | Her shop on the servants' lane | Mends the courtiers' hems |
+| **Hobb** the under-gardener | His shed by the lantern gardens | The head gardener is the Naga |
+| **Quillon Vey**, purveyor to the court | The Arcade on Court Walk | **Shop:** torchberries, liveroot, raven feathers, ironwood and steeleaf ingots, later naga scales, knightmetal and arctic fur. **Buys:** torchberries and raven feathers |
+| **Magister Aubel**, court enchanter | Top of the enchanter's tower | **Shop:** lapis, bottles o' enchanting, bookshelves, an enchanting table |
+| Servants, the Court Wardens at the gate | About town | Gossip |
+
+Chapter 3 has two quests here: *Duskmere Court* (stand in the town) and *The Seneschal's Court* (talk to the Seneschal).
+
+![Duskmere Court from above](images/duskmere_map.png)
+
 ## 3. Classes
 
 There are six classes. Your class is the first node you buy in the skill tree. It sets your starter kit, your talent branches, your ascendancy choices and your combat mode.
@@ -1197,7 +1221,7 @@ The character sheet is a key, not a command: press **C**.
 | `/arpg trialkey` | Replace a lost key after completing the active challenge for your class. Check your inventory and Lost & Found first. Replacements are personal and limited to one per minute. |
 | `/arpg lostfound` | Your Lost & Found: lists items that didn't fit in your inventory and claims what fits now. `/arpg stash` is the old name and still works |
 | `/arpg compass` | A new Marrow's Compass, if you lost yours |
-| `/arpg realmtown info` | Where each realm town is (Cinderhold so far) and whether it's built |
+| `/arpg realmtown info` | Where each realm town is (Cinderhold and Duskmere Court so far) and whether it's built |
 | `/arpg talk <npc> <topic>` | What clicking a reply in an NPC's chat runs. Works only within 8 blocks of that NPC |
 | `/hideout` | Go to your private hideout. The first time, it makes the island |
 | `/hideout leave` | Back to exactly where you were when you went in |
@@ -1329,7 +1353,7 @@ Other tags the pack uses:
 | `/arpg town build` | Builds Lanternfall centred on you. Only in a world that has none yet |
 | `/arpg town rebuild` | Places Lanternfall's tiles again at the same spot. Undoes every change inside the town |
 | `/arpg town export` | Saves Lanternfall as it stands into `<world>/generated/arpg/structures/lanternfall/` (for a build pass) |
-| `/arpg realmtown tp <town>` | Teleports you to a realm town's spawn. Town: `cinderhold` |
+| `/arpg realmtown tp <town>` | Teleports you to a realm town's spawn. Towns: `cinderhold`, `duskmere` |
 | `/arpg realmtown build <town>` | Builds or rebuilds the town at its site. Undoes edits inside it |
 | `/arpg realmtown npcs <town>` | Respawns the town's townsfolk |
 | `/arpg realmtown export <town>` | Saves the town as it stands back into its tiles (for a build pass) |
@@ -1572,6 +1596,7 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-19:** **Duskmere Court**, the old world's frozen royal court, is built in the Twilight Forest in every world (existing ones too, on the next server start): a palace, a reflecting pool, lantern gardens, about forty frozen courtiers, eight townsfolk with story dialogue, two shops, and two chapter 3 quests. See [Duskmere Court](#duskmere-court-the-twilight-forest).
 - **2026-12-17:** **The Forsaken Wastes** are now a real zone: the overworld 1,500+ blocks from Lanternfall is World Tier 6, with its own loot and materials. **Boss ladder:** every boss has a level and a minimum life and damage for it, so late bosses (the Wither, Ignis, the Ender Guardian) are no longer pushovers (`/arpg ladder`). **The Listener**, a new optional Otherside boss (4 Echo Shards on a sculk shrieker), drops the unique helmet Hush. **Zone Champions**: 21 named elites, three per realm (`/arpg champions`).
 - **2026-12-17:** **Attributes do something now.** Every point of Strength gives +0.1 Max Health and +0.2% Melee Damage, Dexterity +0.2% Arrow Damage and +0.1% Attack Speed, Intelligence +1 Max Mana and +0.2% Spell Power (see [What attributes do](#what-attributes-do)). **Companions:** after the Night Watch, Sabeline lends you a hound (`/arpg companion`) that levels with you and scales with Summon Damage. **Summon and pet kills count as yours:** a Necromancer's minions (and your hound) now earn XP, gold, gems and the monster's loot, which they didn't before.
 - **2026-12-17:** Server stability fixes. Items on your cursor or in the crafting grid are no longer lost when you log out or respawn inside a town, and items left in a Gemcutter's Bench or Map Device button come back even if you disconnect that tick. Bosses placed by structures now scale their health to your party when you first hit them (before, most were stuck at solo health). You respawn with your full level-scaled health. An old or double-clicked stash **[Buy]** link no longer buys the next, pricier tab: it shows the new price instead. Leftover siege, sky-dock and gate-defense raiders from an interrupted fight are removed when their chunks load. Servers now make hourly world backups (Simple Backups); see the server guide.

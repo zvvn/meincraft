@@ -44,6 +44,11 @@ const ARPG_PROTECTED = [
     id: 'cinderhold', name: 'Cinderhold',
     box: (server) => arpgRtBox(server, 'cinderhold'),
     inside: (server, x, z, pad) => { const c = arpgRtState(server, 'cinderhold'); return !!c && arpgRtOnTiles('cinderhold', c, x, z, pad) }
+  },
+  {
+    id: 'duskmere', name: 'Duskmere Court',
+    box: (server) => arpgRtBox(server, 'duskmere'),
+    inside: (server, x, z, pad) => { const c = arpgRtState(server, 'duskmere'); return !!c && arpgRtOnTiles('duskmere', c, x, z, pad) }
   }
 ]
 

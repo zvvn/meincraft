@@ -15,7 +15,7 @@ const ARPG_NPC_ENTITY = 'easy_npc:humanoid'
 const ARPG_NPC_FALLBACK = 'minecraft:villager'
 const ARPG_STORY_STAGES = ['arrive', 'ch1', 'ch2', 'ch3', 'ch3_end', 'later', 'ch4_ilse', 'ch5', 'ch5_truth', 'ch6', 'ch6_after', 'ch7', 'ch7_bell', 'end_silence', 'end_toll']
 const ARPG_TALK_RANGE = 8
-const ARPG_STORY_CHECKS = ['has_roster', 'has_tags', 'has_murals', 'has_knife', 'told_wren', 'escape_ready', 'dock_done', 'siege_ready', 'siege_retry', 'siege_drill', 'siege_past', 'has_wool', 'can_choose', 'maps_open', 'brask_here', 'brask_gone', 'purse_offer', 'has_purse', 'has_rivets']
+const ARPG_STORY_CHECKS = ['has_roster', 'has_tags', 'has_murals', 'has_knife', 'told_wren', 'escape_ready', 'dock_done', 'siege_ready', 'siege_retry', 'siege_drill', 'siege_past', 'has_wool', 'can_choose', 'maps_open', 'brask_here', 'brask_gone', 'ghast_dead', 'ghast_alive', 'purse_offer', 'has_purse', 'has_rivets']
 const ARPG_STORY_ACTIONS = ['surge_ready', 'roster', 'names', 'crew_home', 'murals', 'escape', 'waited', 'knife', 'knife_home', 'harbinger_spec', 'lifeboat', 'dock_ready', 'ledger_price', 'harrow_truth', 'ilse_note', 'fen_rings', 'fen_rang', 'siege_start', 'siege_drill', 'ilse_told', 'hallowmere', 'wool', 'old_choir', 'last_ringer', 'end_silence', 'end_toll', 'buy_map', 'ledger_pass', 'companion', 'purse', 'purse_home', 'rivets_msg', 'rivets']
 const ArpgStoryBuiltIn = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 
@@ -92,6 +92,8 @@ const arpgTownSpawnNpcs = (server) => {
 //   maps_open   may run Tier 1 maps (level 75 and the endgame gate; arpg_maps.js)
 //   escape_ready  next to city Ilse, not out yet and not already running (arpg_otherside.js)
 //   brask_here / brask_gone  Factor Brask still runs Cinderhold / died on the sky-dock (arpg_realm_towns.js)
+//   ghast_dead / ghast_alive  someone on the server has / nobody has killed the Ur-Ghast yet (Duskmere Court,
+//               arpg_duskmere_story.js). A node with `alt: [check, node]` says that node instead when the check passes.
 //   purse_offer out of the Ancient City with Ilse, and Ma Sorrel hasn't handed over her winnings yet (side quest)
 //   has_purse   carries Ilse's bet slips from Ma Sorrel, not delivered yet
 //   has_rivets  carries Hesper's message for Talsin ("your rivets are still too proud"), not delivered yet
@@ -113,6 +115,8 @@ const arpgStoryCheck = (player, check) => {
   if (check === 'dock_done') return arpgAdvDone(player, 'arpg:story/dock') && !arpgAdvDone(player, 'arpg:story/ledger')
   if (check === 'brask_here') return !arpgRtBraskGone(player.server)
   if (check === 'brask_gone') return arpgRtBraskGone(player.server)
+  if (check === 'ghast_dead') return arpgDuskmereGhastGone(player.server)
+  if (check === 'ghast_alive') return !arpgDuskmereGhastGone(player.server)
   if (check === 'purse_offer') return arpgAdvDone(player, 'arpg:story/escape') && !arpgAdvDone(player, 'arpg:story/purse') && arpgStoryItemSlot(player, 'bet_slips') < 0
   if (check === 'has_purse') return !arpgAdvDone(player, 'arpg:story/purse') && arpgStoryItemSlot(player, 'bet_slips') >= 0
   if (check === 'has_rivets') return player.tags.contains('arpg_hesper_msg') && !arpgAdvDone(player, 'arpg:story/rivets')
@@ -281,7 +285,8 @@ const arpgTalk = (player, key, nodeId) => {
     return 1
   }
   const id = nodeId || stage
-  const node = arpgNode(npc, id)
+  var node = arpgNode(npc, id)
+  if (node && node.alt && arpgStoryCheck(player, node.alt[0])) node = arpgNode(npc, node.alt[1])
   if (!node) return 0
   if (node.need && !arpgStoryCheck(player, node.need)) {
     player.tell(Text.gray(`${npc.name} waits. You don't have what this needs yet.`))
@@ -519,6 +524,7 @@ const arpgStorySelftest = (st, check) => {
       const n = arpgNode(npc, id)
       ;((n && n.opts) || []).forEach(o => check('dialogue', `${key}.${id} -> ${o[1]}`, npc.nodes[o[1]] != null))
       ;((n && n.opts) || []).forEach(o => { if (o[2]) check('dialogue', `${key}.${id} check ${o[2]}`, ARPG_STORY_CHECKS.indexOf(o[2]) >= 0) })
+      if (n && n.alt) check('dialogue', `${key}.${id} alt ${n.alt[0]} -> ${n.alt[1]}`, ARPG_STORY_CHECKS.indexOf(n.alt[0]) >= 0 && npc.nodes[n.alt[1]] != null)
       if (n && n.need) check('dialogue', `${key}.${id} need ${n.need}`, ARPG_STORY_CHECKS.indexOf(n.need) >= 0)
       if (n && n.action) check('dialogue', `${key}.${id} action ${n.action}`, ARPG_STORY_ACTIONS.indexOf(n.action) >= 0)
     })

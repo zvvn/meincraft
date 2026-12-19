@@ -296,10 +296,11 @@ QUEST_BOSSES = [
 GATES = ["early", "mid", "late", "endgame"]
 # Must match ARPG_NPCS (with dialogue nodes) and ARPG_STORY_STAGES in kubejs/server_scripts/arpg_story*.js
 STORY_NPCS = ["harrow", "sabeline", "odile", "fen", "tamsin", "wren", "ilse_city", "ilse", "archivist", "envoy", "marshal", "ilse_end", "cartographer",
-              "brask", "wennet", "hesper", "gant", "sorrel"]
+              "brask", "wennet", "hesper", "gant", "sorrel",
+              "seneschal", "lamplighter", "court_tailor", "court_gardener", "court_trader", "court_enchanter"]
 STORY_STAGES = ["arrive", "ch1", "ch2", "ch3", "ch3_end", "later", "ch4_ilse", "ch5", "ch5_truth", "ch6", "ch6_after", "ch7", "ch7_bell", "end_silence", "end_toll"]
 # Story beats granted by arpg_story.js / arpg_hollow.js / arpg_otherside.js
-STORY_ADVS = ["purse", "rivets", "surge", "roster", "names", "tower_run", "crew_home", "murals", "escape", "waited", "knife", "harbinger_spec", "dock", "ledger", "harrow_truth", "ilse_note", "fen_rang", "siege", "ilse_told", "wool", "end_silence", "end_toll", "ledger_pass", "cinderhold"]
+STORY_ADVS = ["purse", "rivets", "surge", "roster", "names", "tower_run", "crew_home", "murals", "escape", "waited", "knife", "harbinger_spec", "dock", "ledger", "harrow_truth", "ilse_note", "fen_rang", "siege", "ilse_told", "wool", "end_silence", "end_toll", "ledger_pass", "cinderhold", "duskmere"]
 # Map milestones granted by arpg_maps*.js
 MAP_ADVS = ["open", "bought", "done_t1", "done_t2", "done_t3", "done_rare", "done_six"]
 ADV_DIR = os.path.join(HERE, "..", "kubejs", "data", "arpg", "advancement")
@@ -527,6 +528,24 @@ def chapter_twilight():
               [command_reward(f"{k}/home/oath", "/arpg unique {p} crew_oath", "Oath of the Ninth Crew (unique chestplate)"),
                quest_xp(f"{k}/home", FINALE_XP)],
               deps=[f"{k}/names"], shape="hexagon"),
+        # Duskmere Court, the realm town (arpg_realm_towns.js grants arpg:story/duskmere inside it)
+        quest(f"{k}/duskmere", 1, -3, "Duskmere Court",
+              ["Somewhere in the forest the lanterns never go out. Duskmere Court, the old world's royal court, stopped at the moment the sun set, stands a short walk north of where a Twilight portal from Lanternfall comes out. The first time you enter the forest you're told how far and which way.",
+               "Forty courtiers stand mid-step, mid-bow, mid-laugh. A few people are still awake. Don't touch the guests.",
+               "Touch the town's waystone, and you can warp back from anywhere."],
+              [adv_done(f"{k}/duskmere/t", "arpg:story/duskmere")],
+              [command_reward(f"{k}/duskmere/sight", '/give {p} minecraft:potion[potion_contents={potion:"minecraft:long_night_vision"}] 2',
+                              "2 Potions of Night Vision"),
+               quest_xp(f"{k}/duskmere", XP)],
+              deps=[f"{k}/enter"]),
+        quest(f"{k}/seneschal", 3, -3, "The Seneschal's Court",
+              ["The court is in session. Her Majesty is momentarily absent.",
+               "Talk to the Seneschal, Ambrose Hale, in the palace by the long pool. Ask him why nobody is moving."],
+              [talk_task(f"{k}/seneschal/t", "seneschal", "ch3")],
+              [item_reward(f"{k}/seneschal/clock", "minecraft:clock"),
+               item_reward(f"{k}/seneschal/lantern", "minecraft:lantern", 4),
+               quest_xp(f"{k}/seneschal", XP)],
+              deps=[f"{k}/duskmere"]),
     ]
     return chapter(k, 2, "3. Twilight", "minecraft:fern", quests)
 
