@@ -93,7 +93,10 @@ const arpgStData = (st) => {
     if (c[4]) check('champion_retinue', `${c[0]} ${c[4][0]}`, arpgStHasIn(ents, c[4][0]))
     c[3].forEach(k => check('champion_mod', `${c[0]} ${k}`, !!ARPG_PK_MODS[k]))
   }))
-  ;['wastes', 'the_listener', 'champion_first', 'champion_ten', 'champion_all_zones']
+  ARPG_STORM.WAVES.forEach(w => w.forEach(m => check('storm_monster', m[0], arpgStHasIn(ents, m[0]))))
+  check('storm_monster', ARPG_STORM.HERALD.type, arpgStHasIn(ents, ARPG_STORM.HERALD.type))
+  check('storm_herald_ladder', 'tag:arpg_storm_herald', !!ARPG_LADDER.BOSSES['tag:arpg_storm_herald'])
+  ;['wastes', 'the_listener', 'champion_first', 'champion_ten', 'champion_all_zones', 'storm_surge', 'storm_surge_five']
     .forEach(a => check('advancement', 'arpg:realm/' + a, server.getAdvancements().get(ArpgRL.parse('arpg:realm/' + a)) != null))
   var dims = []
   server.levelKeys().forEach(k => dims.push(String(k.location())))

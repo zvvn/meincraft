@@ -146,7 +146,7 @@ At level 60 with the late gate, the Ascendancy Trials chapter opens trial 3. The
 
 ### Stage 6: The Forsaken Wastes
 
-**The Wastes are a place now:** the overworld from 1,500 blocks out from Lanternfall's centre is World Tier 6. A title tells you when you cross the line (made for level 58 and up), and `/arpg wastes` tells you how far it is and which way home is. Monsters there are Tier 6 packs and drop Tier 6 loot, including ancient metal and koboleton bones.
+**The Wastes are a place now:** the overworld from 1,500 blocks out from Lanternfall's centre is World Tier 6. A title tells you when you cross the line (made for level 58 and up), and `/arpg wastes` tells you how far it is and which way home is. Monsters there are Tier 6 packs and drop Tier 6 loot, including ancient metal and koboleton bones. From level 45 the grey sometimes gathers around you in a **Storm Surge**: three waves out of the ash and the **Herald of the Grey**, who pays well (see [Storm Surges](#storm-surges)).
 
 1. Kill an **Elder Guardian** in an ocean monument. Bring water breathing and an Efficiency pickaxe.
 2. Kill the **Ancient Remnant** in the Cursed Pyramid (desert).
@@ -985,6 +985,10 @@ An optional boss for chapter 4 (level 44). In the Otherside, past the mid gate, 
 
 Every realm has **three named Champions** (orange names, a boss bar, a retinue). From chapter 2 and level 8 one turns up now and then near you, 40 to 64 blocks away, and chat names it. A Champion is a Rare monster with its two signature modifiers, 150% more life and 25% more damage on top. Everyone within 100 blocks gets gold, extra XP and a jewel when it dies. `/arpg champions` shows all 21 and which you've slain.
 
+### Storm Surges
+
+In the Forsaken Wastes, from level 45, the light sometimes goes flat and ash starts to fall around you: a **Storm Surge**. Three waves of the Storm's dead walk out of the grey toward you, and the last is led by the **Herald of the Grey**, a giant with an axe and a boss bar. Below half life it marks the ground under everyone nearby with sparks and lightning lands there a moment later, so keep moving. Kill it and everyone within 48 blocks gets 400 gold, 30,000 XP and a jewel. Walk away and the grey moves on. After a surge the grey leaves you alone for 12 minutes; `/arpg storm` shows how long.
+
 ### Monster packs: Magic and Rare
 
 Packs of tougher monsters roam every zone, in daylight and in caves. They start once you've picked a class.
@@ -1188,6 +1192,7 @@ Running the server itself (memory, JVM flags, `server.properties`, pre-generatio
 | `/arpg ladder` | The boss ladder: every boss with its level, where it lives and whether you've killed it |
 | `/arpg champions` | The 21 Zone Champions, with the ones you've slain ticked |
 | `/arpg wastes` | How far the Forsaken Wastes' line is, and which way Lanternfall is |
+| `/arpg storm` | Where the nearest Storm Surge is, and when the grey can gather around you again |
 
 The character sheet is a key, not a command: press **C**.
 
@@ -1366,6 +1371,7 @@ Other tags the pack uses:
 | `/arpg packs clear` | Removes every loaded Magic, Rare and escort pack monster |
 | `/arpg champions spawn [key]` | Places a Zone Champion of your zone (or that one, keys in `arpg_champions_data.js`) near you now |
 | `/arpg listener` / `listener clear` | Summons The Listener at your feet (any dimension), or removes it |
+| `/arpg storm start` / `storm stop` | Starts a Storm Surge around you (anywhere in the overworld), or ends every surge |
 
 ### Op: self-test
 
@@ -1573,6 +1579,7 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-19:** **Storm Surges** in the Forsaken Wastes: from level 45 the grey sometimes gathers around you, with three waves and the **Herald of the Grey** (a new ladder boss, level 62) at the end. `/arpg storm`.
 - **2026-12-19:** **Skill gems need attributes** from level 2 up, like in Path of Exile 2: the attribute of the tree region the skill belongs to (6 at gem level 2 up to 74 at level 10; half of each for a hybrid region). Gems you already have socketed keep their level, but stop levelling past what your attributes allow. See [Skill gems](#skill-gems).
 - **2026-12-17:** **The Forsaken Wastes** are now a real zone: the overworld 1,500+ blocks from Lanternfall is World Tier 6, with its own loot and materials. **Boss ladder:** every boss has a level and a minimum life and damage for it, so late bosses (the Wither, Ignis, the Ender Guardian) are no longer pushovers (`/arpg ladder`). **The Listener**, a new optional Otherside boss (4 Echo Shards on a sculk shrieker), drops the unique helmet Hush. **Zone Champions**: 21 named elites, three per realm (`/arpg champions`).
 - **2026-12-17:** **Attributes do something now.** Every point of Strength gives +0.1 Max Health and +0.2% Melee Damage, Dexterity +0.2% Arrow Damage and +0.1% Attack Speed, Intelligence +1 Max Mana and +0.2% Spell Power (see [What attributes do](#what-attributes-do)). **Companions:** after the Night Watch, Sabeline lends you a hound (`/arpg companion`) that levels with you and scales with Summon Damage. **Summon and pet kills count as yours:** a Necromancer's minions (and your hound) now earn XP, gold, gems and the monster's loot, which they didn't before.
