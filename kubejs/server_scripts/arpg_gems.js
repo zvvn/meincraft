@@ -97,6 +97,40 @@ const arpgGmClamp = (spell, level) => Math.max(1, Math.min(Math.floor(Number(lev
 // Character level needed to socket a gem of this level.
 const arpgGmReq = (level) => ARPG_GEM_LEVELS[Math.max(1, Math.min(level, ARPG_GEM_LEVELS.length)) - 1]
 
+// Attributes needed to socket a gem of this level (PoE 2 style, ARPG_GEM_ATTR_REQ from tools/gen_gems.py): one
+// option per talent region the gem belongs to, each { s, d, i } (a hybrid region splits the amount, rounded up).
+// Any one option is enough. [] when the gem needs none (level 1, shared gems, gems outside the table).
+const arpgGmAttrNeed = (spellId, level) => {
+  const info = arpgGmInfo(spellId)
+  const amount = ARPG_GEM_ATTR_REQ[Math.max(1, Math.min(level, ARPG_GEM_ATTR_REQ.length)) - 1]
+  if (!info || !amount) return []
+  const out = []
+  info.regions.forEach(r => {
+    var attrs = ARPG_GEM_REGION_ATTR[r]
+    if (!attrs) return
+    var o = {}
+    attrs.split('').forEach(a => { o[a] = Math.ceil(amount / attrs.length) })
+    out.push(o)
+  })
+  return out
+}
+const arpgGmAttrText = (o) => Object.keys(o).map(a => `${o[a]} ${ARPG_ATTR_NAME[a]}`).join(' and ')
+// "13 Strength" (or "13 Strength or 13 Dexterity") when the player lacks the attributes for this gem level, else null.
+// have: the player's arpgAttributes, when the caller already has them.
+const arpgGmAttrShort = (player, spellId, level, have) => {
+  const need = arpgGmAttrNeed(spellId, level)
+  if (!need.length || player.isCreative()) return null
+  if (!have) have = arpgAttributes(player)
+  if (need.some(o => Object.keys(o).every(a => have[a] >= o[a]))) return null
+  return need.map(arpgGmAttrText).join(' or ')
+}
+// Highest gem level (up to max) whose attribute requirement the player meets.
+const arpgGmAttrMaxLevel = (player, spellId, max) => {
+  var lvl = max, have = arpgAttributes(player)
+  while (lvl > 1 && arpgGmAttrShort(player, spellId, lvl, have)) lvl--
+  return lvl
+}
+
 const arpgGmCap = (s) => s.charAt(0).toUpperCase() + s.substring(1)
 const arpgGmJson = (text, color) => `'${JSON.stringify({ text: text, color: color || 'gray', italic: false }).replace(/'/g, "\\'")}'`
 
@@ -107,6 +141,8 @@ const arpgGemSpec = (spellId, level, count) => {
   const ns = full.split(':')[0], path = full.split(':')[1]
   const name = JSON.stringify({ translate: `spell.${ns}.${path}`, color: 'aqua', italic: false, extra: [{ text: ' Gem' }] }).replace(/'/g, "\\'")
   const lore = [arpgGmJson(`Level ${level}  (needs character level ${arpgGmReq(level)})`, 'yellow')]
+  const attrNeed = arpgGmAttrNeed(full, level)
+  if (attrNeed.length) lore.push(arpgGmJson(`Needs ${attrNeed.map(arpgGmAttrText).join(' or ')}`, 'yellow'))
   if (info) {
     lore.push(arpgGmJson(info.classes.length ? info.classes.map(arpgGmCap).join(', ') : 'Any class', 'gold'))
     lore.push(arpgGmJson(info.tags.map(arpgGmCap).join(', ')))
@@ -376,6 +412,12 @@ const arpgGmDoSocket = (player, holder, gemStack) => {
     player.tell(Text.red(`A level ${gem.level} gem needs character level ${need}.`))
     return 0
   }
+  const shortAttr = arpgGmAttrShort(player, gem.spell, gem.level)
+  if (shortAttr) {
+    player.tell(Text.red(`A level ${gem.level} gem of this skill needs ${shortAttr}. `)
+      .append(Text.gray('Walk travel nodes in that part of the tree, or move points with /arpg attributes.')))
+    return 0
+  }
   // Iron's keeps only one copy of a spell between your book and your weapons, so never put the same one in both.
   if (kind === 'weapon') {
     var book = ArpgGmIronsUtils.getPlayerSpellbookStack(player)
@@ -585,7 +627,9 @@ const arpgGemXp = (player, charXp) => {
       if (g.locked) return
       var spell = arpgGmSpell(g.spell)
       if (!spell) return
-      var r = arpgGmXpStep(g.level, store.getDouble(g.spell), xp, charLevel, arpgGmMaxLevel(spell))
+      // Gems stop levelling at the highest level your attributes allow (progress waits, as for character level).
+      var r = arpgGmXpStep(g.level, store.getDouble(g.spell), xp, charLevel,
+        Math.max(g.level, arpgGmAttrMaxLevel(player, g.spell, arpgGmMaxLevel(spell))))
       store.putDouble(g.spell, r.xp)
       if (r.level !== g.level) {
         arpgGmSetLevel(h, g.index, spell, r.level)
@@ -830,6 +874,17 @@ const arpgGemsSelftest = (st, check) => {
     check('gems', 'the Linking Sigil item exists', !Item.of(ARPG_GM.SIGIL).isEmpty())
   })
   step('gem XP', () => {
+    check('gems', 'gem attribute requirements cover every gem level', ARPG_GEM_ATTR_REQ.length === ARPG_GEM_LEVELS.length && ARPG_GEM_ATTR_REQ[0] === 0)
+    check('gems', 'every class gem region has an attribute', Object.keys(ARPG_GEMS).every(k => ARPG_GEMS[k].regions.every(r => r === 'shared' || /^[sdi]{1,2}$/.test(ARPG_GEM_REGION_ATTR[r] || ''))))
+    check('gems', 'a level 1 gem needs no attributes', arpgGmAttrNeed('irons_spellbooks:firebolt', 1).length === 0)
+    var fb = arpgGmAttrNeed('irons_spellbooks:firebolt', 3)
+    check('gems', `Firebolt level 3 needs ${ARPG_GEM_ATTR_REQ[2]} Intelligence`, fb.length === 1 && fb[0].i === ARPG_GEM_ATTR_REQ[2] && Object.keys(fb[0]).length === 1)
+    var hyb = Object.keys(ARPG_GEM_REGION_ATTR).filter(r => ARPG_GEM_REGION_ATTR[r].length === 2)[0]
+    var hybGem = hyb ? Object.keys(ARPG_GEMS).filter(k => ARPG_GEMS[k].regions.length === 1 && ARPG_GEMS[k].regions[0] === hyb)[0] : null
+    if (hybGem) {
+      var hn = arpgGmAttrNeed(hybGem, 5)[0]
+      check('gems', `a hybrid region gem (${hybGem}) splits its requirement`, Object.keys(hn).length === 2 && Object.keys(hn).every(a => hn[a] === Math.ceil(ARPG_GEM_ATTR_REQ[4] / 2)))
+    }
     check('gems', `gem XP table covers levels 1 to ${ARPG_GEM_LEVELS.length}`, ARPG_GEM_XP.length === ARPG_GEM_LEVELS.length - 1 && ARPG_GEM_XP.every(x => x > 0))
     var need = arpgGmXpNeed(1)
     var a = arpgGmXpStep(1, 0, need - 1, 50, 10)

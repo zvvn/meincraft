@@ -102,7 +102,7 @@ const arpgCsAttrRow = (rows, player, id, label, kind, tip, d, lowerIsBetter) => 
   return a
 }
 
-// Keystones, notables, ascendancy and unique-item mechanics the player has right now (tags), and the product
+// Keystones, notables, ascendancy, unique-item and armor set mechanics the player has right now (tags), and the product
 // of the always-on damage dealt / taken multipliers among them.
 const arpgCsMechanics = (player) => {
   var out = { keystones: [], uniques: [], asc: {}, dmg: 1, taken: 1, conditional: 0 }
@@ -111,12 +111,13 @@ const arpgCsMechanics = (player) => {
     var t = String(t0)
     var list = fx[t]
     if (!list) return
-    var m = /^arpg_(ks|nt|ax|un)_(.+)$/.exec(t)
+    var m = /^arpg_(ks|nt|ax|un|set)_(.+)$/.exec(t)
     if (!m) return
     if (m[1] === 'ax') {
       var asc = m[2].split('_')[0]
       out.asc[asc] = (out.asc[asc] || 0) + 1
     } else if (m[1] === 'un') out.uniques.push(arpgCsTitle(m[2]))
+    else if (m[1] === 'set') { /* armor sets: listed by arpgSetLines below, counted in the products */ }
     else out.keystones.push(arpgCsTitle(m[2]))
     list.forEach(e => {
       if (e[0] === 'dmg' || e[0] === 'taken') {
@@ -301,6 +302,16 @@ const arpgCsMisc = (player, mech) => {
     rows.push(arpgCsHead('Active keystones and notables'))
     mech.keystones.forEach(k => rows.push(arpgCsRow(k, '', 'A keystone or notable with a special mechanic. /arpg info lists them too.', 0)))
     mech.uniques.forEach(k => rows.push(arpgCsRow(k, 'Unique', 'A mechanic from a unique item you wear or hold.', 0)))
+  }
+  // Armor set bonuses (arpg_sets.js): one row per active bonus, its effects in the tooltip.
+  var sets = []
+  try { sets = arpgSetLines(player) } catch (e) { /* sets script missing */ }
+  if (sets.length) {
+    rows.push(arpgCsHead('Set bonuses'))
+    sets.forEach(l => {
+      var at = l.indexOf(': ')
+      rows.push(arpgCsRow(l.substring(0, at), '', l.substring(at + 2), 1))
+    })
   }
   return rows
 }
