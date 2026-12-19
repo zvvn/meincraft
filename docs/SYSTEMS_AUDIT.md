@@ -15,12 +15,12 @@ with a gap, ❌ missing.
 | 5 | Classes | ✅ | Six classes as exclusive roots in the tree, starter kits, class combat mode | None |
 | 6 | Ascendancies | ✅ | 2 per class, four trials (levels 30 / 45 / 60 / 75) gated by boss gates, arena fights | None |
 | 7 | Talent trees | ✅ | One shared PoE 2-style web, 18 regions, 24 keystones, jewel sockets, gold respec | Being reworked in its own thread (PR 74) |
-| 8 | NPCs | ⚠️ → ✅ | Lanternfall and Cinderhold townsfolk with staged dialogue, gate guards, Cartographer and gem shops | **No companions or recruitable NPCs** (fixed here: the Wake hound). Cinderhold vendors are dialogue only (towns thread) |
+| 8 | NPCs | ⚠️ → ✅ | Lanternfall and Cinderhold townsfolk with staged dialogue, gate guards, Cartographer and gem shops | **No companions or recruitable NPCs** (fixed here: the Wake hound). Shops in every town and outpost (`arpg_shops.js`) |
 | 9 | Quests | ✅ | FTB Quests chapters per zone, trials, Atlas, bounties; story quests; talent points from quests | Story quests from chapter 4 give XP only (quests thread) |
 | 10 | Adventure and exploration | ✅ | YUNG's dungeons, When Dungeons Arise, outposts, compass, waystones, FTB Chunks map, maps endgame | Map rooms are placeholders (planned) |
 | 11 | Enemies | ✅ | Zone World Tiers, Magic / Rare packs with modifiers, Apotheosis elites, chapter-filtered pools | None |
 | 12 | Bosses | ✅ | Gate bosses per tier, party health scaling, boss drops | Bosses thread |
-| 13 | Dimensions | ⚠️ | Twilight Forest, Otherside, Aether, Nether, End, hideouts, maps | World Tier 6 (Forsaken Wastes) has no dimension yet; bosses and dimensions thread |
+| 13 | Dimensions | ✅ | Twilight Forest, Otherside, Aether, Nether, End, hideouts, maps | World Tier 6 is now the Forsaken Wastes zone (`arpg_wastes.js`) |
 
 ## Cross-system links
 
@@ -51,6 +51,17 @@ with a gap, ❌ missing.
    rejoins after dimension changes and logins, stays out of hideouts and trial arenas, 2 minute revive.
    Self-test `companion.hound`.
 
+## Second pass (2026-12-19)
+
+Set bonuses, the Forsaken Wastes zone and town shops landed from other threads.
+
+4. **Skill gems need attributes** (PoE 2 style). From gem level 2, a gem needs the attribute of its talent
+   region's tree section: 6, 13, 19, 27, 36, 45, 54, 64, 74 for levels 2 to 10 (`GEM_ATTR_REQ` in
+   `tools/gen_gems.py`). The region's attribute is read from the generated Character tree, so it follows tree
+   changes; a border region asks for half of each. Shown on the gem tooltip and the Bench; socketing is refused
+   and gem XP stops at the highest level the attributes allow. Socketed gems keep their level. This makes
+   travel nodes and `/arpg attributes` moves a real choice, and ties stats to magic and classes.
+
 ## Left open
 
 | Gap | Who | Notes |
@@ -59,5 +70,5 @@ with a gap, ❌ missing.
 | Forsaken Wastes dimension (World Tier 6) | Bosses and dimensions thread | Last Light uses a distance for now |
 | Cinderhold vendors | Towns thread | Dialogue only; gold has sinks elsewhere (gems, maps, stash, respec) |
 | Hunger and food | Player decision | Open in the roadmap until playtesting |
-| Attribute requirements on gear or gems | Idea | PoE 2 gates gear on attributes. Would make travel nodes a real choice, but needs balancing with gear level locks first |
+| Attribute requirements on gear | Idea | Gems have them now (below). Gear keeps its level locks only |
 | Hireable town NPCs (fighters, healers) | Idea | The hound covers the companion requirement. Humanoid hirelings would need the scripted NPC AI (`docs/NPC_AI.md`) and are a bigger job |

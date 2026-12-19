@@ -7,6 +7,10 @@ const ARPG_GEM_LEVELS = [1, 8, 16, 24, 34, 45, 56, 68, 80, 92]
 // ARPG_GEM_XP[i]: gem XP to go from gem level i + 1 to i + 2. ARPG_GEM_XP_SHARE: share of kill XP socketed gems get.
 const ARPG_GEM_XP = [90, 620, 2010, 6910, 21410, 58980, 172740, 448920, 1106240]
 const ARPG_GEM_XP_SHARE = 0.1
+// ARPG_GEM_ATTR_REQ[i]: attribute a gem of level i + 1 needs (split between two for a hybrid region).
+// ARPG_GEM_REGION_ATTR: region -> its attributes (s, d, i), from the Character tree's travel nodes.
+const ARPG_GEM_ATTR_REQ = [0, 6, 13, 19, 27, 36, 45, 54, 64, 74]
+const ARPG_GEM_REGION_ATTR = {"necromancer.blood": "di", "necromancer.bone": "i", "necromancer.curse": "d", "paladin.bulwark": "s", "paladin.holy": "i", "paladin.zeal": "si", "ranger.hunter": "d", "ranger.marksman": "d", "ranger.survival": "d", "rogue.blades": "s", "rogue.shadow": "sd", "rogue.venom": "d", "sorcerer.fire": "i", "sorcerer.ice": "i", "sorcerer.storm": "i", "warrior.command": "s", "warrior.defense": "s", "warrior.twohanded": "s"}
 const ARPG_GEMS = {
   abyssal_shroud: {"classes": ["rogue"], "regions": ["rogue.shadow"], "tags": ["buff"], "tier": "L"},
   acid_orb: {"classes": ["rogue"], "regions": ["rogue.venom"], "tags": ["projectile"], "tier": "E"},
