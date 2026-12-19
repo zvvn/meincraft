@@ -1,6 +1,7 @@
 // Realm towns: one town in each realm, next to Lanternfall in the overworld (design: the "Realm towns" doc).
-// So far: Cinderhold, the Ledger's foundry town in the Nether (chapter 2). Hush (Otherside), Duskmere Court
-// (Twilight Forest), Halcyon (Aether) and Vespers (End) will be added to ARPG_REALM_TOWNS the same way.
+// So far: Cinderhold, the Ledger's foundry town in the Nether (chapter 2), and Duskmere Court, the frozen royal
+// court in the Twilight Forest (chapter 3). Hush (Otherside), Halcyon (Aether) and Vespers (End) will be added to
+// ARPG_REALM_TOWNS the same way.
 //
 // Each town is a set of 32 x 32 structure tiles on a grid (tools/gen_<town>.py writes the tiles and
 // arpg_realm_town_data_<town>.js), so its outline doesn't have to be a square. The town is built once per
@@ -49,7 +50,64 @@ const ARPG_REALM_TOWNS = {
       hand_slag: 'hauler', hand_plaza: 'hauler', hand_gate: 'hauler',
       piglin_1: 'piglin_trader', piglin_2: 'piglin_trader'
     },
-    entities: { piglin_trader: 'minecraft:piglin' }
+    entities: { piglin_trader: 'minecraft:piglin' },
+    gateName: 'Gate Square'
+  },
+  duskmere: {
+    name: 'Duskmere Court',
+    dim: 'twilightforest:twilight_forest',
+    data: () => ARPG_RT_DUSKMERE,
+    // Where the forest floor is at the site, from the world generator (no chunks needed); 32 if that fails.
+    groundY: (server, site) => arpgRtGeneratorGround(server, 'twilightforest:twilight_forest', site, ARPG_RT_DUSKMERE.size, 32),
+    // North of the spot a Twilight portal from Lanternfall leads to (Lanternfall's centre, scaled the way the
+    // portal scales it), with the gate GATE_GAP blocks north of that spot. The gate spur's road is at x 92..100.
+    site: (server) => {
+      const p = arpgRtUnderLanternfall(server, 'twilightforest:twilight_forest')
+      return { x: p.x - 96, z: p.z - ARPG_RT_DUSKMERE.size - ARPG_RT_CFG.GATE_GAP }
+    },
+    road: { x0: 93, x1: 99, surface: 'minecraft:dirt_path', base: 'minecraft:dirt', edge: 'minecraft:mossy_cobblestone_wall' },
+    seal: 'minecraft:mossy_cobblestone',
+    forest: true,                      // clear the canopy over the town and fill hollows under it
+    npcs: {
+      seneschal: 'seneschal', lamplighter: 'lamplighter', court_tailor: 'court_tailor', court_gardener: 'court_gardener',
+      court_trader: 'court_trader', court_enchanter: 'court_enchanter',
+      court_servant_1: 'court_servant', court_servant_2: 'court_servant',
+      court_warden_w: 'court_warden', court_warden_e: 'court_warden'
+    },
+    gateName: 'Gate Court'
+  }
+}
+
+// The spot in a realm under Lanternfall's centre: where a portal from Lanternfall comes out, scaled by the
+// two dimensions' coordinate scales (the Nether is 1:8).
+const arpgRtUnderLanternfall = (server, dim) => {
+  const t = arpgTownState(server)
+  if (!t) return { x: 0, z: 0 }
+  var scale = 1
+  try {
+    var lv = arpgRtLevel(server, dim)
+    scale = server.overworld().dimensionType().coordinateScale() / lv.dimensionType().coordinateScale()
+  } catch (e) { scale = 1 }
+  return { x: Math.floor((t.x + ARPG_TOWN.size / 2) * scale), z: Math.floor((t.z + ARPG_TOWN.size / 2) * scale) }
+}
+
+// The median generated ground height over a town's square (sampled 5 x 5), or `dflt` if the generator
+// can't say.
+const arpgRtGeneratorGround = (server, dim, site, size, dflt) => {
+  try {
+    var level = arpgRtLevel(server, dim)
+    var src = level.getChunkSource()
+    var gen = src.getGenerator(), rs = src.randomState()
+    var hs = []
+    ;[0, 0.25, 0.5, 0.75, 1].forEach(a => [0, 0.25, 0.5, 0.75, 1].forEach(b => {
+      hs.push(gen.getBaseHeight(Math.floor(site.x + a * (size - 1)), Math.floor(site.z + b * (size - 1)), ArpgTownHm.WORLD_SURFACE_WG, level, rs))
+    }))
+    hs.sort((p, q) => p - q)
+    var m = hs[Math.floor(hs.length / 2)]
+    return m > level.minBuildHeight + 8 && m < 200 ? m : dflt
+  } catch (e) {
+    console.warn(`[realm town] ground height in ${dim}: ${e}`)
+    return dflt
   }
 }
 
@@ -171,6 +229,15 @@ const arpgRtPlan = (server, key, origin) => {
       steps.push(() => arpgRun(server, `${o}fill ${x} ${y} ${z} ${x + T - 1} ${Math.min(y + 31, oy + H - 1)} ${z + T - 1} minecraft:air`))
     })
     steps.push(() => arpgRun(server, `${o}place template ${t.id} ${x} ${oy} ${z}`))
+    if (def.forest) {
+      steps.push(() => {
+        // the canopy over the tile (leaves and trunks above the town's volume) and hollows under it
+        arpgRun(server, `${o}fill ${x} ${oy + H} ${z} ${x + T - 1} ${oy + H + 23} ${z + T - 1} minecraft:air replace #minecraft:leaves`)
+        arpgRun(server, `${o}fill ${x} ${oy + H} ${z} ${x + T - 1} ${oy + H + 23} ${z + T - 1} minecraft:air replace #minecraft:logs`)
+        arpgRun(server, `${o}fill ${x} ${oy - 12} ${z} ${x + T - 1} ${oy - 1} ${z + T - 1} minecraft:dirt replace minecraft:air`)
+        arpgRun(server, `${o}fill ${x} ${oy - 12} ${z} ${x + T - 1} ${oy - 1} ${z + T - 1} minecraft:dirt replace minecraft:water`)
+      })
+    }
   })
   // 3. the road out of the south gate: a basalt causeway in a cut, walls sealed against lava
   var gy = oy + d.ground, zs = oz + d.size
@@ -180,10 +247,12 @@ const arpgRtPlan = (server, key, origin) => {
       steps.push(() => {
         var z1 = Math.min(z + 7, zs + R - 1)
         arpgRun(server, `${o}fill ${rx0 - 2} ${gy - 1} ${z} ${rx1 + 2} ${gy + 7} ${z1} ${def.seal} replace minecraft:lava`)
-        arpgRun(server, `${o}fill ${rx0} ${gy - 2} ${z} ${rx1} ${gy} ${z1} minecraft:polished_basalt`)
+        var rd = def.road
+        arpgRun(server, `${o}fill ${rx0} ${gy - 2} ${z} ${rx1} ${gy - 1} ${z1} ${rd.base || 'minecraft:polished_basalt'}`)
+        arpgRun(server, `${o}fill ${rx0} ${gy} ${z} ${rx1} ${gy} ${z1} ${rd.surface || 'minecraft:polished_basalt'}`)
         arpgRun(server, `${o}fill ${rx0} ${gy + 1} ${z} ${rx1} ${gy + 5} ${z1} minecraft:air`)
-        arpgRun(server, `${o}fill ${rx0 - 1} ${gy + 1} ${z} ${rx0 - 1} ${gy + 1} ${z1} minecraft:polished_blackstone_wall`)
-        arpgRun(server, `${o}fill ${rx1 + 1} ${gy + 1} ${z} ${rx1 + 1} ${gy + 1} ${z1} minecraft:polished_blackstone_wall`)
+        arpgRun(server, `${o}fill ${rx0 - 1} ${gy + 1} ${z} ${rx0 - 1} ${gy + 1} ${z1} ${rd.edge || 'minecraft:polished_blackstone_wall'}`)
+        arpgRun(server, `${o}fill ${rx1 + 1} ${gy + 1} ${z} ${rx1 + 1} ${gy + 1} ${z1} ${rd.edge || 'minecraft:polished_blackstone_wall'}`)
       })
     })
   }
@@ -197,6 +266,7 @@ const arpgRtPlan = (server, key, origin) => {
       server.persistentData.put('arpg_rt_' + key, tag)
       arpgRtWaystone(server, key)
       arpgRtSpawnNpcs(server, key)
+      arpgRtStatues(server, key)
     } finally {
       chunks.forEach(ch => level.setChunkForced(ch[0], ch[1], false))
     }
@@ -211,7 +281,8 @@ const arpgRtStart = (server, key) => {
   if (!arpgRtLevel(server, def.dim)) { console.warn(`[realm town] ${def.dim} does not exist; ${def.name} not built`); return false }
   const placed = arpgRtState(server, key)
   const site = placed || def.site(server)
-  const origin = { x: site.x, y: placed ? placed.y : def.groundY - def.data().ground, z: site.z }
+  const gy = typeof def.groundY === 'function' ? def.groundY(server, site) : def.groundY
+  const origin = { x: site.x, y: placed ? placed.y : gy - def.data().ground, z: site.z }
   ARPG_RT_JOB = { key: key, steps: arpgRtPlan(server, key, origin), i: 0, t0: Date.now() }
   console.info(`[realm town] building ${def.name} at ${origin.x} ${origin.y} ${origin.z} (${ARPG_RT_JOB.steps.length} steps)`)
   return true
@@ -287,6 +358,99 @@ const arpgRtSpawnNpcs = (server, key) => {
   return n
 }
 
+// ---------------------------------------------------------------- frozen courtiers (Duskmere Court)
+// The court stopped when the sun set. Its courtiers stand where they were, mid-bow, mid-step, mid-laugh:
+// armor stands (they can't be hurt, moved or undressed) at the town's `frozen` spots, each in a pose from
+// ARPG_RT_POSES and court clothes. Once the Ur-Ghast is dead (arpgDuskmereGhastGone in
+// arpg_duskmere_story.js) every one of them is placed again with its head turned toward the Dark Tower.
+const ARPG_RT_POSES = {
+  bow: 'Head:[35f,0f,0f],Body:[18f,0f,0f],LeftArm:[-15f,0f,-8f],RightArm:[-15f,0f,8f]',
+  step: 'LeftLeg:[-25f,0f,0f],RightLeg:[20f,0f,0f],LeftArm:[20f,0f,-6f],RightArm:[-25f,0f,6f]',
+  laugh: 'Head:[-28f,0f,0f],Body:[-6f,0f,0f],RightArm:[-95f,-20f,0f],LeftArm:[10f,0f,-20f]',
+  toast: 'Head:[-10f,0f,0f],RightArm:[-120f,0f,0f],LeftArm:[5f,0f,-6f]',
+  dance: 'LeftArm:[-150f,0f,-20f],RightArm:[-30f,0f,40f],LeftLeg:[-10f,0f,-12f],RightLeg:[15f,0f,6f],Head:[0f,0f,12f]',
+  point: 'RightArm:[-95f,25f,0f],Head:[-12f,0f,0f]',
+  gossip: 'Head:[8f,28f,0f],RightArm:[-55f,-30f,0f],LeftArm:[-30f,20f,0f]',
+  kneel: 'LeftLeg:[-90f,0f,0f],RightLeg:[0f,0f,0f],Body:[10f,0f,0f],Head:[25f,0f,0f],LeftArm:[-20f,0f,0f],RightArm:[-20f,0f,0f]'
+}
+// court dress: dyed leather in dusk colours; what they were holding when it happened
+const ARPG_RT_DRESS = [0x4b2a6b, 0x2c3e6b, 0x6b2a3e, 0x2f5446, 0x6b5a2a, 0x3d3d4a, 0x7a6a8c, 0x1f2a44]
+const ARPG_RT_HELD = { toast: 'minecraft:potion', laugh: 'minecraft:feather', point: '', bow: '', step: 'minecraft:book',
+  dance: 'minecraft:allium', gossip: 'minecraft:feather', kneel: 'minecraft:candle' }
+
+const arpgRtStatueNbt = (key, i, pose, face, headYaw) => {
+  const c1 = ARPG_RT_DRESS[i % ARPG_RT_DRESS.length], c2 = ARPG_RT_DRESS[(i * 3 + 1) % ARPG_RT_DRESS.length]
+  const piece = (id, c) => `{id:"minecraft:${id}",count:1,components:{"minecraft:dyed_color":{rgb:${c}}}}`
+  const held = ARPG_RT_HELD[pose] ? `{id:"${ARPG_RT_HELD[pose]}",count:1}` : '{}'
+  var poseNbt = ARPG_RT_POSES[pose] || ''
+  if (headYaw !== null) poseNbt = poseNbt.replace(/Head:\[[^\]]*\],?/, '') + (poseNbt ? ',' : '') + `Head:[0f,${headYaw.toFixed(1)}f,0f]`
+  return `Tags:["arpg_frozen","arpg_frozen_${key}","arpg_rt_${key}"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,` +
+    `DisabledSlots:4144959,Silent:1b,Rotation:[${arpgYaw(face)}f,0f],Pose:{${poseNbt}},` +
+    `ArmorItems:[${piece('leather_boots', c2)},${piece('leather_leggings', c2)},${piece('leather_chestplate', c1)},${i % 3 === 0 ? piece('leather_helmet', c1) : '{}'}],` +
+    `HandItems:[${held},{}]`
+}
+
+// The yaw (degrees, Minecraft's: 0 is south) from one point to another.
+const arpgRtYawTo = (x0, z0, x1, z1) => Math.atan2(-(x1 - x0), z1 - z0) * 180 / Math.PI
+
+// Place (or place again) every frozen courtier of a town. Returns how many.
+const arpgRtStatues = (server, key) => {
+  const def = ARPG_REALM_TOWNS[key]
+  const frozen = def.data().frozen
+  if (!frozen) return 0
+  const level = arpgRtLevel(server, def.dim)
+  const c = arpgRtState(server, key)
+  if (!level || !c) return 0
+  // after the Ghast: heads toward the Dark Tower (found once, then kept)
+  var tower = null
+  if (key === 'duskmere' && typeof arpgDuskmereGhastGone === 'function' && arpgDuskmereGhastGone(server)) {
+    var pd = server.persistentData
+    if (!pd.contains('arpg_rt_duskmere_tower_x')) {
+      var s = arpgRtSpot(server, key, 'spawn')
+      var t = null
+      try { t = arpgLocate(level, ['twilightforest:dark_tower'], new ArpgRtBlockPos(s.x, s.y, s.z)) } catch (e) { t = null }
+      // no tower found: they look north, past the palace
+      pd.putInt('arpg_rt_duskmere_tower_x', t ? t.x : s.x)
+      pd.putInt('arpg_rt_duskmere_tower_z', t ? t.z : s.z - 1000)
+    }
+    tower = { x: pd.getInt('arpg_rt_duskmere_tower_x'), z: pd.getInt('arpg_rt_duskmere_tower_z') }
+  }
+  arpgRun(server, `execute in ${def.dim} run kill @e[type=minecraft:armor_stand,tag=arpg_frozen_${key}]`)
+  var n = 0
+  Object.keys(frozen).forEach((spot, i) => {
+    const s = arpgRtSpot(server, key, spot)
+    if (!s) return
+    var headYaw = null
+    if (tower) {
+      var rel = arpgRtYawTo(s.x, s.z, tower.x, tower.z) - arpgYaw(s.face)
+      while (rel > 180) rel -= 360
+      while (rel < -180) rel += 360
+      headYaw = rel
+    }
+    level.getChunk(s.x >> 4, s.z >> 4)
+    arpgRun(server, `execute in ${def.dim} run summon minecraft:armor_stand ${s.x + 0.5} ${s.y} ${s.z + 0.5} {${arpgRtStatueNbt(key, i, frozen[spot], s.face, headYaw)}}`)
+    n++
+  })
+  server.persistentData.putBoolean(`arpg_rt_${key}_turned`, !!tower)
+  return n
+}
+
+// Missing courtiers come back while a player is in the town, and once the Ghast is dead they turn.
+PlayerEvents.tick(event => {
+  const p = event.player
+  if (p.tickCount % 600 !== 211) return
+  const key = arpgRtAt(p.level, p.x, p.z, 0)
+  if (!key || !ARPG_REALM_TOWNS[key].data().frozen) return
+  const server = p.server
+  const want = Object.keys(ARPG_REALM_TOWNS[key].data().frozen).length
+  const b = arpgRtBox(server, key)
+  var have = 0
+  p.level.getEntitiesWithin(new ArpgRtAABB(b.x0, b.y0, b.z0, b.x1, b.y1, b.z1)).forEach(e => { if (e.tags.contains('arpg_frozen_' + key)) have++ })
+  const turned = server.persistentData.getBoolean(`arpg_rt_${key}_turned`)
+  const shouldTurn = key === 'duskmere' && typeof arpgDuskmereGhastGone === 'function' && arpgDuskmereGhastGone(server)
+  if (have < want || turned !== shouldTurn) arpgRtStatues(server, key)
+})
+
 // Someone is missing from their spot (killed by a command, chunk trouble): put them back while a player is
 // near. Brask leaves for good once he is dead.
 PlayerEvents.tick(event => {
@@ -352,7 +516,7 @@ PlayerEvents.tick(event => {
     const dx = s.x - p.x, dz = s.z - p.z
     const dir = Math.abs(dz) > Math.abs(dx) * 2 ? (dz < 0 ? 'north' : 'south') : Math.abs(dx) > Math.abs(dz) * 2 ? (dx < 0 ? 'west' : 'east')
       : (dz < 0 ? 'north' : 'south') + (dx < 0 ? '-west' : '-east')
-    p.tell(Text.gold(`${def.name} lies ${Math.round(Math.hypot(dx, dz))} blocks ${dir} of here (${s.x}, ${s.z}). Its waystone stands in Gate Square.`))
+    p.tell(Text.gold(`${def.name} lies ${Math.round(Math.hypot(dx, dz))} blocks ${dir} of here (${s.x}, ${s.z}). Its waystone stands in ${def.gateName || 'Gate Square'}.`))
   })
 })
 
@@ -459,6 +623,10 @@ const arpgRealmTownSelftest = (st, check) => {
       check('realm town', `${key} npc ${def.npcs[spot]}`, !!ARPG_NPCS[def.npcs[spot]])
     })
     ;['spawn', 'waystone_spot', 'stash_spot'].forEach(s => check('realm town', `${key} spot ${s}`, !!d.spots[s]))
+    Object.keys(d.frozen || {}).forEach(spot => {
+      check('realm town', `${key} frozen spot ${spot}`, !!d.spots[spot])
+      check('realm town', `${key} pose ${d.frozen[spot]}`, !!ARPG_RT_POSES[d.frozen[spot]])
+    })
     const c = arpgRtState(server, key)
     var s = c ? arpgRtSpot(server, key, 'stash_spot') : null
     var level = c ? arpgRtLevel(server, def.dim) : null

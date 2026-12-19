@@ -1736,6 +1736,382 @@ const ARPG_NPCS = {
     ]
   },
 
+  // ---------------------------------------------------------------- Duskmere Court, the old world's royal court in
+  // the Twilight Forest, stopped at the moment the sun set (arpg_realm_towns.js). Eight awake among forty frozen
+  // courtiers. The first Ur-Ghast kill on the server turns every frozen head toward the Dark Tower, and the
+  // Seneschal finally says it (ghast_dead / ghast_alive, arpg_duskmere_story.js; a node's `alt` swaps it).
+  seneschal: {
+    name: 'Ambrose Hale', title: 'Seneschal of the Court', color: 'darkPurple',
+    hand: 'minecraft:clock',
+    nodes: {
+      arrive: { same: 'ch3' },
+      ch1: { same: 'ch3' },
+      ch2: { same: 'ch3' },
+      ch3: {
+        text: ['*A tall old man in a black coat with silver at the cuffs steps out from between two courtiers who do not move.',
+               'A guest. How irregular. You will forgive the hour; it has been evening for some time.',
+               'Ambrose Hale, Seneschal. The court is in session. Her Majesty is momentarily absent. Do not touch the guests.'],
+        opts: [['What is this place?', 'sn_court'], ['Why is nobody moving?', 'sn_still'], ['Where is the Queen?', 'sn_queen', 'ghast_alive']],
+        alt: ['ghast_dead', 'later']
+      },
+      sn_court: {
+        text: ['Duskmere. The Court of the Long Evening, as the heralds had it, before the heralds stopped.',
+               'The palace, the pool, the lantern gardens, the servants\' lane, the chapel. All in order. I see to it personally.',
+               '*He straightens a courtier\'s collar. The courtier does not thank him.']
+      },
+      sn_still: {
+        text: ['They are waiting for the sun to finish setting. It is taking a little longer than usual.',
+               'When it does, there will be the evening dance, and then supper, and everybody will laugh at the joke Lord Assery was in the middle of.',
+               '*He says it the way a man says a prayer he has said so often that the words have worn smooth.']
+      },
+      sn_queen: {
+        text: ['Her Majesty went down to see to the bell. She gave me the keys and said, "Hold the court, Ambrose. I won\'t be long."',
+               'We remain at our posts until relieved.',
+               '*Far off, past the trees, something in the Dark Tower is crying. He does not turn his head.']
+      },
+      ch3_end: {
+        text: ['You have been to the swamp. There is mud on you, and something else. You have read a wall.',
+               'Please don\'t tell me what was on it. The court is in session. One keeps a certain tone.'],
+        opts: [['Why is nobody moving?', 'sn_still'], ['Where is the Queen?', 'sn_queen', 'ghast_alive'], ['What is crying in the tower?', 'sn_tower', 'ghast_alive']],
+        alt: ['ghast_dead', 'later']
+      },
+      sn_tower: {
+        text: ['That is the Queen\'s mourner. A court has offices nobody remembers the use of until they are needed. Hers was needed.',
+               'It weeps for the court, Stormborn. Every evening. Which is to say: always.',
+               'I have asked it to stop. It is the only member of the household who does not take my instructions.']
+      },
+      // The Ur-Ghast is dead (for this player at `later`, or for anyone's world through `alt`).
+      later: {
+        text: ['*The Seneschal is standing at the edge of the pool. Every courtier in the court has turned to face the Dark Tower, and so has he.',
+               'It stopped. I have heard it every evening for a thousand years and it stopped, and they all turned round at once, as if someone had called the time.',
+               'The sun is not coming back. It went down over the court and it is not coming back up.',
+               '*He says it very carefully, the way you set down something heavy you have carried too long.'],
+        opts: [['Why did they turn?', 'sn_heads', 'ghast_dead'], ['Where did the Queen go?', 'sn_below']]
+      },
+      sn_heads: {
+        text: ['The mourner was the last thing in the world still grieving for them. While it wept, they could go on waiting. A court does not leave while someone is still crying at the door.',
+               'Now nobody is. So they are looking to see where it went.',
+               'I would like to think they will follow it. I would like to think a great many things.']
+      },
+      sn_below: {
+        text: ['Down, to ring the last bell herself, so the grey would follow her down and not out. The archivist wrote it, and I signed beneath him.',
+               'We cut the doors to the other realms and set keepers on the seals, to starve the grey. You have been breaking them. I noticed.',
+               '*He does not sound angry. He sounds like a man reading a bill.']
+      },
+      ch4_ilse: {
+        text: ['There is talk of a woman out of the quiet city, with a bell on her pages. A bell the size of a hill.',
+               'We had a smaller one in the chapel. Her Majesty had the mark cut over the door: the bell in its circle. A promise never to ring it.',
+               'It is still there. I polish it on Thursdays. It has been a long Thursday.']
+      },
+      ch5: { same: 'later' },
+      ch5_truth: {
+        text: ['So now you know what you are. A piece of the grey in a borrowed coat, walking home ahead of the rest.',
+               'Some of my courtiers have family in that grey. Had. Have. I find the tenses have stopped behaving.',
+               'If you see a page in green livery out there with a bad laugh, tell him the Seneschal wants a word. Gently.']
+      },
+      ch6: {
+        text: ['*The Seneschal has taken the keys off his belt and is holding them, as if deciding whether to put them down.',
+               'The grey is moving. Even here I can feel it, through the floor, like a cart going past outside.',
+               'Your town rang a bell. Of course it did. Everybody does, in the end.']
+      },
+      ch6_after: {
+        text: ['Your town held. Good. I am told it is a trade town, with a market and a bell and people who argue about the price of rope.',
+               'Duskmere was like that once. Before it was beautiful.']
+      },
+      ch7: {
+        text: ['The first bell. Out past everything, where the stars go thin. Her Majesty went down to it and never came back up.',
+               'If you find anything of her there, a ring, a glove, a page, I would be obliged. Not for the court. For me.']
+      },
+      ch7_bell: { same: 'ch7' },
+      end_silence: {
+        text: ['*The Seneschal stands on the palace steps in front of forty courtiers, all looking at the tower.',
+               'I relieved them this morning. Read it out properly, the old form, the court is dismissed with Her Majesty\'s thanks.',
+               'Nobody moved. I said it anyway. Somebody had to.',
+               'I find I am going to stay. Somebody has to keep the lamps lit, and Pell is getting old.']
+      },
+      end_toll: {
+        text: ['Somebody walked out of the grey this morning, up the long pool, and asked for the Seneschal.',
+               'It was the Seneschal. Mine. The one before me. He looked at the court, and at me, and said "Ambrose, you\'ve let the hedges go."',
+               '*He laughs. It is clearly the first time in a long while.',
+               'The sun has not come back. But the dance has started anyway. Lord Assery finished his joke. It was not very good.']
+      }
+    }
+  },
+
+  lamplighter: {
+    name: 'Pell', title: 'the Lamplighter', color: 'gold',
+    hand: 'minecraft:lantern',
+    nodes: {
+      arrive: { same: 'ch3' },
+      ch1: { same: 'ch3' },
+      ch2: { same: 'ch3' },
+      ch3: {
+        text: ['*A bent little man on a ladder is lighting a lamp that is already lit.',
+               'Pell. Lamps. Two hundred and twelve of them, pool to palace. I light them at sunset.',
+               'It is always sunset. So I am always lighting them.'],
+        opts: [['Don\'t you ever stop?', 'l_stop'], ['What happens if one goes out?', 'l_out']],
+        alt: ['ghast_dead', 'later']
+      },
+      ch3_end: { same: 'ch3' },
+      l_stop: {
+        text: ['I stopped once. Sat down at the end of the lane and closed my eyes, just to rest them.',
+               'When I opened them the grey was at the garden wall, looking in. Very polite. Waiting to be asked.',
+               'I got up. I\'ve not sat down since.']
+      },
+      l_out: {
+        text: ['Nothing, yet. I\'ve not let one.',
+               '*He considers the lamp in front of him, which is burning perfectly.', 'This one looked like it was thinking about it.']
+      },
+      later: {
+        text: ['*Pell is sitting on the bottom rung of his ladder. The lamps are still lit.',
+               'The crying stopped and they all turned round, and I nearly dropped my pole.',
+               'Lit the lot anyway. Habit. Then I sat down. The grey didn\'t come. I think it\'s busy somewhere else.']
+      },
+      ch4_ilse: { same: 'later' },
+      ch5: { same: 'later' },
+      ch5_truth: { same: 'later' },
+      ch6: {
+        text: ['The grey\'s moving. Not here. Somewhere with a bell.',
+               'Light a lamp for me when you get there. It doesn\'t help. It\'s just polite.']
+      },
+      ch6_after: { same: 'ch6' },
+      ch7: { same: 'ch6' },
+      ch7_bell: { same: 'ch6' },
+      end_silence: {
+        text: ['The Seneschal says he\'ll take a turn with the pole, so I can rest.',
+               'He lit one lamp and burned his cuff. I\'ll keep going a while yet.']
+      },
+      end_toll: {
+        text: ['My daughter walked up the lane this morning. She was nine when the sun went down, and she\'s nine now.',
+               '*He has let three lamps go out. He does not seem to have noticed.']
+      }
+    }
+  },
+
+  court_tailor: {
+    name: 'Mistress Lisle', title: 'Tailor to the Court', color: 'lightPurple',
+    hand: 'minecraft:shears',
+    nodes: {
+      arrive: { same: 'ch3' },
+      ch1: { same: 'ch3' },
+      ch2: { same: 'ch3' },
+      ch3: {
+        text: ['*A woman with pins in her mouth is letting out the hem of a courtier who has been standing in the same curtsey for a thousand years.',
+               'Mm. Don\'t mind me. Lady Venna\'s been in that dress since the sun went down and it shows.',
+               'Dust gets into silk. You\'d think time stopping would be gentler on a hem.'],
+        opts: [['Can you mend my coat?', 't_coat'], ['Who are they all?', 't_who']],
+        alt: ['ghast_dead', 'later']
+      },
+      ch3_end: { same: 'ch3' },
+      t_coat: {
+        text: ['*She looks at your coat for a long time without touching it.',
+               'Stormborn cut. It goes grey at the seams, yours. That isn\'t dirt; that\'s where it\'s coming through.',
+               'I can mend the cloth. I can\'t mend the rest.']
+      },
+      t_who: {
+        text: ['Everybody who mattered on the evening it stopped. Lords, ladies, two ambassadors, a poet nobody liked, the Queen\'s dancing master.',
+               'And the people who dressed them, which is me, and the people who fed them, which is the lane. We were the ones still moving when it happened. I don\'t know why.']
+      },
+      later: {
+        text: ['They turned. All of them at once, and every seam I\'d mended for a thousand years strained in the same direction.',
+               'Lady Venna\'s looking at the tower now. I\'ve had to take her in at the neck.',
+               '*She bites off a thread.', 'I keep thinking she\'ll say thank you.']
+      },
+      ch4_ilse: { same: 'later' },
+      ch5: { same: 'later' },
+      ch5_truth: {
+        text: ['Grey at the seams. I told you. I\'m a tailor; I know when something\'s been turned inside out and sewn back.',
+               'Wear it well. It\'s the only one you\'ve got.']
+      },
+      ch6: { same: 'later' },
+      ch6_after: { same: 'later' },
+      ch7: { same: 'later' },
+      ch7_bell: { same: 'later' },
+      end_silence: {
+        text: ['I\'m making them travelling clothes. All forty. In case.',
+               'Nobody\'s asked for them. I don\'t make clothes for people who ask.']
+      },
+      end_toll: {
+        text: ['Lady Venna finished her curtsey this morning and asked who had been at her hem.',
+               'I said I had, for a thousand years. She said the left side was uneven. She\'s right. I\'ve never been happier to be told off.']
+      }
+    }
+  },
+
+  court_gardener: {
+    name: 'Hobb', title: 'the Under-Gardener', color: 'darkGreen',
+    hand: 'minecraft:iron_hoe',
+    nodes: {
+      arrive: { same: 'ch3' },
+      ch1: { same: 'ch3' },
+      ch2: { same: 'ch3' },
+      ch3: {
+        text: ['*A broad man in a leather apron is deadheading roses in the lantern gardens, very slowly, one at a time.',
+               'Hobb. Under-gardener. The head gardener\'s out in the forest these days, on the old courtyard.',
+               'Got a bit big for the job. Still keeps a lovely hedge.'],
+        opts: [['The head gardener is the Naga?', 'g_naga'], ['Do the flowers grow here?', 'g_grow']],
+        alt: ['ghast_dead', 'later']
+      },
+      ch3_end: { same: 'ch3' },
+      g_naga: {
+        text: ['That\'s a rude word for him. He was a good gardener. Then he was a big one. Then a long one.',
+               'If you\'ve been in his courtyard and come out, you\'ve hurt him. I know. I can tell by the hedges.',
+               '*He doesn\'t look up from the roses.', 'He was pruning for her. Still is. Somebody should have told him to stop.']
+      },
+      g_grow: {
+        text: ['No. Nothing grows at dusk. Nothing dies either. I deadhead them out of respect.',
+               'Every rose in this garden opened the evening the sun went down. I\'ve taken the same rose off that bush eleven thousand times. It\'s always back by morning. There isn\'t a morning.']
+      },
+      later: {
+        text: ['The roses dropped. All at once, when the crying stopped. Every petal in the garden on the ground.',
+               '*He holds up a bare stem.', 'There\'s a bud on it. First new thing in this garden in a thousand years.',
+               'I don\'t know what it\'s going to be. I\'m frightened to find out. I\'m going to watch it anyway.']
+      },
+      ch4_ilse: { same: 'later' },
+      ch5: { same: 'later' },
+      ch5_truth: { same: 'later' },
+      ch6: { same: 'later' },
+      ch6_after: {
+        text: ['It\'s a rose. Grey, mostly. A bit of red at the heart.',
+               'I didn\'t plant it. It grew anyway. I\'m told that\'s how most things go.']
+      },
+      ch7: { same: 'ch6_after' },
+      ch7_bell: { same: 'ch6_after' },
+      end_silence: {
+        text: ['Still grey, still growing. Slowly.', 'Quiet suits a garden. I\'d forgotten.']
+      },
+      end_toll: {
+        text: ['The head gardener came home. Small again. Bit muddy. Said he\'d had the strangest dream about a courtyard.',
+               'I didn\'t tell him. I gave him a pair of shears.']
+      }
+    }
+  },
+
+  court_trader: {
+    name: 'Quillon Vey', title: 'Purveyor to the Court', color: 'aqua',
+    hand: 'minecraft:emerald',
+    nodes: {
+      arrive: { same: 'ch3' },
+      ch1: { same: 'ch3' },
+      ch2: { same: 'ch3' },
+      ch3: {
+        text: ['*A neat man behind a counter laid with ironwood, steeleaf and a naga scale under glass smiles at you like a debt about to be paid.',
+               'A customer! The first in, ah, quite some time. Quillon Vey, purveyor to the court. Everything the forest grows, I sell.',
+               'Nobody here buys. They\'re very still. But the stock must be kept, Stormborn. That\'s what a purveyor is.'],
+        opts: [['What do you have?', 'v_stock'], ['Does the Ledger know you\'re here?', 'v_ledger']],
+        alt: ['ghast_dead', 'later']
+      },
+      ch3_end: { same: 'ch3' },
+      v_stock: {
+        text: ['Ironwood, which bends before it breaks. Steeleaf, which doesn\'t. Fiery blood from the swamp, if you can stand the smell. Scales from the gardener, shed, not taken.',
+               'Bring me what the forest gives you, and I\'ll tell you what the court would have paid for it. It\'s a great deal. The court is very rich. And very still.']
+      },
+      v_ledger: {
+        text: ['A Ledger? Like a book?',
+               '*You explain. His eyes go bright.', 'A whole town that only buys and sells. Oh, I should like to meet them. Tell them Duskmere is open. Tell them we take gold, and we\'re not fussy about the century.']
+      },
+      later: {
+        text: ['*Quillon has turned to face the tower too, then caught himself and turned back to the counter.',
+               'Habit. Everyone else did it. One doesn\'t like to stand out at court.',
+               'Business is unchanged. The forest still grows. The court still doesn\'t buy. Can I interest you in some ironwood?'],
+        opts: [['What do you have?', 'v_stock'], ['Does the Ledger know you\'re here?', 'v_ledger']]
+      },
+      ch4_ilse: { same: 'later' },
+      ch5: { same: 'later' },
+      ch5_truth: { same: 'later' },
+      ch6: { same: 'later' },
+      ch6_after: { same: 'later' },
+      ch7: { same: 'later' },
+      ch7_bell: { same: 'later' },
+      end_silence: {
+        text: ['A woman from the Ledger came. Odile something. She bought my entire stock and asked if I\'d consider a branch office.',
+               'I said I\'d consider it. I have been considering it for six days. It\'s the most exciting thing that\'s happened in a thousand years.']
+      },
+      end_toll: {
+        text: ['Customers! Real ones, breathing, with purses, from before the sun went down. They all want their old orders filled.',
+               'I have a backlog of a thousand years. I could weep. I am weeping. Excuse me.']
+      }
+    }
+  },
+
+  court_enchanter: {
+    name: 'Magister Aubel', title: 'Court Enchanter', color: 'blue',
+    hand: 'minecraft:enchanted_book',
+    nodes: {
+      arrive: { same: 'ch3' },
+      ch1: { same: 'ch3' },
+      ch2: { same: 'ch3' },
+      ch3: {
+        text: ['*An old woman in blue sits in a study full of books that are all open at the same page.',
+               'Aubel. I enchant things. The court\'s swords, the court\'s mirrors, once a very ambitious hat.',
+               'And, if you must know, the court. Somebody had to hold it still. I was the somebody.'],
+        opts: [['You froze them?', 'e_froze'], ['Can you enchant for me?', 'e_work']],
+        alt: ['ghast_dead', 'later']
+      },
+      ch3_end: { same: 'ch3' },
+      e_froze: {
+        text: ['I held them. There\'s a difference. Frozen is cold. Held is a hand on your shoulder.',
+               'The grey was at the gate and the Queen had gone down, and the Seneschal said "Can you keep them, Aubel, until she\'s back?" So I kept them.',
+               '*She looks at the open books.', 'I didn\'t ask how long. One doesn\'t, at court.']
+      },
+      e_work: {
+        text: ['Bring me lapis and something worth the trouble. I don\'t do boots; feet are undignified.',
+               'Everything I make here comes out a little slow. Don\'t mind it. It\'s the light.']
+      },
+      later: {
+        text: ['*Every book in the study has turned a page on its own.',
+               'I felt it go. The mourner, out in the tower. It was the knot at the end of the thread. When it stopped crying, my spell had nothing left to hold on to.',
+               'They\'re still standing. They\'re not held any more. They\'re choosing to.'],
+        opts: [['Can you enchant for me?', 'e_work']]
+      },
+      ch4_ilse: { same: 'later' },
+      ch5: { same: 'later' },
+      ch5_truth: { same: 'later' },
+      ch6: { same: 'later' },
+      ch6_after: { same: 'later' },
+      ch7: { same: 'later' },
+      ch7_bell: { same: 'later' },
+      end_silence: {
+        text: ['I\'ve closed the books. All of them. First time in a thousand years.',
+               'My hands don\'t know what to do. I\'ve taken up knitting. It\'s very bad knitting.']
+      },
+      end_toll: {
+        text: ['They\'re moving. Not because of me. Because they want to. Lord Assery stepped on my foot this morning.',
+               'I\'ve never been so glad of a bruise.']
+      }
+    }
+  },
+
+  court_servant: {
+    name: 'Servant', title: '', color: 'gray',
+    random: [
+      'Supper\'s at the usual hour. The usual hour is "after sunset". We\'re still waiting.',
+      'Mind Lord Assery. He\'s been halfway through a joke for a thousand years and he leans.',
+      'I polish the silver for a supper that never comes. Somebody\'s got to be ready.',
+      'The Seneschal checks the lamps twice an evening. It\'s been one evening. You do the sums.',
+      'Don\'t step in the pool. It shows the sky as it was. Some people don\'t come out of it the same.',
+      'There\'s a bell carved over the chapel door, inside a circle. Her Majesty had it cut the day she went down. Nobody goes in.',
+      'Pell lit my lamp three times this morning. There isn\'t a morning. You know what I mean.',
+      'The Queen\'s mourner cried all night. It always cries all night. It\'s always night.',
+      'Stormborn, aren\'t you? We had some of your lot through, a year back. Their captain didn\'t stop for tea.'
+    ]
+  },
+
+  court_warden: {
+    name: 'Court Warden', title: '', color: 'gray',
+    hand: 'minecraft:iron_sword',
+    armor: ['minecraft:chainmail_boots', 'minecraft:chainmail_leggings', 'minecraft:chainmail_chestplate', 'minecraft:chainmail_helmet'],
+    random: [
+      'Name and business. No, don\'t bother. Nobody\'s come in for a thousand years and nobody\'s been turned away.',
+      'Keep to the paths. The courtiers don\'t mind being walked round. They mind being walked into.',
+      'The grey came to this gate once. Stood there, very polite, waiting to be asked in. I didn\'t ask.',
+      'Don\'t look at the lanterns too long. They burn the same as they did that evening. It makes your eyes think it\'s still then.',
+      'Something in the Dark Tower cries every night. The Seneschal says it\'s family. I don\'t ask whose.',
+      'Captain Marrow came through this gate with her crew. Nine of them. She bowed to the court on the way past. Only one who ever has.',
+      'If the courtiers ever move, I\'m to ring for the Seneschal. I\'ve had the cord in my hand a thousand years. Never pulled it.'
+    ]
+  },
+
   guard: {
     name: 'Gate Guard', title: '', color: 'gray',
     hand: 'minecraft:iron_sword',

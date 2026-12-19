@@ -2,7 +2,7 @@
 // outpost, so each World Tier has somewhere to spend gold:
 //   Tier 1 Lanternfall      Odile (Ledger counter), Talsin (forge), Brother Fen (Choir tower)
 //   Tier 2 Cinderhold       Wennet (Ledger Exchange: buys and sells), Hesper Coil (foundry), Teodor Gant (Barter Yard)
-//   Tier 3 Marrow's camp    Wren
+//   Tier 3 Marrow's camp    Wren; Duskmere Court: Quillon Vey (the Arcade: buys and sells), Magister Aubel
 //   Tier 4 Listening post   the Archivist
 //   Tier 5 Sky-dock         Ysolde
 //   Tier 6 Last Light       Marshal Ardith (also buys wool)
@@ -153,6 +153,34 @@ const ARPG_SHOPS = {
     // The grey rots the wool round Hallowmere's bell every day.
     buys: [
       { take: 'minecraft:white_wool', count: 16, pay: 40, from: 'ch6' }
+    ]
+  },
+  // Duskmere Court (arpg_realm_towns.js), Tier 3: the court's purveyor and its enchanter.
+  court_trader: {
+    name: 'The Arcade',
+    stock: [
+      { give: '8x twilightforest:torchberries', price: 60, from: 'ch3' },
+      { give: '4x twilightforest:liveroot', price: 120, from: 'ch3' },
+      { give: '4x twilightforest:raven_feather', price: 100, from: 'ch3' },
+      { give: '2x twilightforest:ironwood_ingot', price: 300, from: 'ch3' },
+      { give: '2x twilightforest:steeleaf_ingot', price: 350, from: 'ch3' },
+      { give: '4x twilightforest:naga_scale', price: 600, from: 'ch3_end' },
+      { give: '2x twilightforest:knightmetal_ingot', price: 900, from: 'ch3_end' },
+      { give: '2x twilightforest:arctic_fur', price: 900, from: 'later' }
+    ],
+    buys: [
+      { take: 'twilightforest:torchberries', count: 16, pay: 20, from: 'ch3' },
+      { take: 'twilightforest:raven_feather', count: 8, pay: 25, from: 'ch3' }
+    ]
+  },
+  court_enchanter: {
+    name: 'Magister Aubel\'s tower',
+    stock: [
+      { give: '32x minecraft:lapis_lazuli', price: 100, from: 'ch3' },
+      { give: '8x minecraft:experience_bottle', price: 250, from: 'ch3' },
+      { give: '4x minecraft:bookshelf', price: 120, from: 'ch3' },
+      { give: 'minecraft:enchanting_table', price: 800, from: 'ch3' },
+      { give: '16x minecraft:experience_bottle', price: 450, from: 'ch3_end' }
     ]
   }
 }
