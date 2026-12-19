@@ -58,8 +58,8 @@ EntityEvents.spawned(event => {
   const entity = event.entity
   if (!entity.isLiving() || entity.isPlayer()) return
   if (entity.persistentData.getBoolean('arpg_ladder')) return
-  // Cheap check first: a type on the ladder, or any entity a script tags as a ladder boss (checked again later).
-  if (!ARPG_LADDER.BOSSES[arpgTypeId(entity)]) return
+  // A type on the ladder, or an entity a script summoned with a ladder tag (summon NBT tags are already set here).
+  if (!arpgLadderEntry(entity)) return
   // 2 ticks: after tags set by the summoning script and after arpg_bosses.js's party scaling (1 tick), so the
   // full heal at the end covers both.
   const spawnLife = entity.maxHealth
@@ -91,7 +91,7 @@ EntityEvents.beforeHurt(event => {
 })
 
 // /arpg ladder: the whole ladder, with your kills ticked.
-const arpgLadderAdv = (key) => key === 'tag:arpg_listener' ? 'arpg:realm/the_listener' : 'arpg:boss/' + key.replace(':', '_')
+const arpgLadderAdv = (key) => ARPG_LADDER.BOSSES[key].adv || 'arpg:boss/' + key.replace(':', '_')
 const arpgLadderName = (key, e) => {
   if (e.name) return e.name
   try {
