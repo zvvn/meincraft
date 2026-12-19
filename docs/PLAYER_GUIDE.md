@@ -2,7 +2,7 @@
 
 How to play Meincraft, a Diablo-style RPG modpack for Minecraft 1.21.1 (NeoForge). Read it top to bottom on your first day, then use the [Quick reference](#quick-reference) as a cheat sheet.
 
-> **Pack version:** 0.4.10 · **Guide last updated:** 2026-12-17
+> **Pack version:** 0.4.10 · **Guide last updated:** 2026-12-19
 >
 > **Status markers:** ✅ in the pack now · 🚧 being built, not playable yet · 💭 idea under discussion, may change
 
@@ -317,6 +317,7 @@ Every active skill is a gem, like in Path of Exile. A gem is one spell at one le
 - **Weapons** (swords, axes, Epic Fight weapons, bows, crossbows, tridents, shields, staves) hold **1 skill**, cast while you hold the weapon in either hand. A new gem pushes the old one back into your inventory.
 - **Spellbooks** hold one skill per slot (copper 5, gold 8, netherite 12). Equip the book in its slot to use them.
 - **Level requirement:** a gem needs your character to be at least the level on its tooltip: level 1 gems at 1, level 2 at 8, then 16, 24, 34, 45, 56, 68, 80 and 92.
+- **Attribute requirement (Path of Exile 2 style):** from level 2, a gem also needs the attribute of the part of the tree its skill belongs to: **0, 6, 13, 19, 27, 36, 45, 54, 64, 74** for gem levels 1 to 10. Sorcerer gems need Intelligence, Warrior gems Strength, Ranger gems Dexterity, and so on per region (Necromancer *Curse* gems need Dexterity, *Bone* gems Intelligence). A region on the border of two sections asks for half of each, rounded up (a level 5 *Zeal* gem needs 14 Strength and 14 Intelligence). A gem that belongs to two classes' regions is usable when you meet either one. The tooltip shows it, the Bench marks gems you can't socket yet in red, and a socketed gem stops gaining levels at the highest level your attributes allow. Gems you already have socketed keep their level.
 - **Gem XP:** socketed gems in the weapons or books you hold and in your equipped spellbook get 10% of the XP you earn from kills, and level up on their own. A gem stops at the level your character allows (see the level requirement) and waits there, with up to one level's worth of XP saved, until you level. Progress is kept per skill, so moving a gem to another item keeps it. A gem socketed from the start reaches each new level at about the character level that unlocks it.
 - **Combining gems:** at the Bench, hold two identical gems (same skill, same level), one in each hand, and right-click: they combine into one gem a level higher, up to the skill's maximum.
 - **Class gems:** each gem's tooltip names the class it belongs to and its tags (Attack, Projectile, Area, Minion and so on). Any class can socket any gem. Teleport, Recall, Counterspell, Summon Horse, Planar Sight and Cleanse belong to every class.
@@ -490,7 +491,7 @@ Every point of an attribute raises two stats. A travel node is 5 points, worth a
 | **Dexterity** | +0.2% Arrow Damage, +0.1% Attack Speed | +1% Arrow Damage, +0.5% Attack Speed | +20% Arrow Damage, +10% Attack Speed |
 | **Intelligence** | +1 Max Mana, +0.2% Spell Power | +5 Max Mana, +1% Spell Power | +100 Max Mana, +20% Spell Power |
 
-Max Health counts whole points only. The bonuses sit on the same stat sheet as talents, gear and jewels, show on the character sheet (C) and in `/arpg attributes`, and update within 5 seconds of allocating or moving a node.
+Attributes also unlock higher [skill gem levels](#skill-gems): each gem from level 2 up asks for the attribute of its region. Max Health counts whole points only. The bonuses sit on the same stat sheet as talents, gear and jewels, show on the character sheet (C) and in `/arpg attributes`, and update within 5 seconds of allocating or moving a node.
 
 ### Regions, notables and keystones per class
 
@@ -1572,6 +1573,7 @@ The ones you'll use most. Every command, including op and vanilla admin commands
 
 Newest first. One line per pack update that changes how the game plays.
 
+- **2026-12-19:** **Skill gems need attributes** from level 2 up, like in Path of Exile 2: the attribute of the tree region the skill belongs to (6 at gem level 2 up to 74 at level 10; half of each for a hybrid region). Gems you already have socketed keep their level, but stop levelling past what your attributes allow. See [Skill gems](#skill-gems).
 - **2026-12-17:** **The Forsaken Wastes** are now a real zone: the overworld 1,500+ blocks from Lanternfall is World Tier 6, with its own loot and materials. **Boss ladder:** every boss has a level and a minimum life and damage for it, so late bosses (the Wither, Ignis, the Ender Guardian) are no longer pushovers (`/arpg ladder`). **The Listener**, a new optional Otherside boss (4 Echo Shards on a sculk shrieker), drops the unique helmet Hush. **Zone Champions**: 21 named elites, three per realm (`/arpg champions`).
 - **2026-12-17:** **Attributes do something now.** Every point of Strength gives +0.1 Max Health and +0.2% Melee Damage, Dexterity +0.2% Arrow Damage and +0.1% Attack Speed, Intelligence +1 Max Mana and +0.2% Spell Power (see [What attributes do](#what-attributes-do)). **Companions:** after the Night Watch, Sabeline lends you a hound (`/arpg companion`) that levels with you and scales with Summon Damage. **Summon and pet kills count as yours:** a Necromancer's minions (and your hound) now earn XP, gold, gems and the monster's loot, which they didn't before.
 - **2026-12-17:** Server stability fixes. Items on your cursor or in the crafting grid are no longer lost when you log out or respawn inside a town, and items left in a Gemcutter's Bench or Map Device button come back even if you disconnect that tick. Bosses placed by structures now scale their health to your party when you first hit them (before, most were stuck at solo health). You respawn with your full level-scaled health. An old or double-clicked stash **[Buy]** link no longer buys the next, pricier tab: it shows the new price instead. Leftover siege, sky-dock and gate-defense raiders from an interrupted fight are removed when their chunks load. Servers now make hourly world backups (Simple Backups); see the server guide.
