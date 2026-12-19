@@ -6,11 +6,11 @@
   },
   "weights": {
     "haven": {
-      "weight": 7,
+      "weight": 6,
       "quality": 0.5
     },
     "frontier": {
-      "weight": 5
+      "weight": 4
     }
   }
 }
