@@ -178,19 +178,19 @@ hash = "a06efc7e545a5a1475277f5bf424205df091559771c47ef43f53099076df9d98"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/chainmail_boots.json"
-hash = "14e497bffe62ef5b60f90c0997e5ba53c0de4a302f58673aca6aadd0cec0d5c2"
+hash = "75f414d6d9a3056b02c9fd39e8a5b9b576a74b3633ce5cc861482845502eb1e7"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/chainmail_chestplate.json"
-hash = "40460bec74761bc436278dc840e5d5ce16d3b8fbca5bb258a00eb4526ffdb66e"
+hash = "9ad415620f98a4bcb3baf553909432b5c427d463532c45e3c883001c77cd8720"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/chainmail_helmet.json"
-hash = "7eeaebe9e119d5b22bc2079c8b9d330e05ee2acdb6dee9435a2845402dd1167b"
+hash = "45a8d6976f6d215d96593d54c77a657b5307233f6a54812963311ea1e0471ae0"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/chainmail_leggings.json"
-hash = "56447994291166bf5f0eeb120e11760b38e42a43d9dd33a64864cec8589d7b6a"
+hash = "43d79fe532a6e07f8dc4ba638db61fe2465e8dd7c5fb7d618542a4640573b57d"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/diamond_axe.json"
@@ -198,23 +198,23 @@ hash = "1a648df920cce85f7e16d8d1101dbe1503e94af770867f579f47325aafcf3d80"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/diamond_boots.json"
-hash = "55e8b2b1c72edb47019be62c3004e5e85be3949eb234592a3d3635ba07800dcd"
+hash = "ad876559b9085f367940195cb0f2cf9408f6beb7a6b14c84419f9417c2d4d76e"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/diamond_chestplate.json"
-hash = "52e2f1a4ebc6b13be7d9bffe33daaae0d841fbd29245f6301be7a826f4c2a890"
+hash = "6bc5baf37f518203eb7480efeecadc5a9a9962b798d0218fe4b4b92a7eb1c949"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/diamond_helmet.json"
-hash = "644e9c3d12fe007da18f02a3420180cf58cd01f3da9a2cd733319eaf6a56f2dc"
+hash = "b6c3d0c91ac774c78a9829295dcb450e84ca951cc302ad06dad442431fd65f6b"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/diamond_leggings.json"
-hash = "7c98392a70b0f2b041a8152f69fa3fcf23c85cb939d206e32bde44d314a28150"
+hash = "a8b998012b0cc6e12baf44568e0daf6548a146a002e8be784d48fa796b873652"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/diamond_pickaxe.json"
-hash = "9c628cc891be1a69fca29f22607825cef97528df136b9c18d8efe198b061939c"
+hash = "6f84276d29152c9511ac08bda59df5ef1d7d6a40bb62efa3c034d584aa734c57"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/diamond_shovel.json"
@@ -222,31 +222,31 @@ hash = "da517daefd9ca3929635b2cd2b4dfee09ab9b18bf851855d5dc24b0f3736fe94"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/diamond_sword.json"
-hash = "731b36a1027211c79beb4926a6ab70267e23c5b13575aea7284052389b38cdac"
+hash = "7c487ed9fc7bf2f3eac0888dba3414661064357fe76b0e155a9f09a15ef4f985"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/golden_axe.json"
-hash = "71658b53eee3d7169b28b4ff84ebe0165b830d1532548bb39b52189491df43d7"
+hash = "664211e2779e79a2428f48af3e6e0d115838e0844cc7f245c72784f43bfcb4ff"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/golden_boots.json"
-hash = "092c10069309824526c8302cfd6a20c5b9fa21d6cc66d15ae90f2a09e455ca44"
+hash = "c0ce204a11b507257930e1a93e51d73634cdab483f1ad61dfd099d8e4a409708"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/golden_chestplate.json"
-hash = "d3f268f66db57132b0667ecef4cd0fb566e1a00d8285768b24578528e0e61240"
+hash = "0d1dc2fcfc9a61b5d49059ff9c226156b6d9471b15ef68397e80f13105909aa7"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/golden_helmet.json"
-hash = "f819bb0ddf66d990588b344351bbaebb1e1f320d16492486970c38151ecfcd86"
+hash = "324721042ce4b45618feaf35ebc79289fb8f79fc70bee046f23192e876e2bf25"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/golden_leggings.json"
-hash = "fcfb167a5595743a98cdb36f53ddf4ab4b4625d700d2c509935f785668e283a6"
+hash = "fd3960de86bd22957744a012780fcf88c20bb2063d586fb161adae0344f150a7"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/golden_pickaxe.json"
-hash = "96e1c2509ba9a48d5b9d968fd646972e988d90d87b1ab5d698d235520c0496f1"
+hash = "4c6170dc199cad26415758ab21c8e81391713f8497ea8d0734c79fa9af872df8"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/golden_shovel.json"
@@ -254,79 +254,79 @@ hash = "8e55a680d149d142b9dee0615bd13948eff091c8a2a9469227bc458d7990e7ad"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/golden_sword.json"
-hash = "b2a1f60f0dd29eb25c80ef948e5aa717f4a8de47b830557bf0c14c112d42972b"
+hash = "33fcb56737f6e95c81c961ef49b2d58015fb7cf0f9fd345a6054bab490b4e1d5"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/iron_axe.json"
-hash = "1b349afdc665e620b6a7127fd90f17818866d04647b983fdbe64d024aa431c8c"
+hash = "9d5a308f4822c04aff70c47c628ae89ac47c16e7cc7273b262a885a299894659"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/iron_boots.json"
-hash = "0269528bd57c660277fe2d30dc7d913fbcef017692ff6153d96f6a35caba92e4"
+hash = "efbe7dfc72ee7555ddc1ae8b2d7235df727f8bccd36374741259dffddb463614"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/iron_chestplate.json"
-hash = "99883eaab05fc7b188e12a03741113edd518f6f24981d3d4eae5029f2cba3758"
+hash = "cef01759cb286c3e026ab8d4969a02ec3ea6a59d56cc84318c73a9303a3e46e2"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/iron_helmet.json"
-hash = "28298e1f12f55d82a35a025f9c46e7f06ac27527d0b67ad2ccf363c25661ea0c"
+hash = "2d3e01122e5e863a7a537388e436bbaf76f0d9da6118d76be4d242d1976b1d53"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/iron_leggings.json"
-hash = "8878eada3d9a69d751f1566771b72b012950f33d6f2dcaa44506ccb62f3f66ff"
+hash = "19e83bb319dfb713ce2ce280c2c47b4c64f861decdbaaf5652cafe1fc8b54c17"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/iron_pickaxe.json"
-hash = "2b2979a267eb42a88e2e20598fd47400e94bb64444b7d0a374842f4423375c0d"
+hash = "7931e0b129575a209c931d3db2bfe7fde3fc8907f33dadd3994653d9691e9f8a"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/iron_shovel.json"
-hash = "32dccf1945e37500243b122adbd06e540c7c21d6b8fd6977562df4356dad07ce"
+hash = "d016998f43b37243663c7f55cba1ae31f6141c2b785b2a812a9d264da8ae0afa"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/iron_sword.json"
-hash = "f551477d70011f43b6a82dbd2e9f18a297c2d244f35a3098eebe805361407c1b"
+hash = "4df7c94dd1281e69eeef8629b189da111f61007d6698292b5ba07ba53c388449"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/leather_boots.json"
-hash = "bc64c0fe17625362ae8b2bbd7212572bd28c225e222201666b99765f6cf46ff1"
+hash = "e1fdab26eedf218a94931bc6df50bb3ee88169c0dbc18fed5e403942dda2e1ad"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/leather_chestplate.json"
-hash = "acf17fb3d273797724c3280ac53ed5158d4a90d299bfdca310324026eee16006"
+hash = "0b87f65b6c82633fa917248bed6c4c58632b70cfeda0f43b82d18bae6e624dae"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/leather_helmet.json"
-hash = "154ff647618d4cae1868fb967ec82bcd0b2da08db2b8f6d3dc7412e43f46a407"
+hash = "bfe0829ef88fc5f0a1c74158dc527f5e963acb82c5a7c6c2ddc45339ecd269db"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/leather_leggings.json"
-hash = "2e68342eef2560636b286eaff59d61897f241c659e453b1533dcbbfc7c46fb9c"
+hash = "a9d7e8cd30652c63523dd3e505ba348d5b598a41229aa2701825d30e7377d64a"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/netherite_axe.json"
-hash = "e0894e210afe3d554327e3b31df88402809efd858899786e5ad90548aa518961"
+hash = "9993fe254a8450dc0095245741c1d6c9a8d2248cf3b3c7728bc423be7f5b9743"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/netherite_boots.json"
-hash = "79101043811cfc8c5281577cfffa9bac755d59a616603d60fda661f2f0d45dba"
+hash = "57d58eb762c0dff316a849e9623fbd9c35bea9be249e3093a40ed99a6c5f5fa1"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/netherite_chestplate.json"
-hash = "b6d28de1901173e592345cf31fb0d31eec37952b05b8d45a9736b7cb5672634e"
+hash = "54902effc980dd2da84bde7c18b7e00e42e86c1f635bfe2a9b4ab1cfadd1c534"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/netherite_helmet.json"
-hash = "1fcfb83127126079915ab4e0185d209ee9021b84751f277d2e4caa566a73fe0d"
+hash = "9a69df3ab2e7c818768c63b72e65a037116299458210750b32f036d765693913"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/netherite_leggings.json"
-hash = "9f6410bc0835445f3124a1b6ecd6343fe8b37bf699ce47df303bda5345ca74d0"
+hash = "9635bd94d91f5271adb9c240dddaa1a290e96ccb8c7c63bd22db2b749910498d"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/netherite_pickaxe.json"
-hash = "9d82dc1dfdcb6e8f70c226732f30ab7a5e877f9ac04d9607f36a8f2fd353dd26"
+hash = "44acff833c1c40295897b39d222aa0b37523482ea1f40565538b1a0aecf9277e"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/netherite_shovel.json"
@@ -334,15 +334,15 @@ hash = "261eac7b617db3764cc2281da1a4c50f205d8bf4d43be08335ab3692bd9c4cb0"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/netherite_sword.json"
-hash = "9c396489f43bc8ac28d2d0a0981aba945cc99082342a22de3a90d671feb15ff4"
+hash = "0454a1ae4af293739b678203b4ae5c82b9d2b7d574518c07f01b051f06c4d5f0"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/stone_axe.json"
-hash = "d1f5fba1ba28213d2802247a16ef8f3dbab50c1ea56097629669db12c7ebd550"
+hash = "d9f89d98ed95ac1c4836d3192629f256da7167b4d3f8211ea19b2a472d4025a7"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/stone_pickaxe.json"
-hash = "2c2ad816ac8eb2ecf01013ff0336240fdb1ac3e016c9d1f20bc1fae733d98196"
+hash = "15f03ba37d93f1f1bcced29512db236a30575fb25e4370e53c46da7692a27ad6"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/stone_shovel.json"
@@ -350,7 +350,7 @@ hash = "00d03b7398747366770ffc9a7ae21a3aee79c01a98c37a6e01bc29ec07b1ee0c"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/stone_sword.json"
-hash = "952bc7c319ef020205b4fb1b90c4ca75c47f9c68305158434d9e4f681b245542"
+hash = "e0dc0c6bc1445b7c3fdeff285ff81851e3f8b1be7c0d5b2aea2756c1e8b3c1df"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/twilight/arctic_boots.json"
@@ -446,27 +446,27 @@ hash = "c76caec9fb0a36718131b661658fbc9570905b0db4bd5681b27ce07fc065de4b"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/twilight/knightmetal_boots.json"
-hash = "21c7920b062da9547417ec7021821e037f69f786d71ebdfa0edf1e5888e06632"
+hash = "c85316feafafc0285151d1973f7c0e7971b8b5a9e70afcc8d5f11e097e21667a"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/twilight/knightmetal_chestplate.json"
-hash = "db25d53b3d4cd67b06d94c43757936e2c313857cba7b89b0eff0017084caa166"
+hash = "e1298196a7a9bfa642cbb4cdeb2d801eaccd52fb61a35187c7bebbebdd68122e"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/twilight/knightmetal_helmet.json"
-hash = "45a75c05ac634fd50d44d69a12ab85dd8ddc934e0339ebff8c3105536f0bd879"
+hash = "4793f6afb7d1d0d72903bf1dfbf45adc302b008d2d731063d8655125cf3eb081"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/twilight/knightmetal_leggings.json"
-hash = "4a9b4a2900b8cb71580e2adaa70102c1a63548867f79167033b1952f12bd4cdf"
+hash = "21af45d9e6e3513a3d2101f06438644403659221222f3a0ae02723b253a8a0f9"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/twilight/knightmetal_pickaxe.json"
-hash = "bb32563ed671af237751a4d21c871824f4d43b64db911ed348e02ce7b926416d"
+hash = "9cc0a1585a37c9276cf06f58bf1b52285da3c651d5145143f8fbaee5b6d6684d"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/twilight/knightmetal_sword.json"
-hash = "a022fb72eeaebd8b48ae8219ec2115250fca6c1f4f82edc990ded187a72e50a8"
+hash = "83a7bfbb29e9f905110c7a9d34d1cfcf631a1976226e2deb11d3ca67167f2546"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/twilight/naga_chestplate.json"
@@ -490,23 +490,23 @@ hash = "2f0dec2a627bd42686967a48b8707f71110ffa16c92ab33ff2ef6d042a1c8c24"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/twilight/steeleaf_boots.json"
-hash = "7dc22db9963250436ed9971b6c29e0dfc5a5ca93f922ba46a27e748ef281e544"
+hash = "5765750219eaa60e84fdd2a6d8a2eec1e69ca214c09d8ab703b3cc881d9529b5"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/twilight/steeleaf_chestplate.json"
-hash = "56a7704c357745c2a8dbe417bc4e7bf06809133ddc2aeda9f72cb816a3a6694c"
+hash = "0b7545f80ffded30141d3421a569c2890395e789ca6db324147e0a33bedfa446"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/twilight/steeleaf_helmet.json"
-hash = "794cc81d9124ede2e02b7e972b6c6762031d403847c56d20f014c950919c1e5e"
+hash = "ada6d3b8b27a0972e2adcbf6c26062f1ebbcab178e1145935c3f88c08e5e6589"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/twilight/steeleaf_leggings.json"
-hash = "54c50b83550f46cf094773bb7ae6fd665732218a12e6354e1edb2af847f39e84"
+hash = "a00cff300c732c0ec9115e69a10e449c83e824ac467c83e0c02e3d51b71278a8"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/twilight/steeleaf_pickaxe.json"
-hash = "1ad73e59c52274de5ce79dd766d5ebb3980e41c5ceb76c4593b382d74e0e5b5a"
+hash = "4ac3934c0636f3b3b3bacc19b3800f4b29291d8f22c6243790ff16d56330e3d6"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/twilight/steeleaf_shovel.json"
@@ -514,7 +514,7 @@ hash = "a612ee5d0a5cea73d307a0442f5683e80a6a797994d1a60863e3cbfe19164c93"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/twilight/steeleaf_sword.json"
-hash = "d669619e0f4cab9d43bcbd60bf445383953554b0231bcc575e4ddd0d675c3178"
+hash = "6f1a79383c2dea0e59b154fafaedf53ef9f10a65b80b0ac38a79c5e4b2cd90fd"
 
 [[files]]
 file = "kubejs/data/apotheosis/affix_loot_entries/twilight/yeti_boots.json"
@@ -2042,27 +2042,27 @@ hash = "881f6cccb35a7fb9321c5d5f38e78ae6da6bafff4cf543e04bd9d14bed0132d5"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/aether/gravitite_axe.json"
-hash = "300c3e1d1c73c7c0dfc3f62b53346b65823b1acf36d4faecd31eb19d80a7154d"
+hash = "e6109bbcc45f9078a72a7c84a53a8214e460a3903c192c09935458570c25671f"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/aether/gravitite_boots.json"
-hash = "e65dcb6993677c57f9adea9526b198bb528c1829ef0a91903146ab1fe48a0083"
+hash = "ae3267276cba7310f693815193085138fa51d1d5371fa6d7434f427d11ffab89"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/aether/gravitite_chestplate.json"
-hash = "1a0f2a5ed8b7f3ddb0f96d45c82e1bf9205019fe6ed287853c6205be314a1085"
+hash = "9375bdf385d774dd0fa411c957fed7114cc8674eab983c8aa3b6580101801c22"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/aether/gravitite_helmet.json"
-hash = "d5398c9d51d737051372e7fdfa85a885ef79f1770a3ed66155bca4b2175bf0a4"
+hash = "101964f820b8b8207ecbd75dc97fef975bbda7253b952baa77dc275f331a3b31"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/aether/gravitite_leggings.json"
-hash = "124dcef0c4246fab4fc20ab2d3b0a642a52e93e312ea2132a4fdfdbd52414831"
+hash = "f228f4b92897ead1467965fe5a134bca29d0d78c9e33b0e62315c0fd02e42607"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/aether/gravitite_pickaxe.json"
-hash = "aaddccfb48c6eff63a62aa175e115946716e12c3bebe9e5c565bdcc6c4803185"
+hash = "1c3b903387730571ad29ef3634195624994784380e66fce1db879c8d01b62497"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/aether/gravitite_shovel.json"
@@ -2070,7 +2070,7 @@ hash = "7825a515b2c444e4c19f10bb68e2d5d38c7334ca85a8f817e2cd8477ffadeec6"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/aether/gravitite_sword.json"
-hash = "2835131ccf4a46ac9f58970e2d5b1978c10e64dc8b07d518e3cca93ac495e625"
+hash = "d828922397bcfa70bce580d3e71f010b091024249b3b209446caeb550baa8702"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/aether/holy_sword.json"
@@ -2150,27 +2150,27 @@ hash = "1addd4029e948abdbaf691c7aa0f8d76a3d26d83aab16e0f1c21a1a226c0338c"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/aether/zanite_axe.json"
-hash = "558ef46e5640f015f54544ff4b0572fd305a09cb35eed02295ea3732e8b3071b"
+hash = "6f856b9490a1b9d765b4d2a2e215420d84842cdf9a43a579f7e2a44a4c2c2888"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/aether/zanite_boots.json"
-hash = "a12fd7033dd2ccbedc9295cf224aac7a55f43b91fa30ed90a7bf24ac075a82f9"
+hash = "3292d0610514df93f4083e5720486d62d82024ae019fc01a65ae6feff5fd5385"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/aether/zanite_chestplate.json"
-hash = "cf9cbde868549e673cd9df85eee6b240298ee578332a22462f61111e5e6d4440"
+hash = "05086d4f4a41131595521bf87b889cf089a6a29702c795c7eff76ed97821a501"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/aether/zanite_helmet.json"
-hash = "d5482223b22bb67057a33d9821df0d5535c1b8977c47f067094c48c4e17c2ffc"
+hash = "3290c8163298a755cc2aae68f511511cdd0ed29203af943612fed2cd40fb8356"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/aether/zanite_leggings.json"
-hash = "f4b6bd21578c5802fab70121255e5663edfce89ff4c067d0d0df0e5e4009a123"
+hash = "78271932bb4f748826e3fc8fed3c5320be6e1bbe42f7b2593a0f1db22fb9652e"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/aether/zanite_pickaxe.json"
-hash = "8bc0c54270c8ce84acf2b101fb2715838fa33052cc09a206f313b7d5c0e203c4"
+hash = "44521d6c19d482569f7c25458157de58926d9939531f79cce7d1a2896da7cc90"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/aether/zanite_shovel.json"
@@ -2178,7 +2178,7 @@ hash = "136dc1d990781bd6d33fc99465ad3c0b5953531a06b3e402eadb11bf0159544c"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/aether/zanite_sword.json"
-hash = "0e25fc1ae251e8393402235a4f48b62adc763d9bfa99a4a06a19ffb3317264b2"
+hash = "cd7a382c1c17c2687904898589be4f87e8768ed443737864f9fe702ba5b724ec"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/deeperdarker/resonarium_axe.json"
@@ -2245,68 +2245,148 @@ file = "kubejs/data/arpg/affix_loot_entries/deeperdarker/warden_sword.json"
 hash = "96a1ddfe1a2655e4ab1d96c333ff3c0852ab94c789d81bfcbac4e8746d73cae5"
 
 [[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/diamond_dagger.json"
+hash = "11f1892d867a3dad81d105dd289a6e3d4bc0268e8fbca5f0da0b387a97c9ce3e"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/diamond_greatsword.json"
+hash = "f830fbd397c2a326b46b7eade5d86dc7e695bfee890d28fba21cbbca527f87f8"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/diamond_longsword.json"
+hash = "b1907cad73ae130ea01d54b421ffeeaf308eed87e09b5d012fde9c094e462bae"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/diamond_spear.json"
+hash = "761f32b68559620f20658e344f3b78e11c98aa57c6bd32ebd86e5379f6f334d3"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/diamond_tachi.json"
+hash = "098bec830a384290b8f5602156233f8eaebc9530ae56788825d97f7e66863468"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/iron_dagger.json"
+hash = "4f1132a02bc4d429f7127adccaae6e56be3cf5587e1073a84110b2db76774644"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/iron_greatsword.json"
+hash = "26b1ec8757e4e413049a9c7c35a0d52e700645246d975d0dcd6d98bd987ff019"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/iron_longsword.json"
+hash = "ba738440e88c0999e009fa2aed72765599804908c30440466ce90e5d1868cf84"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/iron_spear.json"
+hash = "a40ce0283b96acdcae7f05520ca9d76801c5530600790bb8e35d646079257f74"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/iron_tachi.json"
+hash = "3a57759c06ec1917834d9e933c4098bd1a16ca12eff844b9dbf9a502de209440"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/netherite_dagger.json"
+hash = "5e7f0bd616162953686b1bca47cf9ecdf4cabe663e6e3528d6349807632c84bd"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/netherite_greatsword.json"
+hash = "619471e64c970d3f685c81202c2c7ba52c754883d0250b8ee1849eedbc56f7c8"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/netherite_longsword.json"
+hash = "4c000c639b6602eeca4de63c83960626e47d44a5ce8611c0f51d2d2f7d67bf43"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/netherite_spear.json"
+hash = "b60551bacaa2a8f2d64a95b0c388ad311fe38bc3e350aca5da57cf0091176df7"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/netherite_tachi.json"
+hash = "98d297a84948f09060d118f831537bf33481f407a8c04b5671f8e303e693824f"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/stone_dagger.json"
+hash = "08feddd5ad3e9d00f6a8a6774f8664d33b81a3c17a65daa00841eb6ccb312f50"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/stone_greatsword.json"
+hash = "575c65b862f3a9caaf4e4e87db5a5c1ef874a9d1483b3b44596969057e13ce54"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/stone_longsword.json"
+hash = "8e693f8108c9097fe4ac32fcd4414d5d2599fb5cad1caa0e76356b42beb0ff02"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/stone_spear.json"
+hash = "5c6c42556dc595afb84b30bd3972025d81da84192ecf07745741d275a65a0c9f"
+
+[[files]]
+file = "kubejs/data/arpg/affix_loot_entries/epicfight/stone_tachi.json"
+hash = "d4c36f0fbd8964ff0f46ae00f3b0553bc36d4058ccb0cf584840c6090a4b320b"
+
+[[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/archevoker_boots.json"
-hash = "7fb7bd339992db90b70644ce58cbd1dae0ac4a1cbaa41cbce1db3d71f803489b"
+hash = "c906221a63708ce6d617bee14e697b0f75e15edaf033370e589699adcb756234"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/archevoker_chestplate.json"
-hash = "312a7d1efffa4e6f938eda1a350b1617e0557ef46a0bb19fc1f9fe401db5c4a9"
+hash = "9730fcf6440390e72fd77764e63f7f58de640e2844f828e5af1323f89bfde195"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/archevoker_helmet.json"
-hash = "90b2ac8dbf2270218e873ca57b4e2850462635acb0b9ebce398260befb0406a1"
+hash = "ab36478696e2c2df6592107fea7e96de81d21ee4f9649fc8e39f1b6b395721ba"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/archevoker_leggings.json"
-hash = "c473a96c88b7cf75aa8ba42f4c2a494936d2ad58bd47fb0042da95bdbc8785fb"
+hash = "207bbb2efaad6aee42ecbd8089fe4ee0976a1335c52414fc2eff75ce6dffe2b8"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/cryomancer_boots.json"
-hash = "fdd5a0f626db3dd3494552bed77adbffa6b59bfafb277d5177b6909765ee5251"
+hash = "15b0def6034ae3633857173de66ae8d0262926ae663f803a23436df5ac35c04d"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/cryomancer_chestplate.json"
-hash = "6dbebff89a30a55c80781ea441b57142dce68f44dd115d9398ea2358b39c786a"
+hash = "cf2537a8d2db027f25b9876540ef6b5e01937de80795fbcbc3a91603fa186783"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/cryomancer_helmet.json"
-hash = "55eba818f35cd16e862723671400afbb008c9e2d0aa611ad9505c77df9ba5113"
+hash = "a87a1254f317d17ae11e3baf9ef47f5285c33097f960e611cdb9081001150d0a"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/cryomancer_leggings.json"
-hash = "399df5a2e77526fead0ba0cd400ade92b8f85d2cecf4dcdcd28a224104ecd222"
+hash = "28ad9f47322ccbfc8f9c1f0c63d3fd3ccb36d460984a00231853f62d2f3e6058"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/cultist_boots.json"
-hash = "6ba8d9a461a3a28e486d1be2a37a2b56d1bf63ded3c87977a3dec38e8dbc81a6"
+hash = "aa760f55d2e43887d8f55b56155217170ed08b3e0d50b6607b5b9ad5ac042049"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/cultist_chestplate.json"
-hash = "bfbf0572dac19f946c879a76b9d931bad791487ac435b20ece9e8ca0f6f15677"
+hash = "854bcc65afe34182cd8ff681ddf34bd421b6ab819d98809b022cd0ab45e192c1"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/cultist_helmet.json"
-hash = "21bed796654cba637b4fb760b0a3e708bcdcd5947bd9b6eb2a7bf2c32c5df41d"
+hash = "2d8d4417fad534a5833f62f47fa7fbd2a4aa1f97dec4f196e6830a495ea88728"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/cultist_leggings.json"
-hash = "897644352b2460b709292f5e236c8bc25fae3e6fe84e72ef1238a5ce9e66f0ad"
+hash = "a1e7eff85e8414c8b282b745bc23154226d7751130b6ebf2cff82ea8a7dcb5b8"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/electromancer_boots.json"
-hash = "d9b3fd40f2ff6f8c23d95c351975b888057059650c5fe5461f139863cada76f3"
+hash = "7857b78e40c4a8cd55b1cf5d9d118f371facb1123e7c8c5602732d50d571df8b"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/electromancer_chestplate.json"
-hash = "7bf45302a1aa2c9cebff25253588b56e4f4854e12a65639dace8ee1b5c00c982"
+hash = "f4a551733e2d7f0dc23d05aec87328d113d9abf5cbb13a50d4079574c821accd"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/electromancer_helmet.json"
-hash = "77836bd8b78cc98d8dfa7c4ff9d256f2c9fec4672f4584500a123b14fc48ab8f"
+hash = "91638a5cbdfa6a8fc98a331e76904d82a58f31ffe84d93205004d91599121caf"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/electromancer_leggings.json"
-hash = "db93fe8b095922df67088cb297bed15aedc0e619735a32cf1fa54e5feb03bcc3"
+hash = "56038153e6d57d0b40704216d6cebfd36e64c51fb4bb236f29907b4cc3045616"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/infernal_sorcerer_chestplate.json"
@@ -2314,19 +2394,19 @@ hash = "e0eb6fed8d7953cfeb6259afd4f42dc9419713c8cd726ddb9cdff4aa45a365ed"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/netherite_mage_boots.json"
-hash = "af0c397af3e4f92bd12ea20ca69786832bad48615195565069da3d09645b16f0"
+hash = "fe2405599639131ec242577acf85d3d723981eafce94a8aff7c2ac4f97792f7b"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/netherite_mage_chestplate.json"
-hash = "00a3d8ae0637f5b7af89dac4437fb6d2e7ec07245ec6fab449a71ab6194e696d"
+hash = "370dbfb1e422ad8ddc9afb279229ece4d2d86d1a54ce40dafb34adf105c8369b"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/netherite_mage_helmet.json"
-hash = "3fee2132af15a962b6331bf7898c9204d15a2ce9303aded8930288e5686cf957"
+hash = "e75eed9178d6c77165036d44580bbc874efa8183ae18592b38bdb3d9be5d17ce"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/netherite_mage_leggings.json"
-hash = "f9c42c81ff3ee81cf2965b2dae9021ecf781459d6c0d39daf6f474d74ad10dde"
+hash = "de21bc0489d246cf93bdbfbc6ad0e9e3ba47aa8429b0cdfede3d4d645379a8f1"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/paladin_chestplate.json"
@@ -2334,67 +2414,67 @@ hash = "8f78f9b096fc4ae50188ee2efd343ee29abc94eae5039a48e998054b5484196b"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/plagued_boots.json"
-hash = "fdddb77e0ce529ad595b5ae583d22ebaac8272707b8276f811d55f1938964604"
+hash = "6f618c587e4c96868f13cacf5beeb912a916ad6a99770685aeac1ba419f768cc"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/plagued_chestplate.json"
-hash = "ffe3f712d76fad0795b41230d676a918c1fc092e80ff8e0488fa5cd4e5459835"
+hash = "0f41294d327ea533e4c399bb5506433a756095e178d56b38fe95995d4dca3f46"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/plagued_helmet.json"
-hash = "b5270b2ffe6ff3468a849239a20a0c3d4c5c2954dfc71fb2f0eef61068ee10a9"
+hash = "c5a75c4afe91056b7ffd2f2d7ac1a4952e84abbf7f83e8f73ec7ea3d14693f97"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/plagued_leggings.json"
-hash = "9e7b161b4ffb28be471b50ebb05d7f95bcad4dbd8175c05cc58cb2e27cda7015"
+hash = "1bcbaea62db22d78587d128a0cc983be8ab9dc3c441c1d7c58d128336fc56404"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/priest_boots.json"
-hash = "33fc9dd1e23706fa26443a6aa321590fc9dfd109585e28bb0d257af9dd3fb4e8"
+hash = "1b3a41e79ba474e9117c1360bcf64463c9061216cf6f134138d8d9516ab1ca2e"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/priest_chestplate.json"
-hash = "6d3609d3362f7c0c26db8d61a695d46e0f1769bafd3ca5878a90cd2c22ddc7a8"
+hash = "ece11e74f52b106ac570ffe93325691e8995dde8e3101d814c161530cab7bf8e"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/priest_helmet.json"
-hash = "47c812941616f41259421548b85899fe8a1870646409ee64f6314a7d962b3d32"
+hash = "5f674e05739cd0a54b029957f950207bd5d44f837cfeb58984ec86591deb700b"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/priest_leggings.json"
-hash = "ae98da67b51b3f3e9c6ba87a8d780c8e1cb494eb991790bdeceb73655cfaed57"
+hash = "56d378d80e90889b9c40035d60568646d4152c98f3a34033a6381c6e00fc0ae6"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/pyromancer_boots.json"
-hash = "88673db747fd84e3b4f49223607abb6edfd35c08acb597167b5c37531f3e6e39"
+hash = "e7420593ce861974d4e59e705fdc5987994d7c4a5b8c2b4b1cfe2103505b4d6e"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/pyromancer_chestplate.json"
-hash = "248ca9ffcaea231b7f9c225496ffc8c2d03eb76cececca15b15937a836b798d7"
+hash = "9956d6c40066f9cc27e6c35a795f1b2f3e0eb4d2657f79a35b1b8bf92608d01a"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/pyromancer_helmet.json"
-hash = "0af15d88925df5958ac5d3d9bd48f16607efd4d66dfd65d416932e7203512369"
+hash = "662d697a06d58b481bc7efe72f7f71646ae82d62e41e94360d76059ce8455cb9"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/pyromancer_leggings.json"
-hash = "95c94bde2167c742ec80575f4e7c4be2876edb076a8a4ce5cacc7357448d1f5d"
+hash = "08227bbede44768ae0019c2e02c9c695897bf516b244fd88f53acc39a8ca4eef"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/shadowwalker_boots.json"
-hash = "fbc52b6f39777e930289d8e244e9ad10f99b5f9b91573cf0a55c7b390aba4ccf"
+hash = "e8517be63f02f3b2118fdb160c0f5aeee4ca54e54940aea2322a648c70b4cbb5"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/shadowwalker_chestplate.json"
-hash = "b7f1d54917794f3daf0b9c7e4e335ebda3e817b833f66554512481c46eb455db"
+hash = "9dea01a13bb850b8222e59767b3a5fa892d3411c85781995521712d93a9d41f8"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/shadowwalker_helmet.json"
-hash = "67abd01d8eae11e6dcbe3c6745b0ab4737af5326a8a051b0851825d08cb522c0"
+hash = "9e46d6ca257a2da362ec1a0a3c1296a8cfc93f7fb03943c53e7f240e1c3ffaba"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/shadowwalker_leggings.json"
-hash = "b77684cd14e66bbf2c7f6024b9ec9568cff9e2eface608461c4a05eb28aa669e"
+hash = "600cba7cc7e65ed18441eea4a8ebbd21f3af3aa63aa3ec0555ca77c423c26431"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/speed_boots.json"
@@ -2402,19 +2482,19 @@ hash = "1264198b1443e46a1f6116f2a5ad52f0a6933408508f154f259f960cd52bb28f"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/wandering_magician_boots.json"
-hash = "dd447d9bd1333b8d193ea6548a02655dcdae30f66b9275bc4eb673dca94b0e0a"
+hash = "ec6043457c1d78175c98b32795ec72c1d08a07b72a8842f233f5f0aceee6a36a"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/wandering_magician_chestplate.json"
-hash = "236afbf3d4703f681de99329bf6e21bc9f8a95082a2d4ddc1232ecee6097ece5"
+hash = "df0580c7d7c1ef7deeaaea9fe05f81216b5b2c3008bc83592ceec372463b7f3a"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/wandering_magician_helmet.json"
-hash = "2ca2cb0d5b1d833f73d75852cfe7d8773ca46a857e1128200e9bee6a70c47095"
+hash = "d448cc983c133f728c1ebd75ab604bcdf56f12947f524638b831d7da3481142e"
 
 [[files]]
 file = "kubejs/data/arpg/affix_loot_entries/irons_spellbooks/wandering_magician_leggings.json"
-hash = "fb7c7d8b82b81a4a9ed7d383e145b10eb5b923113c08b7f4b45adffb5095592e"
+hash = "93b7ed47fc412eccc6bd7aa2b656519852317c24c26a11329fd465bec639608c"
 
 [[files]]
 file = "kubejs/data/arpg/affixes/armor/attribute/arrow_damage.json"
@@ -3502,7 +3582,7 @@ hash = "418f921fc7097cc972589f6acb94b00d4ba880993cfd7888687ca6bafab628c9"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_charsheet.js"
-hash = "373c87b07d1c4fc50fb85a3e397755547962e97ac922c748b7361b4be6b0e524"
+hash = "6adb6414aca773305116dd19f6c0ddb9c7cf69196c07096289ae576ef65f87d8"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_classes.js"
@@ -3541,20 +3621,28 @@ file = "kubejs/server_scripts/arpg_gear_lock.js"
 hash = "7fc60682fc8c881aebe0ebef30591053b9042178defe062ec89bd0bd8b2297f3"
 
 [[files]]
+file = "kubejs/server_scripts/arpg_gear_pools.js"
+hash = "a7f91c4f3e34145b793e8a05733658d5588d0ada0167f6cc033d4777bdb29c09"
+
+[[files]]
+file = "kubejs/server_scripts/arpg_gear_pools_data.js"
+hash = "b9e77ab49aed796b504d2ad48b6b4a367375371aa3404c523e3dbb614a68d316"
+
+[[files]]
 file = "kubejs/server_scripts/arpg_gear_tiers_data.js"
 hash = "32624258b5f2c7723445c303087fb65bac14fc3c9b8de9a4f47ba6f290eebe67"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gems.js"
-hash = "c4ec41fa0f76a17404d91e89fce0a0e7a66c1b8df17fe7ec0020a55141722fa6"
+hash = "b110a4a3de70e48d7dca596c888f77ea56dbc1dfb1d23286f9946ebffc78d128"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gems_data.js"
-hash = "acfd3e7ccb754d55c0fb103f0b2d506b1bfae117b32eba18d7f9a8d21a84283e"
+hash = "710a2c6339390b8c0be689cc54fc2fcc51fdc56b7f6157d7509d7abed282c22f"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gems_gui.js"
-hash = "da131a8873e610c3844c2908cccadb8b46111b20d1c02f82ed3f445cd6d9b55f"
+hash = "590aa3fe2b079239abc27bb71268eb439d5c6669ea0379d9a16552388f0da24a"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_gems_loot.js"
@@ -3610,7 +3698,7 @@ hash = "a3d19d591d0c39a02c355449cefb826a8f9ac9bcfd9b92bdd9cb5d0e9ee58a21"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_maps_data.js"
-hash = "e88244fee90bc62f3f7dba8d4ba34e3796ef47cc2c8b9796b67f8ad2bd7eaeec"
+hash = "81ba1a70c9737021a52825c757a0617804c69df46d7f398dfdfa3d055d546ad9"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_maps_device.js"
@@ -3618,7 +3706,7 @@ hash = "00989273c5110ab1dc83334547149869e224dc0641f2c2378e37ae53ab8b37c1"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_maps_monsters.js"
-hash = "c6b5ad8f45e44a7094df1e7ec309b6d82d2f17a3749cda516df284e08667e861"
+hash = "8571eec5d8d029b96d49182572e3944c802aa5cddfed757f7cc796c5a9031057"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_maps_shop.js"
@@ -3670,11 +3758,11 @@ hash = "94c540940adeab5935cc18154fc3403f06bdc1471ae72c23821d3ae43bf5db56"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest.js"
-hash = "857f164a1a6f7ead2909749ccd5f1259db5336477c7abf2943f47087eae24ced"
+hash = "5de35e409a0ff71c102e883284ff22d1600634f942c0546171e213ee425e8691"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_selftest_ids.js"
-hash = "bbaa7d3e5dc1889be86638cff564283c72f382089a36534ebb1f2830d89731b0"
+hash = "9be1c5391fc457977dc5fe7aec5d73bf4c10f40ada68714a2e38d584035b3fef"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_sets.js"
@@ -3734,7 +3822,7 @@ hash = "1195931966b1019174054955ebb4b697dc902b4fa8aa027087d3f87408b3f679"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_uniques.js"
-hash = "8ad93d6c9b7fbdfb6cc207ac01519482ec4708fdd2494f72f2ef979676ccfa19"
+hash = "b40ac619d10b7c8e6164b5a4167ac1afd0a108a397f07147753db04efea60ad4"
 
 [[files]]
 file = "kubejs/server_scripts/arpg_uniques_data.js"
