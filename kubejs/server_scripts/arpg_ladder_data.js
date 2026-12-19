@@ -9,6 +9,7 @@
 //           multiplies on top: arpg_bosses.js). A boss that already has more keeps its own.
 //   more    instead of a floor, this much more life (for bosses that come in groups, like the six Knight Phantoms)
 //   damage  more damage on every hit it causes (melee, projectiles, spells, explosions): 1.25 = 25% more
+//   name, adv  for tag entries: the name /arpg ladder shows, and the advancement that ticks it
 //   noLife  life is left alone (the Sun Spirit only takes reflected fireballs, the Dragon's fight is its crystals)
 // Rungs follow the story (docs/STORY.md) and the World Tiers (ARPG.WORLD_TIERS): rung 1 is chapter 2.
 //
@@ -53,7 +54,7 @@ const ARPG_LADDER = {
     // rung 4, chapter 4: the deep dark and the Otherside
     'minecraft:warden':                { rung: 4, level: 36, life: 600, damage: 1.0, where: 'Ancient City (overworld)' },
     'tag:arpg_listener':               { rung: 4, level: 44, life: 1400, damage: 1.15, where: 'the Otherside: 4 Echo Shards on a sculk shrieker',
-                                         name: 'The Listener' },
+                                         name: 'The Listener', adv: 'arpg:realm/the_listener' },
     // rung 5: the late gate (either one)
     'cataclysm:netherite_monstrosity': { rung: 5, level: 47, life: 900, damage: 1.3, where: 'Soul Black Smith, Nether' },
     'cataclysm:the_harbinger':         { rung: 5, level: 48, life: 900, damage: 1.3, where: 'Ancient Factory, overworld' },
@@ -65,6 +66,8 @@ const ARPG_LADDER = {
     'minecraft:elder_guardian':        { rung: 7, level: 60, life: 700, damage: 1.5, where: 'ocean monument' },
     'cataclysm:ancient_remnant':       { rung: 7, level: 63, life: 1300, damage: 1.45, where: 'Cursed Pyramid, desert' },
     'cataclysm:ignis':                 { rung: 7, level: 66, life: 1400, damage: 1.45, where: 'Burning Arena, Nether' },
+    'tag:arpg_storm_herald':           { rung: 7, level: 62, life: 1100, damage: 1.4, where: 'ends a Storm Surge in the Forsaken Wastes',
+                                         name: 'Herald of the Grey', adv: 'arpg:realm/storm_surge' },
     'cataclysm:the_leviathan':         { rung: 7, level: 72, life: 1600, damage: 1.5, where: 'Sunken City, deep ocean' },
     // rung 8, chapter 7: the End
     'minecraft:ender_dragon':          { rung: 8, level: 78, more: 1.5, damage: 1.5, where: 'the End' },

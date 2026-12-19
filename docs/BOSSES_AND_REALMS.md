@@ -53,6 +53,7 @@ Every boss, in story order, with the level it is made for (`kubejs/server_script
 | 5 Forged in Ruin | 4 | Netherite Monstrosity, The Harbinger | 47, 48 | 900 | ×1.3 | late (either) |
 | 6 Skyward | 5 | Slider, Valkyrie Queen, Sun Spirit | 50, 54, 57 | 900, 1,000, own | ×1.35-1.4 | |
 | 7 The Forsaken Wastes | 6 | Elder Guardian, Ancient Remnant, Ignis | 60, 63, 66 | 700, 1,300, 1,400 | ×1.45-1.5 | |
+| | 6 | Herald of the Grey (ends a Storm Surge) | 62 | 1,100 | ×1.4 | |
 | | 6 | The Leviathan | 72 | 1,600 | ×1.5 | endgame |
 | 8 The End of All Things | 7 | Ender Dragon, Ender Guardian, Wither | 78, 80, 85 | +150%, 1,800, 2,000 | ×1.5-1.6 | |
 | 9 After the Story | post | Maledictus, Scylla | 88, 92 | 2,400, 2,800 | ×1.7-1.75 | |
@@ -80,6 +81,17 @@ Named elite monsters, three per World Tier (`arpg_champions.js`, roster and numb
 - **Rewards** for everyone within 100 blocks: gold (40 × World Tier), extra XP, a jewel at the full zone tier, 15% for a Scroll of Unlearning, and its normal Rare loot for the killer. Advancements for quests: `arpg:realm/champion_first`, `champion_ten`, `champion_all_zones` (one from every World Tier).
 - `/arpg champions` lists the roster with the ones you've slain ticked. Op: `/arpg champions spawn [key]`.
 
+## Storm Surges (the Wastes' event)
+
+The Storm still moves out in the Wastes (`arpg_storm.js`).
+
+- **When:** a roll every minute for each player in the Wastes from level 45 (10%), with a 12-minute cooldown per player after a surge ends. At most 2 surges on the server, 256 blocks apart, never near Last Light or anywhere packs keep out of.
+- **What:** ash falls around the spot for 5 seconds, then three waves of the Storm's drowned dead walk out of it from 14 to 24 blocks away: Grey Walkers (zombies), Drowned Archers (strays), Stormwrack with axes (husks) and Drowned with tridents. A wave comes when the last one is down to 2, or after a minute. Their life grows 40% for each extra player within 48 blocks.
+- **The Herald of the Grey** leads the last wave: a giant husk with a netherite axe and a boss bar, rung 7 of the ladder (level 62, 1,100 life, ×1.4 damage). Every 12 s it calls two Grey Walkers. Below half life it **lashes** everyone within 20 blocks every 8 s: sparks mark the spot under you, then lightning lands there 1.25 s later (damage, no fire). Keep moving.
+- **Ending:** kill the Herald and the grey lifts. Nobody within 48 blocks for 30 s, or 6 minutes in all, and it moves on, taking its monsters with it.
+- **Rewards** for everyone within 48 blocks of the centre: 400 gold, 30,000 XP, a World Tier 6 jewel, 20% for a Scroll of Unlearning, `arpg:realm/storm_surge` and, at five, `storm_surge_five`. The monsters drop the Wastes' normal loot.
+- `/arpg storm` says where the nearest surge is and when the grey can gather around you again. Op: `/arpg storm start` (anywhere in the overworld), `/arpg storm stop`.
+
 ## Advancements for quests
 
 All are impossible-trigger advancements granted by scripts, ready to use as quest tasks:
@@ -91,6 +103,8 @@ All are impossible-trigger advancements granted by scripts, ready to use as ques
 | `arpg:realm/champion_first` | Your first Zone Champion |
 | `arpg:realm/champion_ten` | Ten Zone Champions |
 | `arpg:realm/champion_all_zones` | A Champion from every World Tier |
+| `arpg:realm/storm_surge` | You are within 48 blocks when a Storm Surge's Herald dies |
+| `arpg:realm/storm_surge_five` | Five Storm Surges ended |
 
 ## Tuning and testing
 
@@ -102,6 +116,7 @@ All are impossible-trigger advancements granted by scripts, ready to use as ques
 | Boss life floors, damage, levels | `ARPG_LADDER` in `arpg_ladder_data.js` |
 | The Listener | `ARPG_LISTENER` at the top of `arpg_listener.js` |
 | Champions | `arpg_champions_data.js` |
+| Storm Surges | `ARPG_STORM` at the top of `arpg_storm.js`; the Herald's life and damage in `arpg_ladder_data.js` |
 
 `/arpg selftest data` checks every ladder boss, Champion monster, retinue and modifier, the Listener's loot, adds and unique, and the realm advancements exist in the running game.
 
@@ -110,4 +125,5 @@ Manual checks for the first boot:
 - [ ] Walk past 1,500 blocks: the title shows, `/arpg info` says World Tier 6, a kill there drops Tier 6 materials.
 - [ ] `/summon minecraft:wither`: its boss bar shows about 2,000 life. `/arpg ladder` lists it.
 - [ ] `/arpg listener` in the Otherside: crouch through a Resonance pulse (no damage), stand through one (damage and Darkness), see the echoes at two thirds.
+- [ ] `/arpg storm start` at level 45+: ash, three waves, the Herald's boss bar and lash; kill it and check the rewards, then `/arpg storm` shows the cooldown.
 - [ ] `/arpg champions spawn`: boss bar, orange name, retinue; kill it and check the jewel and gold.
